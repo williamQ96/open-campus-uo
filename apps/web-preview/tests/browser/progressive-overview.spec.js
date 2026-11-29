@@ -146,6 +146,46 @@ test("the first map accepts gestures and the detail queue completes away from it
   }
 });
 
+test("repeated vertical pans keep the Overview zoom pivot at its original height", async ({
+  page,
+}) => {
+  await page.route("**/scene/manifest.json", () => {});
+  await page.goto("/", { waitUntil: "commit" });
+  await expect(page.locator("#app")).toHaveAttribute("data-stage", "overview");
+
+  const start = await state(page);
+  const range = measure(start.camera, start.orbitTarget);
+  for (let i = 0; i < 3; i++) await drag(page, 680, 625, 0, -155);
+  const panned = await state(page);
+  expect(measure(panned.orbitTarget, start.orbitTarget)).toBeGreaterThan(100);
+  expect(panned.orbitTarget[1]).toBeCloseTo(start.orbitTarget[1], 5);
+  expect(measure(panned.cameraDirection, start.cameraDirection)).toBeLessThan(
+    0.001,
+  );
+
+  await page.mouse.wheel(0, -1800);
+  await expect
+    .poll(async () => {
+      const zoomed = await state(page);
+      return measure(zoomed.camera, zoomed.orbitTarget);
+    })
+    .toBeLessThan(range * 0.5);
+  const zoomed = await state(page);
+  expect(zoomed.camera[1]).toBeGreaterThan(100);
+
+  await drag(page, 680, 625, 90, -90);
+  await expect
+    .poll(async () =>
+      measure(zoomed.orbitTarget, (await state(page)).orbitTarget),
+    )
+    .toBeGreaterThan(10);
+  expect((await state(page)).orbitTarget[1]).toBeCloseTo(
+    start.orbitTarget[1],
+    5,
+  );
+  await expectCameraReadout(page);
+});
+
 test("an excluded building keeps its physical model while the directory is filtered", async ({
   page,
 }) => {

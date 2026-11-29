@@ -211,6 +211,8 @@ scene.add(sun);
 const orbit = new OrbitControls(camera, viewport);
 orbit.enableDamping = true;
 orbit.dampingFactor = 0.07;
+// Keep map pans horizontal so the zoom pivot cannot drift through the terrain.
+orbit.screenSpacePanning = false;
 orbit.minDistance = 12;
 orbit.maxDistance = 6000;
 orbit.maxPolarAngle = Math.PI * 0.48;

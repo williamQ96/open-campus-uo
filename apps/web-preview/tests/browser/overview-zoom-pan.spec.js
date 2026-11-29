@@ -28,7 +28,15 @@ test("overview wheel reaches both bounds after panning and works over labels", a
       return Math.hypot(...target.map((value, i) => value - initial[i]));
     })
     .toBeGreaterThan(20);
-  await page.waitForTimeout(1200);
+  await page.waitForFunction(() => {
+    const { orbitTarget } = __campus.getState();
+    const previous = window.__previousPanTarget;
+    window.__previousPanTarget = orbitTarget;
+    return (
+      previous &&
+      Math.hypot(...orbitTarget.map((value, i) => value - previous[i])) < 0.2
+    );
+  });
   const labelPoint = await page.evaluate(() => {
     for (const label of document.querySelectorAll(".building-label")) {
       const box = label.getBoundingClientRect();
@@ -49,7 +57,6 @@ test("overview wheel reaches both bounds after panning and works over labels", a
   });
   expect(labelPoint).not.toBeNull();
   await page.mouse.move(labelPoint.x, labelPoint.y);
-  await page.waitForTimeout(200);
   expect(
     await page.evaluate(
       ({ x, y }) =>

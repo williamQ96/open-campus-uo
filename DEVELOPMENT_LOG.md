@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-11-29 - Keep Overview panning horizontal
+
+- Repeated vertical screen-space drags could lower the orbit target from 5.0 m to −184.5 m. Zooming in then put the camera at −7.3 m, below the campus. Use ground-plane panning so right drags preserve the pivot height. The same Chrome sequence kept the target at 5.0 m and the camera at 183.7 m after zooming to 269.5 m. The lower-left readout reports the live camera coordinates, heading and pitch, along with the Overview pivot and range.
+- The production build and 204 unit tests passed. This camera-only change is pending publication.
+
 ## 2026-11-28 - Display the camera pose and apply the three additional building outlines
 
 - Add a small lower-left camera readout for local east, north, height, heading and pitch. Overview includes the orbit target and range. The readout appears on the first lightweight frame and tracks the actual camera through the transition and walking views.
