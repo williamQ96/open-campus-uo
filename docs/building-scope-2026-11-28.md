@@ -6,6 +6,10 @@ Edit [the building scope registry](../apps/web-preview/data/building-scope.json)
 
 The third outline passes through the label for 1864 Moss Street (`roof-b8fa3497`). Its projected roof sits outside the outline, so it is pending review. Buildings without a clearly matched visible label in these screenshots require separate confirmation. The main UOPD East Station building and Annex B retain their existing scope. Earlier exclusions and their evidence are in the [November 27 release record](overview-release-2026-11-27.md).
 
+## November 29 CSV decisions
+
+The November 29 CSV decisions supersede the pending entries above. The 468-row edit contained 328 `no` and 140 `yes` decisions. Combined with the previous 143 exclusions, the model keeps 471 background records and the directory retains 140 tracked records. The registry contains the stable IDs for future refinement and interior gates, including direct interior URLs. The decisions also resolve all four pending IDs, including 1864 Moss Street.
+
 ## Camera readout
 
 The lower-left camera readout appears with the first Overview frame and remains available in the detailed scene. Its coordinates are local east, north and height in meters. Heading runs clockwise from north. Pitch is positive above the horizon. Overview also reports the orbit target in the same coordinates and the camera-to-target range in meters. A screenshot with these values records the camera's pose when movement slows.

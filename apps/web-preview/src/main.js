@@ -4,9 +4,17 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./style.css";
-const interior = new URL(location.href).searchParams.get("interior");
+import scope from "../data/building-scope.json";
+const url = new URL(location.href);
+const interior = url.searchParams.get("interior");
+const background = interior && Object.hasOwn(scope.backgroundOnly, interior);
+if (background) {
+  url.searchParams.delete("interior");
+  url.searchParams.delete("interior_mode");
+  history.replaceState(history.state, "", url);
+}
 try {
-  if (interior) await import("./interior-app.js");
+  if (interior && !background) await import("./interior-app.js");
   else await import("./campus.js");
 } catch (error) {
   console.error(error);

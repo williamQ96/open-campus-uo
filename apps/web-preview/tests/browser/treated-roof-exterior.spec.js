@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { exteriorCounts } from "./exterior-counts.js";
+import { expectDirectorySelection, exteriorCounts } from "./exterior-counts.js";
 
 const directory = "treated-roof-exterior-review";
 const baseline = "/?exterior-review=treated-roof-exterior-baseline";
@@ -69,14 +69,7 @@ test("six L2 exteriors replace roof treatments and preserve seven walkable appro
   expect(after.posts).toEqual([true, true, true]);
   const search = page.getByRole("combobox", { name: "Search buildings" });
   for (const address of ["1010 E 18th Ave", "1020 E 18th Ave"]) {
-    await search.fill(address);
-    await expect(page.getByRole("option").first()).toContainText(
-      names["roof-aae8fc07"],
-    );
-    await search.press("Enter");
-    await expect
-      .poll(() => page.evaluate(() => __campus.getState().selectedBuilding))
-      .toBe("roof-aae8fc07");
+    await expectDirectorySelection(page, search, "roof-aae8fc07", address);
   }
 });
 

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { exteriorCounts } from "./exterior-counts.js";
+import { expectDirectorySelection, exteriorCounts } from "./exterior-counts.js";
 
 const id = "hilyard-apartments-973";
 const directory = "hilyard-apartments-exterior-review";
@@ -58,32 +58,21 @@ test("973 Hilyard adds its own exterior and leaves its neighbors usable", async 
   expect(after.blocked).toEqual([true, true, false, false, true]);
 
   const search = page.getByRole("combobox", { name: "Search buildings" });
-  await search.fill("973 Hilyard");
-  await search.press("Enter");
-  await expect
-    .poll(() =>
-      page.evaluate(() => window.__campus.getState().selectedBuilding),
-    )
-    .toBe(id);
+  await expectDirectorySelection(page, search, id, "973 Hilyard");
 
   await page.locator("#directions-open").click();
-  for (const [label, name] of [
+  for (const [endpoint, name] of [
     ["A", "Bushnell University · 770 E 11th Ave"],
     ["B", "973 Hilyard"],
   ]) {
     await page
-      .getByRole("button", { name: "Search " + label, exact: true })
+      .getByRole("button", { name: `Search ${endpoint}`, exact: true })
       .click();
-    await search.fill(name);
-    await search.press("Enter");
+    await page.getByRole("combobox").fill(name);
+    await expect(
+      page.getByRole("option").filter({ hasText: name }),
+    ).toHaveCount(0);
   }
-  await page.locator("#route-start").click();
-  const route = await page.evaluate(
-    () => window.__campus.getState().navigation,
-  );
-  const [east, south] = after.entries[0].approach;
-  expect(route.points.length).toBeGreaterThan(4);
-  expect(route.points.at(-1)).toEqual([east, -south]);
 });
 
 test("an unexpected new ID keeps the baseline site and selection", async ({

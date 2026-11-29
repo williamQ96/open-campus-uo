@@ -24,8 +24,8 @@
     },
     "src/campus.js": {
       "upstream_sha256": "4bf2ff010dda83db26ce0907c5b3281edc08ee8bbb68d6848341646304532242",
-      "local_sha256": "1df4286fcc23b0b8a9596b2d630baf837dd1052b0466c40da70c3826ded88fdc",
-      "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk."
+      "local_sha256": "0ff3db708e4d0edb5cef1e6aa9cd4966d21aa1bc1b10877502fdd79fcb893111",
+      "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load."
     },
     "src/building-card.js": {
       "upstream_sha256": "d02bbfa215841405730fa2cc2dc35764b44840c03772e20e0395ebc9d4134104",
@@ -101,6 +101,11 @@
       "upstream_sha256": "ce946f18d22cd83b603311f486c3765503e21ffd8c61319b1004fdb352639e2f",
       "local_sha256": "8e32eeb97de6fe4adf7ca4922500e086eca518f4b3de762a0117154462b3c53b",
       "reason": "Preserve label click activation and let right-button overview gestures reach the viewport."
+    },
+    "src/main.js": {
+      "upstream_sha256": "49b2cd9addf11105f0dd7a12db7d14864ad00e0b4277d4b097aed58997af595e",
+      "local_sha256": "ec6ffcea3b23f1bdbf3e6a1cb4db1a8c983121e78625c9792e394b2354f6b532",
+      "reason": "Redirect excluded building IDs from direct interior URLs to the outdoor viewer."
     }
   },
   "outputs": {
@@ -231,7 +236,7 @@
     "scripts/export-friendly-round-shafts.mjs": "0096a2d5755ce92ad01b0d9114debe99948581830afedb2d611d23e447bad19a",
     "scripts/export-annex-exterior.mjs": "13ccbc58dad2803ca6e75358d082a999a384bb7bfc1dd1f3c22651bcd5f049b4",
     "scripts/export-chapman-exterior.mjs": "4f69378cb24a4d71e2562723048f2466da5a781b74ce026f4b3fcf8fce9abf4e",
-    "src/building-site-review.js": "1d0ff2baeddae7cd7b211bc8f67dc61fd130bb9128195cdcbd993cb895c6dc59",
+    "src/building-site-review.js": "51c3f1056984ed27c4f0e67d9fd61e8207bb10d76ffa196a5c03a7de14539719",
     "public/scene/athletic-exterior-review/site.glb": "96d66bbde7a44bbcb2e0aa7551cb20ffee9ef8ef56612bc021acdf5d9356db2c",
     "public/scene/athletic-exterior-review/site.json": "4f629bfdae8049a21ccd81a18900f56c186e9cd58fe7a69a01d99485f2dc3680",
     "src/context-roof-refinements.js": "a5c7b14decedd27d43aa9af199a6a0f29277cd8dae7aec3aa05a9093b0c4c57b",
@@ -569,9 +574,9 @@
     "public/scene/science-green-west-review/site.json": "58b1da407285b523010a6ece39b73e62585d0a097a7b366ad68a520ce1591533",
     "public/scene/old-campus-quad-landscape-review/site.glb": "85b123a595139aa4c29c86bbdd09f5acb876929a5fcfd5d2fc429a9a19b4c223",
     "public/scene/old-campus-quad-landscape-review/site.json": "1b2f8ae408869f1a0c922ecd73f432f6a973fe0fb8ab4f6ae45a7c134c03934e",
-    "src/campus-overview.js": "1cca50c4345b735a15e96b74d13528412d06913afd991c6d722623fe046ec528",
+    "src/campus-overview.js": "cb440a21f42ea626b4139e5d2070de049d7a895e85ea0183e0f110f59db1b31e",
     "src/foundation-lawn-corrections.js": "9e82b06d9b796d2daa621deb282d4d4130cf68f25ae31624f067947267a0f5b1",
-    "data/building-scope.json": "5adf1696fd893fb384b8eacc65b0ede1bb3d1e1e4acf1ecf1985d3261fbb7b4c",
+    "data/building-scope.json": "0d32657e4bfc38a9d971590171f7cbc1be24f65f16f039ac3591348894cab0ac",
     "data/foundation-lawn-corrections.json": "5ece2584520a2fa80b409fadeb161f03a7e257a8c6b3fc962bff0b13c697d582",
     "public/scene/campus-overview.json": "7093b7c3f2fffa3fcba5cbe6453ee17c8b443ff0db82fe6679f1ecfba08fcad4",
     "public/scene/knight-library-terrace-review/site.json": "1343e63806038659ae743249bc5661451c0485af37c7a9d3aa26c3495fe80ef4",
@@ -580,6 +585,7 @@
     "public/scene/knight-museum-stair-review/site.glb": "7589a0a2bd5258239ba6ae9efc47602696bdb6687c6d9206079d29a864954ec3",
     "public/scene/gerlinger-south-connection-review/site.json": "f4ff9381a1e80538c5b33a220377703ce7f258bd486ffca4d5ca8f3e1eb630a6",
     "public/scene/gerlinger-south-connection-review/site.glb": "3204d288cf6a289d30b0282c8261c87bc9860ba2096d3c00a94a8e658faea8cc",
-    "src/site-terrain-grid.js": "7942a9fccf7dca22fad24dc52dad6698ebada86862b9e9a636b9fbd0d4b8e9f4"
+    "src/site-terrain-grid.js": "7942a9fccf7dca22fad24dc52dad6698ebada86862b9e9a636b9fbd0d4b8e9f4",
+    "src/progressive-buildings.js": "2afa3ddf0a7500250681d1c894ea38730efca8a5503acccaeaa536504c2aa7f3"
   }
 }

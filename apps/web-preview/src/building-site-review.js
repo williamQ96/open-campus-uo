@@ -654,10 +654,12 @@ export async function loadBuildingSiteReview(
     throw new Error("Missing exterior review building or ground.");
   if (walkableGroundOnly) surface.visible = false;
   lawnRemainder?.removeFromParent();
+  scene.updateMatrixWorld(true);
   let applyPilotLawnCut;
 
   return {
     ids,
+    previewBuildings: ids.map((id) => [id, scene.getObjectByName(id)]),
     absorbedIds,
     replacedDetails,
     identityMoves,

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { exteriorCounts } from "./exterior-counts.js";
+import { expectDirectorySelection, exteriorCounts } from "./exterior-counts.js";
 
 const buildings = {
   "roof-9feed235": "Hilyard Apartments · 957 Hilyard",
@@ -59,13 +59,7 @@ test("the three Hilyard exteriors retain clear courtyards and the 973 approach",
 
   const search = page.getByRole("combobox", { name: "Search buildings" });
   for (const [id, name] of Object.entries(buildings)) {
-    await search.fill(name);
-    await search.press("Enter");
-    await expect
-      .poll(() =>
-        page.evaluate(() => window.__campus.getState().selectedBuilding),
-      )
-      .toBe(id);
+    await expectDirectorySelection(page, search, id, name);
   }
 });
 

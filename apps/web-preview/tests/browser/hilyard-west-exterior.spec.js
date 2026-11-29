@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { exteriorCounts } from "./exterior-counts.js";
+import { expectDirectorySelection, exteriorCounts } from "./exterior-counts.js";
 
 const directory = "hilyard-west-exterior-review";
 const baseline = "/?exterior-review=hilyard-west-exterior-baseline";
@@ -74,11 +74,7 @@ test("the L2 models retain the open courtyard, covered parking and four approach
 
   const search = page.getByRole("combobox", { name: "Search buildings" });
   for (const [id, query] of Object.entries(names)) {
-    await search.fill(query);
-    await search.press("Enter");
-    await expect
-      .poll(() => page.evaluate(() => __campus.getState().selectedBuilding))
-      .toBe(id);
+    await expectDirectorySelection(page, search, id, query);
   }
 });
 

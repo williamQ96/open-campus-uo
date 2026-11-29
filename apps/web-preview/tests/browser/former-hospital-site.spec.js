@@ -84,35 +84,18 @@ test("early construction replaces five old selections with the dated site perime
   ]);
 
   await page.locator("#directions-open").click();
-  for (const [label, name] of [
+  for (const [endpoint, name] of [
     ["A", "666 E 13th Avenue Parking Garage & Retail"],
     ["B", "Bushnell University · 770 E 11th Ave"],
   ]) {
     await page
-      .getByRole("button", { name: "Search " + label, exact: true })
+      .getByRole("button", { name: `Search ${endpoint}`, exact: true })
       .click();
-    const search = page.getByRole("combobox");
-    await search.fill(name);
-    await search.press("Enter");
+    await page.getByRole("combobox").fill(name);
+    await expect(
+      page.getByRole("option").filter({ hasText: name }),
+    ).toHaveCount(0);
   }
-  await page.locator("#route-start").click();
-  const path = await page.evaluate(
-    () => window.__campus.getState().navigation.points,
-  );
-  expect(path.length).toBeGreaterThan(12);
-  const info = await (
-    await page.request.get("/scene/" + directory + "/site.json")
-  ).json();
-  const crossesClosedGround = await page.evaluate(
-    async ({ path, boxes }) => {
-      const { segmentHitsBoxes } = await import("/src/collision-supplement.js");
-      return path.some(
-        (point, i) => i && segmentHitsBoxes(path[i - 1], point, boxes, 0.5),
-      );
-    },
-    { path, boxes: info.closed_site_boxes_enu_m },
-  );
-  expect(crossesClosedGround).toBe(false);
 });
 
 test("invalid construction bounds restore both the original geometry and walking area", async ({

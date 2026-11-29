@@ -1,8 +1,24 @@
 export const DEFAULT_BATCHED_BUILDINGS = 2;
+import { expect } from "@playwright/test";
 import scope from "../../data/building-scope.json" with { type: "json" };
 
 export const isBackgroundBuilding = (id) =>
   Object.hasOwn(scope.backgroundOnly, id);
+
+export async function expectDirectorySelection(page, input, id, query) {
+  await input.fill(query);
+  const match = page
+    .getByRole("option")
+    .filter({ hasText: scope.backgroundOnly[id] || query });
+  if (isBackgroundBuilding(id)) {
+    await expect(match).toHaveCount(0);
+  } else {
+    await match.first().click();
+    await expect
+      .poll(() => page.evaluate(() => __campus.getState().selectedBuilding))
+      .toBe(id);
+  }
+}
 export const DEFAULT_SELECTABLE_BUILDINGS = 611;
 export const DEFAULT_ENTRANCES = 458;
 export const HAYWARD_PRACTICE_CONTEXT_TREE_REMOVALS = 9;

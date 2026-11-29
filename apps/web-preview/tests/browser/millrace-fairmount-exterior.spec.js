@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { exteriorCounts } from "./exterior-counts.js";
+import { expectDirectorySelection, exteriorCounts } from "./exterior-counts.js";
 
 const directory = "millrace-fairmount-exterior-review";
 const chapter = "roof-4bcb9296";
@@ -88,17 +88,11 @@ test("the four registered exteriors preserve their public approaches and search"
 
   const search = page.getByRole("combobox", { name: "Search buildings" });
   for (const [id, name] of Object.entries(targets)) {
-    await search.fill(name);
-    await search.press("Enter");
-    await expect
-      .poll(() =>
-        page.evaluate(() => window.__campus.getState().selectedBuilding),
-      )
-      .toBe(id);
+    await expectDirectorySelection(page, search, id, name);
   }
 });
 
-test("a route from 968 Alder reaches the chapter's east recess without the former terminal spur", async ({
+test("the chapter retains its modeled recess and stays out of the directions directory", async ({
   page,
 }) => {
   const state = await inspect(page);
@@ -107,28 +101,18 @@ test("a route from 968 Alder reaches the chapter's east recess without the forme
     walkable: true,
   });
   await page.locator("#directions-open").click();
-  for (const [endpoint, text] of [
+  for (const [endpoint, name] of [
     ["A", "968 Alder Apartments"],
     ["B", targets[chapter]],
   ]) {
     await page
       .getByRole("button", { name: `Search ${endpoint}`, exact: true })
       .click();
-    const input = page.getByRole("combobox");
-    await input.fill(text);
-    await input.press("ArrowDown");
-    await input.press("Enter");
+    await page.getByRole("combobox").fill(name);
+    await expect(
+      page.getByRole("option").filter({ hasText: name }),
+    ).toHaveCount(0);
   }
-  await page.locator("#route-start").click();
-  const points = await page.evaluate(
-    () => window.__campus.getState().navigation.points,
-  );
-  expect(points.length).toBeGreaterThan(3);
-  expect(points.some(([e, n]) => e === -777.1 && n === 364.04)).toBe(false);
-  const [x, n] = points.at(-1);
-  expect(x).toBeGreaterThan(-775.91);
-  expect(x).toBeLessThan(-770);
-  expect(Math.abs(n - 365.64)).toBeLessThan(1);
 });
 
 test("damaged batch anchors restore all four source buildings and the previous gate state", async ({

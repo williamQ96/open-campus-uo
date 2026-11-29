@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectDirectorySelection } from "./exterior-counts.js";
 
 const baseline = "/?exterior-review=northsite-millrace-baseline";
 const names = {
@@ -76,11 +77,7 @@ test("the Northsite and Millrace rebuild preserves source IDs and open covered p
   ]);
   const search = page.getByRole("combobox", { name: "Search buildings" });
   for (const [id, name] of Object.entries(names)) {
-    await search.fill(name);
-    await page.getByRole("option", { name }).first().click();
-    await expect
-      .poll(() => page.evaluate(() => __campus.getState().selectedBuilding))
-      .toBe(id);
+    await expectDirectorySelection(page, search, id, name);
   }
 });
 

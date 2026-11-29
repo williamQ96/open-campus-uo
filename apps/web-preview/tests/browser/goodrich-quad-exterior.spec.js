@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { exteriorCounts } from "./exterior-counts.js";
+import { expectDirectorySelection, exteriorCounts } from "./exterior-counts.js";
 
 const buildings = {
   "bushnell-facilities-1125": "Bushnell Facilities & Maintenance",
@@ -68,13 +68,7 @@ test("Goodrich, Bushnell Facilities and 1145 Alder preserve the open porch and s
 
   const search = page.getByRole("combobox", { name: "Search buildings" });
   for (const [id, name] of Object.entries(buildings)) {
-    await search.fill(name);
-    await search.press("Enter");
-    await expect
-      .poll(() =>
-        page.evaluate(() => window.__campus.getState().selectedBuilding),
-      )
-      .toBe(id);
+    await expectDirectorySelection(page, search, id, name);
   }
 });
 

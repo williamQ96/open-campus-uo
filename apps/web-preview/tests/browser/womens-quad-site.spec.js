@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { DEFAULT_SELECTABLE_BUILDINGS } from "./exterior-counts.js";
+import {
+  DEFAULT_SELECTABLE_BUILDINGS,
+  expectDirectorySelection,
+} from "./exterior-counts.js";
 
 const susan = "roof-fd061857";
 const hendricks = "roof-e145c222";
@@ -57,14 +60,12 @@ test("the quad keeps two building identities and the combined Hendricks outline"
     ["Susan Campbell", susan],
     ["Hendricks Hall", hendricks],
   ]) {
-    await page.getByRole("combobox", { name: "Search buildings" }).fill(name);
-    await page
-      .getByRole("option", { name: new RegExp(name) })
-      .first()
-      .click();
-    await expect
-      .poll(() => page.evaluate(() => __campus.getState().selectedBuilding))
-      .toBe(id);
+    await expectDirectorySelection(
+      page,
+      page.getByRole("combobox", { name: "Search buildings" }),
+      id,
+      name,
+    );
   }
   const clear = await page.evaluate(async () => {
     const graph = await fetch("/scene/navigation.json").then((r) => r.json());

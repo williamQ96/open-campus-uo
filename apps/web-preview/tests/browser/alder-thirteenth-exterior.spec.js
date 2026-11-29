@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { exteriorCounts } from "./exterior-counts.js";
+import { expectDirectorySelection, exteriorCounts } from "./exterior-counts.js";
 
 const baseline = "/?exterior-review=alder-thirteenth-exterior-baseline";
 const descriptorPath = "/scene/alder-thirteenth-exterior-review/site.json";
@@ -84,40 +84,27 @@ test("split addresses remain selectable and only the construction parcel is clos
   ]);
   const search = page.getByRole("combobox", { name: "Search buildings" });
   for (const [id, name] of buildings) {
-    await search.fill(name);
-    await search.press("Enter");
-    await expect
-      .poll(() =>
-        page.evaluate(() => window.__campus.getState().selectedBuilding),
-      )
-      .toBe(id);
+    await expectDirectorySelection(page, search, id, name);
   }
 });
 
-test("the public route ends at the modeled Flock13 entrance approach", async ({
+test("the retained Flock13 exterior cannot be picked as a route destination", async ({
   page,
 }) => {
   await inspect(page);
   await page.locator("#directions-open").click();
-  for (const [end, label] of [
+  for (const [endpoint, name] of [
     ["A", "968 Alder Apartments"],
     ["B", "Flock13"],
   ]) {
     await page
-      .getByRole("button", { name: "Search " + end, exact: true })
+      .getByRole("button", { name: `Search ${endpoint}`, exact: true })
       .click();
-    const input = page.getByRole("combobox");
-    await input.fill(label);
-    await input.press("ArrowDown");
-    await input.press("Enter");
+    await page.getByRole("combobox").fill(name);
+    await expect(
+      page.getByRole("option").filter({ hasText: name }),
+    ).toHaveCount(0);
   }
-  await page.locator("#route-start").click();
-  const route = await page.evaluate(
-    () => window.__campus.getState().navigation.points,
-  );
-  expect(route.length).toBeGreaterThan(2);
-  expect(route.at(-1)[0]).toBeCloseTo(-680.4992, 2);
-  expect(route.at(-1)[1]).toBeCloseTo(9.614, 2);
 });
 
 test("an invalid demolition anchor restores both original buildings and opens the replacement closure", async ({

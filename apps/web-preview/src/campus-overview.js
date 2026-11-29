@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import * as THREE from "three";
 import { insidePolygon } from "./world.js";
+import { createProgressiveBuildings } from "./progressive-buildings.js";
 
 function mesh(positions, color) {
   const geometry = new THREE.BufferGeometry();
@@ -93,17 +94,36 @@ export function createCampusOverview(data) {
       }
     }
   }
-  for (const [, base, top, ring] of data.buildings)
+  const slots = new Map();
+  for (const [id, base, top, ring] of data.buildings) {
+    const roofFirst = roofs.length / 3,
+      wallFirst = walls.length / 3;
     appendBuilding(ring, base, top, height, roofs, walls);
+    slots.set(id, [
+      roofFirst,
+      roofs.length / 3 - roofFirst,
+      wallFirst,
+      walls.length / 3 - wallFirst,
+    ]);
+  }
   const root = new THREE.Group();
   root.name = "First-frame campus geometry";
-  root.add(
-    mesh(land, 0xa4ae87),
-    mesh(roads, 0x7c817c),
-    mesh(walls, 0xbcb3a3),
-    mesh(roofs, 0xd4c5ac),
+  const roof = mesh(roofs, 0xe7e3db),
+    wall = mesh(walls, 0xd9d6ce);
+  const proxies = new THREE.Group();
+  proxies.add(roof, wall);
+  const ranges = new Map(
+    Array.from(slots, ([id, [r, nr, w, nw]]) => [
+      id,
+      [
+        [roof, r, nr],
+        [wall, w, nw],
+      ],
+    ]),
   );
-  return root;
+  const buildings = createProgressiveBuildings(proxies, [roof, wall], ranges);
+  root.add(mesh(land, 0xa4ae87), mesh(roads, 0x7c817c), buildings.root);
+  return { root, buildings };
 }
 
 export function missingOverviewBuildings(data, records) {
@@ -151,28 +171,69 @@ export function createOverviewFallback(record, height) {
   return building;
 }
 
-export function createReviewPriority(camera, locations) {
+export function createReviewPriority(camera, locations, buildings = []) {
   const frustum = new THREE.Frustum(),
     matrix = new THREE.Matrix4(),
+    previous = new THREE.Matrix4(),
     point = new THREE.Vector3(),
     sphere = new THREE.Sphere();
-  return (url) => {
+  const boundsById = new Map(
+    buildings.map(([id, base, top, ring]) => {
+      const box = new THREE.Box3();
+      for (const [east, north] of ring) {
+        box.expandByPoint(point.set(east, base, -north));
+        box.expandByPoint(point.set(east, top, -north));
+      }
+      return [id, box];
+    }),
+  );
+  const areas = new Map();
+  function area(id) {
+    if (areas.has(id)) return areas.get(id);
+    const box = boundsById.get(id);
+    let value = 0;
+    if (box && frustum.intersectsBox(box)) {
+      let minX = 1,
+        minY = 1,
+        maxX = -1,
+        maxY = -1;
+      for (const x of [box.min.x, box.max.x])
+        for (const y of [box.min.y, box.max.y])
+          for (const z of [box.min.z, box.max.z]) {
+            point.set(x, y, z).applyMatrix4(camera.matrixWorldInverse);
+            if (point.z >= -camera.near) continue;
+            point.applyMatrix4(camera.projectionMatrix);
+            minX = Math.min(minX, point.x);
+            minY = Math.min(minY, point.y);
+            maxX = Math.max(maxX, point.x);
+            maxY = Math.max(maxY, point.y);
+          }
+      value =
+        Math.max(0, Math.min(1, maxX) - Math.max(-1, minX)) *
+        Math.max(0, Math.min(1, maxY) - Math.max(-1, minY));
+    }
+    areas.set(id, value);
+    return value;
+  }
+  return (url, ids = []) => {
+    camera.updateMatrixWorld();
+    matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    if (!previous.equals(matrix)) {
+      previous.copy(matrix);
+      frustum.setFromProjectionMatrix(matrix);
+      areas.clear();
+    }
+    const largest = ids.reduce((best, id) => Math.max(best, area(id)), 0);
+    if (largest) return -largest;
     const bounds = locations?.[url];
     if (!bounds) return Number.POSITIVE_INFINITY;
     const [west, south, east, north] = bounds;
     sphere.center.set((west + east) / 2, 8, -(south + north) / 2);
     sphere.radius = Math.max(15, Math.hypot(east - west, north - south) / 2);
-    camera.updateMatrixWorld();
-    frustum.setFromProjectionMatrix(
-      matrix.multiplyMatrices(
-        camera.projectionMatrix,
-        camera.matrixWorldInverse,
-      ),
-    );
     point.copy(sphere.center).project(camera);
-    const visible = frustum.intersectsSphere(sphere);
     return (
-      (visible ? 0 : 10_000) +
+      1 +
+      (frustum.intersectsSphere(sphere) ? 0 : 10_000) +
       Math.hypot(point.x, point.y) * 200 +
       camera.position.distanceTo(sphere.center) * 0.01
     );

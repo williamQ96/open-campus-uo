@@ -1,13 +1,45 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from "node:assert/strict";
 import test from "node:test";
-import { BufferGeometry, Float32BufferAttribute } from "three";
+import {
+  BufferGeometry,
+  Float32BufferAttribute,
+  PerspectiveCamera,
+} from "three";
 import {
   createOverviewFallback,
+  createReviewPriority,
   loadQueued,
   missingOverviewBuildings,
 } from "../src/campus-overview.js";
 import { restoreFoundationLawns } from "../src/foundation-lawn-corrections.js";
+
+test("largest clipped onscreen building sorts first and priority follows the camera", () => {
+  const camera = new PerspectiveCamera(60, 1, 0.08, 500);
+  const building = (id, x, n, width) => [
+    id,
+    0,
+    width,
+    [
+      [x, n],
+      [x + width, n],
+      [x + width, n + width],
+      [x, n + width],
+    ],
+  ];
+  const score = createReviewPriority(camera, null, [
+    building("large", -8, 35, 16),
+    building("small", -2, 42, 4),
+    building("east", 120, 35, 20),
+  ]);
+  camera.position.set(0, 12, 0);
+  camera.lookAt(0, 7, -42);
+  assert.ok(score(null, ["large"]) < score(null, ["small"]));
+  assert.ok(score(null, ["small"]) < score(null, ["east"]));
+  camera.position.x = 126;
+  camera.lookAt(130, 7, -42);
+  assert.ok(score(null, ["east"]) < score(null, ["large"]));
+});
 
 test("view priority affects queued jobs while started and offscreen work drains", async () => {
   const starts = [];

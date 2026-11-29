@@ -186,10 +186,64 @@ test("repeated vertical pans keep the Overview zoom pivot at its original height
   await expectCameraReadout(page);
 });
 
+test("visible buildings upgrade while another review is still downloading", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  let release;
+  const hold = new Promise((resolve) => (release = resolve));
+  await page.route(
+    "**/old-campus-quad-landscape-review/site.glb",
+    async (route) => {
+      await hold;
+      await route.continue();
+    },
+  );
+  const shaderErrors = [];
+  page.on("console", (event) => {
+    if (event.type() === "error" && event.text().includes("THREE.WebGLProgram"))
+      shaderErrors.push(event.text());
+  });
+  try {
+    await page.goto("/", { waitUntil: "commit" });
+    await expect(page.locator("#app")).toHaveAttribute(
+      "data-stage",
+      "overview",
+    );
+    await expect
+      .poll(
+        async () => (await state(page)).progressiveBuildings?.visibleUpgrades,
+        {
+          timeout: 35_000,
+        },
+      )
+      .toBeGreaterThan(0);
+    const streaming = await state(page);
+    expect(streaming.progressiveBuildings.firstDetailId).toBeTruthy();
+    expect(streaming.detailQueue.settled).toBeLessThan(
+      streaming.detailQueue.total,
+    );
+    await expect(page.locator("[data-view=first]")).toBeDisabled();
+  } finally {
+    release();
+  }
+  await expect(page.locator("#app")).toHaveAttribute("data-stage", "detail", {
+    timeout: 85_000,
+  });
+  await expect
+    .poll(async () => (await state(page)).progressiveBuildings.active)
+    .toBe(0);
+  expect(shaderErrors).toEqual([]);
+});
+
 test("an excluded building keeps its physical model while the directory is filtered", async ({
   page,
 }) => {
-  await page.goto("/", { waitUntil: "commit" });
+  await page.goto("/?interior=roof-5c1f7c13&interior_mode=overview", {
+    waitUntil: "commit",
+  });
+  await expect(page).not.toHaveURL(/interior=/);
+  await expect(page.locator("[data-space=interior]")).toHaveCount(0);
   await expect(page.locator("#app")).toHaveAttribute("data-stage", "detail", {
     timeout: 85_000,
   });
@@ -209,8 +263,14 @@ test("an excluded building keeps its physical model while the directory is filte
     true,
   );
   expect(names).toEqual(
-    expect.arrayContaining(["context-oc-hayward", "roof-b8fa3497"]),
+    expect.arrayContaining(["context-oc-hayward", "roof-5ded2bf0"]),
   );
+  expect(names).toHaveLength(140);
+  expect(
+    await page.evaluate(() =>
+      __campus.entranceInfo().some(({ id }) => id === "roof-5c1f7c13"),
+    ),
+  ).toBe(false);
   for (const name of [
     "The Maverick Hotel",
     "Rainier Building",
@@ -229,13 +289,14 @@ test("an excluded building keeps its physical model while the directory is filte
 test("Overview pans across labels and keeps wheel zoom and left rotation responsive", async ({
   page,
 }) => {
+  test.setTimeout(120_000);
   await page.goto("/", { waitUntil: "commit" });
   await expect(page.locator("#app")).toHaveAttribute("data-stage", "detail", {
     timeout: 85_000,
   });
   for (let step = 0; step < 3; step++) {
     const initial = await state(page);
-    await drag(page, 604, 704 - step * 35, -46, 15);
+    await drag(page, 604, 704 - step * 35, -60, 15);
     await expect
       .poll(async () =>
         measure(initial.orbitTarget, (await state(page)).orbitTarget),

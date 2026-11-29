@@ -147,7 +147,8 @@ let buildings = [],
   selectedMapTarget = null;
 let campusReady = false,
   overviewData,
-  overviewRoot;
+  overviewRoot,
+  progressiveBuildings;
 const detailQueue = { total: 0, settled: 0 };
 const player = new THREE.Vector3(),
   vertical = { velocity: 0, grounded: true };
@@ -990,7 +991,9 @@ for (const button of walkViews) button.disabled = true;
 async function showInitialOverview(base) {
   try {
     overviewData = await loadJson(base + "campus-overview.json?v=2");
-    overviewRoot = createCampusOverview(overviewData);
+    const overview = createCampusOverview(overviewData);
+    overviewRoot = overview.root;
+    progressiveBuildings = overview.buildings;
   } catch (error) {
     console.warn("Lightweight overview unavailable.", error);
     return;
@@ -1008,13 +1011,15 @@ async function showInitialOverview(base) {
   const depth = createOverviewDepth(camera, overviewRoot);
   let firstFrame = true;
   await new Promise((resolve) => {
-    renderer.setAnimationLoop(() => {
+    renderer.setAnimationLoop((now) => {
       orbit.update();
       depth.update("aerial");
+      progressiveBuildings.update(now, reducedMotion.matches);
       renderer.render(preview, camera);
       updateCameraReadout();
       if (!firstFrame) return;
       firstFrame = false;
+      performance.mark("campus:first-overview");
       $("#app").dataset.stage = "overview";
       loading.dataset.background = "true";
       $("#loading-message").textContent = "Loading campus detail…";
@@ -1027,6 +1032,7 @@ async function showInitialOverview(base) {
             .toArray(),
           view,
           detailQueue: { ...detailQueue },
+          progressiveBuildings: progressiveBuildings.state(),
         }),
       };
       // Let the overview paint before starting the detailed resource queue.
@@ -4646,7 +4652,11 @@ async function loadCampusScene(base, manifest, settings) {
     enabledReviews.delete("gerlinger-south-connection");
   const reviewKeys = [...enabledReviews];
   detailQueue.total = reviewKeys.length;
-  const priority = createReviewPriority(camera, overviewData?.reviewBounds);
+  const priority = createReviewPriority(
+    camera,
+    overviewData?.reviewBounds,
+    overviewData?.buildings,
+  );
   const [cascadeReview, loadedReviews] = await Promise.all([
     cascadeLoad,
     loadQueued(
@@ -4668,12 +4678,17 @@ async function loadCampusScene(base, manifest, settings) {
         for (const candidate of candidates) {
           if (!candidate.descriptor) continue;
           try {
-            return await loadBuildingSiteReview(
+            const review = await loadBuildingSiteReview(
               base,
               manifest,
               config,
               candidate,
             );
+            if (progressiveBuildings) {
+              for (const [id, mesh] of review.previewBuildings)
+                progressiveBuildings.promote(id, mesh, reducedMotion.matches);
+            }
+            return review;
           } catch (error) {
             console.warn(
               `Exterior review ${candidate.directory} unavailable; using the prior site.`,
@@ -4683,7 +4698,10 @@ async function loadCampusScene(base, manifest, settings) {
         }
         return null;
       }),
-      (index) => priority(reviewOptions[reviewKeys[index]].descriptor?.url),
+      (index) => {
+        const options = reviewOptions[reviewKeys[index]];
+        return priority(options.descriptor?.url, options.ids);
+      },
       () => {
         detailQueue.settled++;
         loadingProgress.value =
@@ -5407,6 +5425,7 @@ try {
   let betaLastUpdate = 0;
   renderer.setAnimationLoop((now) => {
     if (overviewRoot) {
+      progressiveBuildings.adopt(scene, model, reducedMotion.matches);
       overviewRoot.removeFromParent();
       overviewRoot.traverse((object) => {
         if (!object.isMesh) return;
@@ -5417,6 +5436,7 @@ try {
       delete window.__campusPreview;
       $("#app").dataset.stage = "detail";
     }
+    progressiveBuildings?.update(now, reducedMotion.matches);
     const frameSeconds = Math.max(0, (now - lastTime) / 1000 || 0);
     const dt = Math.min(frameSeconds, 0.08);
     const movementDt = movementFrameSeconds(frameSeconds, !document.hidden);
@@ -5513,6 +5533,7 @@ try {
     getState: () => ({
       ready: true,
       detailQueue: { ...detailQueue },
+      progressiveBuildings: progressiveBuildings?.state(),
       entranceCount: entrances.catalog.length,
       nearbyEntrance: entrances.nearby,
       hoveredBuilding: buildingHighlight.hovered,

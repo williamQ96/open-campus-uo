@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { exteriorCounts } from "./exterior-counts.js";
+import { expectDirectorySelection, exteriorCounts } from "./exterior-counts.js";
 
 const buildings = {
   "roof-3ac532c7": "1848 Garden Ave",
@@ -58,11 +58,7 @@ test("five Garden Avenue exteriors keep their IDs and the Millrace Gardens passa
   ).toBe(true);
   const search = page.getByRole("combobox", { name: "Search buildings" });
   for (const [id, name] of Object.entries(buildings)) {
-    await search.fill(name);
-    await search.press("Enter");
-    await expect
-      .poll(() => page.evaluate(() => __campus.getState().selectedBuilding))
-      .toBe(id);
+    await expectDirectorySelection(page, search, id, name);
   }
 });
 
