@@ -9,7 +9,8 @@ Reusable methods, algorithms, contracts and validation practices belong in the u
 ## 2026-11-29 - Keep Overview panning horizontal
 
 - Repeated vertical screen-space drags could lower the orbit target from 5.0 m to −184.5 m. Zooming in then put the camera at −7.3 m, below the campus. Use ground-plane panning so right drags preserve the pivot height. The same Chrome sequence kept the target at 5.0 m and the camera at 183.7 m after zooming to 269.5 m. The lower-left readout reports the live camera coordinates, heading and pitch, along with the Overview pivot and range.
-- The production build and 204 unit tests passed. This camera-only change is pending publication.
+- The production build, formatting, viewer hashes and 204 unit tests passed. Five focused Chrome cases passed, including the wheel-over-label case on rerun after replacing a fixed delay with a camera-settling check. Coverage includes consecutive vertical drags, wheel and right drags over building labels, left rotation, touch pan and pinch, and the Overview-to-detail transition.
+- GitHub Pages deployed `8c000a0`. Cold-cache desktop and phone checks matched all 611 exterior IDs to geometry. Each completed 152 detail jobs and loaded 424 resources with zero fallback models. [Pages deployment](https://github.com/williamQ96/open-campus-uo/actions/runs/46246063739).
 
 ## 2026-11-28 - Display the camera pose and apply the three additional building outlines
 
