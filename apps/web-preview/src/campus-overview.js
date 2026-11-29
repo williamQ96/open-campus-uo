@@ -2,6 +2,10 @@
 import * as THREE from "three";
 import { insidePolygon } from "./world.js";
 import { createProgressiveBuildings } from "./progressive-buildings.js";
+import {
+  BLOCK_METRES,
+  createProgressiveTerrain,
+} from "./progressive-landscape.js";
 
 function mesh(positions, color) {
   const geometry = new THREE.BufferGeometry();
@@ -122,8 +126,29 @@ export function createCampusOverview(data) {
     ]),
   );
   const buildings = createProgressiveBuildings(proxies, [roof, wall], ranges);
-  root.add(mesh(land, 0xa4ae87), mesh(roads, 0x7c817c), buildings.root);
-  return { root, buildings };
+  const groundMesh = mesh(land, 0xa4ae87);
+  root.add(groundMesh, mesh(roads, 0x7c817c), buildings.root);
+  const groundRanges = new Map(),
+    cells = BLOCK_METRES / spacing;
+  if (Number.isInteger(cells)) {
+    for (let row = 0; row < rows - 1; row++) {
+      for (let x = 0; x < width - 1; x += cells) {
+        const key = `${x / cells},${Math.floor(row / cells)}`;
+        if (!groundRanges.has(key)) groundRanges.set(key, []);
+        groundRanges
+          .get(key)
+          .push([
+            (row * (width - 1) + x) * 6,
+            Math.min(cells, width - 1 - x) * 6,
+          ]);
+      }
+    }
+  }
+  return {
+    root,
+    buildings,
+    terrain: createProgressiveTerrain(root, groundMesh, groundRanges, data),
+  };
 }
 
 export function missingOverviewBuildings(data, records) {

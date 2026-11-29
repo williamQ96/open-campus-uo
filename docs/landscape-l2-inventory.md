@@ -18,6 +18,8 @@
 | Pioneer Cemetery 的 Cherry Avenue 与 Rankin Lane 之间 | 纳入本次 L2 发布 | 四期航片核对 12 组共 103.09 米外露边石、36 处无名碑形及与现有步道、树干的间距。七处较高碑形加入碰撞。新增 11 条导航边，连通 Cherry Avenue 东段、Risdon Lane 南段与 Rankin Lane。碑形尺寸与埋没边石的走向仍待现场核对。[墓区复核](pioneer-cemetery-inner-grid-2026-11-27.md#cherry-avenue-to-rankin-lane) |
 | Pioneer Cemetery 西缘、Frohnmayer Music 东侧车道与 East 18th 接合 | 纳入本次 L2 发布 | 四期航片与 2024 年街景配准 1,533.84 平方米沥青、131.62 平方米步道、两处停车植岛、入口植床和无障碍标线。恢复 676.35 平方米草带。两条人行道与共享车道合计新增 46 条导航边，替换 30 条错位旧边。遮挡处边缘、路缘高度及植物分组为估计。[场地复核](frohnmayer-east-drive-2026-11-27.md) |
 | Pioneer Cemetery 西缘乔木带与林下植被 | 纳入本次 L2 发布 | 配准 18 株成年乔木、4 株藤槭及 6 组低植。16 处树干加入碰撞，补覆 181.98 平方米旧路肩。Conger Lane 边两株待核树木仍需地面证据。[场地复核](pioneer-west-tree-belt-2026-11-27.md) |
+| Pioneer Cemetery 的 Covell 雕塑、Garrett 墓区与具名墓碑 | 纳入本次 L2 发布 | 地面照片与历史资料用于补建雕塑、玫瑰、边石和碑形。个别碑文、尺寸和被遮挡部分仍属估算。[墓园景观复核](pioneer-cemetery-landscape-review-2026-11-26.md) · [内部墓区复核](pioneer-cemetery-inner-grid-2026-11-27.md) |
+| Pioneer Cemetery 东北地被、Risdon Lane 和 Walton Avenue | 纳入本次 L2 发布 | 修正东北地被接缝及 Risdon 接驳。东 Walton 补建 399.59 平方米草地并连通 94.24 米步行路线。西 Walton 配准三处已见草地，合计 203.85 平方米，沿用既有绕行路线。[墓区复核](pioneer-cemetery-inner-grid-2026-11-27.md#walton-avenue-east-grass-lane-november-28) |
 | Pioneer Cemetery 其余墓区 | 待细化 | 核对树冠遮挡的小巷、边石、历史玫瑰和边界乔木。 |
 | Southwest Campus Green、Knight Library 南侧平台与 Lot 20 | 已纳入 L2 发布 | 配准开敞草坪、南侧平台、11 处种植区、29 株登记树和 40 条导航边，补建停车路缘、无障碍标线、长椅、路灯和场地牌。《Trees of Knowledge》约 1.22 米高，已记录作品群位置。单件底座与可再发布几何待核对。[场地复核](southwest-campus-green-review-2026-11-27.md) |
 | 墓园与 Southwest Campus Green 的铺面导航接入 | 已纳入 L2 发布 | 五条曾走草地的端点连线已校正，同一组路线控制在建模铺面边缘 0.13 米配准容差内。已核对五组偏移落点的双向路线及北段 Risdon Lane 对照路线。[路线复核](southwest-campus-green-review-2026-11-27.md#paved-route-access) |
@@ -31,6 +33,7 @@
 | Knight Library 北广场与 Bailey 喷泉 | 已纳入 L2 发布 | 根据历史测绘、三期航片及 2026 年施工照片重建 875.78 平方米混凝土铺面、喷泉、四张石凳、三处植床与 14 条导航边。四株樱花的移除有记录，补植点位、新灯剖面及喷泉运行状态待核对。[场地复核](knight-north-plaza-review-2026-11-27.md) |
 | Knight Library 北露台和东花园 | 发布批次 L2 | 上下段台阶、两处入口、喷泉细部、七处石座、青铜构件、长椅及灯具。位置与轮廓以校方资料、县航片和地面影像配准。[场地复核](knight-north-plaza-review-2026-11-27.md) |
 | 美术馆两段弧梯与 Gerlinger Annex 西侧步道 | 发布批次 L2 | 两段弧梯接通东花园和 Annex 西侧，铺装及路线通过浏览器复核。围栏附近保留路线断点。[场地复核](knight-north-plaza-review-2026-11-27.md#south-curved-stair-and-west-annex-approach) |
+| 美术馆花园西缘挡土墙与月桂植床 | 纳入本次 L2 发布 | 配准两段挡土墙、压顶、北端墙柱和五株已登记的葡萄牙月桂。按旧树与墙体的几何关系校正程序植被。[场地复核](knight-north-plaza-review-2026-11-27.md#south-continuation-of-the-museum-retaining-wall) |
 | Gerlinger 26 号停车场与球场南侧步道 | 发布批次 L2 | 车道接入球场南侧和 University Street 西侧人行道。树荫下的铺装边缘为估算。[场地复核](gerlinger-field-green-review-2026-11-26.md#west-annex-walk-and-lot-26-lane) |
 | Memorial Quadrangle 南端步道与 Knight Library 接合 | 已纳入 L2 发布 | 三期航片和校方平面图配准南侧交叉步道、两侧直行道和北广场接合铺面。南端保留中央草坪。导航落点使用建模铺面边界，树冠挡住的末端分段和宽度为估算。[铺面复核](paving-corridors-l2-2026-11-26.md#memorial-quadrangle-south-walks-and-knight-library-apron) |
 | PLC 东庭院铺面、台阶与植床 | 已纳入 L2 发布 | 四期航片与 NOAA 地面点配准 497.51 平方米铺装、四级台阶、三处植床、两株登记树和约略的《Vigil》底座。14 条导航边接入 Memorial Quad 和两处既有门口。[场地复核](plc-east-court-review-2026-11-27.md) |

@@ -135,6 +135,7 @@ export async function loadPresentation(
     buildingReviews = buildingReview ? [buildingReview] : [],
     sourceScene,
     manifest,
+    onFoundation,
     skipFoundationL2,
     skipContextRoofs,
     skipPilotClearance,
@@ -156,6 +157,27 @@ export async function loadPresentation(
   for (const id of config.replaces_building_ids)
     if (!buildingIds.has(id))
       throw new Error("Unknown presentation building: " + id);
+  const foundationTask =
+    manifest && config.landcover_l2 && !skipFoundationL2
+      ? loadFoundationL2(base, manifest, config, exteriorReview)
+          .catch((error) => {
+            console.warn(
+              "Ground refinement unavailable; using the prior foundation.",
+              error,
+            );
+            return null;
+          })
+          .then((land) => {
+            if (land && onFoundation) {
+              try {
+                onFoundation(land);
+              } catch (error) {
+                console.warn("Ground preview unavailable.", error);
+              }
+            }
+            return land;
+          })
+      : null;
   const assetUrl = sceneAssetUrl(base, config.asset_url);
   let gltf;
   if (config.verify_source_sha256 === true) {
@@ -356,6 +378,10 @@ export async function loadPresentation(
   const collisionSupplements = [];
   const localDetails = new Map();
   const buildingOverlayEntries = new Map();
+  [buildingReviews, cascadeReview] = await Promise.all([
+    buildingReviews,
+    cascadeReview,
+  ]);
   const replacedDetails = new Set(
     buildingReviews.flatMap((review) => review.replacedDetails),
   );
@@ -494,18 +520,8 @@ export async function loadPresentation(
   let contextRoofRefinements;
   let foundationGrade;
   if (config.landcover_url) {
-    let land;
-    if (manifest && config.landcover_l2 && !skipFoundationL2) {
-      try {
-        land = await loadFoundationL2(base, manifest, config, exteriorReview);
-        foundationGrade = land.grade;
-      } catch (error) {
-        console.warn(
-          "Ground refinement unavailable; using the prior foundation.",
-          error,
-        );
-      }
-    }
+    let land = await foundationTask;
+    foundationGrade = land?.grade;
     if (!land) {
       const url = sceneAssetUrl(base, config.landcover_url);
       land = exteriorReview
@@ -549,6 +565,10 @@ export async function loadPresentation(
   for (const review of buildingReviews) {
     if (supersededReviews.has(review.descriptorSha)) continue;
     try {
+      // A whole-grid cut is expensive. Let the visible overview render
+      // between cuts while retaining the authored installation order.
+      if (onFoundation && review.requiresBaseTerrain)
+        await new Promise((resolve) => setTimeout(resolve, 0));
       const baseRoot =
         review.retiredCorridor || review.requiresBaseTerrain
           ? (await sourceScene)?.scene

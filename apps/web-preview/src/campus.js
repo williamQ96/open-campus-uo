@@ -77,6 +77,7 @@ import { createSound } from "./sound.js";
 import { createFeedback } from "./feedback.js";
 import { applyProfile } from "./profile.js";
 import { loadFordArenaReview } from "./ford-arena-review.js";
+import { revealLandscape } from "./progressive-landscape.js";
 import { loadCascadeVolcanologyReview } from "./cascade-volcanology-review.js";
 import { loadBuildingSiteReview } from "./building-site-review.js";
 import "@fontsource-variable/dm-sans";
@@ -148,7 +149,9 @@ let buildings = [],
 let campusReady = false,
   overviewData,
   overviewRoot,
-  progressiveBuildings;
+  progressiveBuildings,
+  progressiveTerrain,
+  sceneryReveal;
 const detailQueue = { total: 0, settled: 0 };
 const player = new THREE.Vector3(),
   vertical = { velocity: 0, grounded: true };
@@ -994,6 +997,7 @@ async function showInitialOverview(base) {
     const overview = createCampusOverview(overviewData);
     overviewRoot = overview.root;
     progressiveBuildings = overview.buildings;
+    progressiveTerrain = overview.terrain;
   } catch (error) {
     console.warn("Lightweight overview unavailable.", error);
     return;
@@ -1015,6 +1019,7 @@ async function showInitialOverview(base) {
       orbit.update();
       depth.update("aerial");
       progressiveBuildings.update(now, reducedMotion.matches);
+      progressiveTerrain.update(now, camera, reducedMotion.matches);
       renderer.render(preview, camera);
       updateCameraReadout();
       if (!firstFrame) return;
@@ -1033,6 +1038,7 @@ async function showInitialOverview(base) {
           view,
           detailQueue: { ...detailQueue },
           progressiveBuildings: progressiveBuildings.state(),
+          progressiveTerrain: progressiveTerrain.state(),
         }),
       };
       // Let the overview paint before starting the detailed resource queue.
@@ -4657,59 +4663,55 @@ async function loadCampusScene(base, manifest, settings) {
     overviewData?.reviewBounds,
     overviewData?.buildings,
   );
-  const [cascadeReview, loadedReviews] = await Promise.all([
-    cascadeLoad,
-    loadQueued(
-      reviewKeys.map((key) => async () => {
-        const options = reviewOptions[key];
-        const candidates = [options];
-        if (key === "heritage" && reviewMode !== "miller-baseline") {
-          candidates.unshift({
-            descriptor: config?.heritage_miller_site,
-            directory: "heritage-miller-review",
-            ids: [...options.ids, "roof-944fcd46"],
-            groundNode: "heritage-miller-approaches",
-            replacedDetails: [
-              ...options.replacedDetails,
-              "miller-west-detail.json",
-            ],
-          });
-        }
-        for (const candidate of candidates) {
-          if (!candidate.descriptor) continue;
-          try {
-            const review = await loadBuildingSiteReview(
-              base,
-              manifest,
-              config,
-              candidate,
-            );
-            if (progressiveBuildings) {
-              for (const [id, mesh] of review.previewBuildings)
-                progressiveBuildings.promote(id, mesh, reducedMotion.matches);
-            }
-            return review;
-          } catch (error) {
-            console.warn(
-              `Exterior review ${candidate.directory} unavailable; using the prior site.`,
-              error,
-            );
+  const buildingReviews = loadQueued(
+    reviewKeys.map((key) => async () => {
+      const options = reviewOptions[key];
+      const candidates = [options];
+      if (key === "heritage" && reviewMode !== "miller-baseline") {
+        candidates.unshift({
+          descriptor: config?.heritage_miller_site,
+          directory: "heritage-miller-review",
+          ids: [...options.ids, "roof-944fcd46"],
+          groundNode: "heritage-miller-approaches",
+          replacedDetails: [
+            ...options.replacedDetails,
+            "miller-west-detail.json",
+          ],
+        });
+      }
+      for (const candidate of candidates) {
+        if (!candidate.descriptor) continue;
+        try {
+          const review = await loadBuildingSiteReview(
+            base,
+            manifest,
+            config,
+            candidate,
+          );
+          if (progressiveBuildings) {
+            for (const [id, mesh] of review.previewBuildings)
+              progressiveBuildings.promote(id, mesh, reducedMotion.matches);
           }
+          return review;
+        } catch (error) {
+          console.warn(
+            `Exterior review ${candidate.directory} unavailable; using the prior site.`,
+            error,
+          );
         }
-        return null;
-      }),
-      (index) => {
-        const options = reviewOptions[reviewKeys[index]];
-        return priority(options.descriptor?.url, options.ids);
-      },
-      () => {
-        detailQueue.settled++;
-        loadingProgress.value =
-          16 + (46 * detailQueue.settled) / detailQueue.total;
-      },
-    ),
-  ]);
-  const buildingReviews = loadedReviews.filter(Boolean);
+      }
+      return null;
+    }),
+    (index) => {
+      const options = reviewOptions[reviewKeys[index]];
+      return priority(options.descriptor?.url, options.ids);
+    },
+    () => {
+      detailQueue.settled++;
+      loadingProgress.value =
+        16 + (46 * detailQueue.settled) / detailQueue.total;
+    },
+  ).then((reviews) => reviews.filter(Boolean));
   async function compose(exteriorReview) {
     const sourceScene = exteriorReview
       ? exteriorReview.loadSource(modelUrl, manifest.model.sha256, base)
@@ -4721,10 +4723,11 @@ async function loadCampusScene(base, manifest, settings) {
         loadPresentation(base, name, ids, {
           config,
           exteriorReview,
-          cascadeReview,
+          cascadeReview: cascadeLoad,
           buildingReviews,
           sourceScene,
           manifest,
+          onFoundation: (land) => progressiveTerrain?.prepare(land),
           skipFoundationL2: reviewMode === "landcover-baseline",
           skipContextRoofs: reviewMode === "roof-baseline",
           skipPilotClearance: reviewMode === "tree-baseline",
@@ -4735,6 +4738,8 @@ async function loadCampusScene(base, manifest, settings) {
           skipPilotHardscape: reviewMode === "hardscape-baseline",
         }),
       sourceScene,
+      buildingReviews,
+      cascadeLoad,
     ]);
     for (const result of results)
       if (result.status === "rejected") throw result.reason;
@@ -5418,14 +5423,24 @@ try {
   skirt.position.y = manifest.quality.terrain_range_local_m[0] - 3.2;
   skirt.receiveShadow = true;
   scene.add(skirt);
-  renderer.shadowMap.needsUpdate = true;
   loadingProgress.value = 96;
   const depth = createOverviewDepth(camera, model);
   const frozenStaticNodes = freezeStaticTransforms(model);
+  if (overviewRoot && presentation)
+    sceneryReveal = await revealLandscape(
+      presentation.root,
+      camera,
+      reducedMotion.matches,
+      presentation.foundationGrade && progressiveTerrain,
+    );
   let betaLastUpdate = 0;
+  let initialShadow = !sceneryReveal?.shadowsPending;
+  if (initialShadow) renderer.shadowMap.needsUpdate = true;
   renderer.setAnimationLoop((now) => {
     if (overviewRoot) {
       progressiveBuildings.adopt(scene, model, reducedMotion.matches);
+      if (sceneryReveal?.keepTerrain) progressiveTerrain.handoff(scene);
+      else progressiveTerrain.dispose();
       overviewRoot.removeFromParent();
       overviewRoot.traverse((object) => {
         if (!object.isMesh) return;
@@ -5446,6 +5461,15 @@ try {
     if (!death.dead) updateCamera(dt);
     entrances.update(player, view, modalOpen());
     depth.update(view);
+    sceneryReveal?.update(now);
+    if (
+      !initialShadow &&
+      !sceneryReveal.shadowsPending &&
+      !progressiveBuildings.state().active
+    ) {
+      initialShadow = true;
+      renderer.shadowMap.needsUpdate = true;
+    }
     sky.update(
       camera,
       death.dead ? elapsed - dt : elapsed,
@@ -5534,6 +5558,8 @@ try {
       ready: true,
       detailQueue: { ...detailQueue },
       progressiveBuildings: progressiveBuildings?.state(),
+      progressiveTerrain: progressiveTerrain?.state(),
+      progressiveScenery: sceneryReveal?.state(),
       entranceCount: entrances.catalog.length,
       nearbyEntrance: entrances.nearby,
       hoveredBuilding: buildingHighlight.hovered,

@@ -587,7 +587,26 @@
       -432.4,
       -466.1
     ],
-    "height_m": 7.62
+    "height_m": 7.62,
+    "figure_base_height_m": 5.08,
+    "figure_facing_enu": [-1, 0],
+    "west_inscription": [
+      "I BEQUEATH THIS",
+      "MONUMENT IN MEMORY OF",
+      "ALL MY COMRADES OF THE",
+      "CIVIL WAR FROM",
+      "1861 TO 1865",
+      "JOHN S COVELL"
+    ],
+    "source_review": {
+      "association": "https://eugenepioneercemetery.org/gar-plot/",
+      "historic_profile": "https://npgallery.nps.gov/GetAsset/eb8acd03-620e-4429-b502-cc7435728461#page=13",
+      "historic_inscription": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=16",
+      "association_restoration": "https://eugenepioneercemetery.org/civil-war-veterans-plot-repair-of-the-sculpture/",
+      "site_assessment": "https://suvcw.org/sites/default/files/2023-09/OR%20-%20Lane%20County%20-%20Eugene%20-%20GAR%20Soldier%20Monument%20-%20Pioneer%20Cemetery_redacted.pdf",
+      "ground_reference": "https://commons.wikimedia.org/wiki/File:Covell_Statue_and_Civil_War_Graves,_Pioneer_Cemetery_(Eugene,_Oregon).jpg",
+      "fitting_note": "Retain the existing registered footprint and 25-foot overall height. Source height estimates conflict. Pedestal course dimensions and sculptural proportions are representative. The head and cap are a simplified silhouette informed by the pre-restoration view. Photographs are links for inspection only."
+    }
   },
   "heritage_rose_positions": [
     {
@@ -596,12 +615,8 @@
         -334.9,
         -309.1
       ],
-      "radius_m": 0.8,
-      "flower_color": [
-        203,
-        154,
-        158
-      ]
+      "radius_m": 1.24,
+      "height_m": 2.38
     },
     {
       "name": "Moon",
@@ -669,6 +684,47 @@
       ]
     }
   ],
+  "garrett_plot": {
+    "lot": "E 44",
+    "ground_source_sha256": "0fe58d252bc692bc962d5e70336b6ba27b54089f1aeb95af0e6809d9338d30ee",
+    "registration": {
+      "plat_pages": [34, 36],
+      "amended_lot_pixel_bounds": [1930, 601, 1986, 656],
+      "lot_enu_m": [
+        [-336.16, -306.11],
+        [-329.67, -306.11],
+        [-329.97, -312.41],
+        [-336.43, -312.41]
+      ],
+      "placement": "Association ground photograph and approximate plat fit beneath the tree canopy. Heights and sub-lot placements are estimates."
+    },
+    "photo": {
+      "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/garretRose.jpeg",
+      "sha256": "5e332edbc5e6fda94b5926611263f88d13edd54cfafa996b638d6029905e2cef"
+    },
+    "bloom_photo": {
+      "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/GarretRoseClose.jpeg",
+      "sha256": "faa524964109e45bc2454b63649d9e424aafa4062994ae56126b0838cb83ebd8"
+    },
+    "curb_enu_m": [
+      [-336.07, -306.83],
+      [-336.19, -309.15],
+      [-336.31, -311.89]
+    ],
+    "tablets": [
+      { "position_enu_m": [-335.73, -307.41], "size_m": [0.43, 0.64], "rises_m": [0.26, 0.31], "color": [129, 110, 104] },
+      { "position_enu_m": [-335.78, -308.57], "size_m": [0.48, 0.69], "rises_m": [0.17, 0.27], "color": [111, 113, 109] },
+      { "position_enu_m": [-335.73, -309.97], "size_m": [0.54, 0.87], "rises_m": [0.05, 0.13], "color": [130, 117, 112] },
+      { "position_enu_m": [-335.92, -310.99], "size_m": [0.41, 0.63], "rises_m": [0.24, 0.27], "color": [118, 109, 104] }
+    ],
+    "stepped_marker": {
+      "position_enu_m": [-332.06, -310.19],
+      "footing_size_m": [0.75, 1.04],
+      "body_size_m": [0.34, 0.54],
+      "footing_height_m": 0.32,
+      "height_m": 0.93
+    }
+  },
   "charles_lawson_roses": {
     "newsletter": {
       "url": "https://eugenepioneercemetery.org/wp-content/uploads/2026/04/EPC-newsletter-Sp-Apr.-2026_eNewsletter-1.pdf",
@@ -2927,7 +2983,7 @@
         ]
       ],
       "material": "concrete",
-      "closed": true
+      "closed": false
     },
     {
       "points_enu_m": [
@@ -5468,7 +5524,8 @@
         "width_m": 0.7,
         "depth_m": 0.43,
         "height_m": 0.66,
-        "silhouette": "upright"
+        "silhouette": "upright",
+        "superseded_by": "pioneer-wiscarson-double-column"
       },
       {
         "tile": "north-center",
@@ -5523,7 +5580,8 @@
         "width_m": 0.64,
         "depth_m": 0.38,
         "height_m": 0.48,
-        "silhouette": "upright"
+        "silhouette": "upright",
+        "superseded_by": "pioneer-bonnett-zinc-monument"
       },
       {
         "tile": "conger-north",

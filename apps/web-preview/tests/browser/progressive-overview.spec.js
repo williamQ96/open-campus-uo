@@ -186,10 +186,10 @@ test("repeated vertical pans keep the Overview zoom pivot at its original height
   await expectCameraReadout(page);
 });
 
-test("visible buildings upgrade while another review is still downloading", async ({
+test("buildings and ground upgrade while another review is still downloading", async ({
   page,
 }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(150_000);
   let release;
   const hold = new Promise((resolve) => (release = resolve));
   await page.route(
@@ -218,12 +218,25 @@ test("visible buildings upgrade while another review is still downloading", asyn
         },
       )
       .toBeGreaterThan(0);
+    await expect
+      .poll(async () => (await state(page)).progressiveTerrain?.firstTileMs, {
+        timeout: 35_000,
+      })
+      .toBeGreaterThan(0);
     const streaming = await state(page);
+    expect(streaming.progressiveTerrain.total).toBe(100);
+    expect(streaming.progressiveTerrain.added).toBeGreaterThan(0);
     expect(streaming.progressiveBuildings.firstDetailId).toBeTruthy();
     expect(streaming.detailQueue.settled).toBeLessThan(
       streaming.detailQueue.total,
     );
     await expect(page.locator("[data-view=first]")).toBeDisabled();
+    await drag(page, 550, 450, -210, 65, "left");
+    await expect
+      .poll(async () =>
+        measure(streaming.cameraDirection, (await state(page)).cameraDirection),
+      )
+      .toBeGreaterThan(0.15);
   } finally {
     release();
   }
@@ -233,13 +246,27 @@ test("visible buildings upgrade while another review is still downloading", asyn
   await expect
     .poll(async () => (await state(page)).progressiveBuildings.active)
     .toBe(0);
+  await expect
+    .poll(
+      async () => {
+        const scenery = (await state(page)).progressiveScenery;
+        return (
+          scenery.ground === 100 &&
+          scenery.vegetationTotal > 0 &&
+          scenery.vegetation === scenery.vegetationTotal &&
+          scenery.shown === scenery.total
+        );
+      },
+      { timeout: 90_000 },
+    )
+    .toBe(true);
   expect(shaderErrors).toEqual([]);
 });
 
 test("an excluded building keeps its physical model while the directory is filtered", async ({
   page,
 }) => {
-  await page.goto("/?interior=roof-5c1f7c13&interior_mode=overview", {
+  await page.goto("/?interior=roof-72c79877&interior_mode=overview", {
     waitUntil: "commit",
   });
   await expect(page).not.toHaveURL(/interior=/);
@@ -263,9 +290,15 @@ test("an excluded building keeps its physical model while the directory is filte
     true,
   );
   expect(names).toEqual(
-    expect.arrayContaining(["context-oc-hayward", "roof-5ded2bf0"]),
+    expect.arrayContaining([
+      "context-oc-hayward",
+      "roof-5ded2bf0",
+      "roof-4cf339e8",
+      "roof-a997a75f",
+      "roof-b36ba733",
+    ]),
   );
-  expect(names).toHaveLength(140);
+  expect(names).toHaveLength(91);
   expect(
     await page.evaluate(() =>
       __campus.entranceInfo().some(({ id }) => id === "roof-5c1f7c13"),
@@ -275,6 +308,8 @@ test("an excluded building keeps its physical model while the directory is filte
     "The Maverick Hotel",
     "Rainier Building",
     "The Rive Eugene",
+    "Alderwood Manor",
+    "Moss Street Children's Center",
   ]) {
     const search = page.locator("#building-search-input");
     await search.fill(name);

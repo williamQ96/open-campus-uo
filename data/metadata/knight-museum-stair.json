@@ -37,6 +37,100 @@
   "south_apron_enu_m": [
     [-484.98, -199.76], [-485.39, -202.18], [-489.42, -202.20], [-490.20, -199.75]
   ],
+  "west_stair_junction": {
+    "basis": "The tall pier cap is traced in the 2025 county image and checked against both 2011 photographs. Relative heights agree within 0.023 m in the approximate camera fit. Pier diameter, wall section and slit dimensions are estimated from the photographs. The north wing retains its former endpoint while the low return pier is unresolved.",
+    "tall_pier_enu_m": [-492.1724, -196.3276],
+    "pier_footing_m": 7.41,
+    "pier_top_m": 9.59,
+    "pier_radius_m": 0.17,
+    "pier_cap_radius_m": 0.195,
+    "pier_cap_depth_m": 0.105,
+    "high_wall_top_m": 9.31,
+    "slit_ranges_m": [[0.38, 0.476], [0.611, 0.711], [0.845, 0.941]],
+    "slit_footing_m": 8.31,
+    "slit_lintel_m": 9.06,
+    "low_return_ends_enu_top_m": [[-492.2275, -195.445625, 8.22], [-492.1724, -196.3276, 8.42]]
+  },
+  "west_retaining_wall": {
+    "status": "Visible portion after the north flight. The north plan uses locally aligned 2021 and 2025 county imagery. The southern extension follows the 2021 bright edge checked against the 2013 light strip. The dark 2023 edge and the 2017 and 2025 foliage are corroboration only. The wall and coping dimensions are estimates. The continuation under the trees beyond the southern visible limit and the low return pier remain open.",
+    "controls_enu_top_m": [
+      [-490.4775, -198.752945, 9.36375],
+      [-490.513, -199.4, 9.61],
+      [-490.313, -200, 9.77],
+      [-489.999, -201, 9.89],
+      [-489.792, -202, 9.95],
+      [-489.744, -203, 10.0],
+      [-489.717, -204, 10.05],
+      [-489.762, -205, 10.1],
+      [-489.883, -206, 10.15],
+      [-490.033, -207, 10.16],
+      [-490.27, -208, 10.17],
+      [-490.596, -209, 10.19],
+      [-490.999, -210, 10.21],
+      [-491.474, -211, 10.24],
+      [-492.053, -212, 10.26]
+    ],
+    "south_controls_enu_top_m": [
+      [-493.72, -214, 10.29],
+      [-495.29, -216, 10.37],
+      [-496.8, -218, 10.59],
+      [-498.12, -220, 10.47],
+      [-499.19, -222, 10.41],
+      [-499.97, -224, 10.38],
+      [-500.77, -226, 10.35],
+      [-501.42, -228, 10.33],
+      [-501.75, -230, 10.25],
+      [-501.84, -231, 10.25]
+    ],
+    "width_m": 0.255,
+    "coping_width_m": 0.305,
+    "coping_depth_m": 0.10
+  },
+  "retired_pilot_tree_enu_m": [-499.743, -223.721],
+  "pilot_tree_clip": {
+    "source_legacy_sha256": "29f22c38eb5737fba2c8b3ab9618e049443c052e169e175f19428e66174ae896",
+    "source_refined_sha256": "9a129558d22a314f8dbddee5ed9f914c5e905665a3c1209a3732612cc5e296ef",
+    "tree_indices": [230],
+    "legacy": {
+      "vegetation_1": {"vertices": 23832, "removed_indices": 144, "ranges": [[18348, 18438]]},
+      "vegetation_4": {"vertices": 62208, "removed_indices": 1296, "ranges": [[49248, 50112]]}
+    },
+    "refined": {
+      "pilot-trees-wood": {"vertices": 23506, "removed_indices": 528, "ranges": [[17996, 18098]]},
+      "pilot-trees-foliage": {"vertices": 34088, "removed_indices": 660, "ranges": [[25978, 26104]]}
+    }
+  },
+  "wall_contact_understory": {
+    "source_index": 46,
+    "source_anchor_gltf_m": [-498.626907, 9.237402, 224.196053]
+  },
+  "west_bed_laurels": {
+    "inventory_url": "https://fass-ig-web1.uoregon.edu/arcgis/rest/services/DistributedEdit/CampusTrees/FeatureServer/0",
+    "inventory_query_sha256": "86e439a92d33453f6a4fc12df47ae3192f038b434fa294e277982f428344962b",
+    "scientific_name": "Prunus lusitanica",
+    "size_observation": "Undated inventory dimensions. The five aerial dates support the planting strip. Individual crowns are estimated under shadow and overlapping canopy.",
+    "recorded_height_ft": 4,
+    "recorded_spread_ft": 6,
+    "retained_pilot_tree": {
+      "inventory_id": "3421",
+      "pilot_index": 175,
+      "registry_enu_m": [-505.186, -227.258],
+      "registered_enu_m": [-504.050, -227.860]
+    },
+    "replaced_understory": {
+      "inventory_id": "3422",
+      "source_layer": "understory_1",
+      "source_index": 35,
+      "source_anchor_gltf_m": [-504.302917, 8.698822, 229.859055]
+    },
+    "trees": [
+      {"inventory_id": "3417", "enu_m": [-498.542, -216.654]},
+      {"inventory_id": "3418", "enu_m": [-500.061, -219.490]},
+      {"inventory_id": "3419", "enu_m": [-501.579, -222.611]},
+      {"inventory_id": "3420", "enu_m": [-502.816, -225.924]},
+      {"inventory_id": "3422", "enu_m": [-504.056, -230.013]}
+    ]
+  },
   "route": {
     "anchor_enu_m": [-502.05, -190.83],
     "points_enu_m": [

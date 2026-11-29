@@ -2,6 +2,7 @@
 """Rebuild the documented paths and landmarks in Eugene Pioneer Cemetery."""
 
 import argparse
+from functools import partial
 from hashlib import sha256
 from importlib import import_module
 import json
@@ -24,6 +25,10 @@ GROUND = "pioneer-cemetery-paving"
 STAIR = "pioneer-cemetery-east-stairs"
 DETAILS = "pioneer-cemetery-monuments"
 CANOPY = "pioneer-cemetery-canopy"
+GAR_MONUMENT = "pioneer-gar-monument"
+GAR_INSCRIPTIONS = "pioneer-gar-inscriptions"
+GARRETT_ROSE = "pioneer-garrett-heritage-rose"
+GARRETT_PLOT = "pioneer-garrett-plot-stonework"
 
 GRAVEL = (166, 152, 119)
 SHOULDER = (137, 135, 104)
@@ -34,8 +39,10 @@ IRON = (81, 77, 65)
 MARBLE = (162, 168, 160)
 SOIL = (119, 103, 82)
 GLYPHS = {
+    "Z": (((0, 1), (1, 1), (0, 0), (1, 0)),),
     **frontage.GLYPHS,
     "0": frontage.GLYPHS["O"],
+    "-": (((0.15, 0.45), (0.85, 0.45)),),
     "X": (((0, 0), (1, 1)), ((0, 1), (1, 0))),
     "A": (((0, 0), (0.50, 1), (1, 0)), ((0.23, 0.46), (0.77, 0.46))),
     "B": (
@@ -80,6 +87,7 @@ GLYPHS = {
             (0.58, 0.44),
         ),
     ),
+    "J": (((1, 1), (1, 0.24), (0.78, 0), (0.24, 0), (0, 0.24)),),
     "K": (((0, 0), (0, 1)), ((1, 1), (0, 0.45), (1, 0))),
     "L": (((0, 1), (0, 0), (1, 0)),),
     "M": (((0, 0), (0, 1), (0.5, 0.43), (1, 1), (1, 0)),),
@@ -116,6 +124,21 @@ GLYPHS = {
             (0.06, 0.05),
         ),
     ),
+    "6": (
+        (
+            (0.84, 1),
+            (0.27, 1),
+            (0.06, 0.70),
+            (0.06, 0.19),
+            (0.27, 0),
+            (0.76, 0),
+            (0.94, 0.18),
+            (0.94, 0.42),
+            (0.76, 0.56),
+            (0.27, 0.56),
+            (0.06, 0.41),
+        ),
+    ),
     "7": (((0, 1), (1, 1), (0.32, 0)),),
     "8": (
         (
@@ -134,6 +157,7 @@ GLYPHS = {
         ),
     ),
     ".": (((0.52, 0), (0.52, 0.085)),),
+    ",": (((0.54, 0.08), (0.47, -0.08)),),
 }
 
 
@@ -195,8 +219,7 @@ def rankin_frontage_footprint(spec):
     line = LineString(frontage["centerline_enu_m"])
     footprint = line.buffer(frontage["width_m"] / 2, cap_style="flat")
     walls = [
-        LineString(row).buffer(0.20, cap_style="flat")
-        for row in spec["southern_walls"]
+        LineString(row).buffer(0.20, cap_style="flat") for row in spec["southern_walls"]
     ]
     return footprint.difference(unary_union(walls)), walls
 
@@ -229,7 +252,8 @@ def branch_lengths(registered, paths, paving, obstacles):
     return lengths
 
 
-def plot_curb(parts, field, line, material):
+def plot_curb(parts, field, line, material, *, elevation=None):
+    elevation = elevation or partial(ground_height, field)
     points = list(line.coords)
     for a, b in zip(points, points[1:]):
         span = LineString([a, b])
@@ -244,9 +268,7 @@ def plot_curb(parts, field, line, material):
             mesh = landscape.cap(
                 part.buffer(0.105, cap_style="flat"), -0.05, 0.14, material
             )
-            mesh.vertices[:, 1] += [
-                ground_height(field, e, -z) for e, _, z in mesh.vertices
-            ]
+            mesh.vertices[:, 1] += [elevation(e, -z) for e, _, z in mesh.vertices]
             parts.append(mesh)
 
 
@@ -818,51 +840,278 @@ def orb(parts, p, scales, color, subdivisions=1):
     parts.append(mesh)
 
 
-def memorial(parts, field, info):
+def marble_loft(parts, rings, color):
+    """Close a set of equally sampled stone cross-sections."""
+    sides = len(rings[0])
+    last = (len(rings) - 1) * sides
+    faces = [(0, i + 1, i) for i in range(1, sides - 1)]
+    for offset in range(0, last, sides):
+        for i in range(sides):
+            a = offset + i
+            b = offset + (i + 1) % sides
+            faces.extend(((a, b, b + sides), (a, b + sides, a + sides)))
+    faces.extend((last, last + i, last + i + 1) for i in range(1, sides - 1))
+    mesh = trimesh.Trimesh(
+        vertices=np.asarray(rings).reshape(-1, 3), faces=faces, process=False
+    )
+    mesh.fix_normals()
+    mesh.visual.vertex_colors = (*color, 255)
+    parts.append(mesh)
+
+
+def covell_figure(parts, e, n, z, height):
+    """Fit the long coat and the documented west-facing parade-rest silhouette."""
+    scale = height / 2.54
+    angles = np.arange(16) * (np.pi / 8)
+    stone, fold_shade = (158, 163, 155), (145, 151, 143)
+
+    def point(x, y, h):
+        return e + x * scale, n + y * scale, z + h * scale
+
+    def figure_rings(sections, color=stone, folds=0):
+        rings = []
+        for h, x, y, depth, width in sections:
+            drape = 1 + folds * np.cos(6 * angles + h * 2)
+            rings.append(
+                [
+                    (u, w, -v)
+                    for u, v, w in (
+                        point(x + depth * a, y + width * b, h)
+                        for a, b in zip(
+                            np.cos(angles) * drape, np.sin(angles) * drape, strict=True
+                        )
+                    )
+                ]
+            )
+        marble_loft(parts, rings, color)
+
+    for side, heel in ((-1, -0.055), (1, 0.025)):
+        figure_rings(
+            [
+                (0.01, heel - 0.095, side * 0.161, 0.204, 0.105),
+                (0.053, heel - 0.095, side * 0.161, 0.203, 0.105),
+                (0.108, heel - 0.054, side * 0.158, 0.162, 0.098),
+                (0.151, heel + 0.029, side * 0.153, 0.102, 0.088),
+            ],
+            fold_shade,
+        )
+        figure_rings(
+            [
+                (0.096, heel + 0.024, side * 0.154, 0.102, 0.089),
+                (0.209, heel + 0.037, side * 0.150, 0.097, 0.093),
+                (0.469, heel + 0.035, side * 0.143, 0.112, 0.105),
+                (0.799, heel + 0.016, side * 0.136, 0.126, 0.117),
+                (1.037, 0.020, side * 0.120, 0.126, 0.113),
+            ],
+            folds=0.035,
+        )
+    figure_rings(
+        [
+            (0.674, 0.032, 0.010, 0.260, 0.326),
+            (0.763, 0.036, 0.008, 0.255, 0.326),
+            (1.118, 0.050, 0.004, 0.219, 0.296),
+            (1.404, 0.038, 0.000, 0.209, 0.250),
+            (1.653, 0.019, 0.000, 0.214, 0.268),
+            (1.882, 0.020, 0.000, 0.225, 0.310),
+            (1.995, 0.016, 0.000, 0.203, 0.272),
+            (2.075, 0.031, 0.000, 0.130, 0.161),
+        ],
+        folds=0.065,
+    )
+    for side, hand_h in ((-1, 1.415), (1, 1.733)):
+        shoulder = point(-0.012, side * 0.247, 1.894)
+        elbow = point(-0.235, side * 0.339, 1.493 if side == -1 else 1.590)
+        cuff = point(-0.358, side * 0.119, hand_h - 0.024)
+        cylinder_between(parts, shoulder, elbow, 0.108 * scale, stone)
+        cylinder_between(parts, elbow, cuff, 0.090 * scale, stone)
+        orb(parts, elbow, (0.09 * scale, 0.09 * scale, 0.10 * scale), stone)
+        orb(
+            parts,
+            point(-0.404, side * 0.054, hand_h),
+            (0.071 * scale, 0.061 * scale, 0.089 * scale),
+            stone,
+            1,
+        )
+        cylinder_between(
+            parts,
+            point(-0.175, side * 0.076, 2.041),
+            point(-0.224, side * 0.233, 1.908),
+            0.020 * scale,
+            fold_shade,
+        )
+    # The slender held form is part of the carving and shares its stone finish.
+    cylinder_between(
+        parts,
+        point(-0.426, -0.028, 0.044),
+        point(-0.429, 0.006, 1.897),
+        0.029 * scale,
+        fold_shade,
+        sides=9,
+    )
+    lower = point(-0.409, -0.027, 0.0)
+    flat_box(
+        parts,
+        lower[0],
+        lower[1],
+        0.131 * scale,
+        0.073 * scale,
+        lower[2],
+        lower[2] + 0.425 * scale,
+        stone,
+    )
+    figure_rings(
+        [
+            (2.030, -0.004, 0.000, 0.098, 0.093),
+            (2.140, -0.024, 0.001, 0.114, 0.105),
+            (2.191, -0.050, 0.003, 0.141, 0.115),
+            (2.307, -0.020, 0.003, 0.158, 0.131),
+            (2.415, -0.007, 0.001, 0.153, 0.138),
+        ]
+    )
+    figure_rings(
+        [
+            (2.389, -0.062, 0.0, 0.199, 0.151),
+            (2.424, -0.051, 0.0, 0.197, 0.153),
+            (2.442, 0.009, 0.0, 0.158, 0.151),
+            (2.526, 0.015, 0.0, 0.121, 0.125),
+            (2.540, 0.014, 0.0, 0.106, 0.117),
+        ],
+        (152, 158, 150),
+    )
+
+
+def memorial(parts, letters, field, info):
     e, n = info["position_enu_m"]
     z = ground_height(field, e, n)
     h = info["height_m"]
-    for w, y0, y1, shade in (
-        (2.64, -0.10, 0.58, STONE_DARK),
-        (2.22, 0.57, 0.91, MARBLE),
-        (1.86, 0.90, 1.16, (147, 156, 151)),
-        (1.61, 1.15, 1.40, MARBLE),
-        (1.37, 1.38, 4.56, (151, 159, 152)),
-        (1.69, 4.54, 4.80, MARBLE),
-        (1.52, 4.79, 5.05, MARBLE),
-        (1.12, 5.04, 5.35, (155, 162, 154)),
-    ):
-        flat_box(parts, e, n, w, w * 0.93, z + y0, z + y1, shade)
-    # The historic figure is read at walking distance as part of the monument.
-    v = z + 5.34
-    for d in (-0.15, 0.15):
-        cylinder_between(
-            parts,
-            (e, n + d, v + 0.061),
-            (e + 0.05, n + d * 0.75, v + 0.94),
-            0.126,
-            MARBLE,
-            sides=9,
+    datum = info["figure_base_height_m"]
+    dark = (103, 110, 102)
+    pale = (155, 162, 153)
+    shadow = (126, 139, 131)
+    base = (124, 130, 120)
+
+    def course(levels, color):
+        rings = []
+        for rise, x, y, chamfer in levels:
+            corners = (
+                (-x + chamfer, -y),
+                (x - chamfer, -y),
+                (x, -y + chamfer),
+                (x, y - chamfer),
+                (x - chamfer, y),
+                (-x + chamfer, y),
+                (-x, y - chamfer),
+                (-x, -y + chamfer),
+            )
+            rings.append([(e + dx, z + rise, -n - dy) for dx, dy in corners])
+        marble_loft(parts, rings, color)
+
+    course(
+        (
+            (-0.125, 1.32, 1.2276, 0.042),
+            (0.72, 1.32, 1.2276, 0.042),
+            (0.76, 1.284, 1.194, 0.039),
+        ),
+        dark,
+    )
+    course(
+        (
+            (0.75, 1.040, 0.998, 0.033),
+            (1.090, 1.040, 0.998, 0.033),
+            (1.129, 0.982, 0.940, 0.032),
+        ),
+        base,
+    )
+    splay = (
+        (1.122, 0.916, 0.881, 0.025),
+        (1.207, 0.916, 0.881, 0.025),
+        (1.321, 0.806, 0.776, 0.024),
+        (1.487, 0.689, 0.664, 0.021),
+        (1.636, 0.666, 0.642, 0.020),
+        (1.671, 0.643, 0.618, 0.020),
+    )
+    course(splay, pale)
+    course(((1.667, 0.614, 0.604, 0.061), (4.095, 0.599, 0.591, 0.056)), pale)
+    course(
+        (
+            (4.091, 0.596, 0.588, 0.034),
+            (4.177, 0.686, 0.671, 0.034),
+            (4.258, 0.800, 0.773, 0.035),
+            (4.389, 0.801, 0.775, 0.035),
+        ),
+        shadow,
+    )
+    course(
+        (
+            (4.384, 0.640, 0.624, 0.025),
+            (4.609, 0.635, 0.622, 0.026),
+            (4.679, 0.619, 0.601, 0.022),
+            (4.894, 0.585, 0.588, 0.022),
+            (4.927, 0.527, 0.526, 0.024),
+            (datum, 0.523, 0.524, 0.024),
+        ),
+        pale,
+    )
+    for side in (-1, 1):
+        for along in np.linspace(-0.664, 0.664, 8):
+            flat_box(
+                parts,
+                e + side * 0.704,
+                n + along,
+                0.197,
+                0.101,
+                z + 4.364,
+                z + 4.513,
+                shadow,
+            )
+            flat_box(
+                parts,
+                e + along,
+                n + side * 0.679,
+                0.101,
+                0.194,
+                z + 4.364,
+                z + 4.513,
+                shadow,
+            )
+
+    assert info["figure_facing_enu"] == [-1, 0]
+    covell_figure(parts, e, n, z + datum, h - datum)
+    for line_no, line in enumerate(info["west_inscription"]):
+        level = 3.348 - line_no * 0.133 - (0.123 if line_no == 5 else 0)
+        width = min(0.058, 0.915 / (len(line) * 1.23))
+        face_e = e - np.interp(level, (1.667, 4.095), (0.614, 0.599)) - 0.002
+        text_strokes(
+            letters,
+            line,
+            lambda u, v: (face_e, n - u, z + level + v),
+            width,
+            0.070,
+            (96, 105, 99),
         )
-        orb(parts, (e - 0.08, n + d, v + 0.11), (0.23, 0.115, 0.10), MARBLE)
-    orb(parts, (e + 0.03, n, v + 1.26), (0.255, 0.345, 0.49), MARBLE, 2)
-    for d in (-0.31, 0.31):
-        cylinder_between(
-            parts,
-            (e + 0.015, n + d, v + 1.47),
-            (e - 0.30, n + d * 0.86, v + 1.09),
-            0.095,
-            MARBLE,
+
+    splay_y = [row[0] for row in splay]
+    splay_w = [row[1] for row in splay]
+
+    def wreath_point(u, y):
+        x = e - float(np.interp(y, splay_y, splay_w)) - 0.013
+        return x, n - u, z + y
+
+    ring = [
+        wreath_point(0.157 * np.cos(t), 1.414 + 0.137 * np.sin(t))
+        for t in np.linspace(0, 2 * np.pi, 25)
+    ]
+    for a, b in zip(ring[:-1], ring[1:], strict=True):
+        cylinder_between(letters, a, b, 0.026, shadow, sides=7)
+    for digits, along in (("61", -0.305), ("65", 0.306)):
+        text_strokes(
+            letters,
+            digits,
+            lambda u, v: wreath_point(along + u, 1.441 + v),
+            0.075,
+            0.102,
+            (104, 114, 103),
         )
-        cylinder_between(
-            parts,
-            (e - 0.30, n + d * 0.86, v + 1.09),
-            (e - 0.39, n + d * 0.50, v + 1.27),
-            0.079,
-            MARBLE,
-        )
-    orb(parts, (e - 0.028, n, v + 1.88), (0.184, 0.157, 0.231), MARBLE, 2)
-    orb(parts, (e - 0.045, n, z + h - 0.089), (0.216, 0.176, 0.089), MARBLE)
 
 
 def rose(parts, field, row, index):
@@ -889,6 +1138,119 @@ def rose(parts, field, row, index):
             )
 
 
+def garrett_rose(parts, row, elevation):
+    e, n = row["position_enu_m"]
+    radius, height = row["radius_m"], row["height_m"]
+    z = elevation(e, n)
+    rng = np.random.default_rng(44)
+    greens = ((54, 81, 49), (67, 96, 58), (88, 110, 66))
+    flowers = ((240, 206, 202), (244, 222, 211), (246, 240, 226))
+    for i in range(19):
+        angle = i * 2.39996
+        lateral = radius * rng.uniform(0.37, 0.91)
+        direction = np.array([np.cos(angle), np.sin(angle)])
+        spread = direction * lateral
+        high = height * rng.uniform(0.62, 0.96)
+        root = (e + direction[0] * 0.13, n + direction[1] * 0.15, z - 0.06)
+        fork = (e + spread[0] * 0.25, n + spread[1] * 0.25, z + high * 0.52)
+        shoulder = (e + spread[0] * 0.67, n + spread[1] * 0.67, z + high)
+        tip = (e + spread[0], n + spread[1], z + high * 0.93)
+        for a, b, thickness in (
+            (root, fork, 0.013),
+            (fork, shoulder, 0.010),
+            (shoulder, tip, 0.006),
+        ):
+            cylinder_between(parts, a, b, thickness, (95, 96, 65), sides=5)
+        across = np.array([-direction[1], direction[0]])
+        for j, along in enumerate((0.37, 0.63, 0.87, 1.0)):
+            branch = np.interp(along, [0, 1], [fork[2], shoulder[2]])
+            mid = np.array(fork[:2]) * (1 - along) + np.array(shoulder[:2]) * along
+            side = across * rng.uniform(0.095, 0.29) * (-1 if j % 2 else 1)
+            end = (*mid + side, branch - rng.uniform(0.015, 0.12))
+            cylinder_between(parts, (*mid, branch), end, 0.004, (73, 91, 52), sides=4)
+            for k in range(3):
+                leaf = (*mid + side * (0.62 + 0.24 * k), end[2] - 0.023 * k)
+                orb(parts, leaf, (0.095, 0.069, 0.033), greens[(i + j + k) % 3], 0)
+        leaf = (tip[0], tip[1], tip[2] - 0.05)
+        orb(parts, leaf, (0.13, 0.105, 0.05), greens[i % 3], 0)
+        if i % 4 != 0:
+            color = flowers[i % 3]
+            flower = (*np.array(tip[:2]) + direction * 0.052, tip[2] + 0.067)
+            cylinder_between(parts, tip, flower, 0.004, (73, 91, 52), sides=4)
+            for j in range(5):
+                theta = angle + j * np.pi * 0.4
+                petal = (
+                    flower[0] + 0.028 * np.cos(theta),
+                    flower[1] + 0.028 * np.sin(theta),
+                    flower[2] + 0.009 * np.sin(theta),
+                )
+                orb(parts, petal, (0.039, 0.034, 0.031), color, 0)
+            orb(
+                parts,
+                (flower[0], flower[1], flower[2] + 0.018),
+                (0.029, 0.027, 0.026),
+                (235, 207, 194),
+                0,
+            )
+
+
+def garrett_stonework(parts, field, row, paving, elevation):
+    curb = LineString(row["curb_enu_m"])
+    assert curb.buffer(0.30).disjoint(paving)
+    plot_curb(parts, field, curb, (100, 102, 91), elevation=elevation)
+    e, n = row["curb_enu_m"][-1]
+    grade = elevation(e, n)
+    flat_box(parts, e, n, 0.36, 0.40, grade - 0.07, grade + 0.24, (119, 120, 112))
+    for tablet in row["tablets"]:
+        e, n = tablet["position_enu_m"]
+        width, depth = tablet["size_m"]
+        low, high = tablet["rises_m"]
+        assert Point(e, n).distance(curb) > width / 2 + 0.105
+        shape = box(e - width / 2, n - depth / 2, e + width / 2, n + depth / 2)
+        assert shape.disjoint(paving)
+        grade = elevation(e, n)
+        color = tablet["color"]
+        parts.append(
+            geometry.shell(
+                shape,
+                grade - 0.045,
+                lambda x, _: grade + low + (high - low) * ((x - e) / width + 0.5),
+                color,
+                color,
+            )
+        )
+    marker = row["stepped_marker"]
+    e, n = marker["position_enu_m"]
+    grade = elevation(e, n)
+    w, d = marker["footing_size_m"]
+    footing = box(e - w / 2, n - d / 2, e + w / 2, n + d / 2)
+    assert footing.disjoint(paving)
+    pedestal = grade + marker["footing_height_m"]
+    solid(parts, footing, grade - 0.06, pedestal - 0.055, (114, 115, 105))
+    solid(
+        parts,
+        footing.buffer(-0.042, join_style="mitre"),
+        pedestal - 0.055,
+        pedestal,
+        (123, 122, 112),
+    )
+    w, d = marker["body_size_m"]
+    flat_box(
+        parts, e, n, w, d, pedestal, grade + marker["height_m"] - 0.055, (144, 117, 101)
+    )
+    flat_box(
+        parts,
+        e,
+        n,
+        w - 0.030,
+        d - 0.030,
+        grade + marker["height_m"] - 0.055,
+        grade + marker["height_m"],
+        (154, 126, 108),
+    )
+    return footing.bounds
+
+
 def charles_lawson_rose(parts, field, row):
     e, n = row["position_enu_m"]
     radius = row["radius_m"]
@@ -896,6 +1258,7 @@ def charles_lawson_rose(parts, field, row):
     base = ground_height(field, e, n)
     rng = np.random.default_rng(row["block"])
     foliage = [(70, 98, 58), (82, 113, 64), (101, 122, 72)]
+    outer, inner = row.get("flower_colors", ((173, 92, 134), (207, 136, 172)))
     for cane in range(11):
         angle = cane * 2.39996
         outward = radius * rng.uniform(0.32, 0.78)
@@ -915,8 +1278,8 @@ def charles_lawson_rose(parts, field, row):
                 x = tip[0] + 0.058 * np.cos(phase)
                 y = tip[1] + 0.058 * np.sin(phase)
                 z = shoulder + 0.118 + 0.008 * flower
-                orb(parts, (x, y, z), (0.038, 0.036, 0.023), (173, 92, 134), 0)
-                orb(parts, (x, y, z + 0.013), (0.025, 0.022, 0.018), (207, 136, 172), 0)
+                orb(parts, (x, y, z), (0.038, 0.036, 0.023), outer, 0)
+                orb(parts, (x, y, z + 0.013), (0.025, 0.022, 0.018), inner, 0)
 
 
 def marker(parts, field, row, index):
@@ -1027,7 +1390,9 @@ def canopy(parts, field, tree, index):
     parts.append(mesh)
 
 
-def export(path, *items, surface_layer=GROUND):
+def export(
+    path, *items, surface_layer=GROUND, translucent_nodes=(), context_haze_weight=None
+):
     model = trimesh.Scene()
     for name, parts, kind in items:
         mesh = landscape.ordered_mesh(trimesh.util.concatenate(parts))
@@ -1039,6 +1404,8 @@ def export(path, *items, surface_layer=GROUND):
         colors[:, :3] = (linear * 255).round().astype(np.uint8)
         mesh.visual.vertex_colors = colors
         mesh.metadata.update(asset_id=name, asset_kind=kind)
+        if context_haze_weight is not None:
+            mesh.metadata["context_haze_weight"] = context_haze_weight
         if name == surface_layer:
             mesh.metadata["surface_layer"] = surface_layer
         model.add_geometry(mesh, node_name=name, geom_name=name)
@@ -1050,8 +1417,19 @@ def export(path, *items, surface_layer=GROUND):
         tree["materials"] = [
             {"pbrMetallicRoughness": {"metallicFactor": 0.012, "roughnessFactor": 0.93}}
         ]
+        if translucent_nodes:
+            tree["materials"].append(
+                {
+                    "alphaMode": "BLEND",
+                    "doubleSided": True,
+                    "pbrMetallicRoughness": {
+                        "metallicFactor": 0.0,
+                        "roughnessFactor": 0.18,
+                    },
+                }
+            )
         for mesh in tree["meshes"]:
-            mesh["primitives"][0]["material"] = 0
+            mesh["primitives"][0]["material"] = int(mesh["name"] in translucent_nodes)
 
     path.write_bytes(
         trimesh.exchange.gltf.export_glb(
@@ -1090,6 +1468,7 @@ def main():
         )
     )
     ground, details, treads, trees, support, kiosk = [], [], [], [], [], []
+    gar, gar_letters = [], []
     site = named_paths(ground, field, spec)
     frontage_area, wall_boxes = rankin_frontage(ground, field, spec)
     alleys, curb_area = internal_landscape(ground, details, field, spec, site)
@@ -1100,7 +1479,7 @@ def main():
     rise = stairs(treads, details, field, spec["east_stair"])
     walls(details, field, spec["southern_walls"])
     bed = identification_sign(details, ground, field, spec["southeast_sign"])
-    memorial(details, field, spec["gar_monument"])
+    memorial(gar, gar_letters, field, spec["gar_monument"])
     vault_box = smith_vault(details, field, spec["smith_vault"], site)
     rankin_paths = spec["rankin_fringe"]["paths"]
     obstacles = unary_union(
@@ -1119,8 +1498,25 @@ def main():
         site,
         obstacles,
     )
+    garrett_plant, garrett_stones = [], []
+    garrett_plot = spec["garrett_plot"]
+    foundation = scene / "landcover-l2/ground.glb"
+    assert pin(foundation) == garrett_plot["ground_source_sha256"]
+    ground_mesh = trimesh.load(foundation, force="mesh", process=False)
+
+    def garrett_grade(e, n):
+        hits, _, _ = ground_mesh.ray.intersects_location([(e, 100, -n)], [(0, -1, 0)])
+        assert len(hits), (e, n)
+        return float(hits[:, 1].max())
+
     for i, row in enumerate(spec["heritage_rose_positions"]):
-        rose(details, field, row, i)
+        if row["name"] == "Garrett":
+            garrett_rose(garrett_plant, row, garrett_grade)
+        else:
+            rose(details, field, row, i)
+    garrett_footing = garrett_stonework(
+        garrett_stones, field, garrett_plot, site, garrett_grade
+    )
     perimeter = spec["perimeter_refinement"]
     old_markers = spec["marker_estimates"]
     marker_centers = []
@@ -1135,7 +1531,8 @@ def main():
             assert all(center.distance(existing) > 0.82 for existing in marker_centers)
             assert alleys.distance(center) > 0.3
         marker_centers.append(center)
-        marker(details, field, row, i)
+        if not row.get("superseded_by"):
+            marker(details, field, row, i)
         assert site.distance(center) > 0.6
     lawson_roses = spec["charles_lawson_roses"]["placements"]
     for row in lawson_roses:
@@ -1159,6 +1556,10 @@ def main():
         (GROUND, ground, "landscape-surface"),
         (STAIR, treads, "landscape-surface"),
         (DETAILS, details, "landscape-detail"),
+        (GAR_MONUMENT, gar, "landscape-detail"),
+        (GAR_INSCRIPTIONS, gar_letters, "landscape-detail"),
+        (GARRETT_ROSE, garrett_plant, "landscape-vegetation"),
+        (GARRETT_PLOT, garrett_stones, "landscape-detail"),
         (CANOPY, trees, "landscape-vegetation"),
         ("pioneer-cemetery-support", support, "landscape-detail"),
         ("pioneer-cemetery-kiosk", kiosk, "landscape-detail"),
@@ -1207,6 +1608,7 @@ def main():
             *kiosk_boxes,
             vault_box,
             *wall_boxes,
+            garrett_footing,
         ],
     }
     descriptor = args.stage / "site.json"
@@ -1220,11 +1622,21 @@ def main():
         "stair_treads": stair["treads"],
         "nominal_rise_m": round(rise, 4),
         "registered_rose_clusters": len(spec["heritage_rose_positions"]),
+        "garrett_plot": {
+            "lot": spec["garrett_plot"]["lot"],
+            "curb_length_m": round(
+                LineString(spec["garrett_plot"]["curb_enu_m"]).length, 3
+            ),
+            "low_tablets": len(spec["garrett_plot"]["tablets"]),
+            "stepped_marker_footing": garrett_footing,
+        },
         "charles_lawson_rose_clusters": len(lawson_roses),
         "registered_canopy_estimates": len(spec["canopy_estimates"]),
         "aerial_marker_estimates": len(marker_centers),
         "rankin_frontage_area_m2": round(frontage_area, 2),
-        "rankin_new_route_edges": sum(len(path["points_enu_m"]) for path in rankin_paths),
+        "rankin_new_route_edges": sum(
+            len(path["points_enu_m"]) for path in rankin_paths
+        ),
         "rankin_route_lengths_m": rankin_lengths,
         "inner_alleys": len(spec["inner_alleys"]),
         "inner_alley_area_m2": round(alleys.area, 2),

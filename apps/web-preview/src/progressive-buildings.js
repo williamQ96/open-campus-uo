@@ -8,7 +8,7 @@ const screenMask = `
     fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715))));
 `;
 
-function configureMask(material, mode, level, source = material) {
+export function configureMask(material, mode, level, source = material) {
   const compile = source.onBeforeCompile;
   const cacheKey = source.customProgramCacheKey();
   material.customProgramCacheKey = () => `${cacheKey}:campus-mask:${mode}`;

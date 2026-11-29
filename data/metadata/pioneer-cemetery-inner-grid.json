@@ -1,11 +1,487 @@
 {
+  "kincaid_dorris_tour": {
+    "sources": {
+      "numbered_plat": {
+        "url": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=36",
+        "pdf_sha256": "8380c416283d68666744277ac9a22fc49ca15ab7404ae4fa57d56fc53e34ad1a"
+      },
+      "burial_register": "https://eugenepioneercemetery.org/burial-records/",
+      "kincaid": {
+        "url": "https://eugenepioneercemetery.org/harrison-rittenhouse-kincaid/",
+        "photo": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/harrisonRittenhouseKincaid.jpeg",
+        "photo_sha256": "2814935ef2c205d7e84f21d3c0e5636d403491ce2b9ddebb2c99b0974c05b05d"
+      },
+      "dorris": {
+        "url": "https://eugenepioneercemetery.org/benjamin-f-dorris1829-1915/",
+        "photo": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/benjaminDorris.jpeg",
+        "photo_sha256": "01eb3db9ef840da459444c43e302407df209d8ef6ec0a0073f998cc90b226bea"
+      }
+    },
+    "kincaid": {
+      "lot": "E 167",
+      "plat_enu_m": [
+        [
+          -402.111,
+          -359.408
+        ],
+        [
+          -392.734,
+          -359.408
+        ],
+        [
+          -392.777,
+          -369.036
+        ],
+        [
+          -398.763,
+          -369.036
+        ],
+        [
+          -398.763,
+          -364.337
+        ],
+        [
+          -402.099,
+          -364.337
+        ]
+      ],
+      "center_enu_m": [
+        -398.644,
+        -365.541
+      ],
+      "height_m": 2.016,
+      "footprint_size_m": [
+        0.85,
+        1.07
+      ],
+      "nearby_tablets": [
+        [
+          -399.76,
+          -362.55
+        ],
+        [
+          -399.76,
+          -363.38
+        ]
+      ],
+      "rose": {
+        "block": 167,
+        "position_enu_m": [
+          -402.13,
+          -363.54
+        ],
+        "radius_m": 1.12,
+        "height_m": 1.18,
+        "flower_colors": [
+          [
+            156,
+            48,
+            88
+          ],
+          [
+            213,
+            88,
+            124
+          ]
+        ]
+      },
+      "replaces": [
+        {
+          "id": "dorris-northeast-09",
+          "position_enu_m": [
+            -400.25,
+            -362.0
+          ]
+        },
+        {
+          "id": "dorris-northeast-10",
+          "position_enu_m": [
+            -400.167,
+            -363.0
+          ]
+        },
+        {
+          "id": "dorris-northeast-11",
+          "position_enu_m": [
+            -399.917,
+            -364.917
+          ]
+        }
+      ],
+      "point_cloud": {
+        "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+        "bounds_enu_m": [
+          -409,
+          -372,
+          -390,
+          -353
+        ],
+        "sha256": "2c0c6edbbb67b0f0b0f4d98db036b66be3f4c779d86fc42db8b7ac0a8177bb04",
+        "points": 3044,
+        "file_creation": "2017-10-31"
+      },
+      "upper_returns": [
+        [
+          -398.598,
+          -365.619,
+          1.99
+        ],
+        [
+          -398.438,
+          -365.229,
+          2.0
+        ],
+        [
+          -398.408,
+          -365.339,
+          1.93
+        ],
+        [
+          -398.808,
+          -365.819,
+          1.95
+        ],
+        [
+          -398.878,
+          -365.269,
+          1.925
+        ],
+        [
+          -398.428,
+          -365.749,
+          1.88
+        ]
+      ]
+    },
+    "dorris": {
+      "lot": "D 183",
+      "plat_enu_m": [
+        [
+          -449.055,
+          -372.246
+        ],
+        [
+          -442.436,
+          -372.246
+        ],
+        [
+          -442.366,
+          -381.645
+        ],
+        [
+          -449.005,
+          -381.645
+        ]
+      ],
+      "center_enu_m": [
+        -449.01,
+        -375.79
+      ],
+      "footprint_size_m": [
+        0.72,
+        1.2
+      ],
+      "high_point_m": 0.36,
+      "low_returns": [
+        [
+          -448.968,
+          -374.559,
+          0.185
+        ],
+        [
+          -449.388,
+          -373.359,
+          0.245
+        ],
+        [
+          -448.948,
+          -374.959,
+          0.31
+        ],
+        [
+          -449.008,
+          -374.279,
+          0.215
+        ],
+        [
+          -449.018,
+          -374.319,
+          0.175
+        ],
+        [
+          -448.828,
+          -375.889,
+          0.32
+        ],
+        [
+          -449.238,
+          -374.689,
+          0.29
+        ],
+        [
+          -449.058,
+          -375.689,
+          0.4
+        ],
+        [
+          -449.278,
+          -376.659,
+          0.225
+        ]
+      ],
+      "point_cloud": {
+        "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+        "bounds_enu_m": [
+          -453,
+          -385,
+          -438,
+          -368
+        ],
+        "sha256": "8d16d455db0ba20e4e73ec23f1b6d07fd4174f94b62934af182a6e14923ab409",
+        "points": 2381,
+        "file_creation": "2017-10-31"
+      },
+      "placement": "Estimated near low returns along west side of the registered family lot. Aerials do not isolate the photographed tablet under the canopy."
+    },
+    "warfel_screen": {
+      "lot": "D 709",
+      "approximate_enu_m": [
+        [
+          -520.415,
+          -360.669
+        ],
+        [
+          -517.118,
+          -360.669
+        ],
+        [
+          -517.265,
+          -368.922
+        ],
+        [
+          -520.57,
+          -368.922
+        ]
+      ],
+      "source": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=8",
+      "limits": "Probable lot outline based on unreadable numerals bracketed by the Dorris crossing and the ordered western row. The west edge uses extrapolation outside the references. No fence or named sculpture inferred.",
+      "d14_note": "A separately recorded single burial in the original northwest quadrant. The association also lists her under Weaver. Association records do not identify this grave with the photo 12 enclosure."
+    }
+  },
+  "early_cast_zinc_plots": {
+    "kitchen_kompp": {
+      "lot": "E 172",
+      "plat_enu_m": [
+        [
+          -355.787,
+          -359.408
+        ],
+        [
+          -349.759,
+          -359.408
+        ],
+        [
+          -350.1,
+          -369.036
+        ],
+        [
+          -356.086,
+          -369.036
+        ]
+      ],
+      "survey_pages": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144
+      ],
+      "shafts": [
+        {
+          "name": "KITCHEN",
+          "center_enu_m": [
+            -353.05,
+            -362.53
+          ],
+          "height_m": 2.286,
+          "cast_base_m": 0.762,
+          "pointed_hood": true,
+          "tablet_names": [
+            [
+              "AT REST"
+            ],
+            [
+              "ETTA MAY",
+              "ETHEL MARIE"
+            ],
+            [
+              "MARTHA A",
+              "RODGERS"
+            ],
+            [
+              "JAMES M",
+              "KITCHEN"
+            ]
+          ]
+        },
+        {
+          "name": "KOMPP",
+          "center_enu_m": [
+            -352.99,
+            -366.87
+          ],
+          "height_m": 2.032,
+          "cast_base_m": 0.7747,
+          "pointed_hood": false,
+          "tablet_names": [
+            [],
+            [
+              "ELLA M",
+              "KITCHEN"
+            ],
+            [],
+            [
+              "FATHER"
+            ]
+          ]
+        }
+      ],
+      "pillow_markers": [
+        {
+          "center_enu_m": [
+            -355.42,
+            -363.67
+          ],
+          "dimensions_m": [
+            0.3556,
+            0.5842,
+            0.3175
+          ],
+          "label": "OUR MOTHER"
+        },
+        {
+          "center_enu_m": [
+            -355.47,
+            -364.94
+          ],
+          "dimensions_m": [
+            0.3429,
+            0.5969,
+            0.3048
+          ],
+          "label": "FATHER"
+        }
+      ]
+    },
+    "jennings": {
+      "lot": "E 177",
+      "plat_enu_m": [
+        [
+          -356.175,
+          -371.902
+        ],
+        [
+          -350.201,
+          -371.902
+        ],
+        [
+          -350.55,
+          -381.76
+        ],
+        [
+          -356.48,
+          -381.76
+        ]
+      ],
+      "survey_pages": [
+        133,
+        134,
+        135,
+        136,
+        137,
+        138
+      ],
+      "center_enu_m": [
+        -352.84,
+        -377.99
+      ],
+      "height_m": 1.96,
+      "concrete_base_enu_m": [
+        1.4986,
+        1.905
+      ],
+      "cast_base_enu_m": [
+        1.1557,
+        1.5875
+      ],
+      "pillow_dimensions_m": [
+        0.2286,
+        0.4064,
+        0.2286
+      ],
+      "pillow_markers": [
+        {
+          "survey_marker": 32,
+          "center_enu_m": [
+            -355.57,
+            -374.05
+          ],
+          "label": "CHARLEY"
+        },
+        {
+          "survey_marker": 33,
+          "center_enu_m": [
+            -355.61,
+            -375.27
+          ],
+          "label": "ADDIE"
+        },
+        {
+          "survey_marker": 34,
+          "center_enu_m": [
+            -355.61,
+            -376.32
+          ],
+          "label": "MOTHER"
+        },
+        {
+          "survey_marker": 35,
+          "center_enu_m": [
+            -355.61,
+            -378.17
+          ],
+          "label": "FATHER",
+          "top_slope": 0.2,
+          "face_relief_m": 0.0035
+        },
+        {
+          "survey_marker": 36,
+          "center_enu_m": [
+            -355.67,
+            -379.66
+          ],
+          "label": "MARY V"
+        }
+      ],
+      "pillow_placement": "Approximate west row following the June 28, 2001 plan and the historic plat. Near-ground lidar is consistent with low features along the row and does not resolve individual identities. Marker dimensions use the measured 16 × 9 × 9 inch cast bases. Positions and present condition are unconfirmed under canopy."
+    },
+    "sources": {
+      "survey": "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/40bcb0bb-fb92-4e80-9647-a1032e628455/content",
+      "survey_sha256": "ed30c1a1aae9447f3cd24b855393c0a37a323d79959a4df91c0003cf83731074",
+      "plat": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=36",
+      "burial_register": "https://eugenepioneercemetery.org/burial-records/",
+      "aerial_archive": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer",
+      "historic_lidar": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz"
+    }
+  },
   "pinned_sources": {
     "presentation": "29f22c38eb5737fba2c8b3ab9618e049443c052e169e175f19428e66174ae896",
     "campus": "d126d021e75458a1bbda4b368dedc4744ff017b7d500126eff7abc811100892f",
     "heightfield": "24630b1b112705400ff1c7063739af77c52194a6f53cad0fefff340c833ed78f",
     "navigation": "bdaf21f03f7d658f772a253e326668e2052da6fd408f71f01c4668bcbe7e7803"
   },
-  "cemetery_descriptor_sha256": "28d050e1b3eabcf7d4fdcc868cf939a330d5907927f0c31d315f194c9074722d",
+  "cemetery_descriptor_sha256": "d9fbfa8d8159ebf7864adf1e392c6ab75eafa6c64bc4231ae4511e8a3aabd65c",
   "references": {
     "orthophotos": {
       "extent_enu_m": [
@@ -253,6 +729,31 @@
           "no persistent edge in alternate photos"
         ]
       ]
+    },
+    "walton_dorris_followup": {
+      "orthophotos": "2017, 2021, 2023 and 2025 sources and hashes from orthophotos above. Reference imagery stays outside the asset.",
+      "tiles_enu_m": {
+        "east": [
+          -407,
+          -480,
+          -333,
+          -423
+        ],
+        "north-east": [
+          -412,
+          -383,
+          -333,
+          -337
+        ],
+        "risdon": [
+          -341,
+          -543,
+          -320,
+          -292
+        ]
+      },
+      "plot_screen": "Register only exposed edges and repeat stone positions. Areas under persistent canopy and the western Walton tread remain unresolved.",
+      "risdon": "Use the existing parent gravel mesh and Shelley, Dorris and Cherry junctions. Aerial openings on all four dates and the site plan anchor the through alignment."
     }
   },
   "areas": [
@@ -306,7 +807,8 @@
         -385,
         -509
       ]
-    }
+    },
+    "Walton–Dorris east plots and the open northeast grave band"
   ],
   "curbs": [
     {
@@ -1228,6 +1730,212 @@
         2025
       ],
       "material": "weathered low curb"
+    },
+    {
+      "id": "wd-curb-01",
+      "points_enu_m": [
+        [
+          -398.462,
+          -440.846
+        ],
+        [
+          -398.538,
+          -435.846
+        ],
+        [
+          -395.154,
+          -435.846
+        ]
+      ],
+      "closed": false,
+      "area": "east",
+      "aerial_years": [
+        2017,
+        2021,
+        2023,
+        2025
+      ]
+    },
+    {
+      "id": "wd-curb-02",
+      "points_enu_m": [
+        [
+          -386.154,
+          -445.692
+        ],
+        [
+          -386.077,
+          -449.615
+        ]
+      ],
+      "closed": false,
+      "area": "east",
+      "aerial_years": [
+        2017,
+        2021,
+        2023,
+        2025
+      ]
+    },
+    {
+      "id": "wd-curb-03",
+      "points_enu_m": [
+        [
+          -383.462,
+          -448.846
+        ],
+        [
+          -383.308,
+          -444.923
+        ],
+        [
+          -378.308,
+          -445.0
+        ]
+      ],
+      "closed": false,
+      "area": "east",
+      "aerial_years": [
+        2017,
+        2023
+      ]
+    },
+    {
+      "id": "wd-curb-04",
+      "points_enu_m": [
+        [
+          -368.462,
+          -445.154
+        ],
+        [
+          -368.308,
+          -449.615
+        ]
+      ],
+      "closed": false,
+      "area": "east",
+      "aerial_years": [
+        2017,
+        2023
+      ]
+    },
+    {
+      "id": "wd-curb-05",
+      "points_enu_m": [
+        [
+          -357.231,
+          -447.769
+        ],
+        [
+          -357.077,
+          -445.0
+        ],
+        [
+          -352.0,
+          -445.077
+        ]
+      ],
+      "closed": false,
+      "area": "east",
+      "aerial_years": [
+        2021,
+        2023,
+        2025
+      ]
+    },
+    {
+      "id": "wd-curb-06",
+      "points_enu_m": [
+        [
+          -398.615,
+          -456.462
+        ],
+        [
+          -395.231,
+          -456.462
+        ],
+        [
+          -395.154,
+          -459.0
+        ]
+      ],
+      "closed": false,
+      "area": "east",
+      "aerial_years": [
+        2017,
+        2023
+      ]
+    },
+    {
+      "id": "wd-curb-07",
+      "points_enu_m": [
+        [
+          -390.615,
+          -453.692
+        ],
+        [
+          -386.692,
+          -453.692
+        ],
+        [
+          -386.385,
+          -457.0
+        ]
+      ],
+      "closed": false,
+      "area": "east",
+      "aerial_years": [
+        2017,
+        2023
+      ]
+    },
+    {
+      "id": "wd-curb-08",
+      "points_enu_m": [
+        [
+          -364.846,
+          -468.846
+        ],
+        [
+          -358.923,
+          -468.846
+        ],
+        [
+          -359.0,
+          -464.538
+        ]
+      ],
+      "closed": false,
+      "area": "east",
+      "aerial_years": [
+        2017,
+        2021,
+        2023
+      ]
+    },
+    {
+      "id": "wd-curb-09",
+      "points_enu_m": [
+        [
+          -364.692,
+          -347.0
+        ],
+        [
+          -365.0,
+          -342.538
+        ],
+        [
+          -359.769,
+          -342.538
+        ]
+      ],
+      "closed": false,
+      "area": "north-east",
+      "aerial_years": [
+        2017,
+        2021,
+        2025
+      ]
     }
   ],
   "markers": [
@@ -2474,6 +3182,474 @@
       "width_m": 0.59,
       "depth_m": 0.5,
       "silhouette": "upright"
+    },
+    {
+      "id": "wd-marker-01",
+      "position_enu_m": [
+        -391.385,
+        -428.0
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.43,
+      "area": "east",
+      "silhouette": "low",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-02",
+      "position_enu_m": [
+        -388.923,
+        -431.923
+      ],
+      "width_m": 0.39,
+      "depth_m": 0.3,
+      "height_m": 0.57,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-03",
+      "position_enu_m": [
+        -382.846,
+        -429.231
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.48,
+      "area": "east",
+      "silhouette": "low",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-04",
+      "position_enu_m": [
+        -379.923,
+        -427.846
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.29,
+      "area": "east",
+      "silhouette": "low",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-05",
+      "position_enu_m": [
+        -397.231,
+        -439.077
+      ],
+      "width_m": 0.49,
+      "depth_m": 0.3,
+      "height_m": 0.96,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-06",
+      "position_enu_m": [
+        -391.615,
+        -434.0
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.52,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-07",
+      "position_enu_m": [
+        -391.615,
+        -436.692
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.49,
+      "area": "east",
+      "silhouette": "low",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-08",
+      "position_enu_m": [
+        -391.385,
+        -439.692
+      ],
+      "width_m": 0.39,
+      "depth_m": 0.3,
+      "height_m": 0.57,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-09",
+      "position_enu_m": [
+        -388.923,
+        -440.462
+      ],
+      "width_m": 0.39,
+      "depth_m": 0.3,
+      "height_m": 0.79,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-10",
+      "position_enu_m": [
+        -379.615,
+        -434.077
+      ],
+      "width_m": 0.39,
+      "depth_m": 0.3,
+      "height_m": 0.63,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-11",
+      "position_enu_m": [
+        -371.308,
+        -438.846
+      ],
+      "width_m": 0.49,
+      "depth_m": 0.3,
+      "height_m": 1.02,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-12",
+      "position_enu_m": [
+        -356.154,
+        -429.0
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.48,
+      "area": "east",
+      "silhouette": "low",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-13",
+      "position_enu_m": [
+        -356.615,
+        -432.538
+      ],
+      "width_m": 0.39,
+      "depth_m": 0.3,
+      "height_m": 0.72,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-14",
+      "position_enu_m": [
+        -353.077,
+        -429.154
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.4,
+      "area": "east",
+      "silhouette": "low",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-15",
+      "position_enu_m": [
+        -353.769,
+        -434.615
+      ],
+      "width_m": 0.39,
+      "depth_m": 0.3,
+      "height_m": 0.81,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-16",
+      "position_enu_m": [
+        -348.308,
+        -433.308
+      ],
+      "width_m": 0.39,
+      "depth_m": 0.3,
+      "height_m": 0.79,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-17",
+      "position_enu_m": [
+        -348.154,
+        -438.385
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.45,
+      "area": "east",
+      "silhouette": "low",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-18",
+      "position_enu_m": [
+        -382.769,
+        -447.538
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.51,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-19",
+      "position_enu_m": [
+        -380.0,
+        -449.538
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.5,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-20",
+      "position_enu_m": [
+        -365.231,
+        -445.462
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.44,
+      "area": "east",
+      "silhouette": "low",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-21",
+      "position_enu_m": [
+        -356.615,
+        -448.846
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.55,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-22",
+      "position_enu_m": [
+        -398.462,
+        -458.0
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.4,
+      "area": "east",
+      "silhouette": "low",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-23",
+      "position_enu_m": [
+        -388.692,
+        -459.308
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.5,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-24",
+      "position_enu_m": [
+        -375.0,
+        -464.538
+      ],
+      "width_m": 0.39,
+      "depth_m": 0.3,
+      "height_m": 0.85,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-25",
+      "position_enu_m": [
+        -365.385,
+        -463.692
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.51,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-26",
+      "position_enu_m": [
+        -365.154,
+        -465.308
+      ],
+      "width_m": 0.49,
+      "depth_m": 0.3,
+      "height_m": 0.95,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-27",
+      "position_enu_m": [
+        -365.077,
+        -466.846
+      ],
+      "width_m": 0.39,
+      "depth_m": 0.3,
+      "height_m": 0.87,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-28",
+      "position_enu_m": [
+        -361.615,
+        -463.692
+      ],
+      "width_m": 0.39,
+      "depth_m": 0.3,
+      "height_m": 0.71,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-29",
+      "position_enu_m": [
+        -374.077,
+        -474.154
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.48,
+      "area": "east",
+      "silhouette": "low",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-30",
+      "position_enu_m": [
+        -373.923,
+        -476.077
+      ],
+      "width_m": 0.39,
+      "depth_m": 0.3,
+      "height_m": 0.58,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-31",
+      "position_enu_m": [
+        -365.154,
+        -475.923
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.5,
+      "area": "east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-32",
+      "position_enu_m": [
+        -372.692,
+        -345.0
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.55,
+      "area": "north-east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-33",
+      "position_enu_m": [
+        -364.308,
+        -346.231
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.47,
+      "area": "north-east",
+      "silhouette": "low",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-34",
+      "position_enu_m": [
+        -341.154,
+        -345.231
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.43,
+      "area": "north-east",
+      "silhouette": "low",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-35",
+      "position_enu_m": [
+        -337.692,
+        -345.308
+      ],
+      "width_m": 0.33,
+      "depth_m": 0.24,
+      "height_m": 0.39,
+      "area": "north-east",
+      "silhouette": "low",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
+    },
+    {
+      "id": "wd-marker-36",
+      "position_enu_m": [
+        -335.154,
+        -353.769
+      ],
+      "width_m": 0.39,
+      "depth_m": 0.3,
+      "height_m": 0.57,
+      "area": "north-east",
+      "silhouette": "upright",
+      "basis": "Recurring visible stone position. Anonymous representative dimensions."
     }
   ],
   "tracks": [
@@ -2626,6 +3802,36 @@
         -589.5,
         -327.0,
         -540.72
+      ],
+      [
+        -333,
+        -543,
+        -324,
+        -459
+      ],
+      [
+        -333,
+        -460,
+        -324,
+        -375
+      ],
+      [
+        -333,
+        -376,
+        -324,
+        -294
+      ],
+      [
+        -425,
+        -486,
+        -375,
+        -480
+      ],
+      [
+        -378,
+        -486,
+        -326,
+        -480
       ]
     ],
     "paths": [
@@ -2688,6 +3894,1428 @@
           -333.19,
           -588.55
         ]
+      },
+      {
+        "anchor_enu_m": [
+          -326.25,
+          -294.9
+        ],
+        "points_enu_m": [
+          [
+            -326.6625,
+            -306.4
+          ],
+          [
+            -327.075,
+            -317.9
+          ],
+          [
+            -327.4875,
+            -329.4
+          ],
+          [
+            -327.9,
+            -340.9
+          ],
+          [
+            -328.43333,
+            -350.26667
+          ],
+          [
+            -328.96667,
+            -359.63333
+          ],
+          [
+            -329.5,
+            -369.0
+          ],
+          [
+            -330.07,
+            -378.375
+          ],
+          [
+            -330.64,
+            -387.75
+          ]
+        ],
+        "end_enu_m": [
+          -326.82,
+          -387.79
+        ]
+      },
+      {
+        "anchor_enu_m": [
+          -326.82,
+          -387.79
+        ],
+        "points_enu_m": [
+          [
+            -330.64,
+            -387.75
+          ],
+          [
+            -329.57,
+            -399.875
+          ],
+          [
+            -328.5,
+            -412.0
+          ],
+          [
+            -328.2,
+            -423.33333
+          ],
+          [
+            -327.9,
+            -434.66667
+          ],
+          [
+            -327.6,
+            -446.0
+          ],
+          [
+            -327.98333,
+            -456.16667
+          ],
+          [
+            -328.36667,
+            -466.33333
+          ],
+          [
+            -328.75,
+            -476.5
+          ],
+          [
+            -328.78932592093685,
+            -483.48
+          ],
+          [
+            -328.81667,
+            -488.33333
+          ],
+          [
+            -328.88333,
+            -500.16667
+          ],
+          [
+            -328.95,
+            -512.0
+          ],
+          [
+            -328.93667,
+            -522.13333
+          ],
+          [
+            -328.92333,
+            -532.26667
+          ]
+        ],
+        "end_enu_m": [
+          -328.91,
+          -542.4
+        ]
+      },
+      {
+        "anchor_enu_m": [
+          -423.04,
+          -474.7
+        ],
+        "points_enu_m": [
+          [
+            -423.0290194460813,
+            -483.17
+          ]
+        ],
+        "end_enu_m": [
+          -423.018,
+          -491.67
+        ]
+      },
+      {
+        "anchor_enu_m": [
+          -423.0290194460813,
+          -483.17
+        ],
+        "points_enu_m": [
+          [
+            -409.21450972304063,
+            -483.08500000000004
+          ],
+          [
+            -395.4,
+            -483.0
+          ],
+          [
+            -378.7,
+            -483.1
+          ],
+          [
+            -362.0,
+            -483.2
+          ],
+          [
+            -345.3946629604684,
+            -483.34000000000003
+          ]
+        ],
+        "end_enu_m": [
+          -328.78932592093685,
+          -483.48
+        ]
+      }
+    ],
+    "retired_path_edges_enu_m": [
+      [
+        [
+          -423.04,
+          -474.7
+        ],
+        [
+          -423.018,
+          -491.67
+        ]
+      ]
+    ]
+  },
+  "northeast_ground_cover": {
+    "source_sha256": "0fe58d252bc692bc962d5e70336b6ba27b54089f1aeb95af0e6809d9338d30ee",
+    "outline_enu_m": [
+      [
+        -421.2,
+        -293.5
+      ],
+      [
+        -421.8,
+        -330.6
+      ],
+      [
+        -420.55,
+        -366
+      ],
+      [
+        -419.65,
+        -387.72
+      ],
+      [
+        -396.25,
+        -387.65
+      ],
+      [
+        -365.1,
+        -387.55
+      ],
+      [
+        -335.25,
+        -387.69
+      ],
+      [
+        -330.64,
+        -387.75
+      ],
+      [
+        -329.5,
+        -369
+      ],
+      [
+        -327.9,
+        -340.9
+      ],
+      [
+        -326.25,
+        -294.9
+      ],
+      [
+        -369.2,
+        -294
+      ]
+    ],
+    "sparse_grass_enu_m": [
+      [
+        [
+          -362.8,
+          -345.4
+        ],
+        [
+          5.5,
+          8.0
+        ]
+      ],
+      [
+        [
+          -350.3,
+          -327.9
+        ],
+        [
+          5.0,
+          5.5
+        ]
+      ],
+      [
+        [
+          -368.2,
+          -335.1
+        ],
+        [
+          6.5,
+          4.3
+        ]
+      ]
+    ],
+    "grass_rgb": [
+      156,
+      181,
+      126
+    ],
+    "sparse_grass_rgb": [
+      135,
+      143,
+      102
+    ],
+    "basis": "The source orthophotos show vegetated ground continuous across the legacy lawn limit at north -345 m. This cover is clipped inside Dorris Avenue, Kelley Drive, Shelley Lane and Risdon Lane. The sparse spots are visual estimates from open parts of the 2017, 2021, 2023 and 2025 photos. Existing turf and woodland shadows are compared across dates; the navigation and base relief remain authoritative."
+  },
+  "walton_east": {
+    "source_sha256": "bafeec52623f72bcb17f282da41e3abc6add2c6095e3bdded3dc51e11c4a1e20",
+    "grass_centerline_enu_m": [
+      [
+        -423.0290194460813,
+        -483.17
+      ],
+      [
+        -395.4,
+        -483.0
+      ],
+      [
+        -362.0,
+        -483.2
+      ],
+      [
+        -328.78932592093685,
+        -483.48
+      ]
+    ],
+    "cover_width_m": 4.46,
+    "grass_rgb": [
+      146,
+      168,
+      112
+    ],
+    "edge_grass_rgb": [
+      156,
+      183,
+      125
+    ],
+    "sparse_grass_rgb": [
+      156,
+      157,
+      111
+    ],
+    "sparse_grass_enu_m": [
+      [
+        [
+          -398.3,
+          -483.0
+        ],
+        [
+          7.1,
+          1.55
+        ]
+      ],
+      [
+        [
+          -344.3,
+          -483.4
+        ],
+        [
+          5.5,
+          1.65
+        ]
+      ]
+    ],
+    "references": {
+      "tour_map": "https://eugenepioneercemetery.org/self-guided-tour/",
+      "national_register": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=7",
+      "orthophotos": [
+        {
+          "date": "2025",
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493805.14928888186%2C4876424.282153052%2C494008.14928888186%2C4876463.282153052&bboxSR=3740&imageSR=3740&size=2030%2C390&format=png32&layers=show%3A57",
+          "sha256": "df0e9f8cd4b24b1539f5dd73e40c9a35093d21eb7d4c8027fc614d584d2d47f3",
+          "bytes": 1399976,
+          "bounds_enu_m": [
+            -524,
+            -504,
+            -321,
+            -465
+          ]
+        },
+        {
+          "date": "2023",
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493805.14928888186%2C4876424.282153052%2C494008.14928888186%2C4876463.282153052&bboxSR=3740&imageSR=3740&size=2030%2C390&format=png32&layers=show%3A2",
+          "sha256": "f685ca2f3a1f70cc91c196e398e3a769108bde12324efeb08695f42c962f2734",
+          "bytes": 1335566,
+          "bounds_enu_m": [
+            -524,
+            -504,
+            -321,
+            -465
+          ]
+        },
+        {
+          "date": "2021",
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493805.14928888186%2C4876424.282153052%2C494008.14928888186%2C4876463.282153052&bboxSR=3740&imageSR=3740&size=2030%2C390&format=png32&layers=show%3A26",
+          "sha256": "c3bbf3eccf4b3b13565b8919f5b9282f22ad9a08d3a9e16755bdd23f6c5cedb5",
+          "bytes": 1292687,
+          "bounds_enu_m": [
+            -524,
+            -504,
+            -321,
+            -465
+          ]
+        },
+        {
+          "date": "2017",
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493805.14928888186%2C4876424.282153052%2C494008.14928888186%2C4876463.282153052&bboxSR=3740&imageSR=3740&size=2030%2C390&format=png32&layers=show%3A29",
+          "sha256": "8c3b6917bc00f89e837c005869afd5ed11054a07184b594dd6932c1199924835",
+          "bytes": 1316030,
+          "bounds_enu_m": [
+            -524,
+            -504,
+            -321,
+            -465
+          ]
+        },
+        {
+          "date": "2008",
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493805.14928888186%2C4876424.282153052%2C494008.14928888186%2C4876463.282153052&bboxSR=3740&imageSR=3740&size=2030%2C390&format=png32&layers=show%3A32",
+          "sha256": "fbf3ecdd34d424631a488385c1ca53e5b04e76f26a0da9ebba7ce1c6eb7804c1",
+          "bytes": 1141084,
+          "bounds_enu_m": [
+            -524,
+            -504,
+            -321,
+            -465
+          ]
+        }
+      ]
+    },
+    "basis": "The open eastern reach repeatedly shows a grassy lane between grave rows. Kelley Drive and Risdon Lane each remain gravel. The modeled tread follows the existing lane footprint. Western canopy openings are insufficient to register a continuous through route."
+  },
+  "walton_west_openings": {
+    "status": "Grass cover on exposed parts of the modeled Walton alignment. Under-canopy gaps retain the previous surface until direct evidence is available. The record supplies surface cover only.",
+    "reaches": [
+      {"east_range_m": [-504.2, -496.2], "visible_years": [2013, 2017]},
+      {"east_range_m": [-487.8, -467.3], "visible_years": [2017, 2021, 2023, 2025]},
+      {"east_range_m": [-451.6, -434.4], "visible_years": [2017, 2021, 2023, 2025]}
+    ],
+    "cover_width_m": 4.46,
+    "grass_rgb": [146, 168, 112],
+    "edge_grass_rgb": [156, 183, 125],
+    "sparse_grass_rgb": [156, 157, 111],
+    "sparse_grass_enu_m": []
+  },
+  "walton_family_memorial": {
+    "center_enu_m": [
+      -387.7,
+      -378.65
+    ],
+    "plot": "Section E, Walton family blocks 181–182",
+    "registration": {
+      "method": "Estimated center in block 181 from the registered plat, tour stop 3 and the burial record for the senior Walton named on the visible face.",
+      "uncertainty": "The photographs establish the restored form. The exact base position and face azimuth are not resolved under the changing canopy. The modeled inscribed face faces Dorris Avenue.",
+      "fitted_block_outline_enu_m": [
+        [
+          -390.246,
+          -372.017
+        ],
+        [
+          -390.307,
+          -381.76
+        ],
+        [
+          -384.706,
+          -381.76
+        ],
+        [
+          -384.605,
+          -372.017
+        ]
+      ],
+      "boundary_note": "Historical block outline interpolated from the Shelley, Dorris, Walton, Cherry and Rankin registration. It supplies plot context for the estimated placement."
+    },
+    "profile_height_width_m": [
+      [
+        -0.11,
+        0.86
+      ],
+      [
+        0.84,
+        0.86
+      ],
+      [
+        0.869,
+        0.83
+      ],
+      [
+        0.886,
+        0.705
+      ],
+      [
+        0.915,
+        0.705
+      ],
+      [
+        0.942,
+        0.655
+      ],
+      [
+        2.837,
+        0.354
+      ],
+      [
+        2.853,
+        0.387
+      ],
+      [
+        2.885,
+        0.387
+      ],
+      [
+        3.045,
+        0.012
+      ]
+    ],
+    "granite_rgb": [
+      169,
+      170,
+      165
+    ],
+    "visible_inscription": [
+      {
+        "text": "WALTON",
+        "baseline_m": 0.595,
+        "glyph_m": [
+          0.08,
+          0.107
+        ],
+        "border": true
+      },
+      {
+        "text": "J. J. WALTON SR.",
+        "baseline_m": 0.435,
+        "glyph_m": [
+          0.024,
+          0.043
+        ]
+      },
+      {
+        "text": "BORN",
+        "baseline_m": 0.345,
+        "glyph_m": [
+          0.019,
+          0.031
+        ]
+      },
+      {
+        "text": "SEP. 12 1812",
+        "baseline_m": 0.279,
+        "glyph_m": [
+          0.02,
+          0.035
+        ]
+      },
+      {
+        "text": "DIED",
+        "baseline_m": 0.205,
+        "glyph_m": [
+          0.019,
+          0.031
+        ]
+      },
+      {
+        "text": "OCT. 25 1896",
+        "baseline_m": 0.136,
+        "glyph_m": [
+          0.02,
+          0.035
+        ]
+      },
+      {
+        "text": "CROSSED THE PLAINS",
+        "baseline_m": 1.152,
+        "glyph_m": [
+          0.022,
+          0.035
+        ]
+      },
+      {
+        "text": "WITH OX TEAM",
+        "baseline_m": 1.096,
+        "glyph_m": [
+          0.025,
+          0.033
+        ]
+      },
+      {
+        "text": "1849",
+        "baseline_m": 1.041,
+        "glyph_m": [
+          0.027,
+          0.035
+        ]
+      }
+    ],
+    "references": {
+      "restored_photo": {
+        "file": "association.jpg",
+        "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/waltonFamily.jpeg",
+        "sha256": "ee43a8effd86ebc545116390b337f08b47f0b084cae5c7d1ebacb5866849c5ec",
+        "bytes": 214969,
+        "subject": "Restored Walton Family Memorial. The caption dates the restoration to 2013. Reference only."
+      },
+      "photo_page": "https://eugenepioneercemetery.org/walton-family-memorial/",
+      "burial_table": "https://eugenepioneercemetery.org/burial-records/",
+      "tour_map": "https://eugenepioneercemetery.org/self-guided-tour/",
+      "historic_description": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=8",
+      "historic_plat": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=36",
+      "pre_restoration": "https://news.uoregon.edu/oq/the-waltons",
+      "independent_restored_photo": {
+        "url": "https://dailyemerald.github.io/Eugene-Pioneer-Cemetery/img/map/1.jpg",
+        "sha256": "34322c3c8e5bfc32309bd30d91ed1ed5294865167286edf83f09ee33d037435d",
+        "bytes": 1497605
+      },
+      "scale_note": "Approximate 3.045 m total modeled height. Historical register height provides a scale reference and the 2013 photograph supplies proportions, not a current survey."
+    }
+  },
+  "shelton_mcmurphey_plot": {
+    "block": 214,
+    "section": "F",
+    "references": {
+      "nomination": {
+        "url": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669",
+        "pdf_pages": [
+          7,
+          31,
+          36
+        ],
+        "sha256": "8380c416283d68666744277ac9a22fc49ca15ab7404ae4fa57d56fc53e34ad1a"
+      },
+      "photograph": {
+        "url": "https://npgallery.nps.gov/GetAsset/eb8acd03-620e-4429-b502-cc7435728461",
+        "pdf_page": 19,
+        "number": 10,
+        "photographer": "Ken Guzowski",
+        "capture": "1997-02",
+        "view": "west",
+        "sha256": "65c97d23b68fd1588e1b7ca42019c3189929ccdff0b4304f97ad3178e4d4140c"
+      },
+      "burial_register": "https://eugenepioneercemetery.org/burial-records/",
+      "tour_stop": 1,
+      "tour": "https://eugenepioneercemetery.org/self-guided-tour/",
+      "orthophoto_years": [
+        2017,
+        2021,
+        2023,
+        2025
+      ],
+      "lidar_project": "https://www.fisheries.noaa.gov/inport/item/57407/full-list",
+      "lidar_tile": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+      "lidar_clip_sha256": "0bae89f72552f6db659c818ea6c1613d686cd64e8ae5856bba6ffc4547dfdd07"
+    },
+    "evidence_limits": "The plat and burial register establish the identity. A compact cluster of tall returns in block 214 fits the photographed main body. Photo 10 establishes the marker profiles and order. Two low-return runs fit the south and southwest edges. Dimensions, colors, section spacing and exact slab positions are inferred. Foliage prevents confirming the other curb runs or the 2025 state of individual stones. The south run ends before the retained Douglas-fir trunk at its eastern end.",
+    "main_center_enu_m": [
+      -398.69,
+      -412.78
+    ],
+    "main_profile_h_depth_width_m": [
+      [
+        -0.09,
+        1.4,
+        1.68
+      ],
+      [
+        0.27,
+        1.4,
+        1.68
+      ],
+      [
+        0.36,
+        1.2,
+        1.44
+      ],
+      [
+        0.58,
+        1.2,
+        1.44
+      ],
+      [
+        0.69,
+        0.87,
+        1.15
+      ],
+      [
+        1.53,
+        0.87,
+        1.15
+      ],
+      [
+        1.59,
+        0.96,
+        1.25
+      ],
+      [
+        1.67,
+        0.99,
+        1.31
+      ],
+      [
+        1.76,
+        1.04,
+        1.36
+      ],
+      [
+        1.84,
+        1.04,
+        1.36
+      ],
+      [
+        2.04,
+        0.46,
+        0.7
+      ],
+      [
+        2.09,
+        0.45,
+        0.68
+      ]
+    ],
+    "monument_ring_rgb": [
+      [
+        145,
+        139,
+        125
+      ],
+      [
+        165,
+        159,
+        145
+      ],
+      [
+        147,
+        141,
+        127
+      ],
+      [
+        170,
+        164,
+        149
+      ],
+      [
+        147,
+        141,
+        129
+      ],
+      [
+        151,
+        144,
+        130
+      ],
+      [
+        145,
+        138,
+        125
+      ],
+      [
+        151,
+        144,
+        132
+      ],
+      [
+        147,
+        140,
+        128
+      ],
+      [
+        168,
+        162,
+        149
+      ],
+      [
+        166,
+        160,
+        145
+      ]
+    ],
+    "slant_markers": [
+      {
+        "center_enu_m": [
+          -397.15,
+          -413.4
+        ],
+        "width_m": 0.62,
+        "top_height_m": 0.47,
+        "inscription": [
+          "ROBERT MCMURPHEY",
+          "FEB. 16 1866",
+          "DEC. 7 1921"
+        ]
+      },
+      {
+        "center_enu_m": [
+          -397.15,
+          -412.15
+        ],
+        "width_m": 0.62,
+        "top_height_m": 0.5,
+        "inscription": [
+          "ALBERTA S MCMURPHEY",
+          "JULY 29 1872",
+          "JUNE 26 1949"
+        ]
+      }
+    ],
+    "curb_runs": [
+      {
+        "id": "south",
+        "axis_enu_m": [
+          [
+            -403.52,
+            -415.81
+          ],
+          [
+            -397.82,
+            -415.81
+          ]
+        ],
+        "sections_m": [
+          [
+            0,
+            1.04,
+            0.36,
+            0.27
+          ],
+          [
+            1.07,
+            1.09,
+            0.38,
+            0.25
+          ],
+          [
+            2.19,
+            1.05,
+            0.34,
+            0.27
+          ],
+          [
+            3.28,
+            1.13,
+            0.4,
+            0.29
+          ],
+          [
+            4.45,
+            0.59,
+            0.37,
+            0.32
+          ]
+        ]
+      },
+      {
+        "id": "southwest",
+        "axis_enu_m": [
+          [
+            -403.7,
+            -415.64
+          ],
+          [
+            -403.67,
+            -413.07
+          ]
+        ],
+        "sections_m": [
+          [
+            0,
+            0.83,
+            0.36,
+            0.35
+          ],
+          [
+            0.86,
+            0.79,
+            0.39,
+            0.31
+          ],
+          [
+            1.69,
+            0.88,
+            0.35,
+            0.33
+          ]
+        ]
+      }
+    ]
+  },
+  "bonnett_c225": {
+    "lot": "C 225",
+    "historic_lot_enu_m": [
+      [
+        -505.46,
+        -405.92
+      ],
+      [
+        -499.02,
+        -405.92
+      ],
+      [
+        -498.66,
+        -415.65
+      ],
+      [
+        -505.16,
+        -415.65
+      ]
+    ],
+    "center_enu_m": [
+      -499.43,
+      -409.42
+    ],
+    "height_m": 2.286,
+    "zinc_base_m": 0.762,
+    "visible_cap_return_heights_m": [
+      1.775,
+      1.915
+    ],
+    "plate_faces": [
+      {
+        "outward_enu": [
+          -1,
+          0
+        ],
+        "lines": [
+          "ANNIS PARSONS",
+          "OCT 1 1822",
+          "JAN 29 1902"
+        ]
+      },
+      {
+        "outward_enu": [
+          0,
+          -1
+        ],
+        "lines": [
+          "SAMUEL J",
+          "BONNETT",
+          "APR 8 1814",
+          "APR 21 1904"
+        ]
+      }
+    ],
+    "status": "Probable surviving monument. The 2001 field photograph and dimensions inform the form. Modern burial registers place Samuel, Annis and Martin in the Masonic Cemetery. The matching aerial object and nearby elevated returns support an estimate of the monument in C 225. The name-panel bearings and surface finish are estimates, and the three small zinc tablets await a current ground view.",
+    "references": {
+      "field_survey": "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/40bcb0bb-fb92-4e80-9647-a1032e628455/content#page=101",
+      "plat": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=36",
+      "pioneer_register": "https://eugenepioneercemetery.org/burial-records/",
+      "masonic_register": "https://eugenemasoniccemetery.org/wp-content/uploads/EMCABurialList_12-31-25.pdf",
+      "lidar": "https://www.fisheries.noaa.gov/inport/item/57407"
+    }
+  },
+  "griffin_e170": {
+    "lot": "E 170",
+    "registered_lot_enu_m": [
+      [
+        -373.2,
+        -359.41
+      ],
+      [
+        -367.28,
+        -359.41
+      ],
+      [
+        -367.5,
+        -368.81
+      ],
+      [
+        -373.37,
+        -368.81
+      ]
+    ],
+    "shaft": {
+      "center_enu_m": [
+        -369.165,
+        -366.18
+      ],
+      "footprint_size_m": [
+        0.72,
+        0.78
+      ],
+      "height_m": 2.14,
+      "evidence": "Eight clustered returns above 1.75 m, a bright point in 2023 and 2025 imagery, and a wider footing below. Profile, finish and individual attribution are unresolved."
+    },
+    "curbs": [
+      {
+        "ends_enu_m": [
+          [
+            -373.02,
+            -361.72
+          ],
+          [
+            -367.3,
+            -361.77
+          ]
+        ],
+        "width_m": 0.16,
+        "height_m": 0.2
+      },
+      {
+        "ends_enu_m": [
+          [
+            -373.03,
+            -361.74
+          ],
+          [
+            -373.15,
+            -367.49
+          ]
+        ],
+        "width_m": 0.15,
+        "height_m": 0.17
+      },
+      {
+        "ends_enu_m": [
+          [
+            -367.33,
+            -361.75
+          ],
+          [
+            -367.39,
+            -368.22
+          ]
+        ],
+        "width_m": 0.15,
+        "height_m": 0.17
+      },
+      {
+        "ends_enu_m": [
+          [
+            -369.05,
+            -368.48
+          ],
+          [
+            -368.23,
+            -368.57
+          ]
+        ],
+        "width_m": 0.14,
+        "height_m": 0.12
+      }
+    ],
+    "plat": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=36",
+    "burials": "https://eugenepioneercemetery.org/burial-records/",
+    "point_cloud": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz"
+  },
+  "houston_f359": {
+    "lot": "F 359",
+    "registered_lot_enu_m": [
+      [
+        -391.89,
+        -471.73
+      ],
+      [
+        -385.91,
+        -471.73
+      ],
+      [
+        -386.01,
+        -477.45
+      ],
+      [
+        -392.01,
+        -477.45
+      ]
+    ],
+    "curbs": [
+      {
+        "ends_enu_m": [
+          [
+            -385.76,
+            -473.18
+          ],
+          [
+            -385.86,
+            -476.82
+          ]
+        ],
+        "width_m": 0.17,
+        "height_m": 0.16
+      }
+    ],
+    "evidence": "A dark north–south edge in dated imagery and lower returns along the east side. This replaces the offset closure of the earlier trace. The retained three sides and this run have unresolved joins.",
+    "plat": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=35",
+    "burials": "https://eugenepioneercemetery.org/burial-records/"
+  },
+  "severson_lamb_markers": {
+    "lot": "E 35",
+    "plot_bounds_enu_m": [
+      -409.84,
+      -313.56,
+      -406.08,
+      -307.46
+    ],
+    "curb_opening_e_m": [
+      -409.04,
+      -407.76
+    ],
+    "zinc_base_size_m": [
+      0.381,
+      0.4572
+    ],
+    "marker_height_m": 0.508,
+    "markers": [
+      {
+        "name": "ADA RUTH",
+        "dates": "1902 - 1908",
+        "center_enu_m": [
+          -409.33,
+          -311.65
+        ]
+      },
+      {
+        "name": "LESLIE PAUL",
+        "dates": "1896 - 1902",
+        "center_enu_m": [
+          -409.33,
+          -312.68
+        ]
+      }
+    ],
+    "survey": "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/40bcb0bb-fb92-4e80-9647-a1032e628455/content#page=155",
+    "photograph": "https://npgallery.nps.gov/GetAsset/eb8acd03-620e-4429-b502-cc7435728461#page=25"
+  },
+  "wiscarson_double_column": {
+    "lot": "D 13",
+    "center_enu_m": [
+      -436.0,
+      -299.72
+    ],
+    "height_m": 1.42,
+    "base_size_enu_m": [
+      0.66,
+      1.08
+    ],
+    "photograph": "https://npgallery.nps.gov/GetAsset/eb8acd03-620e-4429-b502-cc7435728461#page=27",
+    "register": "https://eugenepioneercemetery.org/burial-records/",
+    "placement_note": "The readable name and date fragments identify Mary and John Wiscarson. The visible stone shadows, historic point return and registered lot support placement. Dimensions and the west-facing orientation remain estimates."
+  },
+  "straub_family_plot": {
+    "lot": "C 223",
+    "outline_enu_m": [
+      [
+        -486.4,
+        -405.92
+      ],
+      [
+        -480.21,
+        -405.92
+      ],
+      [
+        -480.11,
+        -415.65
+      ],
+      [
+        -486.25,
+        -415.65
+      ]
+    ],
+    "marker_center_enu_m": [
+      -482.22,
+      -407.02
+    ],
+    "marker_width_m": 0.68,
+    "marker_height_m": 0.88,
+    "slabs": [
+      {
+        "center_enu_m": [
+          -485.06,
+          -407.88
+        ],
+        "size_enu_m": [
+          1.61,
+          2.55
+        ],
+        "height_m": 0.195,
+        "tilted_panels": [
+          {
+            "offset_enu_m": [
+              -0.45,
+              0.17
+            ],
+            "dimensions_m": [
+              0.098,
+              0.81,
+              0.335
+            ],
+            "tilt_degrees": 12
+          }
+        ]
+      },
+      {
+        "center_enu_m": [
+          -483.91,
+          -408.16
+        ],
+        "size_enu_m": [
+          1.92,
+          3.49
+        ],
+        "height_m": 0.365
+      },
+      {
+        "center_enu_m": [
+          -482.9,
+          -407.02
+        ],
+        "size_enu_m": [
+          1.98,
+          2.16
+        ],
+        "height_m": 0.425,
+        "tilted_panels": [
+          {
+            "offset_enu_m": [
+              -0.33,
+              0.64
+            ],
+            "dimensions_m": [
+              0.083,
+              0.76,
+              0.272
+            ],
+            "tilt_degrees": -13
+          }
+        ]
+      }
+    ],
+    "references": {
+      "historic_description": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=8",
+      "field_photo": "https://dailyemerald.github.io/Eugene-Pioneer-Cemetery/img/map/12.jpg",
+      "burial_register": "https://eugenepioneercemetery.org/burial-records/",
+      "tour_location": "https://eugenepioneercemetery.org/self-guided-tour/",
+      "stafford_history": "https://eugenepioneercemetery.org/orin-f-stafford/",
+      "stafford_view": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/orinStafford-1.jpeg",
+      "john_plate_photo": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/johnStraub.jpeg",
+      "stafford_view_sha256": "4f4f0c7f36bac21cbb6dc1d53395073ce26896bf03183cf53a6702cdc0b13e22",
+      "john_plate_photo_sha256": "b8f3a337017ced15ac1f993e2c6e96430765dcca9337d4645400f53b1485248f"
+    },
+    "placement_note": "The association identifies the east Stafford and west Straub faces. The second view confirms two tilted slabs. The exact slab and inset positions, panel tilt and dimensions are image-based estimates.",
+    "marker_faces": {
+      "west": "STRAUB",
+      "east": "STAFFORD"
+    },
+    "john_plaque": {
+      "slab_index": 1,
+      "offset_enu_m": [
+        -0.21,
+        -0.3
+      ],
+      "size_enu_m": [
+        0.224,
+        0.435
+      ],
+      "lines": [
+        "JOHN STRAUB",
+        "APR. 6, 1853",
+        "SEPT. 19, 1932"
+      ],
+      "reading_note": "The plate photograph reads September 19. The burial register lists September 18. Modeled tray position, orientation and dimensions are estimates."
+    }
+  },
+  "humphrey_urn_monument": {
+    "lot": "C 219",
+    "outline_enu_m": [
+      [
+        -449.26,
+        -405.92
+      ],
+      [
+        -442.7,
+        -405.92
+      ],
+      [
+        -442.8,
+        -410.5
+      ],
+      [
+        -439.05,
+        -410.5
+      ],
+      [
+        -439.17,
+        -415.65
+      ],
+      [
+        -449.41,
+        -415.65
+      ]
+    ],
+    "center_enu_m": [
+      -446.59,
+      -411.69
+    ],
+    "height_m": 3.9,
+    "base_width_m": 1.37,
+    "references": {
+      "historic_description": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=8",
+      "burial_register": "https://eugenepioneercemetery.org/burial-records/",
+      "historic_height": "https://www.fisheries.noaa.gov/inport/item/57407"
+    },
+    "placement_note": "The historic survey describes an approximately thirteen foot cylindrical marble shaft and urn. The lidar cluster constrains the center, report and point height constrain the top, and the pedestal, collars and urn details are representative."
+  },
+  "davies_family_plot": {
+    "section": "F",
+    "block": 294,
+    "references": {
+      "nomination": {
+        "url": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669",
+        "pdf_pages": [
+          31,
+          34,
+          36
+        ],
+        "sha256": "8380c416283d68666744277ac9a22fc49ca15ab7404ae4fa57d56fc53e34ad1a"
+      },
+      "photograph": {
+        "url": "https://npgallery.nps.gov/GetAsset/eb8acd03-620e-4429-b502-cc7435728461",
+        "pdf_page": 21,
+        "number": 11,
+        "photographer": "Ken Guzowski",
+        "capture": "1997-02",
+        "view": "east",
+        "sha256": "65c97d23b68fd1588e1b7ca42019c3189929ccdff0b4304f97ad3178e4d4140c"
+      },
+      "burial_register": "https://eugenepioneercemetery.org/burial-records/",
+      "orthophoto_years": [
+        2017,
+        2021,
+        2023,
+        2025
+      ],
+      "lidar_project": "https://www.fisheries.noaa.gov/inport/item/57407/full-list",
+      "lidar_tile": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+      "lidar_clip_sha256": "cd944aec796c7f3457a54f5771b6c6d73879f0b590f1b27e2743f22457da5dc9"
+    },
+    "evidence_limits": "The F-294 block, stepped entrance, profile and identity of two named stones are cross-referenced to photo 11 and the burial register. The 1997 view and registered low lidar returns give the step side and approximate fit. Clearings in the 2017–2025 images corroborate the plot edges. Stone dimensions, heights, color, and exact joint positions are estimates. The relief's subject and Lilian's individual marker remain unverified.",
+    "main_center_enu_m": [
+      -414.63,
+      -448.03
+    ],
+    "side_markers": [
+      {
+        "center_enu_m": [
+          -415.81,
+          -446.88
+        ],
+        "height_m": 0.47,
+        "width_m": 0.49,
+        "inscription": [
+          "ANNIE DAVIES",
+          "SEPT 27 1860",
+          "MAY 23 1904"
+        ]
+      },
+      {
+        "center_enu_m": [
+          -415.82,
+          -449.23
+        ],
+        "height_m": 0.46,
+        "width_m": 0.51,
+        "inscription": [
+          "JOSEPH DAVIES",
+          "NOV 30 1835",
+          "SEPT 19 1909"
+        ]
+      }
+    ],
+    "step_bounds_enu_m": [
+      -416.43,
+      -448.5,
+      -415.8,
+      -447.51
+    ],
+    "step_height_m": 0.187,
+    "post_centers_enu_m": [
+      [
+        -416.16,
+        -448.656
+      ],
+      [
+        -416.16,
+        -447.356
+      ]
+    ],
+    "curb_runs": [
+      {
+        "ends_enu_m": [
+          [
+            -416.16,
+            -448.67
+          ],
+          [
+            -416.16,
+            -451.04
+          ]
+        ],
+        "height_m": 0.21
+      },
+      {
+        "ends_enu_m": [
+          [
+            -416.16,
+            -451.04
+          ],
+          [
+            -412.84,
+            -451.02
+          ]
+        ],
+        "height_m": 0.14
+      },
+      {
+        "ends_enu_m": [
+          [
+            -412.84,
+            -451.02
+          ],
+          [
+            -412.94,
+            -445.27
+          ]
+        ],
+        "height_m": 0.21
+      },
+      {
+        "ends_enu_m": [
+          [
+            -412.94,
+            -445.27
+          ],
+          [
+            -416.16,
+            -445.24
+          ]
+        ],
+        "height_m": 0.215
+      },
+      {
+        "ends_enu_m": [
+          [
+            -416.16,
+            -445.24
+          ],
+          [
+            -416.16,
+            -447.35
+          ]
+        ],
+        "height_m": 0.21
       }
     ]
   }
