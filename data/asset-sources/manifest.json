@@ -2418,8 +2418,8 @@
       "origin": "Original pilot stair flights, curved amphitheater, and raised planter geometry based on publicly documented site design and scene registration. No reference images are embedded."
     },
     "apps/web-preview/public/scene/pilot-hardscape-review/site.json": {
-      "bytes": 2903,
-      "sha256": "f025768022b594acd808ec6ad21dcc57b0dbb380ebfe0d8a4f56abcd135bf109",
+      "bytes": 2998,
+      "sha256": "169c3bce116982936c50a20617f94e4dc4fbb165623b2bee14f372aeb6bb364a",
       "license": "CC-BY-4.0",
       "origin": "Pilot hardscape asset digest, legacy geometry anchors, sample bounds and rail collision envelopes."
     },
@@ -3222,16 +3222,16 @@
       "origin": "Original Kendall Plaza terrace, south lawn, gravel artwork setting and Education promenade geometry informed by county aerials, NOAA point returns and University of Oregon records. See docs/kendall-plaza-landscape-review-2026-11-27.md."
     },
     "apps/web-preview/public/scene/knight-north-plaza-review/site.glb": {
-      "sha256": "b311ef5901cb7e1a5340e0f901389949cefc58228fb469e5f68ef4859238148d",
-      "bytes": 468816,
+      "sha256": "b2df5588de14e9182480811df4e420c5037503f527d7229974c2c26d4ec767e1",
+      "bytes": 946276,
       "license": "CC-BY-4.0",
-      "origin": "Original Knight Library north forecourt, Bailey fountain, planting walls and seating geometry, informed by the 2026 construction photograph, historic campus surveys and county aerials. See docs/knight-north-plaza-review-2026-11-27.md."
+      "origin": "Original Knight Library north forecourt, Bailey fountain, planting walls and seating geometry, informed by the 2026 construction photograph, historic campus surveys and county aerials. The two dry fountain trays, stepped wall and original shell-and-fish reliefs follow the university guide and historic photographs. Seven cast-stone terrace seat bays, their dividing arms and end piers follow the university guide and registered aerials. Four half-round bronze drinking basins and their brick mountings follow the National Register, library photograph and 2011 site views. Both lower terrace stairways and their intermediate landings follow 2011 lidar, ground panoramas and county imagery. A short apron transition ties the first risers to the rendered pavement. See docs/knight-north-plaza-review-2026-11-27.md."
     },
     "apps/web-preview/public/scene/knight-north-plaza-review/site.json": {
-      "sha256": "2c6bd50754d3c8e0fcc9025989d3e32e159143a703293b945468ddde70c2362b",
-      "bytes": 2011,
+      "sha256": "f1bdb495a9f7c2fb503f453c40c67d57290582539350080771754ef14090316e",
+      "bytes": 2902,
       "license": "CC-BY-4.0",
-      "origin": "Original Knight Library north forecourt, Bailey fountain, planting walls and seating geometry, informed by the 2026 construction photograph, historic campus surveys and county aerials. See docs/knight-north-plaza-review-2026-11-27.md."
+      "origin": "Original Knight Library north forecourt, Bailey fountain, planting walls and seating geometry, informed by the 2026 construction photograph, historic campus surveys and county aerials. The two dry fountain trays, stepped wall and original shell-and-fish reliefs follow the university guide and historic photographs. Seven cast-stone terrace seat bays, their dividing arms and end piers follow the university guide and registered aerials. Four half-round bronze drinking basins and their brick mountings follow the National Register, library photograph and 2011 site views. Both lower terrace stairways and their intermediate landings follow 2011 lidar, ground panoramas and county imagery. A short apron transition ties the first risers to the rendered pavement. See docs/knight-north-plaza-review-2026-11-27.md."
     },
     "apps/web-preview/public/scene/plc-east-court-review/site.json": {
       "sha256": "1e9c64a43a399a62eec3275471e217cfb16ac3f1426672240710ba6957a73de1",
@@ -3478,6 +3478,42 @@
       "sha256": "7093b7c3f2fffa3fcba5cbe6453ee17c8b443ff0db82fe6679f1ecfba08fcad4",
       "license": "CC-BY-4.0",
       "origin": "Lightweight geometry generated from the registered scene with scripts/build-campus-overview.py."
+    },
+    "apps/web-preview/public/scene/knight-library-terrace-review/site.json": {
+      "sha256": "1343e63806038659ae743249bc5661451c0485af37c7a9d3aa26c3495fe80ef4",
+      "bytes": 6089,
+      "license": "CC-BY-4.0",
+      "origin": "Original Knight Library north terrace geometry and entries, fitted using the 1935 university plan, historical NOAA lidar and 2011 ground views. See docs/knight-north-plaza-review-2026-11-27.md. Historic entrance lanterns and masonry piers follow the university assessment and dated ground views. The short steel center handrails follow the university assessment and July 2025 ground views. The north cast-stone inscriptions use original geometry fitted from the assessment and dated ground photographs. The two recessed north doors and cast-metal hours and book-deposit fittings use the July 2025 ground photographs. The Opal Whiteley site paving, planter and fixtures use dated local aerials and the 2019 installation photograph. The East Library Garden seats and acorn lamp use the historic site plan, the June 2020 ground photo and Lane County aerials. The seat profiles use the August 2019 ground photograph."
+    },
+    "apps/web-preview/public/scene/knight-library-terrace-review/site.glb": {
+      "sha256": "98b73be35332374cd1f46a9ed45e6e00290f0aa2dc98e11bc2d382b38a246cbd",
+      "bytes": 3590804,
+      "license": "CC-BY-4.0",
+      "origin": "Original Knight Library north terrace geometry and entries, fitted using the 1935 university plan, historical NOAA lidar and 2011 ground views. See docs/knight-north-plaza-review-2026-11-27.md. Historic entrance lanterns and masonry piers follow the university assessment and dated ground views. The short steel center handrails follow the university assessment and July 2025 ground views. The north cast-stone inscriptions use original geometry fitted from the assessment and dated ground photographs. The two recessed north doors and cast-metal hours and book-deposit fittings use the July 2025 ground photographs. The Opal Whiteley site paving, planter and fixtures use dated local aerials and the 2019 installation photograph. The East Library Garden seats and acorn lamp use the historic site plan, the June 2020 ground photo and Lane County aerials. The seat profiles use the August 2019 ground photograph."
+    },
+    "apps/web-preview/public/scene/knight-museum-stair-review/site.json": {
+      "sha256": "d13688e74b3f277e84528d00571847aa624a93c6c04f061970f6dfb63ca43f3e",
+      "bytes": 5233,
+      "license": "CC-BY-4.0",
+      "origin": "Original Open Campus geometry and registration of the Museum of Art garden stairs and west Annex approach, using Lane County orthophotos, the historic campus landscape survey and public 2011 lidar and ground-view measurements."
+    },
+    "apps/web-preview/public/scene/knight-museum-stair-review/site.glb": {
+      "sha256": "7589a0a2bd5258239ba6ae9efc47602696bdb6687c6d9206079d29a864954ec3",
+      "bytes": 2025752,
+      "license": "CC-BY-4.0",
+      "origin": "Original Open Campus geometry and registration of the Museum of Art garden stairs and west Annex approach, using Lane County orthophotos, the historic campus landscape survey and public 2011 lidar and ground-view measurements."
+    },
+    "apps/web-preview/public/scene/gerlinger-south-connection-review/site.json": {
+      "sha256": "f4ff9381a1e80538c5b33a220377703ce7f258bd486ffca4d5ca8f3e1eb630a6",
+      "bytes": 2138,
+      "license": "CC-BY-4.0",
+      "origin": "Original Open Campus geometry of the Gerlinger Annex west walk and Lot 26 lane, fitted to Lane County imagery, public lidar and university landscape records."
+    },
+    "apps/web-preview/public/scene/gerlinger-south-connection-review/site.glb": {
+      "sha256": "3204d288cf6a289d30b0282c8261c87bc9860ba2096d3c00a94a8e658faea8cc",
+      "bytes": 2367092,
+      "license": "CC-BY-4.0",
+      "origin": "Original Open Campus geometry of the Gerlinger Annex west walk and Lot 26 lane, fitted to Lane County imagery, public lidar and university landscape records."
     }
   },
   "additional_sources": [

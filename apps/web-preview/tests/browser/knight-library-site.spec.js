@@ -107,7 +107,7 @@ test("a damaged Knight review GLB reverts to the existing geometry and entrance"
   await page.route("**/knight-library-review/site.glb", (route) =>
     route.fulfill({ body: "changed" }),
   );
-  await ready(page);
+  await ready(page, "/?exterior-review=knight-terrace-baseline");
   await warning;
   expect(await page.evaluate(read, knight)).toEqual(original);
 });

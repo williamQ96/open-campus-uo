@@ -543,9 +543,11 @@ export async function loadPresentation(
     }
   }
   const installedReviews = [];
+  const supersededReviews = new Set();
   const replacedIds = new Set();
   const absorbedIds = [];
   for (const review of buildingReviews) {
+    if (supersededReviews.has(review.descriptorSha)) continue;
     try {
       const baseRoot =
         review.retiredCorridor || review.requiresBaseTerrain
@@ -557,6 +559,7 @@ export async function loadPresentation(
         installedReviews,
       );
       installedReviews.push(review);
+      for (const hash of review.supersedes) supersededReviews.add(hash);
       for (const id of [...review.ids, ...review.absorbedIds])
         replacedIds.add(id);
       absorbedIds.push(...review.absorbedIds);
@@ -629,6 +632,9 @@ export async function loadPresentation(
   const pilotHardscape = skipPilotHardscape
     ? null
     : await installPilotHardscape(gltf.scene, base, config, installedReviews);
+  const terrainSurfaces = installedReviews
+    .map(({ terrainHeight }) => terrainHeight)
+    .filter(Boolean);
   const siteSurfaces = installedReviews
     .map(({ walkableHeight }) => walkableHeight)
     .filter(Boolean);
@@ -709,6 +715,13 @@ export async function loadPresentation(
     omittedPilotTreeClearance,
     siteTreeRemovals,
     furnishingBoxes,
+    terrainHeight(x, z) {
+      for (const sample of terrainSurfaces) {
+        const surface = sample(x, z);
+        if (surface !== undefined) return surface;
+      }
+      return undefined;
+    },
     hardscape,
   };
 }

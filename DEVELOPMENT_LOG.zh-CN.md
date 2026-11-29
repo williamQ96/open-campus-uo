@@ -6,6 +6,11 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-11-29 - 整理 Knight 露台、两段弧梯和 Gerlinger 南侧步道发布
+
+- 登记北露台楼梯、入口、青铜构件、喷泉细部和东花园铺装及家具。东花园经两段弧梯接到 Gerlinger Annex 西侧步道。26 号停车场车道接入既有球场南侧步道和 University Street 西侧人行道。Annex 西侧与停车场车道在围栏附近继续分开。[Knight 复核](docs/knight-north-plaza-review-2026-11-27.md) · [Gerlinger 复核](docs/gerlinger-field-green-review-2026-11-26.md#west-annex-walk-and-lot-26-lane)。
+- 本地生产候选匹配全部 611 个建筑外部模型和 155 个精细加载任务。Chrome 核对三条双向路线，长度分别为 70.496 米、25.410 米和 209.516 米。四个场地导出、24 条覆盖记录、544 个归档文件、查看器哈希、格式检查、204 项单元测试和生产构建均通过。GitHub Pages 结果待发布工作流验证。
+
 ## 2026-11-29 - 让 Overview 沿水平面平移
 
 - 连续沿屏幕纵向拖动可使旋转中心从 5.0 米降至 −184.5 米，再放大时摄像机降至地面下方的 −7.3 米。右键平移改为沿水平面移动，保持旋转中心高度。Chrome 重走同一套操作，旋转中心保持在 5.0 米，缩放距离减至 269.5 米时，摄像机高度为 183.7 米。左下角持续显示摄像机坐标、朝向和俯仰角，以及总览的旋转中心和距离。

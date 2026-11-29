@@ -1,0 +1,48 @@
+{
+  "name": "North curved stair to the Museum of Art garden path",
+  "sources": {
+    "history": "https://cpfm.uoregon.edu/sites/default/files/knight_library_axis_06_12_07.pdf#page=4",
+    "aerial_years": [2013, 2021, 2023, 2025],
+    "ground_views": [
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=IK77i8KVw_ZiSL69nizusg&heading=139.08",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=cpD-3Um6TEvK-4EJEPbX3Q&heading=229.73"
+    ],
+    "lidar": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+    "lidar_date": "2011-09-17",
+    "lidar_crop_sha256": "1c30555c98727c0f88561ff0c5fcbe7ddf3ba2adc6c15fe0b4030160f021cf3b",
+    "condition": "Eight noses were traced from repeat orthophotos. Survey-fit grades and cast-stone sidewall details are estimates."
+  },
+  "source_terrace_sha256": "1343e63806038659ae743249bc5661451c0485af37c7a9d3aa26c3495fe80ef4",
+  "foundation_sha256": "0fe58d252bc692bc962d5e70336b6ba27b54089f1aeb95af0e6809d9338d30ee",
+  "terrain_cells_enu_m": [[-495, -200], [-490, -200], [-485, -200], [-495, -195], [-490, -195], [-485, -195]],
+  "flight": {
+    "crest_enu_m": [-486.8, -195.397],
+    "curvature_per_m": 0.058,
+    "riser_count": 8,
+    "tread_run_m": 0.375,
+    "riser_m": 0.149,
+    "crossfall_per_m": 0.055,
+    "grade_control_enu_m": [-487, -195.399],
+    "lower_grade_m": 7.616,
+    "west_easting_range_m": [-491.55, -490.35],
+    "east_easting_range_m": [-485.10, -485.16],
+    "west_wall_thickness_m": 0.255,
+    "east_coping_thickness_m": 0.235
+  },
+  "north_apron_enu_m": [
+    [-492.38, -193.80], [-493.98, -192.76], [-498.64, -192.16], [-501.83, -192.04],
+    [-501.84, -189.71], [-497.94, -189.79], [-493.87, -190.03], [-490.68, -190.07],
+    [-486.06, -190.73], [-484.99, -192.40]
+  ],
+  "south_apron_enu_m": [
+    [-484.98, -199.76], [-485.39, -202.18], [-489.42, -202.20], [-490.20, -199.75]
+  ],
+  "route": {
+    "anchor_enu_m": [-502.05, -190.83],
+    "points_enu_m": [
+      [-499.9, -190.89], [-496.9, -191.05], [-493.65, -191.34], [-490.9, -191.62],
+      [-488.15, -192.82], [-488.02, -194.51], [-488.00, -195.2], [-488.0, -196.49],
+      [-488.0, -197.8], [-488.00, -198.60], [-488.0, -200.10], [-488.05, -201.35]
+    ]
+  }
+}

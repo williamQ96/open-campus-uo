@@ -48,6 +48,25 @@
       "sha256": "66ff54fb08e806877f35610d2034fa20434a054a0c3b6f49d3d520a44758ae7e"
     },
     "october_05_interview": "https://embed-rech-01.dialog.cm/oregondailyemerald/docs/10-5-26_-_the_daily_emerald_-_emerald_media_group",
+    "terrace_guide": {
+      "url": "https://researchguides.uoregon.edu/historic-knight/landscape",
+      "historic_oblique": {
+        "url": "https://s3.amazonaws.com/libapps/accounts/60654/images/knight-terrace-oregana-1941.jpg",
+        "sha256": "39530be0294e98d1ad8c5597970c13de1afab706de22989488dccb68e41c3d99",
+        "shows": "Oregana's 1940 photograph shows both pool levels north of the panel wall and the spill lip between them."
+      },
+      "front_elevation": {
+        "url": "https://libapps.s3.amazonaws.com/accounts/60654/images/oregondigital-df670893j.jpg",
+        "catalog_id": "df670893j",
+        "sha256": "f017605314b536ac0af4e78e7e17a7321e44b62884f6ac9ad65a30328c037281",
+        "shows": "Amanda Garcia's photograph shows the high center, lower shoulders, rounded end posts and inset bronze panels."
+      },
+      "cast_stone_furniture": {
+        "url": "https://libapps.s3.amazonaws.com/accounts/60654/images/landscape-furniture.jpg",
+        "sha256": "e0a7a4f4089d070caf3a79de794566afbf193fe557f2faded09c785b2dd1d91d",
+        "shows": "North-facing cantilevered seat, rounded arm, brick wall and ornamented cast-stone cap."
+      }
+    },
     "tree_register": {
       "url": "https://fass-ig-web1.uoregon.edu/arcgis/rest/services/DistributedEdit/CampusTrees/FeatureServer/0/query?f=json&where=1%3D1&geometry=493731.14928888186%2C4876717.282153052%2C493828.14928888186%2C4876780.282153052&geometryType=esriGeometryEnvelope&inSR=3740&outSR=3740&outFields=TreeNumber%2CCommonName%2CHeight%2CSpread%2CRemoved%2CFutureTree&returnGeometry=True",
       "sha256": "a3c33336852eeb0a58ab629d35c8b09edfd51bb75c934e09a7a9298b68cc1b2f"
@@ -101,11 +120,20 @@
   "planters": [
     [-566.14, -184.02, -554.61, -180.94],
     [-543.65, -184.02, -530.14, -180.94],
-    [-567.82, -201.76, -526.57, -192.16]
+    [-562.94, -201.76, -532.68, -192.16]
   ],
   "fountain": {
     "basin": [-554.2, -181.63, -543.86, -179.76],
     "back_wall_north_m": -180.96,
+    "pool_section": {
+      "lip_north_range_m": [-180.48, -180.33],
+      "upper_floor_offset_m": 0.035,
+      "upper_lip_offset_m": 0.335,
+      "spill_notch_offset_m": 0.298,
+      "lower_floor_offset_m": -0.08,
+      "lower_rim_offset_m": 0.22,
+      "notes": "Two dry trays north of the panel wall. Nominal 0.30 m depth follows the UO Libraries guide. Floor elevations, sill position and three visible spill cuts are estimates from the photographs."
+    },
     "plaque_center_east_m": -549.03,
     "relief_panel_centers_east_m": [-550.7, -549.03, -547.36]
   },
@@ -115,6 +143,69 @@
     [-562.17, -184.42, -558.31, -183.86],
     [-539.43, -184.42, -535.58, -183.86]
   ],
+  "terrace_seating": {
+    "planter_index": 2,
+    "bay_edges_east_m": [-560.9, -557.03, -553.2, -549.57, -545.82, -542.09, -538.43, -534.56],
+    "frontage_north_m": -192.34,
+    "back_wall_south_m": -193.49,
+    "hedge_setback_m": 1.15,
+    "source_plan": "https://cpfm.uoregon.edu/sites/default/files/kl_prelim_hp_assessment.pdf#page=47",
+    "source_plan_sha256": "1fdea11b9fadb4aef88c3b1807ac774f4fb0ef6f7d9ddc8356ff8c6e05018f20",
+    "notes": "Seven bays from the library guide. Bay divisions follow the 2017 orthophoto, the 2025 shaded strip and the 2026 construction photograph. Detailed dimensions and reliefs are approximate."
+  },
+  "drinking_basins": {
+    "condition": "Four wall-mounted basins visible in September 2011. The 2026 post-restoration hardware and water service are awaiting field evidence.",
+    "nomination": "https://npgallery.nps.gov/GetAsset/4fd6205f-6b0b-46bc-af4d-e4df6c8d9378#page=14",
+    "nomination_sha256": "7ca09a62dbaa70e41de4c4b871b14558ceaa9bb4336b140fa83a37810790d027",
+    "close_view": "https://libapps.s3.amazonaws.com/accounts/60654/images/landscape-fountain.JPG",
+    "close_view_sha256": "983f3d28d9830558585003cc7a6897a681a1ab98ad1199fed030323319106314",
+    "registration_sha256": "41d8c91d899a5ac14c3e87d92896f3603e2615bdd28e3feaae1609286af1dab4",
+    "registered_east_shift_m": 1.807,
+    "sources": [
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=Tjp4Mfo7htL9Z0-5rJ25fA",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=1HQ8zAAJF43eneBL6OjONQ",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=Yh79Uwo1PzDWS_CHQHH9vA",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=BK-GVvTR837iJGEOVKoxbQ",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=4f-h8MmYxQYGP_ydFeNpZg",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=pwq6cXQ2vFoFVOKsvHfT_w"
+    ],
+    "basins": [
+      {"id": "west-outer", "wall_face_enu_m": [-570.639, -192.127]},
+      {"id": "west-inner", "wall_face_enu_m": [-561.907, -191.967]},
+      {"id": "east-inner", "wall_face_enu_m": [-533.672, -192.361]},
+      {"id": "east-outer", "wall_face_enu_m": [-524.854, -192.219]}
+    ]
+  },
+  "lower_terrace_stairs": {
+    "lidar_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+    "lidar_extract_sha256": "1a652e7d58886068697df3b8a163f828ff37a03a845029d6d26c01d1470c4e9c",
+    "lidar_date": "2011-09-17",
+    "views": [
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=zerbRVpeyNotffZyJZe-ZQ",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=4f-h8MmYxQYGP_ydFeNpZg"
+    ],
+    "condition": "The lower flights and intervening landings follow pre-restoration photographs, 2011 point returns and dated aerials. The model aligns both feet with the current scene pavement datum. Post-2026 riser profiles, rail details and final lighting need field views.",
+    "flights": [
+      {
+        "id": "west",
+        "east_limits_m": [-569.38, -563.06],
+        "foot_north_m": -192.22,
+        "landing_south_m": -197.28,
+        "tread_depth_m": 0.34,
+        "riser_m": 0.146,
+        "treads": 4
+      },
+      {
+        "id": "east",
+        "east_limits_m": [-532.55, -525.99],
+        "foot_north_m": -192.25,
+        "landing_south_m": -197.41,
+        "tread_depth_m": 0.36,
+        "riser_m": 0.152,
+        "treads": 4
+      }
+    ]
+  },
   "routes": [
     {
       "anchor_enu_m": [-570.75, -177.0],
@@ -144,6 +235,24 @@
         [-536.87, -188.25]
       ],
       "end_enu_m": [-525.22, -187.04]
+    },
+    {
+      "anchor_enu_m": [-569.13, -188.18],
+      "points_enu_m": [
+        [-565.1, -190.65],
+        [-565.1, -191.95],
+        [-565.1, -193.62],
+        [-565.1, -196.99]
+      ]
+    },
+    {
+      "anchor_enu_m": [-536.87, -188.25],
+      "points_enu_m": [
+        [-528.1, -190.5],
+        [-528.1, -191.98],
+        [-528.1, -193.81],
+        [-528.1, -197.13]
+      ]
     }
   ],
   "pilot_tree_clip": {

@@ -368,7 +368,7 @@ function isOutdoorObstacle(x, z) {
   return segmentHitsBoxes(point, point, outdoorObstacleBoxes, 0.42);
 }
 function standingGround(x, z) {
-  const ground = sampleGround(field, x, z);
+  const ground = presentation?.terrainHeight(x, z) ?? sampleGround(field, x, z);
   return Math.max(ground, presentation?.hardscape?.height(x, z) ?? ground);
 }
 function blocksHardscapeStep(x, z, y) {
@@ -1167,6 +1167,34 @@ async function loadCampusScene(base, manifest, settings) {
     "roof-5e7ce49c": ["The 1840", "1840 Agate St"],
   };
   const reviewOptions = {
+    "knight-terrace": {
+      descriptor: config?.knight_terrace_site,
+      directory: "knight-library-terrace-review",
+      groundNode: "knight-north-plaza-paving",
+      walkableGroundNode: "knight-north-plaza-paving",
+      navigationUrl: settings.navigation_url,
+      routeToApproaches: true,
+      ids: ["roof-6684e091"],
+      replacedDetails: [
+        "knight-library-balcony-detail.json",
+        "knight-library-window-reveals.json",
+      ],
+      supersedes: [
+        config?.knight_library_site?.sha256,
+        config?.knight_north_plaza_site?.sha256,
+      ].filter(Boolean),
+    },
+    "knight-museum-stair": {
+      descriptor: config?.knight_museum_stair_site,
+      directory: "knight-museum-stair-review",
+      groundNode: "knight-museum-stair-terrain",
+      walkableGroundNode: "knight-museum-stair-walk",
+      terrainGridCutEnabled: true,
+      pilotLawnRemainderNode: "knight-museum-stair-lawn-remainder",
+      navigationUrl: settings.navigation_url,
+      navigationPredecessors: [config?.knight_terrace_site].filter(Boolean),
+      ids: [],
+    },
     knight: {
       descriptor: config?.knight_library_site,
       directory: "knight-library-review",
@@ -1243,6 +1271,20 @@ async function loadCampusScene(base, manifest, settings) {
       navigationUrl: settings.navigation_url,
       ids: [],
       prerequisiteIds: ["roof-9ac93ab7", "roof-f0b575d6"],
+    },
+    "gerlinger-south-connection": {
+      descriptor: config?.gerlinger_south_connection_site,
+      directory: "gerlinger-south-connection-review",
+      groundNode: "gerlinger-south-connection-terrain",
+      walkableGroundNode: "gerlinger-south-connection-paving",
+      terrainGridCutEnabled: true,
+      navigationUrl: settings.navigation_url,
+      navigationPredecessors: [
+        config?.knight_terrace_site,
+        config?.knight_museum_stair_site,
+        config?.gerlinger_field_green_site,
+      ].filter(Boolean),
+      ids: [],
     },
     womens: {
       descriptor: config?.womens_quad_site,
@@ -4424,6 +4466,8 @@ async function loadCampusScene(base, manifest, settings) {
     },
   };
   const enabledReviews = new Set([
+    "knight-terrace",
+    "knight-museum-stair",
     "knight",
     "knight-north-plaza",
     "emu",
@@ -4434,6 +4478,7 @@ async function loadCampusScene(base, manifest, settings) {
     "museum",
     "gerlinger",
     "gerlinger-field-green",
+    "gerlinger-south-connection",
     "womens",
     "memorial",
     "fenton",
@@ -4581,6 +4626,24 @@ async function loadCampusScene(base, manifest, settings) {
   for (const key of enabledReviews) {
     if (reviewMode === `${key}-baseline`) enabledReviews.delete(key);
   }
+  if (
+    [
+      "knight-baseline",
+      "knight-north-plaza-baseline",
+      "hardscape-baseline",
+    ].includes(reviewMode)
+  )
+    enabledReviews.delete("knight-terrace");
+  if (
+    !enabledReviews.has("knight-terrace") ||
+    reviewMode === "landcover-baseline"
+  )
+    enabledReviews.delete("knight-museum-stair");
+  if (
+    !enabledReviews.has("knight-museum-stair") ||
+    !enabledReviews.has("gerlinger-field-green")
+  )
+    enabledReviews.delete("gerlinger-south-connection");
   const reviewKeys = [...enabledReviews];
   detailQueue.total = reviewKeys.length;
   const priority = createReviewPriority(camera, overviewData?.reviewBounds);
@@ -4672,6 +4735,13 @@ async function loadCampusScene(base, manifest, settings) {
         art,
         exteriorReview,
       );
+    for (const review of art?.buildingReviews ?? []) {
+      try {
+        review.finalizePilotLawn?.();
+      } catch (error) {
+        console.warn("Site lawn cut unavailable; using the prior lawn.", error);
+      }
+    }
     return {
       heightfield: field,
       art,

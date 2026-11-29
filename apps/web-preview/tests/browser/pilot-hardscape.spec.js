@@ -6,6 +6,7 @@ const readJson = (relative) =>
   JSON.parse(readFileSync(new URL(relative, import.meta.url), "utf8"));
 const spec = readJson("../../../../data/metadata/pilot-hardscape-l2.json");
 const descriptorPath = "../../public/scene/pilot-hardscape-review/site.json";
+const previousLibrary = "exterior-review=knight-terrace-baseline";
 
 async function ready(page, url = "/") {
   await page.goto(url, { waitUntil: "commit" });
@@ -16,7 +17,7 @@ test("both library flights, Johnson stairs and the EMU tiers support the player"
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await ready(page);
+  await ready(page, `/?${previousLibrary}`);
   const points = spec.flights.flatMap((flight) =>
     Array.from({ length: flight.treads }, (_, index) => {
       const { lowest_y, landing_y, bottom_north, landing_north, treads } =
@@ -94,7 +95,7 @@ test("a player can climb the library stairs from the front and stays on the grou
     );
   });
 
-  await ready(page, "/?return=1");
+  await ready(page, `/?return=1&${previousLibrary}`);
   expect((await state()).player[2]).toBeCloseTo(188.08);
   await page.keyboard.down("KeyW");
   try {
@@ -108,7 +109,7 @@ test("a player can climb the library stairs from the front and stays on the grou
   expect(climbed.ground).toBeGreaterThan(5.7);
   expect(climbed.player[1]).toBeCloseTo(climbed.ground);
 
-  await ready(page, "/?return=1&side=1");
+  await ready(page, `/?return=1&side=1&${previousLibrary}`);
   expect((await state()).player[0]).toBeCloseTo(-584.5);
   expect((await state()).player[2]).toBeCloseTo(194.3);
   const [below, above, open] = await page.evaluate(() => [
@@ -164,7 +165,7 @@ test("a displaced final source anchor restores the original hardscape", async ({
   await page.route("**/pilot-hardscape-review/site.json", (route) =>
     route.fulfill({ body, contentType: "application/json" }),
   );
-  await ready(page);
+  await ready(page, `/?${previousLibrary}`);
   await warning;
   expect(baseline.rails).toBe(0);
   expect(baseline.tread.hardscape).toBeUndefined();

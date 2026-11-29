@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-11-29 - Stage the Knight terrace, museum stairs and Gerlinger south walk
+
+- Register the north terrace stairs, portals, bronze fittings, fountain details and East Library Garden paving and furniture. Extend the garden through the two curved flights and the Gerlinger Annex west walk. Add the Lot 26 aisle and its connection to the existing south field path and west University Street sidewalk. The Annex west path and parking aisle remain separate near the fence. [Knight review](docs/knight-north-plaza-review-2026-11-27.md) · [Gerlinger review](docs/gerlinger-field-green-review-2026-11-26.md#west-annex-walk-and-lot-26-lane).
+- The local production candidate matched all 611 exterior IDs to geometry and settled 155 detail jobs. Chrome verified the three bidirectional routes at 70.496 m, 25.410 m and 209.516 m. Four scene exports, 24 coverage records, 544 archived files, viewer hashes, formatting, 204 unit tests and production build passed. GitHub Pages verification follows the release workflow.
+
 ## 2026-11-29 - Keep Overview panning horizontal
 
 - Repeated vertical screen-space drags could lower the orbit target from 5.0 m to −184.5 m. Zooming in then put the camera at −7.3 m, below the campus. Use ground-plane panning so right drags preserve the pivot height. The same Chrome sequence kept the target at 5.0 m and the camera at 183.7 m after zooming to 269.5 m. The lower-left readout reports the live camera coordinates, heading and pitch, along with the Overview pivot and range.

@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { readPinnedScene } from "./pinned-scene.js";
 
 const directory = "pilot-hardscape-review";
+const knightLibrary = "roof-6684e091";
 
 function validBox(box) {
   return (
@@ -61,6 +62,21 @@ function stageCut(root, cut) {
   return { geometry, index: new BufferAttribute(index, 1) };
 }
 
+function withoutRange(values, [start, end], stride = 1) {
+  if (
+    !Number.isInteger(start) ||
+    !Number.isInteger(end) ||
+    start < 0 ||
+    start >= end ||
+    end * stride > values.length ||
+    (end - start) * stride === values.length
+  )
+    throw Error("Invalid retired Knight stair range.");
+  return values.filter(
+    (_, index) => index < start * stride || index >= end * stride,
+  );
+}
+
 export function sampleSurface(mesh, bounds) {
   const ray = new Raycaster();
   const from = new Vector3();
@@ -94,12 +110,17 @@ export async function installPilotHardscape(root, base, config, reviews) {
     );
     const { collision_boxes_enu_m: boxes, walkable_bounds_enu_m: bounds } =
       data;
+    const replacedKnight = reviews.some(
+      ({ descriptorSha }) =>
+        descriptorSha === config.knight_terrace_site?.sha256,
+    );
     if (
       data.source_art_sha256 !== config.asset_sha256 ||
       data.url !== `${directory}/site.glb` ||
       Object.entries(data.related_models).length !== 3 ||
       Object.entries(data.related_models).some(
         ([id, hash]) =>
+          !(id === knightLibrary && replacedKnight) &&
           !reviews.some(
             (review) => review.ids.includes(id) && review.assetSha === hash,
           ),
@@ -119,18 +140,44 @@ export async function installPilotHardscape(root, base, config, reviews) {
     const bytes = await readPinnedScene(base + data.url, data.sha256);
     const { scene } = await new GLTFLoader().parseAsync(bytes, base);
     const surface = scene.getObjectByName("hardscape-walkable");
+    const detail = scene.getObjectByName("hardscape-detail");
     if (
       !surface?.isMesh ||
       surface.userData.asset_kind !== "landscape-surface" ||
-      !scene.getObjectByName("hardscape-detail")?.isMesh
+      !detail?.isMesh
     )
       throw Error("Missing pilot hardscape meshes.");
-    const cuts = data.cuts.map((cut) => stageCut(root, cut));
+    const cuts = data.cuts
+      .filter(({ target }) => !(replacedKnight && target === knightLibrary))
+      .map((cut) => stageCut(root, cut));
+    let remainingBoxes = boxes;
+    let remainingBounds = bounds;
+    if (replacedKnight) {
+      const ranges = data.knight_flight_ranges;
+      for (const [mesh, range] of [
+        [surface, ranges.walkable],
+        [detail, ranges.detail],
+      ]) {
+        const geometry = mesh.geometry;
+        cuts.push({
+          geometry,
+          index: new BufferAttribute(
+            withoutRange(geometry.index.array, range, 3),
+            1,
+          ),
+        });
+      }
+      remainingBoxes = withoutRange(boxes, ranges.boxes);
+      remainingBounds = withoutRange(bounds, ranges.bounds);
+    }
     if (new Set(cuts.map(({ geometry }) => geometry)).size !== cuts.length)
       throw Error("Duplicate source hardscape primitive.");
     for (const { geometry, index } of cuts) geometry.setIndex(index);
     root.add(scene);
-    return { boxes, height: sampleSurface(surface, bounds) };
+    return {
+      boxes: remainingBoxes,
+      height: sampleSurface(surface, remainingBounds),
+    };
   } catch (error) {
     console.warn(
       "Pilot hardscape unavailable; retaining the preceding site.",

@@ -2,6 +2,7 @@
 import { replaceQuadRoutes } from "./paving-corridors-l2.js";
 import { BufferAttribute } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import {
   recordContextOmissions,
   retainedContextRange,
@@ -9,10 +10,66 @@ import {
 import { isFootprintRing, readPinnedScene } from "./pinned-scene.js";
 import { sampleSurface } from "./pilot-hardscape.js";
 import { stagePriceCourtyardCut } from "./price-courtyard-terrain.js";
+import { stageTerrainGridCut, terrainGridBounds } from "./site-terrain-grid.js";
 import {
   removePilotTrees,
   removeVegetationRanges,
 } from "./pilot-vegetation-clips.js";
+
+function stagePilotLawnCut(root, cut, remainder) {
+  const lawn = root.getObjectByName("landscape-lawn");
+  const source = lawn?.geometry;
+  const original = source?.index?.array;
+  if (
+    !lawn?.isMesh ||
+    source.getAttribute("position")?.count !== cut.source_vertices ||
+    original?.length !== cut.source_triangles * 3 ||
+    !Array.isArray(cut.faces) ||
+    !cut.faces.length
+  )
+    throw new Error("The source lawn for the site review changed.");
+  const faces = new Set();
+  for (const [face, vertices] of cut.faces) {
+    if (
+      !Number.isSafeInteger(face) ||
+      face < 0 ||
+      face >= cut.source_triangles ||
+      vertices?.length !== 3 ||
+      vertices.some((id, i) => id !== original[face * 3 + i])
+    )
+      throw new Error("A site review lawn face changed.");
+    faces.add(vertices.join(","));
+  }
+  if (faces.size !== cut.faces.length)
+    throw new Error("Duplicate site review lawn faces.");
+
+  return () => {
+    // The Memorial Quad merge retains the original vertex IDs and face order
+    // within each triangle, but shifts the indices of some face slots.
+    const geometry = lawn.geometry;
+    const indices = geometry.index.array;
+    const removed = new Set();
+    for (let slot = 0; slot < indices.length; slot += 3) {
+      const key = `${indices[slot]},${indices[slot + 1]},${indices[slot + 2]}`;
+      if (faces.has(key)) removed.add(slot / 3);
+    }
+    if (removed.size !== faces.size)
+      throw new Error("The final source lawn for the site review changed.");
+    const retained = geometry.clone();
+    retained.setIndex(
+      new BufferAttribute(
+        indices.filter((_, i) => !removed.has(Math.floor(i / 3))),
+        1,
+      ),
+    );
+    const merged = mergeGeometries([retained, remainder.geometry]);
+    retained.dispose();
+    if (!merged) throw new Error("Could not merge the clipped lawn.");
+    lawn.geometry = merged;
+    geometry.dispose();
+    remainder.geometry.dispose();
+  };
+}
 
 function validBuilding(building) {
   const supports = building?.support_collision_enu_m ?? [];
@@ -340,11 +397,14 @@ export async function loadBuildingSiteReview(
     splitBuildings = {},
     newBuildingIds = [],
     routeToApproaches = false,
+    supersedes = [],
     registeredNames = {},
     registeredAddresses = {},
     sourceBatchIds = [],
     prerequisiteIds = [],
     priceCourtyardCut,
+    terrainGridCutEnabled = false,
+    pilotLawnRemainderNode,
     corridorId,
     navigationUrl,
     navigationPredecessors = [],
@@ -384,6 +444,8 @@ export async function loadBuildingSiteReview(
   const pilotTreeClip = site.pilot_tree_clip;
   const pilotUnderstory = site.pilot_understory_clip;
   const walkableGround = site.walkable_ground;
+  const terrainGridCut = site.terrain_grid_cut;
+  const lawnCut = site.pilot_lawn_cut;
   const corridor = site.corridor_patch;
   const prerequisiteSiteSha = site.prerequisite_site_sha256;
   const quadSha = site.source_quad_sha256;
@@ -397,6 +459,11 @@ export async function loadBuildingSiteReview(
     (quadSha !== undefined &&
       (!walkableGroundNode ||
         quadSha !== config.paving_corridors_l2?.sha256)) ||
+    terrainGridCutEnabled !== Boolean(terrainGridCut) ||
+    (terrainGridCut &&
+      (!groundNode ||
+        terrainGridCut.source_foundation_sha256 !==
+          config.landcover_l2?.sha256)) ||
     Boolean(priceCourtyardCut) !== Boolean(site.terrain_cut_enu_m) ||
     (priceCourtyardCut &&
       (!Array.isArray(site.terrain_cut_enu_m) ||
@@ -410,7 +477,7 @@ export async function loadBuildingSiteReview(
       (!navigationUrl || !validWalkableGround(walkableGround))) ||
     !Array.isArray(batches) ||
     !Array.isArray(closedSiteBoxes) ||
-    closedSiteBoxes.length > 16 ||
+    closedSiteBoxes.length > 128 ||
     closedSiteBoxes.some(
       (box) =>
         !Array.isArray(box) ||
@@ -513,6 +580,8 @@ export async function loadBuildingSiteReview(
   )
     throw new Error("Exterior review does not match the base scene.");
 
+  const terrainBounds =
+    terrainGridCut && terrainGridBounds(terrainGridCut.cells_enu_m);
   const [bytes, , graph] = await Promise.all([
     readPinnedScene(base + site.url, site.sha256),
     readPinnedScene(
@@ -565,6 +634,8 @@ export async function loadBuildingSiteReview(
     ? scene.getObjectByName(walkableGroundNode)
     : undefined;
   const roadRemainder = corridor && scene.getObjectByName("corridor-remainder");
+  const lawnRemainder =
+    pilotLawnRemainderNode && scene.getObjectByName(pilotLawnRemainderNode);
   const matches = (object, id) =>
     object?.isMesh && object.userData.asset_id === id;
   if (
@@ -574,10 +645,16 @@ export async function loadBuildingSiteReview(
     (walkableGroundNode &&
       (!matches(surface, walkableGroundNode) ||
         surface.userData.asset_kind !== "landscape-surface")) ||
+    Boolean(lawnCut) !== Boolean(pilotLawnRemainderNode) ||
+    (lawnCut &&
+      (!lawnRemainder?.isMesh ||
+        lawnRemainder.userData.asset_id !== pilotLawnRemainderNode)) ||
     (corridor && !roadRemainder?.isMesh)
   )
     throw new Error("Missing exterior review building or ground.");
   if (walkableGroundOnly) surface.visible = false;
+  lawnRemainder?.removeFromParent();
+  let applyPilotLawnCut;
 
   return {
     ids,
@@ -588,11 +665,14 @@ export async function loadBuildingSiteReview(
     newBuildingIds,
     assetSha: site.sha256,
     requiresQuadRoutes: Boolean(quadSha),
-    requiresBaseTerrain: Boolean(priceCourtyardCut),
+    requiresBaseTerrain: Boolean(priceCourtyardCut || terrainGridCut),
     descriptorSha: descriptor.sha256,
+    supersedes,
     routeApproachIds: routeToApproaches ? ids : newBuildingIds,
     ground,
     closedSiteBoxes,
+    finalizePilotLawn: lawnCut && (() => applyPilotLawnCut()),
+    terrainHeight: terrainBounds && sampleSurface(ground, [terrainBounds]),
     clipPilotTrees:
       pilotTreeClip &&
       ((root, sourceSha, refined) =>
@@ -730,9 +810,13 @@ export async function loadBuildingSiteReview(
       );
       const road = corridor && stageCorridor(baseRoot, corridor);
       const treeRemoval = stageContextTreeRemoval(root, trees);
-      const terrainCuts = priceCourtyardCut
-        ? stagePriceCourtyardCut(root, baseRoot, priceCourtyardCut)
-        : [];
+      const stagedLawnCut =
+        lawnCut && stagePilotLawnCut(root, lawnCut, lawnRemainder);
+      const terrainCuts = terrainGridCut
+        ? stageTerrainGridCut(root, baseRoot, terrainGridCut.cells_enu_m)
+        : priceCourtyardCut
+          ? stagePriceCourtyardCut(root, baseRoot, priceCourtyardCut)
+          : [];
       if (treeRemoval) treeRemoval.geometry.setIndex(treeRemoval.index);
       for (const { mesh, ids, index, triangles, omitted } of stagedBatches) {
         if (ids.length) {
@@ -750,8 +834,18 @@ export async function loadBuildingSiteReview(
         road.mesh.add(roadRemainder);
       }
       for (const mesh of prior) mesh.removeFromParent();
+      if (terrainGridCut) {
+        const foundation = root.getObjectByName(
+          "Eugene_terrain_and_land_cover_L2",
+        );
+        ground.material = foundation.material;
+        ground.userData.context_haze_weight =
+          foundation.userData.context_haze_weight;
+        ground.userData.surface_grain = foundation.userData.surface_grain;
+      }
       for (const { geometry, index } of terrainCuts) geometry.setIndex(index);
       root.add(scene);
+      applyPilotLawnCut = stagedLawnCut;
       return trees.length;
     },
   };

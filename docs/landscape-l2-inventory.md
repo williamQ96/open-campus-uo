@@ -29,6 +29,9 @@
 | Kendall Plaza 的《Unity and Harmony》 | 已配准南草坪作品位置 | 三期航片与校方照片配准两座石盆、中央有孔构件和砾石场地。下层广场标出两张石凳候选位置，单件身份、Clinical Services 点位和雕塑几何待核对。[作品复核](kendall-plaza-landscape-review-2026-11-27.md#unity-and-harmony) |
 | Education Annex 西门廊、坡道与标识 | 纳入本次 L2 发布 | 按校方 B0048 轮廓补建红木瓦屋体、凸出门廊、坡道、四级外梯和绿底楼名牌。两处植床位于步道外。八条边接入 Kendall Plaza 东侧步道，三条抽检路线通过铺面校验。坡道尺寸和门槛高程按影像估算。[场地复核](education-annex-landscape-review-2026-11-27.md) |
 | Knight Library 北广场与 Bailey 喷泉 | 已纳入 L2 发布 | 根据历史测绘、三期航片及 2026 年施工照片重建 875.78 平方米混凝土铺面、喷泉、四张石凳、三处植床与 14 条导航边。四株樱花的移除有记录，补植点位、新灯剖面及喷泉运行状态待核对。[场地复核](knight-north-plaza-review-2026-11-27.md) |
+| Knight Library 北露台和东花园 | 发布批次 L2 | 上下段台阶、两处入口、喷泉细部、七处石座、青铜构件、长椅及灯具。位置与轮廓以校方资料、县航片和地面影像配准。[场地复核](knight-north-plaza-review-2026-11-27.md) |
+| 美术馆两段弧梯与 Gerlinger Annex 西侧步道 | 发布批次 L2 | 两段弧梯接通东花园和 Annex 西侧，铺装及路线通过浏览器复核。围栏附近保留路线断点。[场地复核](knight-north-plaza-review-2026-11-27.md#south-curved-stair-and-west-annex-approach) |
+| Gerlinger 26 号停车场与球场南侧步道 | 发布批次 L2 | 车道接入球场南侧和 University Street 西侧人行道。树荫下的铺装边缘为估算。[场地复核](gerlinger-field-green-review-2026-11-26.md#west-annex-walk-and-lot-26-lane) |
 | Memorial Quadrangle 南端步道与 Knight Library 接合 | 已纳入 L2 发布 | 三期航片和校方平面图配准南侧交叉步道、两侧直行道和北广场接合铺面。南端保留中央草坪。导航落点使用建模铺面边界，树冠挡住的末端分段和宽度为估算。[铺面复核](paving-corridors-l2-2026-11-26.md#memorial-quadrangle-south-walks-and-knight-library-apron) |
 | PLC 东庭院铺面、台阶与植床 | 已纳入 L2 发布 | 四期航片与 NOAA 地面点配准 497.51 平方米铺装、四级台阶、三处植床、两株登记树和约略的《Vigil》底座。14 条导航边接入 Memorial Quad 和两处既有门口。[场地复核](plc-east-court-review-2026-11-27.md) |
 | PLC 东庭院《Vigil》底座、玫瑰花坛与楼梯栏杆 | 纳入本次 L2 发布 | 按 2023 年现场全景与近照更新深色收分底座、两侧扶手、南侧 5.72 米护栏和七组代表性冬季玫瑰。底座尺寸、植物分组和扶手细节为影像估算。[场地复核](plc-east-court-review-2026-11-27.md#plinth-railing-and-rose-bed-refit) |

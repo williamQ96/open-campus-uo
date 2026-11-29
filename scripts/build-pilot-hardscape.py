@@ -292,10 +292,28 @@ def main():
         assert sha(SCENE / load(path)["url"]) == digest
     field, graph = load(field_path), load(graph_path)
     walkable, detail, rail_boxes, readings = [], [], [], []
-    for flight in spec["flights"]:
+    knight = {}
+    for index, flight in enumerate(spec["flights"]):
+        segments = {
+            "walkable": walkable,
+            "detail": detail,
+        }
+        if flight["name"] == "knight-west":
+            knight.update(
+                {
+                    key: [sum(len(mesh.faces) for mesh in meshes)]
+                    for key, meshes in segments.items()
+                }
+            )
+            knight.update(boxes=[len(rail_boxes)], bounds=[index])
         boxes, check = add_treads(walkable, detail, flight, field)
         rail_boxes.extend(boxes)
         readings.append(check)
+        if flight["name"] == "knight-east":
+            for key, meshes in segments.items():
+                knight[key].append(sum(len(mesh.faces) for mesh in meshes))
+            knight["boxes"].append(len(rail_boxes))
+            knight["bounds"].append(index + 1)
     curved, stage_readings = amphitheater(walkable, detail, spec["amphitheater"], field)
     planter(detail, spec["planter"], field)
     nodes = graph["nodes_enu_m"]
@@ -317,9 +335,9 @@ def main():
     )
 
     def metadata(tree):
-        tree["asset"][
-            "copyright"
-        ] = "Open Campus contributors. Original geometry CC BY 4.0."
+        tree["asset"]["copyright"] = (
+            "Open Campus contributors. Original geometry CC BY 4.0."
+        )
         tree["materials"] = [
             {"pbrMetallicRoughness": {"metallicFactor": 0.015, "roughnessFactor": 0.9}}
         ]
@@ -353,6 +371,7 @@ def main():
         "url": f"{PACKAGE}/site.glb",
         "sha256": sha(model),
         "cuts": masks,
+        "knight_flight_ranges": knight,
         "collision_boxes_enu_m": [list(piece.bounds) for piece in rail_boxes],
         "walkable_bounds_enu_m": [
             [

@@ -16,6 +16,9 @@ education = import_module("build-kincaid-education-landscape")
 kendall = import_module("build-kendall-plaza-landscape")
 annex = import_module("build-education-annex-landscape")
 knight_north = import_module("build-knight-north-plaza")
+knight_terrace = import_module("build-knight-library-terrace")
+knight_museum_stair = import_module("build-knight-museum-stair")
+gerlinger_south = import_module("build-gerlinger-south-connection")
 plc_east = import_module("build-plc-east-court")
 dropoff = import_module("build-clinical-dropoff-landscape")
 east_18th_west = import_module("build-east-18th-west-approach")
@@ -278,6 +281,29 @@ def main():
             ),
         ),
     ]
+    rows.extend(
+        [
+            encode_coverage(
+                knight_terrace.PACKAGE,
+                knight_terrace.paving_footprint(
+                    green.site.read(metadata / "knight-north-plaza.json"),
+                    green.site.read(metadata / "knight-library-terrace.json"),
+                ),
+            ),
+            encode_coverage(
+                knight_museum_stair.PACKAGE,
+                knight_museum_stair.route_coverage(
+                    green.site.read(knight_museum_stair.METADATA)
+                ),
+            ),
+            encode_coverage(
+                gerlinger_south.PACKAGE,
+                gerlinger_south.route_coverage(
+                    green.site.read(gerlinger_south.METADATA)
+                ),
+            ),
+        ]
+    )
     args.output.write_bytes((json.dumps(rows, separators=(",", ":")) + "\n").encode())
 
 

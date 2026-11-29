@@ -1979,7 +1979,7 @@
   },
   "pilot_hardscape_site": {
     "url": "pilot-hardscape-review/site.json",
-    "sha256": "f025768022b594acd808ec6ad21dcc57b0dbb380ebfe0d8a4f56abcd135bf109"
+    "sha256": "169c3bce116982936c50a20617f94e4dc4fbb165623b2bee14f372aeb6bb364a"
   },
   "southeast_fairmount_exterior_site": {
     "url": "southeast-fairmount-exterior-review/site.json",
@@ -2250,7 +2250,7 @@
   },
   "knight_north_plaza_site": {
     "url": "knight-north-plaza-review/site.json",
-    "sha256": "2c6bd50754d3c8e0fcc9025989d3e32e159143a703293b945468ddde70c2362b"
+    "sha256": "f1bdb495a9f7c2fb503f453c40c67d57290582539350080771754ef14090316e"
   },
   "plc_east_court_site": {
     "url": "plc-east-court-review/site.json",
@@ -2331,5 +2331,17 @@
   "old_campus_quad_landscape_site": {
     "url": "old-campus-quad-landscape-review/site.json",
     "sha256": "1b2f8ae408869f1a0c922ecd73f432f6a973fe0fb8ab4f6ae45a7c134c03934e"
+  },
+  "knight_terrace_site": {
+    "url": "knight-library-terrace-review/site.json",
+    "sha256": "1343e63806038659ae743249bc5661451c0485af37c7a9d3aa26c3495fe80ef4"
+  },
+  "knight_museum_stair_site": {
+    "url": "knight-museum-stair-review/site.json",
+    "sha256": "d13688e74b3f277e84528d00571847aa624a93c6c04f061970f6dfb63ca43f3e"
+  },
+  "gerlinger_south_connection_site": {
+    "url": "gerlinger-south-connection-review/site.json",
+    "sha256": "f4ff9381a1e80538c5b33a220377703ce7f258bd486ffca4d5ca8f3e1eb630a6"
   }
 }
