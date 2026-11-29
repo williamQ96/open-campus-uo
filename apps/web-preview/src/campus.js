@@ -78,6 +78,7 @@ import { createFeedback } from "./feedback.js";
 import { applyProfile } from "./profile.js";
 import { loadFordArenaReview } from "./ford-arena-review.js";
 import { revealLandscape } from "./progressive-landscape.js";
+import { createSceneryStream } from "./scenery-blocks.js";
 import { loadCascadeVolcanologyReview } from "./cascade-volcanology-review.js";
 import { loadBuildingSiteReview } from "./building-site-review.js";
 import "@fontsource-variable/dm-sans";
@@ -151,7 +152,8 @@ let campusReady = false,
   overviewRoot,
   progressiveBuildings,
   progressiveTerrain,
-  sceneryReveal;
+  sceneryReveal,
+  sceneryStream;
 const detailQueue = { total: 0, settled: 0 };
 const player = new THREE.Vector3(),
   vertical = { velocity: 0, grounded: true };
@@ -4736,6 +4738,7 @@ async function loadCampusScene(base, manifest, settings) {
           skipUnderstory: reviewMode === "understory-model-baseline",
           skipPilotFurnishings: reviewMode === "furniture-baseline",
           skipPilotHardscape: reviewMode === "hardscape-baseline",
+          skipSceneryBlocks: Boolean(reviewMode),
         }),
       sourceScene,
       buildingReviews,
@@ -5433,8 +5436,25 @@ try {
       reducedMotion.matches,
       presentation.foundationGrade && progressiveTerrain,
     );
+  if (presentation?.scenery) {
+    sceneryStream = createSceneryStream({
+      base,
+      camera,
+      catalog: presentation.scenery,
+      add: (meshes, progress) =>
+        presentation.addSceneryMeshes(
+          meshes,
+          progress,
+          $("#wireframe-setting").checked,
+          viewerSettings.cache_static_haze === true,
+        ),
+      onComplete: () => {
+        renderer.shadowMap.needsUpdate = true;
+      },
+    });
+  }
   let betaLastUpdate = 0;
-  let initialShadow = !sceneryReveal?.shadowsPending;
+  let initialShadow = !sceneryReveal?.shadowsPending && !sceneryStream;
   if (initialShadow) renderer.shadowMap.needsUpdate = true;
   renderer.setAnimationLoop((now) => {
     if (overviewRoot) {
@@ -5462,10 +5482,11 @@ try {
     entrances.update(player, view, modalOpen());
     depth.update(view);
     sceneryReveal?.update(now);
+    sceneryStream?.update(now, reducedMotion.matches);
     if (
       !initialShadow &&
-      !sceneryReveal.shadowsPending &&
-      !progressiveBuildings.state().active
+      !sceneryReveal?.shadowsPending &&
+      !progressiveBuildings?.state().active
     ) {
       initialShadow = true;
       renderer.shadowMap.needsUpdate = true;
@@ -5560,6 +5581,7 @@ try {
       progressiveBuildings: progressiveBuildings?.state(),
       progressiveTerrain: progressiveTerrain?.state(),
       progressiveScenery: sceneryReveal?.state(),
+      sceneryBlocks: sceneryStream?.state(),
       entranceCount: entrances.catalog.length,
       nearbyEntrance: entrances.nearby,
       hoveredBuilding: buildingHighlight.hovered,

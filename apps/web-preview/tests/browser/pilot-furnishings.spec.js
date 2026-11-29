@@ -58,7 +58,9 @@ for (const width of [1440, 390]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 844 });
-    const mounted = page.waitForResponse((r) => r.url().endsWith(replacement));
+    const mounted = page.waitForResponse(
+      (r) => r.url().includes("/scenery-blocks/") && r.url().endsWith(".glb"),
+    );
     const actual = await inspect(page);
     expect(actual.counts).toEqual(exteriorCounts());
     expect(actual.furnishings).toBe(placementCount);
@@ -75,6 +77,9 @@ for (const width of [1440, 390]) {
 test("bad furnishing bytes restore all baseline patches and clear the replacement collision boxes", async ({
   page,
 }) => {
+  await page.route("**/scenery-blocks/blocks.json", (route) =>
+    route.fulfill({ status: 404 }),
+  );
   await page.route("**/scene/" + replacement, (route) =>
     route.fulfill({
       body: createHash("sha256").update("other scene").digest(),

@@ -19,12 +19,12 @@
     },
     "src/presentation.js": {
       "upstream_sha256": "d33c5d8f940ae532978e56db6f273154eb51fdd425109fc6bf65849d86eb450f",
-      "local_sha256": "f90d1ea358d6baf36ca7b37bbc1a6ea94df3e7f672f6b8a986a6950fc01960b9",
+      "local_sha256": "5cf2febf2bb8034c5ff2cda623790769814d523a32acbc08d65dd924d9c0602a",
       "reason": "Source-pinned UO model replacements and delayed merging of fallback details. Provide the Price courtyard assembly with the pinned base terrain. Preserve the documented clear stair enclosure glazing in both styles. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Start the pinned UO foundation early and preserve final site cuts."
     },
     "src/campus.js": {
       "upstream_sha256": "4bf2ff010dda83db26ce0907c5b3281edc08ee8bbb68d6848341646304532242",
-      "local_sha256": "d2a18d556c837932f0f587504da295cb8ee0fb3296b84c688dd2548f4180d274",
+      "local_sha256": "a1fd0aa4eaba37925e25949a44e18ced345265c516dc3e9e23f55d50a9ef85a7",
       "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load. Retain provisional ground during the view-ordered final landscape reveal."
     },
     "src/building-card.js": {
@@ -257,7 +257,7 @@
     "public/scene/womens-quad-review/site.json": "86472cf50d65dad4c7b95dd5fa7c876f82017ec1db762083e2b9672f280b2152",
     "public/scene/memorial-quad-review/site.glb": "8fb1bb29efab97dd91d5ed3e9051608cb01049a0ea56585b86f6ab6d33670b53",
     "public/scene/memorial-quad-review/site.json": "a844029f35c5c2d4baf5ab0d15f9980d63d452697da6d58c4a2dc0261e8f5861",
-    "public/scene/presentation.json": "d72e3608214e20e083f4d74d00ec9e48e2a6b9d1a624f6997e04410ca30b50c3",
+    "public/scene/presentation.json": "8639baf9070d31cda08f1b315a056567589afc11a0e1fd208d2f01366ab005dc",
     "public/scene/fenton-site-review/site.glb": "60464b582614cd6954a185b0b535de09a1d4944d4721c821d5a412671cd0243b",
     "public/scene/fenton-site-review/site.json": "4d960166a0f928fc1dd025f1eb4d613fc6534bd6ae5041574b14aec17c26f7eb",
     "public/scene/heritage-core-review/site.glb": "88ad478f9ae292a32f106a8c432322fc34d4237b25e8e2238a5dc71d44b97e08",
@@ -401,7 +401,7 @@
     "public/scene/understory-l2/plants.glb": "8ddf5c1d85ee5ab56ad616e27c88e722cf5f5dc9fc86c476f26603fdba24cbde",
     "src/foundation-l2.js": "cfe75e08d9c5de98e02a776086df3bac6d2212030f0e29a50574794de4a93074",
     "public/scene/landcover-l2/ground.glb": "0fe58d252bc692bc962d5e70336b6ba27b54089f1aeb95af0e6809d9338d30ee",
-    "src/paving-corridors-l2.js": "3f91f8e9d860d9581a467fbc38fb805eaeba985e2fcc18adf41698a07edf2a78",
+    "src/paving-corridors-l2.js": "6ac70ebf774e5ca971c347e269f9eff0aaefa6e30846000a838872f98aa572ee",
     "public/scene/paving-corridors-l2/surfaces.glb": "44f65846576c9b29f3e645fe8bcf0a81611646d401bda7cc5fe4492758bb4e7a",
     "public/scene/paving-corridors-l2/surfaces.json": "fd138b96a36bad1982d8a6bddcb09eb89f44aae00503347a31ff1e5dbdc16d22",
     "src/student-walk.js": "af33f46fedd68f501ff9d1fb6d3864f569e55c29f66d09990ddd1f5f1af8e780",
@@ -587,6 +587,8 @@
     "public/scene/gerlinger-south-connection-review/site.glb": "3204d288cf6a289d30b0282c8261c87bc9860ba2096d3c00a94a8e658faea8cc",
     "src/site-terrain-grid.js": "7942a9fccf7dca22fad24dc52dad6698ebada86862b9e9a636b9fbd0d4b8e9f4",
     "src/progressive-buildings.js": "03d2f1f9565a118e60bd533cf0c69a60f9b2258d37378cf5d001f8dc557bc86b",
-    "src/progressive-landscape.js": "2aeb15281d94abe32447cb6b018c0fbfaeaadee3f3482f9b325b04f8d3812535"
+    "src/progressive-landscape.js": "2aeb15281d94abe32447cb6b018c0fbfaeaadee3f3482f9b325b04f8d3812535",
+    "public/scene/scenery-blocks/blocks.json": "d1c54dbe87cc5dc9804277a1eee7a3559ce796066f35cc729c9d48fb42839462",
+    "src/scenery-blocks.js": "769f6427d438cc6a6f54fc0681a08ff2d5f70adfd6f0b21c31c7675dca55a881"
   }
 }

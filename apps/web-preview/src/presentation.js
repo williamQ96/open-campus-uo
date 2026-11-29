@@ -40,6 +40,9 @@ import { installPilotHardscape } from "./pilot-hardscape.js";
 import { installPilotTrees } from "./pilot-trees-l2.js";
 import { installContextTrees } from "./context-trees-l2.js";
 import { installUnderstory } from "./understory-l2.js";
+import { loadSceneryCatalog } from "./scenery-blocks.js";
+import { configureMask } from "./progressive-buildings.js";
+import { freezeStaticTransforms } from "./render-stability.js";
 import { loadFoundationL2 } from "./foundation-l2.js";
 import { uncoverUniversityDistrictParking } from "./foundation-lawn-corrections.js";
 
@@ -64,44 +67,46 @@ export function setEmissive(object, color) {
   });
 }
 
+function pilotFurnishingBoxes(root, config) {
+  const { placement_count: placementCount = 21, collision_boxes_enu_m: boxes } =
+    config.pilot_furnishings;
+  const original = root.getObjectByName("furniture");
+  const sourceCounts = [432, 960, 2376];
+  if (
+    config.verify_source_sha256 !== true ||
+    original?.children.length !== sourceCounts.length ||
+    original.children.some(
+      (child, index) =>
+        child.geometry?.getAttribute("position")?.count !== sourceCounts[index],
+    )
+  )
+    throw new Error("Source furniture batch changed.");
+  if (
+    !Array.isArray(boxes) ||
+    !Number.isInteger(placementCount) ||
+    placementCount < 1 ||
+    placementCount > 64 ||
+    boxes.length !== placementCount ||
+    boxes.some(
+      (box) =>
+        !Array.isArray(box) ||
+        box.length !== 4 ||
+        !box.every((n) => Number.isFinite(n) && Math.abs(n) < 1000) ||
+        box[2] <= box[0] ||
+        box[3] <= box[1] ||
+        box[2] - box[0] > 2.1 ||
+        box[3] - box[1] > 0.65,
+    )
+  )
+    throw new Error("Invalid furnishing collision envelopes.");
+  return boxes;
+}
+
 async function installPilotFurnishings(root, base, config) {
   try {
-    const {
-      url,
-      sha256,
-      placement_count: placementCount = 21,
-      collision_boxes_enu_m: boxes,
-    } = config.pilot_furnishings;
+    const boxes = pilotFurnishingBoxes(root, config);
+    const { url, sha256 } = config.pilot_furnishings;
     const original = root.getObjectByName("furniture");
-    const sourceCounts = [432, 960, 2376];
-    if (
-      config.verify_source_sha256 !== true ||
-      original?.children.length !== sourceCounts.length ||
-      original.children.some(
-        (child, index) =>
-          child.geometry?.getAttribute("position")?.count !==
-          sourceCounts[index],
-      )
-    )
-      throw new Error("Source furniture batch changed.");
-    if (
-      !Array.isArray(boxes) ||
-      !Number.isInteger(placementCount) ||
-      placementCount < 1 ||
-      placementCount > 64 ||
-      boxes.length !== placementCount ||
-      boxes.some(
-        (box) =>
-          !Array.isArray(box) ||
-          box.length !== 4 ||
-          !box.every((n) => Number.isFinite(n) && Math.abs(n) < 1000) ||
-          box[2] <= box[0] ||
-          box[3] <= box[1] ||
-          box[2] - box[0] > 2.1 ||
-          box[3] - box[1] > 0.65,
-      )
-    )
-      throw new Error("Invalid furnishing collision envelopes.");
     const bytes = await readPinnedScene(sceneAssetUrl(base, url), sha256);
     const { scene } = await new GLTFLoader().parseAsync(bytes, base);
     const replacement = scene.getObjectByName("pilot-furnishings-l2");
@@ -144,6 +149,7 @@ export async function loadPresentation(
     skipUnderstory,
     skipPilotFurnishings,
     skipPilotHardscape,
+    skipSceneryBlocks,
   } = {},
 ) {
   if (!config) {
@@ -178,6 +184,9 @@ export async function loadPresentation(
             return land;
           })
       : null;
+  const sceneryTask = skipSceneryBlocks
+    ? null
+    : loadSceneryCatalog(base, config, manifest);
   const assetUrl = sceneAssetUrl(base, config.asset_url);
   let gltf;
   if (config.verify_source_sha256 === true) {
@@ -280,10 +289,20 @@ export async function loadPresentation(
       config.asset_sha256,
     );
   }
-  const furnishingBoxes =
-    config.pilot_furnishings && !skipPilotFurnishings
+  let scenery = await sceneryTask;
+  let stagedFurnishings;
+  if (scenery && config.pilot_furnishings && !skipPilotFurnishings) {
+    try {
+      stagedFurnishings = pilotFurnishingBoxes(gltf.scene, config);
+    } catch {
+      scenery = null;
+    }
+  }
+  let furnishingBoxes =
+    stagedFurnishings ??
+    (config.pilot_furnishings && !skipPilotFurnishings
       ? await installPilotFurnishings(gltf.scene, base, config)
-      : [];
+      : []);
   const extraPatches = config.additional_environment_patches ?? [];
   if (
     !Array.isArray(extraPatches) ||
@@ -674,44 +693,88 @@ export async function loadPresentation(
       }
     : pilotHardscape;
 
-  const pilotTreeClips = installedReviews
-    .map(({ clipPilotTrees }) => clipPilotTrees)
-    .filter(Boolean);
-  const pilotTrees =
-    skipPilotClearance || skipPilotTrees
-      ? null
-      : await installPilotTrees(
+  if (scenery) {
+    const actual = installedReviews
+      .map((review) => review.descriptorSha)
+      .sort();
+    if (
+      Boolean(exteriorReview) !== scenery.ford_arena ||
+      actual.length !== scenery.reviews.length ||
+      actual.some((pin, i) => pin !== scenery.reviews[i]) ||
+      registeredPilotTrees !== scenery.counts.registered ||
+      omittedPilotTreeClearance !== scenery.counts.clearanceOmitted ||
+      stagedFurnishings?.length !== scenery.counts.furnishings
+    ) {
+      scenery = null;
+      if (stagedFurnishings)
+        furnishingBoxes = await installPilotFurnishings(
           gltf.scene,
           base,
           config,
-          registeredPilotTrees,
-          (clearance?.suppressed_trees ?? 0) - omittedPilotTreeClearance,
-          pilotTreeClips,
         );
-  siteTreeRemovals += pilotTrees?.omitted ?? 0;
-  if (!pilotTrees) {
-    for (const clip of pilotTreeClips) {
-      try {
-        siteTreeRemovals += clip(gltf.scene, config.asset_sha256, false);
-      } catch (error) {
-        console.warn("Exterior review pilot tree clip unavailable.", error);
+    }
+  }
+  const pilotTreeClips = installedReviews
+    .map(({ clipPilotTrees }) => clipPilotTrees)
+    .filter(Boolean);
+  let pilotTrees, refinedContextTrees, refinedUnderstory;
+  if (scenery) {
+    for (const name of [
+      "vegetation",
+      "campus-trees",
+      "planting",
+      "understory_1",
+      "understory_2",
+    ]) {
+      const node = gltf.scene.getObjectByName(name);
+      if (node) node.visible = false;
+    }
+    gltf.scene.getObjectByName("furniture")?.removeFromParent();
+    const { counts } = scenery;
+    pilotTrees = {
+      visible: counts.pilot,
+      omitted: counts.omitted,
+      sha256: counts.pilotSha,
+    };
+    refinedContextTrees = counts.context;
+    refinedUnderstory = counts.understory;
+  } else {
+    pilotTrees =
+      skipPilotClearance || skipPilotTrees
+        ? null
+        : await installPilotTrees(
+            gltf.scene,
+            base,
+            config,
+            registeredPilotTrees,
+            (clearance?.suppressed_trees ?? 0) - omittedPilotTreeClearance,
+            pilotTreeClips,
+          );
+    if (!pilotTrees) {
+      for (const clip of pilotTreeClips) {
+        try {
+          siteTreeRemovals += clip(gltf.scene, config.asset_sha256, false);
+        } catch (error) {
+          console.warn("Exterior review pilot tree clip unavailable.", error);
+        }
       }
     }
-  }
-  const refinedContextTrees = skipContextTrees
-    ? 0
-    : await installContextTrees(gltf.scene, base, config);
-  for (const { clipPilotUnderstory } of installedReviews) {
-    if (!clipPilotUnderstory) continue;
-    try {
-      clipPilotUnderstory(gltf.scene);
-    } catch (error) {
-      console.warn("Exterior review understory clip unavailable.", error);
+    refinedContextTrees = skipContextTrees
+      ? 0
+      : await installContextTrees(gltf.scene, base, config);
+    for (const { clipPilotUnderstory } of installedReviews) {
+      if (!clipPilotUnderstory) continue;
+      try {
+        clipPilotUnderstory(gltf.scene);
+      } catch (error) {
+        console.warn("Exterior review understory clip unavailable.", error);
+      }
     }
+    refinedUnderstory = skipUnderstory
+      ? null
+      : await installUnderstory(gltf.scene, base, config);
   }
-  const refinedUnderstory = skipUnderstory
-    ? null
-    : await installUnderstory(gltf.scene, base, config);
+  siteTreeRemovals += pilotTrees?.omitted ?? 0;
   return {
     ...createPresentation(
       gltf.scene,
@@ -727,6 +790,7 @@ export async function loadPresentation(
     contextRoofHeights: contextRoofRefinements?.heights,
     contextBuildingRecords: contextRoofRefinements?.changedRecords,
     registeredPilotTrees,
+    scenery,
     refinedPilotTrees: pilotTrees?.visible ?? 0,
     pilotTreeSha: pilotTrees?.sha256,
     refinedContextTrees,
@@ -760,6 +824,7 @@ export function createPresentation(
   const collisionMeshes = [];
   const materials = [];
   let hasFoundation = false;
+  let toonEnabled = true;
   const ramp = new THREE.DataTexture(
     new Uint8Array([105, 185, 255]),
     3,
@@ -768,7 +833,7 @@ export function createPresentation(
   );
   ramp.minFilter = ramp.magFilter = THREE.NearestFilter;
   ramp.needsUpdate = true;
-  function styleMesh(object) {
+  function styleMesh(object, progress) {
     const landscapeGlass =
       object.userData.asset_id === "price-courtyard-glass" ||
       object.userData.asset_id === "science-green-stair-glass";
@@ -804,7 +869,10 @@ export function createPresentation(
         applySurfaceGrain(material, object.userData.surface_grain);
     }
     materials.push({ object, original, toon });
-    object.material = toon;
+    object.material = toonEnabled ? toon : original;
+    if (progress)
+      for (const material of [original, toon].flat())
+        configureMask(material, "in", progress);
     if (object.userData.asset_kind === "landscape-surface") {
       for (const material of [original, toon].flat()) {
         material.polygonOffset = true;
@@ -863,11 +931,28 @@ export function createPresentation(
         root.add(mesh);
       }
     },
+    addSceneryMeshes(meshes, progress, wireframe, bakeHaze) {
+      for (const mesh of meshes) {
+        styleMesh(mesh, progress);
+        for (const material of [mesh.material].flat())
+          material.wireframe = wireframe;
+        root.add(mesh);
+        if (bakeHaze) contextFog?.bakeMesh(mesh);
+        freezeStaticTransforms(mesh);
+        // Upload the bounded buffers once, even when the camera has moved on.
+        mesh.frustumCulled = false;
+        mesh.onAfterRender = () => {
+          mesh.frustumCulled = true;
+          mesh.onAfterRender = () => {};
+        };
+      }
+    },
     bakeStaticHaze() {
       for (const entry of materials)
         contextFog?.bakeMesh(entry.object, [entry.original, entry.toon].flat());
     },
     setToon(enabled) {
+      toonEnabled = enabled;
       for (const entry of materials) {
         const wireframe = [entry.object.material].flat()[0].wireframe;
         entry.object.material = enabled ? entry.toon : entry.original;

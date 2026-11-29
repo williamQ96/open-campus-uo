@@ -1,0 +1,228 @@
+// SPDX-License-Identifier: Apache-2.0
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { createReviewPriority } from "./campus-overview.js";
+import { readPinnedScene } from "./pinned-scene.js";
+
+const directory = "scenery-blocks/";
+const catalogUrl = directory + "blocks.json";
+const sha256 = /^[0-9a-f]{64}$/;
+const fadeMs = 260;
+const maxReady = 3;
+const frameBytes = 265_000;
+
+export async function loadSceneryCatalog(base, config, manifest) {
+  const { scenery_blocks: descriptor, ...source } = config;
+  if (!descriptor || !manifest) return null;
+  try {
+    if (descriptor.url !== catalogUrl || !sha256.test(descriptor.sha256))
+      throw Error("Invalid scenery catalog pin.");
+    const data = JSON.parse(
+      new TextDecoder().decode(
+        await readPinnedScene(base + catalogUrl, descriptor.sha256),
+      ),
+    );
+    const digest = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(JSON.stringify(source)),
+    );
+    const sourceHash = Array.from(new Uint8Array(digest), (part) =>
+      part.toString(16).padStart(2, "0"),
+    ).join("");
+    if (
+      data.version !== 1 ||
+      data.presentation_sha256 !== sourceHash ||
+      data.base_model_sha256 !== manifest.model.sha256 ||
+      data.block_size_m !== 120 ||
+      typeof data.ford_arena !== "boolean" ||
+      !Array.isArray(data.reviews) ||
+      !data.reviews.every((pin) => sha256.test(pin)) ||
+      !data.counts?.understory ||
+      !Array.isArray(data.blocks) ||
+      !data.blocks.length ||
+      data.blocks.length > 300
+    )
+      throw Error("Scenery catalog does not match the campus inputs.");
+    const seen = new Set();
+    let faces = 0;
+    for (const block of data.blocks) {
+      const { x, z, part, url, bounds, bytes } = block;
+      if (
+        ![x, z, part].every(Number.isInteger) ||
+        Math.abs(x) > 12 ||
+        Math.abs(z) > 12 ||
+        part < 0 ||
+        part > 25 ||
+        url !== directory + [x, z, part].join("_") + ".glb" ||
+        seen.has(url) ||
+        !sha256.test(block.sha256) ||
+        !Number.isInteger(bytes) ||
+        bytes < 1 ||
+        bytes > frameBytes ||
+        !Array.isArray(bounds) ||
+        bounds.length !== 6 ||
+        !bounds.every(Number.isFinite) ||
+        !bounds.slice(0, 3).every((v, i) => v <= bounds[i + 3]) ||
+        !Number.isInteger(block.faces) ||
+        block.faces < 1 ||
+        block.faces > 2200
+      )
+        throw Error("Invalid scenery block.");
+      seen.add(url);
+      faces += block.faces;
+    }
+    if (faces !== data.source_faces) throw Error("Incomplete scenery catalog.");
+    return data;
+  } catch (error) {
+    console.warn(
+      "Scenery blocks unavailable; using the preceding landscape.",
+      error,
+    );
+    return null;
+  }
+}
+
+function priorityInputs(blocks) {
+  const footprints = [];
+  const locations = {};
+  for (const { url, bounds } of blocks) {
+    const [west, bottom, southZ, east, top, northZ] = bounds;
+    const north = -southZ;
+    const south = -northZ;
+    locations[url] = [west, south, east, north];
+    footprints.push([
+      url,
+      bottom,
+      top,
+      [
+        [west, south],
+        [east, south],
+        [east, north],
+        [west, north],
+      ],
+    ]);
+  }
+  return [locations, footprints];
+}
+
+export function createSceneryStream({
+  base,
+  camera,
+  catalog,
+  add,
+  onComplete,
+}) {
+  const waiting = [...catalog.blocks];
+  const priority = createReviewPriority(camera, ...priorityInputs(waiting));
+  const loader = new GLTFLoader();
+  const fades = [];
+  const failed = [];
+  const ready = [];
+  let loading = null,
+    shown = 0,
+    completed = false;
+  let firstBlockMs = null;
+  let lastBlockMs = null;
+
+  async function load(block) {
+    try {
+      const data = await readPinnedScene(base + block.url, block.sha256);
+      if (data.byteLength !== block.bytes)
+        throw Error("Unexpected scenery block size.");
+      const { scene } = await loader.parseAsync(data, base);
+      const meshes = [];
+      let faces = 0;
+      scene.traverse((mesh) => {
+        if (!mesh.isMesh) return;
+        if (
+          !mesh.geometry.index ||
+          !mesh.geometry.attributes.position ||
+          mesh.material.map ||
+          !["vegetation", "landscape-detail"].includes(mesh.userData.asset_kind)
+        )
+          throw Error("Unexpected scenery block geometry.");
+        faces += mesh.geometry.index.count / 3;
+        if (
+          !catalog.pavingOaksInstalled ||
+          !mesh.userData.scenery_replaced_by_oaks
+        )
+          meshes.push(mesh);
+      });
+      if (faces !== block.faces)
+        throw Error("Incomplete scenery block geometry.");
+      ready.push({ block, meshes });
+    } catch (error) {
+      if (!block.retried) {
+        waiting.push({ ...block, retried: true });
+      } else {
+        failed.push(block.url);
+        console.warn("Could not load scenery block " + block.url, error);
+      }
+    } finally {
+      loading = null;
+      setTimeout(startNext, 0);
+    }
+  }
+
+  function startNext() {
+    if (loading || !waiting.length || ready.length >= maxReady) return;
+    let best = 0;
+    let score = priority(waiting[0].url, [waiting[0].url]);
+    for (let i = 1; i < waiting.length; i++) {
+      const block = waiting[i];
+      const candidate = priority(block.url, [block.url]);
+      if (candidate < score) {
+        score = candidate;
+        best = i;
+      }
+    }
+    [loading] = waiting.splice(best, 1);
+    void load(loading);
+  }
+
+  return {
+    update(now, reducedMotion) {
+      for (let i = fades.length - 1; i >= 0; i--) {
+        const fade = fades[i];
+        fade.progress.value = reducedMotion
+          ? 1
+          : Math.min((now - fade.start) / fadeMs, 1);
+        if (fade.progress.value === 1) fades.splice(i, 1);
+      }
+      let remaining = frameBytes;
+      // A slow frame can retire a small buffered group without publishing a
+      // full cell's worth of GPU uploads at once.
+      while (ready.length && ready[0].block.bytes <= remaining) {
+        const { block, meshes } = ready.shift();
+        const progress = { value: reducedMotion ? 1 : 0 };
+        add(meshes, progress);
+        if (!reducedMotion) fades.push({ start: now, progress });
+        shown++;
+        firstBlockMs ??= now;
+        lastBlockMs = now;
+        remaining -= block.bytes;
+      }
+      startNext();
+      if (
+        !completed &&
+        !waiting.length &&
+        !loading &&
+        !ready.length &&
+        !fades.length
+      ) {
+        completed = true;
+        onComplete();
+      }
+    },
+    state: () => ({
+      total: catalog.blocks.length,
+      shown,
+      pending: waiting.length,
+      active: loading?.url ?? null,
+      buffered: ready.length,
+      failed: [...failed],
+      firstBlockMs,
+      lastBlockMs,
+      completed,
+    }),
+  };
+}

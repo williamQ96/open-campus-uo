@@ -216,15 +216,18 @@ export async function installPavingCorridors(
       throw new Error("Invalid Bailey memorial oak geometry.");
     exteriorReview.fitGrade(scene);
     if (oaks) {
-      const clipped = removePilotTrees(
-        art.root,
-        oaks.pilot_tree_clip,
-        art.pilotTreeSha ?? config.asset_sha256,
-        Boolean(art.pilotTreeSha),
-      );
+      const clipped = art.scenery
+        ? oaks.pilot_tree_clip.tree_indices.length
+        : removePilotTrees(
+            art.root,
+            oaks.pilot_tree_clip,
+            art.pilotTreeSha ?? config.asset_sha256,
+            Boolean(art.pilotTreeSha),
+          );
       art.siteTreeRemovals += clipped;
       if (art.pilotTreeSha) art.refinedPilotTrees -= clipped;
       art.addLandscapeMeshes(oakMeshes);
+      if (art.scenery) art.scenery.pavingOaksInstalled = true;
     }
     for (const { mesh, merged } of quad) mesh.geometry = merged;
     for (const node of oldRoads) node.removeFromParent();

@@ -36,6 +36,9 @@ test("damaged replacement geometry keeps the preceding pilot batches", async ({
   page,
 }) => {
   const before = await sceneState(page, baseline);
+  await page.route("**/scenery-blocks/blocks.json", (route) =>
+    route.fulfill({ status: 404 }),
+  );
   await page.route("**/pilot-trees-l2/trees.glb", (route) =>
     route.fulfill({ body: "damaged pilot geometry" }),
   );

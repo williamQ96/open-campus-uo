@@ -51,6 +51,9 @@ test("damaged understory bytes keep the older shrub and fern layout", async ({
   page,
 }) => {
   const previous = await readScene(page, baseline);
+  await page.route("**/scenery-blocks/blocks.json", (route) =>
+    route.fulfill({ status: 404 }),
+  );
   await page.route("**/understory-l2/plants.glb", (route) =>
     route.fulfill({ body: "damaged planting" }),
   );

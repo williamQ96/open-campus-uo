@@ -71,6 +71,9 @@ test("invalid replacement bytes retain the existing site tree decisions", async 
   page,
 }) => {
   const prior = await readScene(page, baseline);
+  await page.route("**/scenery-blocks/blocks.json", (route) =>
+    route.fulfill({ status: 404 }),
+  );
   await page.route("**/context-trees-l2/trees.glb", (route) =>
     route.fulfill({ body: "damaged background mesh" }),
   );

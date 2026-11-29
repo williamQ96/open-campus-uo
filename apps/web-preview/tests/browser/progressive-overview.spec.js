@@ -250,17 +250,61 @@ test("buildings and ground upgrade while another review is still downloading", a
     .poll(
       async () => {
         const scenery = (await state(page)).progressiveScenery;
-        return (
-          scenery.ground === 100 &&
-          scenery.vegetationTotal > 0 &&
-          scenery.vegetation === scenery.vegetationTotal &&
-          scenery.shown === scenery.total
-        );
+        return scenery.ground === 100 && scenery.shown === scenery.total;
       },
       { timeout: 90_000 },
     )
     .toBe(true);
   expect(shaderErrors).toEqual([]);
+});
+
+test("scenery requests finish after a camera move and an isolated tile failure", async ({
+  page,
+}) => {
+  test.setTimeout(210_000);
+  const requests = [];
+  let release;
+  const hold = new Promise((resolve) => (release = resolve));
+  let bad;
+  await page.route("**/scenery-blocks/*.glb", async (route) => {
+    const url = route.request().url();
+    requests.push(url);
+    if (requests.length === 1) await hold;
+    if (requests.length === 2) bad = url;
+    if (url === bad) return route.fulfill({ status: 404 });
+    return route.continue();
+  });
+  try {
+    await page.goto("/", { waitUntil: "commit" });
+    await expect.poll(() => requests.length, { timeout: 90_000 }).toBe(1);
+    const start = await state(page);
+    await expect(page.locator("[data-view=first]")).toBeEnabled();
+    expect(start.sceneryBlocks.shown).toBe(0);
+    expect(start.sceneryBlocks.active).toBeTruthy();
+    await drag(page, 550, 450, -290, 85, "left");
+    await expect
+      .poll(async () =>
+        measure(start.cameraDirection, (await state(page)).cameraDirection),
+      )
+      .toBeGreaterThan(0.15);
+    expect(requests).toHaveLength(1);
+  } finally {
+    release();
+  }
+  await expect
+    .poll(async () => (await state(page)).sceneryBlocks.completed, {
+      timeout: 150_000,
+    })
+    .toBe(true);
+  const { sceneryBlocks, fallbackBuildingIds, buildings } = await state(page);
+  expect(buildings).toBe(611);
+  expect(fallbackBuildingIds).toEqual([]);
+  expect(sceneryBlocks.failed).toEqual([
+    new URL(bad).pathname.replace(/^.*?(?=scenery-blocks)/, ""),
+  ]);
+  expect(sceneryBlocks.shown).toBe(sceneryBlocks.total - 1);
+  expect(new Set(requests).size).toBe(sceneryBlocks.total);
+  expect(requests.filter((url) => url === bad)).toHaveLength(2);
 });
 
 test("an excluded building keeps its physical model while the directory is filtered", async ({
