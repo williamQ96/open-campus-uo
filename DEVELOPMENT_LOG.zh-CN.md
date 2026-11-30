@@ -6,6 +6,11 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-11-29 - 准备发布 Pioneer Cemetery 西侧步行入口
+
+- 补建 Lot 20 至 Dorris Avenue 的 34.041 米步道，包括 87.341 平方米沥青面、24.260 平方米碎石面及 14 条步行边。树冠下的弯道、宽度及面层分界采用估算。研究预览实测两端入口之间为 33.53 米，模拟 GLB 缺失时恢复原绕行。[场地复核](docs/pioneer-cemetery-landscape-review-2026-11-26.md#lot-20-and-the-west-pedestrian-entry)。
+- 在发布工作树重建场地文件并逐字节核对。更新环境分块台账以纳入该场地，110 个分块 GLB 逐字节一致，原有 24 条路径覆盖记录一致。格式、205 项单元测试、生产构建、657 项归档和查看器哈希通过。此版本由 main 的 [GitHub Pages 工作流](https://github.com/williamQ96/open-campus-uo/actions/workflows/pages.yml)发布。
+
 ## 2026-11-29 - 按空间网格加载环境模型
 
 - 将主树木层、灌木、蕨类、植床、长椅和场地设施拆成 70 个 120 米网格内的 110 个 GLB。密集网格进一步分包。一次下载和解析一个文件，最多缓存三个待显示分块，每帧上传预算 265 kB。按当前镜头的占屏面积重排等待项，已开始的请求继续完成。分块约 260 毫秒淡入，镜头外的分块也分批上传一次。单块失败重试一次，其余队列继续。

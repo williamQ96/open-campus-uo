@@ -152,6 +152,8 @@ Deschutes 附近的固定人物 PERSON:dan-carrere 已登记为本地 L2。风�
 
 草坪、铺装、道路与步道 ENV-05 已登记为 L2。Riverfront Parkway 铁路桥下铺面恢复连续，Knight Library 西侧草坪保留原路径和地面。[铁路桥与草坪复核](riverfront-plant-infrastructure-exterior-review-2026-11-26.md)。Arena 前广场恢复接缝，Walnut 停车区恢复标线和三处种植岛。[东侧铺地证据](villard-orchard-walnut-exterior-review-2026-11-26.md)。纪念广场恢复北侧 X 形步道和南侧环道，更新对应导航并保留六处树池。139 条在用道路与步道记录已重建为两组地表，其中 96 条至少有一段按市政记录核对宽度与材质。[铺装与道路核对](paving-corridors-l2-2026-11-26.md)。
 
+Pioneer Cemetery 西侧补建 Lot 20 至 Dorris Avenue 的 34.041 米步行接驳，增加 14 条导航边。树冠下的弯道、宽度和面层分界采用估算。[入口复核](pioneer-cemetery-landscape-review-2026-11-26.md#lot-20-and-the-west-pedestrian-entry)。
+
 地形与地表覆盖 ENV-04 已登记为 L2。全范围地表更新 62,339 个高程点，按 USGS 水域多边形重着色，并以 2024 年航片判断地表类型。全部 608 段入口接近线和 7,705 条源路径边的高程采样一致。[地形与地表核对](landcover-l2-2026-11-26.md)。
 
 灌木、林下植物和种植带 ENV-03 已登记为 L2。Knight Library 和 Johnson Hall 北侧共重排三处种植床并保留中央通行空间。默认场景采用 75 株重建灌木、五组重建蕨类和三组既有详细蕨类。植物物种与种植株数仍待实地核实。[林下植物核对](understory-l2-2026-11-26.md)。

@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-11-29 - Prepare the Pioneer Cemetery west pedestrian entry for Pages
+
+- Add the 34.041 m footway from Lot 20 to Dorris Avenue, with 87.341 m² of asphalt, 24.260 m² of gravel and 14 pedestrian edges. The bend, widths and surface transition under canopy use estimates. The research browser checks measured 33.53 m between the entry junctions and restored the original detour when the GLB was unavailable. [Site review](docs/pioneer-cemetery-landscape-review-2026-11-26.md#lot-20-and-the-west-pedestrian-entry).
+- Reproduce the site bytes in the release worktree. Regenerate the scenery catalog with the added site and compare all 110 scenery GLBs byte for byte. The 24 existing route coverage records match. Formatting, 205 unit tests, the production build, 657 archive checks and viewer pins pass. This revision targets the main branch's [GitHub Pages workflow](https://github.com/williamQ96/open-campus-uo/actions/workflows/pages.yml).
+
 ## 2026-11-29 - Stream environment models in spatial blocks
 
 - Prepack the main tree layers, shrubs, ferns, planted beds, benches and fixtures into 110 GLBs across 70 occupied 120 m cells. Dense cells use several bounded files. There is one active download and parse, up to three decoded blocks waiting to render, and a 265 kB upload budget per frame. Refresh the priority of waiting blocks from the camera's current projected coverage. Already started requests finish when the camera moves. Blocks fade in over 260 ms and upload their buffers once even outside the current view. A failed block retries once and the rest of the queue continues.

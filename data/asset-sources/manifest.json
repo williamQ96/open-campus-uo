@@ -4176,10 +4176,22 @@
       "origin": "Original project environment geometry, spatially repacked from the source-pinned assembled viewer."
     },
     "apps/web-preview/public/scene/scenery-blocks/blocks.json": {
-      "bytes": 57613,
-      "sha256": "d1c54dbe87cc5dc9804277a1eee7a3559ce796066f35cc729c9d48fb42839462",
+      "bytes": 57685,
+      "sha256": "9241c11ff1168a7f4c86a8835d696d3d59d503c3c4441c496e78d00105111e5c",
       "license": "CC-BY-4.0",
       "origin": "Original project scenery grid, per-block content pins and assembly dependencies."
+    },
+    "apps/web-preview/public/scene/pioneer-cemetery-west-entry-review/site.json": {
+      "sha256": "a8d7e6cb06339c34b62be25739e2f8bebd6c01cae9a373184bf4a83c343022ef",
+      "bytes": 1078,
+      "license": "CC-BY-4.0",
+      "origin": "Original pedestrian tread geometry registered to county aerials and the mapped connection from Lot 20. See docs/pioneer-cemetery-landscape-review-2026-11-26.md#lot-20-and-the-west-pedestrian-entry."
+    },
+    "apps/web-preview/public/scene/pioneer-cemetery-west-entry-review/site.glb": {
+      "sha256": "34b192ee1f5617877c9f390019563560811b5135b3267d59092f7287380724fc",
+      "bytes": 151392,
+      "license": "CC-BY-4.0",
+      "origin": "Original pedestrian tread geometry registered to county aerials and the mapped connection from Lot 20. See docs/pioneer-cemetery-landscape-review-2026-11-26.md#lot-20-and-the-west-pedestrian-entry."
     }
   },
   "additional_sources": [

@@ -18,6 +18,7 @@
 | Pioneer Cemetery 的 Cherry Avenue 与 Rankin Lane 之间 | 纳入本次 L2 发布 | 四期航片核对 12 组共 103.09 米外露边石、36 处无名碑形及与现有步道、树干的间距。七处较高碑形加入碰撞。新增 11 条导航边，连通 Cherry Avenue 东段、Risdon Lane 南段与 Rankin Lane。碑形尺寸与埋没边石的走向仍待现场核对。[墓区复核](pioneer-cemetery-inner-grid-2026-11-27.md#cherry-avenue-to-rankin-lane) |
 | Pioneer Cemetery 西缘、Frohnmayer Music 东侧车道与 East 18th 接合 | 纳入本次 L2 发布 | 四期航片与 2024 年街景配准 1,533.84 平方米沥青、131.62 平方米步道、两处停车植岛、入口植床和无障碍标线。恢复 676.35 平方米草带。两条人行道与共享车道合计新增 46 条导航边，替换 30 条错位旧边。遮挡处边缘、路缘高度及植物分组为估计。[场地复核](frohnmayer-east-drive-2026-11-27.md) |
 | Pioneer Cemetery 西缘乔木带与林下植被 | 纳入本次 L2 发布 | 配准 18 株成年乔木、4 株藤槭及 6 组低植。16 处树干加入碰撞，补覆 181.98 平方米旧路肩。Conger Lane 边两株待核树木仍需地面证据。[场地复核](pioneer-west-tree-belt-2026-11-27.md) |
+| Pioneer Cemetery 西侧 Lot 20 步行入口 | L2 | 配准 34.041 米步道和 14 条导航边，接通 Lot 20 与 Dorris Avenue。枝冠覆盖处的弯道和面层分界为估计。[入口复核](pioneer-cemetery-landscape-review-2026-11-26.md#lot-20-and-the-west-pedestrian-entry) |
 | Pioneer Cemetery 的 Covell 雕塑、Garrett 墓区与具名墓碑 | 纳入本次 L2 发布 | 地面照片与历史资料用于补建雕塑、玫瑰、边石和碑形。个别碑文、尺寸和被遮挡部分仍属估算。[墓园景观复核](pioneer-cemetery-landscape-review-2026-11-26.md) · [内部墓区复核](pioneer-cemetery-inner-grid-2026-11-27.md) |
 | Pioneer Cemetery 东北地被、Risdon Lane 和 Walton Avenue | 纳入本次 L2 发布 | 修正东北地被接缝及 Risdon 接驳。东 Walton 补建 399.59 平方米草地并连通 94.24 米步行路线。西 Walton 配准三处已见草地，合计 203.85 平方米，沿用既有绕行路线。[墓区复核](pioneer-cemetery-inner-grid-2026-11-27.md#walton-avenue-east-grass-lane-november-28) |
 | Pioneer Cemetery 其余墓区 | 待细化 | 核对树冠遮挡的小巷、边石、历史玫瑰和边界乔木。 |

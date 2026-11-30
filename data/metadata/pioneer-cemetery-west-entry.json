@@ -1,0 +1,123 @@
+{
+  "source_pins": {
+    "descriptors": {
+      "frohnmayer-east-drive-review": "731348b6591c9bf724755d03d85dff4a95d8f481035b6556a40d3f6f05dc9b24",
+      "pioneer-cemetery-landscape-review": "d9fbfa8d8159ebf7864adf1e392c6ab75eafa6c64bc4231ae4511e8a3aabd65c",
+      "pioneer-cemetery-west-trees-review": "c02b1685b5f761c08b6e48205d0595ff9484bd4a5baf7c1694cfee5259f20285"
+    },
+    "foundation": "0fe58d252bc692bc962d5e70336b6ba27b54089f1aeb95af0e6809d9338d30ee"
+  },
+  "sources": {
+    "aerials": {
+      "2013": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493780.14928888186%2C4876504.282153052%2C493826.14928888186%2C4876557.282153052&bboxSR=3740&imageSR=3740&size=690%2C795&format=png32&layers=show%3A34",
+        "sha256": "e2867583f384a495b901c0b3c73a13c19ec06fbd5d573641c6492af1bc0c0065",
+        "bounds": [
+          -549,
+          -424,
+          -503,
+          -371
+        ]
+      },
+      "2017": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493780.14928888186%2C4876504.282153052%2C493826.14928888186%2C4876557.282153052&bboxSR=3740&imageSR=3740&size=690%2C795&format=png32&layers=show%3A29",
+        "sha256": "765f353c9952f60b99cee4aa318c40a20587ce3fd2bb48a58a97a313fc45dbe3",
+        "bounds": [
+          -549,
+          -424,
+          -503,
+          -371
+        ]
+      },
+      "2021": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493780.14928888186%2C4876504.282153052%2C493826.14928888186%2C4876557.282153052&bboxSR=3740&imageSR=3740&size=690%2C795&format=png32&layers=show%3A26",
+        "sha256": "4b16324c7b1cbc585ff81b171edb2ca26e841eda60d03ca96460241c658784ff",
+        "bounds": [
+          -549,
+          -424,
+          -503,
+          -371
+        ]
+      },
+      "2023": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493780.14928888186%2C4876504.282153052%2C493826.14928888186%2C4876557.282153052&bboxSR=3740&imageSR=3740&size=690%2C795&format=png32&layers=show%3A54",
+        "sha256": "a925d2d041c7f46b4de6f125d2f5715b17e6caf2a4d6ae88378b7b5b255a0e0c",
+        "bounds": [
+          -549,
+          -424,
+          -503,
+          -371
+        ]
+      },
+      "2025": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493780.14928888186%2C4876504.282153052%2C493826.14928888186%2C4876557.282153052&bboxSR=3740&imageSR=3740&size=690%2C795&format=png32&layers=show%3A59",
+        "sha256": "3031e9d95b6c49ea69504b7e2227db80e3073fa0ee58cb6e47122a88c2680466",
+        "bounds": [
+          -549,
+          -424,
+          -503,
+          -371
+        ]
+      }
+    },
+    "association_history": "https://3kk.0e4.myftpupload.com/wp-content/uploads/2023/05/Fall-2007_Spirit-of-the-Pioneer_Newsletter_11-18-2007.pdf#page=7",
+    "dorris_entry": "https://eugenepioneercemetery.org/benjamin-f-dorris1829-1915/",
+    "campus_vehicle_directions": "https://testing.uoregon.edu/directions-and-parking",
+    "pedestrian_centerline": "https://www.openstreetmap.org/way/1173761148",
+    "osm_extract_sha256": "fa902b6bf2118883b7b9914c5e519d71bbfa712806fe64290cdcfd5f3080e069"
+  },
+  "asphalt_width_m": 4.12,
+  "gravel_width_m": 2.2,
+  "surface_break_index": 4,
+  "centerline_enu_m": [
+    [
+      -530.7,
+      -414.5
+    ],
+    [
+      -528.99,
+      -411.0
+    ],
+    [
+      -528.75,
+      -406.4
+    ],
+    [
+      -528.66,
+      -401.4
+    ],
+    [
+      -528.62,
+      -395.9
+    ],
+    [
+      -528.56,
+      -392.0
+    ],
+    [
+      -528.3,
+      -390.12
+    ],
+    [
+      -527.16,
+      -389.59
+    ],
+    [
+      -525.88,
+      -389.48
+    ],
+    [
+      -523.28,
+      -388.86
+    ],
+    [
+      -521.7,
+      -387.66
+    ],
+    [
+      -520.02,
+      -386.5
+    ]
+  ],
+  "basis": "Western approach and Dorris junction fit the exposed orthophoto controls. The tree-screened bend adapts the mapped footway to clear the pinned tree trunk. Material transition, width and longitudinal grade are approximate. University vehicle directions end the shared drive at Lot 20."
+}

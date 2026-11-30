@@ -11,6 +11,7 @@ from shapely.geometry import box
 from shapely.ops import unary_union
 
 cemetery = import_module("build-pioneer-cemetery-landscape-review")
+cemetery_west = import_module("build-pioneer-cemetery-west-entry")
 green = import_module("build-southwest-campus-green")
 education = import_module("build-kincaid-education-landscape")
 kendall = import_module("build-kendall-plaza-landscape")
@@ -134,12 +135,12 @@ def northeast_wayfinding_coverage(spec):
     return paths.union(crossing)
 
 
-def encode_coverage(package, footprint):
+def encode_coverage(package, footprint, registration_tolerance=0.13):
     descriptor = green.site.read(scene / package / "site.json")
     assert green.site.pin(scene / package / "site.glb") == descriptor["sha256"]
     # The 13 cm registration tolerance matches the route export checks. The
     # simplified shape keeps sub-centimetre rounding out of shipped coordinates.
-    shape = footprint.buffer(0.13, quad_segs=2).simplify(0.015)
+    shape = footprint.buffer(registration_tolerance, quad_segs=2).simplify(0.015)
     polygons = [
         [
             [[round(e, 3), round(n, 3)] for e, n in ring.coords[:-1]]
@@ -160,6 +161,13 @@ def main():
     args = parser.parse_args()
     metadata = root / "data/metadata"
     rows = [
+        encode_coverage(
+            cemetery_west.PACKAGE,
+            cemetery_west.route_coverage(
+                green.site.read(metadata / "pioneer-cemetery-west-entry.json")
+            ),
+            registration_tolerance=-0.05,
+        ),
         encode_coverage(
             plc_east.PACKAGE,
             plc_east.paving_footprint(
