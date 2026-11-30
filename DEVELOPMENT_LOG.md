@@ -10,6 +10,7 @@ Reusable methods, algorithms, contracts and validation practices belong in the u
 
 - Add the 34.041 m footway from Lot 20 to Dorris Avenue, with 87.341 m² of asphalt, 24.260 m² of gravel and 14 pedestrian edges. The bend, widths and surface transition under canopy use estimates. The research browser checks measured 33.53 m between the entry junctions and restored the original detour when the GLB was unavailable. [Site review](docs/pioneer-cemetery-landscape-review-2026-11-26.md#lot-20-and-the-west-pedestrian-entry).
 - Reproduce the site bytes in the release worktree. Regenerate the scenery catalog with the added site and compare all 110 scenery GLBs byte for byte. The 24 existing route coverage records match. Formatting, 205 unit tests, the production build, 657 archive checks and viewer pins pass. This revision targets the main branch's [GitHub Pages workflow](https://github.com/williamQ96/open-campus-uo/actions/workflows/pages.yml).
+- GitHub Pages deployed `af24179`. Cold-cache desktop Chrome and Chrome phone emulation matched 135 served files and loaded 611 exterior models, 110 environment blocks and all 156 detail jobs. Each passed 1,310 west-entry route probes. The two bidirectional sample routes measure 33.53 m and 95.30 m. [Deployment](https://github.com/williamQ96/open-campus-uo/actions/runs/46326546926).
 
 ## 2026-11-29 - Stream environment models in spatial blocks
 

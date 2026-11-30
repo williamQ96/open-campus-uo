@@ -10,6 +10,7 @@
 
 - 补建 Lot 20 至 Dorris Avenue 的 34.041 米步道，包括 87.341 平方米沥青面、24.260 平方米碎石面及 14 条步行边。树冠下的弯道、宽度及面层分界采用估算。研究预览实测两端入口之间为 33.53 米，模拟 GLB 缺失时恢复原绕行。[场地复核](docs/pioneer-cemetery-landscape-review-2026-11-26.md#lot-20-and-the-west-pedestrian-entry)。
 - 在发布工作树重建场地文件并逐字节核对。更新环境分块台账以纳入该场地，110 个分块 GLB 逐字节一致，原有 24 条路径覆盖记录一致。格式、205 项单元测试、生产构建、657 项归档和查看器哈希通过。此版本由 main 的 [GitHub Pages 工作流](https://github.com/williamQ96/open-campus-uo/actions/workflows/pages.yml)发布。
+- GitHub Pages 已部署 `af24179`。线上桌面 Chrome 和手机模拟均在冷缓存下核对 135 个文件，加载 611 个室外模型、110 个环境分块及全部 156 项精细任务。两种视口各通过 1,310 个西口路线探点，两组双向路线分别为 33.53 米和 95.30 米。[部署记录](https://github.com/williamQ96/open-campus-uo/actions/runs/46326546926)。
 
 ## 2026-11-29 - 按空间网格加载环境模型
 
