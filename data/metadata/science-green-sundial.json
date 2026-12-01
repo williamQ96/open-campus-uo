@@ -191,7 +191,428 @@
       1.03
     ],
     "dial_diameter_m": 0.55,
-    "latitude_degrees": 44.04617
+    "latitude_degrees": 44.04617,
+    "field_photographs": "https://blogs.uoregon.edu/geologyofcampus/2025/11/19/grand-granite-and-the-super-sundial-secret-uo-campus-clock/",
+    "field_figure_ranges": "Figures 1–6, November 2025. Figure 3 records the dial inscription and figure 4 records the west-facing time correction table.",
+    "face_mottos": [
+      "COELI ENARRANT GLORIAM DEI ET OPERA MANUUM EJUS ANNUNTIAT FIRMAMENTUM",
+      "QUAE LENTA ACCEDIT QUAM VELOX PRAETERIT HORA",
+      "UT CAPIAS PATIENS ESTO SED ESTO VIGIL"
+    ],
+    "dedication": [
+      "IN MEMORY OF",
+      "WILSON PIERCE MAYS",
+      "1884-1910"
+    ],
+    "gnomon_south_north_offsets_m": [
+      -0.101,
+      0.158
+    ],
+    "equation_table": {
+      "width_height_m": [
+        0.204,
+        0.172
+      ],
+      "center_height_m": 0.61,
+      "north_offset_m": 0.023,
+      "west_offset_m": -0.333,
+      "back_offset_m": -0.264,
+      "greenwich_offset_label": "8 HRS 12 MINS 19.1062 SECS",
+      "month_samples": [
+        [
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            14,
+            9
+          ],
+          [
+            17,
+            10
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            24,
+            12
+          ],
+          [
+            28,
+            13
+          ]
+        ],
+        [
+          [
+            3,
+            14
+          ],
+          [
+            20,
+            14
+          ],
+          [
+            27,
+            13
+          ]
+        ],
+        [
+          [
+            4,
+            12
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            12,
+            10
+          ],
+          [
+            16,
+            9
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            26,
+            6
+          ],
+          [
+            29,
+            5
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            25,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            15,
+            4
+          ],
+          [
+            28,
+            3
+          ]
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            29,
+            3
+          ]
+        ],
+        [
+          [
+            4,
+            4
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ],
+        [
+          [
+            4,
+            6
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            17,
+            4
+          ],
+          [
+            22,
+            3
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            29,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            19,
+            6
+          ],
+          [
+            22,
+            7
+          ],
+          [
+            25,
+            8
+          ],
+          [
+            28,
+            9
+          ]
+        ],
+        [
+          [
+            1,
+            10
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            27,
+            16
+          ]
+        ],
+        [
+          [
+            11,
+            16
+          ],
+          [
+            17,
+            15
+          ],
+          [
+            22,
+            14
+          ],
+          [
+            25,
+            13
+          ],
+          [
+            29,
+            12
+          ]
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            17,
+            4
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            25,
+            0
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            3
+          ]
+        ]
+      ]
+    },
+    "mosaic_strip_enu_m": [
+      -61.83,
+      76.0,
+      -58.54,
+      76.42
+    ],
+    "registration_note": "Gnomon silhouette and orientation, original bronze colors and lettering are interpreted from the top and three side views. Equation table dimensions, profile and anchoring use estimates. The nearby tile strip follows the photographed band beside the stone, with estimated ends and representative original tessellation."
+  },
+  "science_walk_east_forecourt": {
+    "pavement_enu_m": [
+      [-61.05, 77.0], [-40.85, 76.91], [-40.61, 73.86],
+      [-36.45, 73.65], [-27.35, 73.68], [-27.29, 77.63],
+      [-38.05, 77.69], [-47.43, 77.67], [-61.05, 77.57]
+    ],
+    "wall_axis_enu_m": [
+      [-61.05, 77.72], [-51.6, 77.78], [-44.6, 77.78],
+      [-37.2, 77.81], [-27.35, 77.75]
+    ],
+    "wall_width_m": 0.21,
+    "wall_height_m": 0.29,
+    "bed_enu_m": [
+      [-61.04, 77.82], [-48.43, 77.89], [-39.85, 77.91], [-27.36, 77.84],
+      [-27.52, 79.59], [-37.74, 79.32], [-46.55, 79.43], [-61.0, 79.15]
+    ],
+    "shrubs_enu_m": [
+      [-59.91, 78.39, 0.43], [-56.84, 78.51, 0.52], [-52.05, 78.55, 0.46],
+      [-48.43, 78.52, 0.52], [-44.86, 78.59, 0.57], [-41.56, 78.53, 0.48],
+      [-36.57, 78.56, 0.47], [-32.22, 78.66, 0.56], [-29.31, 78.51, 0.44]
+    ],
+    "benches": [
+      {"enu_m": [-54.58, 77.32], "wood_rgb": [137, 128, 109]},
+      {"enu_m": [-51.1, 77.33], "wood_rgb": [145, 136, 116]},
+      {"enu_m": [-40.55, 77.395], "wood_rgb": [139, 131, 113]},
+      {"enu_m": [-36.99, 77.39], "wood_rgb": [149, 139, 117]}
+    ],
+    "walk": {
+      "anchor_enu_m": [-49.34, 73.65],
+      "points_enu_m": [
+        [-46.1, 74.35], [-43.12, 74.99], [-40.53, 75.31], [-37.78, 75.49],
+        [-34.56, 75.52], [-31.23, 75.52], [-28.06, 75.57]
+      ]
+    },
+    "evidence": "March 2018 pedestrian imagery establishes the wood slats, south-facing seats, planter wall and concrete bands. Bench positions and physical walkway boundaries are registered to 2023 and 2025 county aerials. The 2018 panorama's mapped position is inconsistent with ground-level building edges, so it does not supply an absolute location. Wall height, materials and low planting count are representative. The route ends on the open approach west of the shadowed footbridge.",
+    "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgICE2fCfRg&heading=270&pitch=-7"
   },
   "forecourt_enu_m": [
     [

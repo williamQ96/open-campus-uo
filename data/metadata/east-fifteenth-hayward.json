@@ -2162,6 +2162,18 @@
         [
           -229.55,
           -259.26
+        ],
+        [
+          -229.55,
+          -261.24
+        ],
+        [
+          -229.5,
+          -262.35
+        ],
+        [
+          -229.45,
+          -263.15
         ]
       ]
     },
@@ -3639,5 +3651,72 @@
       ],
       "bottom_above_soil_m": 0.3
     }
+  },
+  "src_north_porch": {
+    "status": "The University of Oregon north entry plan records three pairs of exterior doors. Current visitor information and dated ground views locate this public entrance at East 15th. Aerials constrain its setting. Exact floor and roof elevations, frame sections and apron joints use estimates.",
+    "sources": [
+      "https://pages.uoregon.edu/eeng/src_links/Reference/SRC_PD_080311_highres.pdf#page=38",
+      "https://rec.uoregon.edu/map",
+      "https://www.satregroup.com/project/uo-recreation-fitness-center/",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=BAECDzg2yAz4w8I6aTNWgA&heading=159.12",
+      "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer"
+    ],
+    "apron_enu_m": [
+      [
+        -233.27,
+        -261.03
+      ],
+      [
+        -226.1,
+        -261.12
+      ],
+      [
+        -226.14,
+        -262.27
+      ],
+      [
+        -226.39,
+        -263.92
+      ],
+      [
+        -233.02,
+        -263.92
+      ],
+      [
+        -233.27,
+        -262.62
+      ]
+    ],
+    "trim_cells_enu_m": [
+      [
+        -235,
+        -265
+      ],
+      [
+        -230,
+        -265
+      ]
+    ],
+    "terrace_y_m": 8.36,
+    "threshold_y_m": 8.43,
+    "grade_starts_n_m": -261.34,
+    "attachment_limit_n_m": -259.75,
+    "front_n_m": -263.9,
+    "facade_e_m": [
+      -233.0,
+      -226.4
+    ],
+    "rear_n_m": [
+      -265.56,
+      -264.28
+    ],
+    "canopy_front_n_m": -261.99,
+    "canopy_eave_y_m": 11.09,
+    "canopy_rise_m": 0.69,
+    "tower_top_y_m": 16.8,
+    "actuator_enu_m": [
+      -232.52,
+      -263.26
+    ]
   }
 }

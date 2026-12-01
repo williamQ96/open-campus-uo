@@ -145,7 +145,7 @@ def map_station(parts, field, row, manifest):
 def slatted_bench(parts, field, row):
     e, n = row["enu_m"]
     base = site.ground_height(field, e, n) + 0.113
-    grain = (154, 146, 120)
+    grain = tuple(row.get("wood_rgb", (154, 146, 120)))
     frame = (123, 119, 101)
     for x in (-0.72, 0.72):
         site.flat_box(

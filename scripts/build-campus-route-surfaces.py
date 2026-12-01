@@ -28,6 +28,7 @@ rankin_frontage = import_module("build-rankin-frontage")
 wayfinding = import_module("build-northeast-campus-wayfinding")
 oregon = import_module("build-oregon-hall-southeast-landscape")
 science_green = import_module("build-science-green-sundial")
+east_fifteenth = import_module("build-east-fifteenth-hayward")
 science_green_west = import_module("build-science-green-west")
 old_quad = import_module("build-old-campus-quad-landscape")
 university_walk = import_module("build-university-hall-walk")
@@ -263,9 +264,9 @@ def main():
         ),
         encode_coverage(
             science_green.PACKAGE,
-            science_green.outdoor_footprint(
+            science_green.route_coverage(
                 green.site.read(metadata / "science-green-sundial.json")
-            )[0],
+            ),
         ),
         encode_coverage(
             science_green_west.PACKAGE,
@@ -349,6 +350,14 @@ def main():
         )
         profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
         rows.append(profile)
+    src = green.site.read(metadata / "east-fifteenth-hayward.json")
+    profile = encode_coverage(
+        east_fifteenth.PACKAGE,
+        east_fifteenth.porch_route_coverage(src),
+        registration_tolerance=0.0,
+    )
+    profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
+    rows.append(profile)
     args.output.write_bytes((json.dumps(rows, separators=(",", ":")) + "\n").encode())
 
 

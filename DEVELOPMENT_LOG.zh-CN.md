@@ -6,6 +6,25 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-01 - 发布 SRC 北门廊与 Mays 日晷细节
+
+- 本次纳入 SRC 北门廊、Mays 晷面、时差表和镶嵌，以及 Science Walk 东侧长椅与前场。两个场地的模型与描述文件均按字节复现研究版本。西侧 Science Green 描述文件更新东侧依赖。导航覆盖保留其余 28 项。重建环境块索引，110 个块模型按字节一致。206 项单元测试、663 个归档资产校验、查看器哈希、格式、Ruff 和生产构建通过。
+
+## 2026-12-01 - 细化 Mays 日晷刻字与西侧时差表
+
+- 按 2025 年 11 月校方实拍复建绿锈盘面、两圈拉丁铭文、纪念字样、方位玫瑰、透空晷针和十二月时差表。补建 1.382 平方米近旁镶嵌铺面。字体、拼缝和小构件尺寸为估算。[场地复核](docs/science-green-sundial-2026-11-27.md#mays-sundial-face-and-equation-table)。
+- 桌面与手机冷缓存各核对 611 个外部建筑、34 次刻字探测、12 次牌面探测、49 次镶嵌铺面探测和 2,170 个既有路线采样。强制 GLB 404 提供既有地面和外部建筑回退。重复导出、九个既有网格、六个依赖包重建、七项资源哈希、路线覆盖、203 项单测、679 项归档校验、查看器哈希、格式、Ruff 和生产构建通过。经逐字节比对更新两个 Franklin 导出器的旧 Onyx 来源哈希。改动留在研究工作树。[同视角前后对照](D:/github/opencampus-interior-research-20261116/exterior-l2/mays-sundial-engraving-20261201/mays-sundial-comparison.jpg) · [验收记录](D:/github/opencampus-interior-research-20261116/exterior-l2/mays-sundial-engraving-20261201/verification.json)。
+
+## 2026-12-01 - 接通 SRC 北入口前场与门廊
+
+- 按校方图纸和多期影像复建三组双扇门、玻璃塔、弧形金属雨棚及 18.833 平方米门前铺装。局部调低两格地形，新增三条步行边接至室外门口。坡度、门槛和雨棚剖面为估算。[场地复核](docs/east-fifteenth-hayward-review-2026-11-27.md#student-recreation-center-north-entrance-porch)。
+- 桌面与手机 Chrome 各核对 611 个建筑外部模型和六个方向的 972 个路线采样。第一人称键盘进出验证通过，强制场地 GLB 404 后仍加载全部建筑。两次导出、14 个既有网格、3,528 个既有地形三角面、103 条既有步行边、416 个铺装探测、五项资源哈希、679 项归档校验、203 项单元测试、查看器哈希、格式检查、Ruff 和生产构建通过。改动留在研究工作树。[同视角前后对照](D:/github/opencampus-interior-research-20261116/exterior-l2/src-north-porch-20261201/src-north-porch-comparison.jpg) · [验收记录](D:/github/opencampus-interior-research-20261116/exterior-l2/src-north-porch-20261201/verification.json)。
+
+## 2026-11-28 - 补建 Science Walk 东侧长椅和前场
+
+- 按 2018 年地面影像与 2023、2025 年航片配准四张木长椅、33.700 米花坛墙、49.716 平方米植床及 55.957 平方米混凝土铺面。用七条导航边将建模步道向东延伸 21.449 米，接到有顶通道西侧。材质、构件尺寸及九处低植为影像估算。本地改动尚未提交。[场地复核](docs/science-green-sundial-2026-11-27.md#science-walk-east-forecourt-bench-row)。
+- 桌面和手机冷缓存均加载 611 个室外模型和 541 项资源，各通过六个东侧路线方向、1,590 个落脚点、42 个铺面与接缝检查、100 个坐面探点、四处椅背及碰撞和 20 个矮墙探点。497 个东段路线探点命中新铺面，接缝最大高差 5.88 毫米。桌面键盘实走 12.84 米。既有八个路线方向和 2,920 个采样点一致。缺件时保留 East 13th 铺面和 611 个室外模型。五个既有网格、1,611 个旧铺面三角面、西环道模型、3,938 次静态射线、重复导出、七个服务哈希、655 项资产归档、查看器校验、202 项单测和构建均通过。[前后对照](D:/github/opencampus-interior-research-20261116/exterior-l2/science-green-fixtures-20261128/science-walk-east-forecourt-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/science-green-fixtures-20261128/comparison.json)。
+
 ## 2026-12-01 - 发布 SRC 北入口接驳和自行车停车区
 
 - 本次发布包含北入口楼梯与前场、西侧缓坡与花坛、两座车棚和东梯花坛。SRC 场地描述可登记 16 条路径。发布工作树复建的 GLB、描述文件和路线覆盖数据逐字节一致，206 项单元测试、663 项归档校验、查看器哈希、格式检查、Ruff 和生产构建均通过。

@@ -30,6 +30,8 @@ BIKE_RACKS = "src-bike-parking-racks"
 EAST_GARDEN_WALLS = "src-east-garden-masonry"
 EAST_GARDEN_PLANTS = "src-east-garden-planting"
 EAST_ENTRANCE_TREE = "src-east-entrance-tree"
+PORCH_FACADE = "src-north-porch-facade"
+PORCH_CANOPY = "src-north-porch-canopy"
 BRICK = (132, 80, 60)
 COPING = (168, 156, 130)
 PAVERS = (150, 149, 140)
@@ -989,6 +991,250 @@ def east_stair_garden(ground, masonry, plants, tree, field, row, buildings, stai
     )
 
 
+def porch_route_coverage(spec):
+    row = spec["src_north_porch"]
+    apron = Polygon(row["apron_enu_m"])
+    terrace = Polygon(spec["src_north_stairs"]["terrace_enu_m"])
+    west_e, south, east_e, _ = apron.bounds
+    # Free pins beyond the new apron still connect to the original network.
+    # The short terrace reach keeps all three new approach nodes on paving.
+    linked_terrace = terrace.intersection(
+        box(west_e, south, east_e, row["attachment_limit_n_m"])
+    )
+    return apron.union(linked_terrace)
+
+
+def north_porch(
+    ground, facade, canopy, terrain, field, row, fountain, buildings, terrace
+):
+    plan = Polygon(row["apron_enu_m"])
+    apron = plan.difference(terrace)
+    west_e, east_e = row["facade_e_m"]
+    north = row["front_n_m"]
+    rear_west, rear_east = row["rear_n_m"]
+    threshold = row["threshold_y_m"]
+    tower_top = row["tower_top_y_m"]
+    grade_start = row["grade_starts_n_m"]
+    terrace_height = row["terrace_y_m"]
+    frame = (59, 57, 53)
+    glass = [(77, 96, 100), (92, 108, 109), (105, 120, 121)]
+    metal = (131, 131, 117)
+    assert apron.is_valid and apron.disjoint(buildings)
+    assert plan.intersection(terrace.boundary).length > 6
+
+    def height(e, n):
+        fraction = np.clip((grade_start - n) / (grade_start - north), 0, 1)
+        return terrace_height + fraction * (threshold - terrace_height)
+
+    seams = unary_union(
+        [box(e - 0.009, -264, e + 0.009, -261) for e in (-231.35, -229.70, -228.05)]
+        + [box(-234, n - 0.009, -226, n + 0.009) for n in (-262.32, -263.21)]
+    ).intersection(apron)
+    sill = apron.intersection(box(west_e, north - 0.04, east_e, north + 0.075))
+    for shape, tint in (
+        (apron.difference(sill.union(seams)), (176, 170, 155)),
+        (seams.difference(sill), (139, 132, 120)),
+        (sill, (134, 133, 121)),
+    ):
+        site.landscape.top_surface(ground, shape, height, tint, cell=0.29)
+
+    config = site.read(site.scene / "presentation.json")
+    foundation = site.scene / config["landcover_l2"]["url"]
+    assert site.pin(foundation) == fountain["source_foundation_sha256"]
+    cells = row["trim_cells_enu_m"]
+    cell_area = unary_union([box(e, n, e + 5, n + 5) for e, n in cells])
+    assert cell_area.buffer(-0.68).covers(apron)
+    assert not set(map(tuple, cells)).intersection(
+        map(tuple, fountain["trim_cells_enu_m"])
+    )
+    under_porch = []
+    midblock.museum.grade_cells(under_porch, field, foundation, cells, apron, height)
+    # The foundation GLB provides linear colors. The site exporter expects sRGB.
+    for mesh in under_porch:
+        colors = mesh.visual.vertex_colors.copy()
+        linear = colors[:, :3] / 255
+        srgb = np.where(
+            linear <= 0.0031308,
+            12.92 * linear,
+            1.055 * linear ** (1 / 2.4) - 0.055,
+        )
+        colors[:, :3] = np.rint(srgb * 255).astype(np.uint8)
+        mesh.visual.vertex_colors = colors
+    terrain.extend(under_porch)
+
+    tower = Polygon(
+        [
+            (west_e, north - 0.10),
+            (east_e, north - 0.10),
+            (east_e, rear_east),
+            (west_e, rear_west),
+        ]
+    )
+    assert buildings.intersection(tower).area > 1.4
+    site.solid(facade, tower, threshold - 0.22, tower_top - 0.18, frame)
+    cap = tower.buffer(0.13, join_style=2)
+    site.solid(facade, cap, tower_top - 0.42, tower_top, (70, 69, 63))
+
+    def front(e0, e1, y0, y1, tint, offset=0, depth=0.08):
+        site.solid(
+            facade, box(e0, north + offset - depth, e1, north + offset), y0, y1, tint
+        )
+
+    width = east_e - west_e
+    door_edges = np.linspace(west_e + 0.15, east_e - 0.15, 7)
+    door_top = threshold + 2.23
+    for index, (left, right) in enumerate(
+        zip(door_edges[:-1], door_edges[1:], strict=True)
+    ):
+        front(
+            left + 0.045,
+            right - 0.045,
+            threshold + 0.16,
+            door_top - 0.09,
+            glass[index % 3],
+        )
+        front(
+            left + 0.025,
+            right - 0.025,
+            threshold + 0.03,
+            threshold + 0.18,
+            frame,
+            0.025,
+        )
+        pull = (right - 0.12) if index % 2 == 0 else (left + 0.12)
+        site.flat_box(
+            facade,
+            pull,
+            north + 0.052,
+            0.033,
+            0.064,
+            threshold + 0.89,
+            threshold + 1.25,
+            metal,
+        )
+        for elevation in (threshold + 0.92, threshold + 1.22):
+            site.flat_box(
+                facade,
+                pull,
+                north + 0.025,
+                0.057,
+                0.053,
+                elevation,
+                elevation + 0.025,
+                metal,
+            )
+    for edge in door_edges:
+        front(edge - 0.039, edge + 0.039, threshold, door_top + 0.07, frame, 0.027)
+    front(west_e, east_e, door_top - 0.10, door_top + 0.075, frame, 0.034)
+    for left, right in zip(door_edges[::2][:-1], door_edges[2::2], strict=True):
+        front(left + 0.06, right - 0.06, door_top + 0.075, 11.22, glass[0], -0.012)
+
+    upper_rows = (11.36, 12.54, 14.36, 16.37)
+    upper_bays = np.linspace(west_e + 0.05, east_e - 0.05, 6)
+    for j, (bottom, top) in enumerate(
+        zip(upper_rows[:-1], upper_rows[1:], strict=True)
+    ):
+        for i, (left, right) in enumerate(
+            zip(upper_bays[:-1], upper_bays[1:], strict=True)
+        ):
+            front(
+                left + 0.07,
+                right - 0.07,
+                bottom + 0.064,
+                top - 0.064,
+                glass[(i + j) % 3],
+            )
+        for edge, rear, direction in ((west_e, rear_west, -1), (east_e, rear_east, 1)):
+            offset = edge + direction * 0.023
+            site.flat_box(
+                facade,
+                offset,
+                (rear + north) / 2,
+                0.05,
+                north - rear - 0.19,
+                bottom + 0.07,
+                top - 0.065,
+                glass[(j + 1) % 3],
+            )
+    for edge in upper_bays:
+        front(edge - 0.051, edge + 0.051, upper_rows[0], upper_rows[-1], frame, 0.028)
+    for level in upper_rows:
+        front(west_e, east_e, level - 0.058, level + 0.058, frame, 0.034)
+
+    e, n = row["actuator_enu_m"]
+    low = height(e, n)
+    actuator = box(e - 0.074, n - 0.065, e + 0.074, n + 0.065)
+    site.solid(facade, actuator, low - 0.02, low + 1.04, (150, 146, 129))
+    site.flat_box(
+        facade, e, n + 0.074, 0.105, 0.026, low + 0.82, low + 0.97, (78, 95, 103)
+    )
+
+    canopy_front = row["canopy_front_n_m"]
+    eave = row["canopy_eave_y_m"]
+    half = width / 2 + 0.24
+    middle = (west_e + east_e) / 2
+    crown = row["canopy_rise_m"]
+    canopy_back = north - 0.16
+    offsets = np.linspace(-half, half, 19)
+
+    def crown_at(dx):
+        return eave + crown * (1 - (dx / half) ** 2)
+
+    def roof_rings(front_n, back_n, thickness):
+        return [
+            [
+                (middle + dx, y, -n)
+                for n, y in (
+                    (front_n, crown_at(dx)),
+                    (back_n, crown_at(dx) + 0.04),
+                    (back_n, crown_at(dx) + 0.04 - thickness),
+                    (front_n, crown_at(dx) - thickness),
+                )
+            ]
+            for dx in offsets
+        ]
+
+    site.marble_loft(canopy, roof_rings(canopy_front, canopy_back, 0.11), (63, 72, 78))
+    site.marble_loft(
+        canopy, roof_rings(canopy_front + 0.004, canopy_front + 0.075, 0.205), frame
+    )
+    for dx in offsets[::3]:
+        e, y = middle + dx, crown_at(dx)
+        site.cylinder_between(
+            canopy,
+            (e, canopy_front + 0.08, y),
+            (e, canopy_back + 0.02, y + 0.04),
+            0.017,
+            (82, 91, 94),
+            sides=7,
+        )
+    for e in (middle - 1.27, middle + 1.27):
+        site.flat_box(
+            canopy,
+            e,
+            (north + canopy_front) / 2,
+            0.21,
+            0.34,
+            crown_at(e - middle) - 0.17,
+            crown_at(e - middle) - 0.095,
+            (167, 162, 143),
+        )
+
+    door_blocker = box(west_e, north - 0.12, east_e, north + 0.03)
+    return (
+        apron,
+        [door_blocker, actuator],
+        dict(
+            apron_m2=round(apron.area, 3),
+            door_pairs=3,
+            door_bank_width_m=round(width, 3),
+            porch_run_m=round(canopy_front - north, 3),
+            terrain_cells=len(cells),
+            modeled_rise_m=round(threshold - terrace_height, 3),
+        ),
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", required=True, type=Path)
@@ -1043,6 +1289,21 @@ def main():
         stair_surfaces,
     )
     east_surface_cut = east_apron.union(east_beds)
+    porch_facade, porch_canopy = [], []
+    porch = spec["src_north_porch"]
+    assert porch["terrace_y_m"] == spec["src_north_stairs"]["flights"][0]["high_y_m"]
+    porch_apron, porch_boxes, porch_audit = north_porch(
+        ground,
+        porch_facade,
+        porch_canopy,
+        local_terrain,
+        field,
+        porch,
+        fountain,
+        buildings,
+        Polygon(spec["src_north_stairs"]["terrace_enu_m"]),
+    )
+    assert porch_apron.disjoint(east_surface_cut.union(west_bed).union(prior))
     paved, beds, areas = paving(
         ground,
         field,
@@ -1058,11 +1319,14 @@ def main():
                 bike_apron,
                 east_apron,
                 east_beds,
+                porch_apron,
             ]
         ),
-        east_surface_cut,
+        east_surface_cut.union(porch_apron),
     )
-    paved = unary_union([paved, stair_surfaces, west_walk, bike_apron, east_apron])
+    paved = unary_union(
+        [paved, stair_surfaces, west_walk, bike_apron, east_apron, porch_apron]
+    )
     blockers = tables_and_lamps(detail, field, spec) + powell(detail, field, spec)
     assert len(blockers) <= 16
     wall_boxes = fountain_masonry(wall_mesh, field, fountain)
@@ -1071,7 +1335,15 @@ def main():
     clearance = LineString(fountain["street_clearance_enu_m"]).distance(visible)
     assert clearance > 0.51 and visible.disjoint(buildings)
     blockers.extend(
-        [*wall_boxes, *basin_boxes, *stair_boxes, *west_boxes, *bike_boxes, *east_boxes]
+        [
+            *wall_boxes,
+            *basin_boxes,
+            *stair_boxes,
+            *west_boxes,
+            *bike_boxes,
+            *east_boxes,
+            *porch_boxes,
+        ]
     )
 
     trees = [
@@ -1126,6 +1398,8 @@ def main():
         (EAST_GARDEN_WALLS, east_masonry, "landscape-detail"),
         (EAST_GARDEN_PLANTS, east_plants, "landscape-vegetation"),
         (EAST_ENTRANCE_TREE, east_tree, "landscape-vegetation"),
+        (PORCH_FACADE, porch_facade, "landscape-detail"),
+        (PORCH_CANOPY, porch_canopy, "landscape-detail"),
         surface_layer=GROUND,
     )
     pins = spec["pins"]
@@ -1146,7 +1420,7 @@ def main():
             source_navigation_sha256=pins["navigation"],
             ground_node=TERRAIN,
             terrain_grid_cut=dict(
-                cells_enu_m=fountain["trim_cells_enu_m"],
+                cells_enu_m=fountain["trim_cells_enu_m"] + porch["trim_cells_enu_m"],
                 source_foundation_sha256=fountain["source_foundation_sha256"],
             ),
             url=f"{PACKAGE}/site.glb",
@@ -1177,6 +1451,7 @@ def main():
         west_approach=west_audit,
         north_bike_parking=bike_audit,
         east_entrance_garden=east_audit,
+        north_porch=porch_audit,
         plaza_pavers_m2=areas[1],
         planted_m2=areas[2],
         trees=[row["tree_id"] for row in trees],
