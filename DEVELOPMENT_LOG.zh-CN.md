@@ -6,6 +6,31 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-01 - 发布 SRC 北入口接驳和自行车停车区
+
+- 本次发布包含北入口楼梯与前场、西侧缓坡与花坛、两座车棚和东梯花坛。SRC 场地描述可登记 16 条路径。发布工作树复建的 GLB、描述文件和路线覆盖数据逐字节一致，206 项单元测试、663 项归档校验、查看器哈希、格式检查、Ruff 和生产构建均通过。
+- 桌面 Chrome 冷缓存核对 611 个外部建筑几何 ID、110 个环境块、159 项细化任务、16 处踏步、18 处车棚屋面及 10 个方向的 1,216 个路线采样。三段楼梯均通过第一人称键盘双向实走，强制场地 GLB 404 后仍载入 611 个外部模型。
+
+## 2026-12-01 - 配准 SRC 东梯花坛与分层挡墙
+
+- 按多期地面照与航片复原三块分层花坛、折返砖墙、东侧楼名牌、观赏树与梯旁铺装。沿新铺装范围裁掉旧广场重叠面。墙高、冠幅及植株尺寸为估算。[场地复核](docs/east-fifteenth-hayward-review-2026-11-27.md#student-recreation-center-east-stair-garden)。
+- 桌面与手机冷缓存各加载 611 个外部模型，通过 7 处墙体、3 处牌面和 426 个既有路线采样。第一人称键盘双向走通三段梯，强制场地 GLB 404 后仍载入全部外部模型。重复导出、11 个既有网格、裁剪范围外的既有植栽网格、16 处既有踏步、103 条路线边、516 处单层铺装采样、五项本地资源哈希、679 项归档校验、203 项单元测试、格式检查、Ruff 和生产构建通过。已在研究工作树验收并纳入本次发布。[同视角前后对照](D:/github/opencampus-interior-research-20261116/exterior-l2/src-east-stair-garden-20261201/src-east-garden-comparison.jpg) · [验收记录](D:/github/opencampus-interior-research-20261116/exterior-l2/src-east-stair-garden-20261201/verification.json)。
+
+## 2026-12-01 - 复原 SRC 北侧自行车停车区
+
+- 按航片和街景配准两座桶形车棚、四根立柱、15 个代表性车架及停车区铺装。新增 12 条导航边接两座棚的通道。将既有过街和人行道的两段连续路径合为一个描述记录，保留已登记 91 条路线边。[场地复核](docs/east-fifteenth-hayward-review-2026-11-27.md#student-recreation-center-north-bicycle-parking)。
+- 桌面与手机冷缓存各加载 611 个外部模型，核对 18 处屋面、四根立柱、15 处车架碰撞、15 处棚间净空和 432 个路线采样。第一人称键盘通过两个车棚的进出实走，强制场地 GLB 404 仍载入全部外部模型。重复导出、九个既有网格、262 处棚下净高、111 处旧人行道控制点、五个本地资源哈希、679 项归档校验、203 项单元测试、查看器哈希、格式检查、Ruff 和生产构建通过。已在研究工作树验收并纳入本次发布。[同视角前后对照](D:/github/opencampus-interior-research-20261116/exterior-l2/src-north-bike-shelters-20261201/src-bicycle-parking-comparison.jpg) · [验收记录](D:/github/opencampus-interior-research-20261116/exterior-l2/src-north-bike-shelters-20261201/verification.json)。
+
+## 2026-12-01 - 配准 SRC 西侧缓坡与入口花坛
+
+- 按三期航片和地面照片补建连续缓坡、弧形花坛、砖边、两座柱灯、七根短柱及链条、花木和绿色楼名牌。增加 12 条路线边，经标线过街和南侧人行道接既有前场。坡道高程、植株尺寸和标牌剖面为估算。[场地复核](docs/east-fifteenth-hayward-review-2026-11-27.md#student-recreation-center-west-sloped-approach-and-entrance-garden)。
+- 桌面和手机各加载 611 个外部模型，通过 137 个铺装点、358 个计算路线采样、45 处既有人行道控制点及花坛和构件探测。键盘实走双向通过，强制场地 GLB 404 仍载入全部外部模型。两次复建、16 处既有踏步、七个既有网格、182 处坡度采样、79 条既有路线边、五项本地资源哈希、679 项归档校验、203 项单元测试、查看器哈希、格式检查、Ruff 和生产构建通过。已在研究工作树验收并纳入本次发布。[同视角对照](D:/github/opencampus-interior-research-20261116/exterior-l2/src-north-ramp-20261201/src-west-walk-comparison.jpg) · [验收记录](D:/github/opencampus-interior-research-20261116/exterior-l2/src-north-ramp-20261201/verification.json)。
+
+## 2026-12-01 - 重建 SRC 北入口楼梯与前场
+
+- 按地面影像和县航片复原三段梯、九道扶手、三座砖柱灯、东侧中间平台和共用高位前场。增加 25 条步行边，接上东 15 街南侧人行道和标线过街点。台阶高程和东侧上段级数为估算。[场地复核](docs/east-fifteenth-hayward-review-2026-11-27.md#student-recreation-center-north-stairs-and-terrace)。
+- 桌面和手机冷缓存各加载 611 个外部模型，核对 16 处踏步、6 处碰撞、404 个新接驳采样和 904 个旧路径控制点。第一人称键盘实走通过三段楼梯的双向测试。强制场地 GLB 404 仍加载 611 个外部模型，匹配既有 954 个回退采样。两次导出、六个既有网格、117 处接驳外铺装控制点、五项本地资源哈希、679 项归档校验、203 项单元测试、查看器哈希、Ruff、格式检查和生产构建通过。已在研究工作树验收并纳入本次发布。[前后对照](D:/github/opencampus-interior-research-20261116/exterior-l2/src-north-stairs-20261201/src-north-stair-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/src-north-stairs-20261201/verification.json)。
+
 ## 2026-12-01 - 发布 Student Recreation Center 喷泉及 Outdoor Program Barn 临街景观
 
 - 本次发布纳入已验收的喷泉、Barn 南梯植床、东 18 街路侧细节。发布工作树复建两个场景包及三个下游包，结果逐字节一致。路线覆盖一致，206 项单元测试、663 项归档校验、查看器哈希、格式检查、Ruff 和生产构建通过。桌面 Chrome 冷缓存核对全部 611 个建筑几何 ID，完成 110 个环境块和 159 项精细任务，并核验喷泉、Barn 台阶、植床、路缘、停车标线、标牌及既有路线。

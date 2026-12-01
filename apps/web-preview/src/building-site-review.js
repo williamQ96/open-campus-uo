@@ -299,7 +299,7 @@ function retirePathEdges(graph, coordinates) {
   return { ...graph, edges };
 }
 
-function validWalkableGround(ground, maxBounds = 8) {
+function validWalkableGround(ground, maxBounds = 8, maxPaths = 8) {
   const validPoint = (point) =>
     Array.isArray(point) &&
     point.length === 2 &&
@@ -336,7 +336,7 @@ function validWalkableGround(ground, maxBounds = 8) {
     ) &&
     Array.isArray(paths) &&
     paths.length > 0 &&
-    paths.length <= 8 &&
+    paths.length <= maxPaths &&
     paths.every(
       (path) =>
         (path?.independent === undefined ||
@@ -439,6 +439,7 @@ export async function loadBuildingSiteReview(
     walkableGroundNode,
     walkableGroundOnly = false,
     maxWalkableBounds,
+    maxWalkablePaths,
     absorbedIds = [],
     replacedDetails = [],
     identityMoves = {},
@@ -530,7 +531,11 @@ export async function loadBuildingSiteReview(
     Boolean(walkableGroundNode) !== (walkableGround !== undefined) ||
     (walkableGroundNode &&
       (!navigationUrl ||
-        !validWalkableGround(walkableGround, maxWalkableBounds))) ||
+        !validWalkableGround(
+          walkableGround,
+          maxWalkableBounds,
+          maxWalkablePaths,
+        ))) ||
     !Array.isArray(batches) ||
     !Array.isArray(closedSiteBoxes) ||
     closedSiteBoxes.length > 128 ||

@@ -2404,6 +2404,7 @@ async function loadCampusScene(base, manifest, settings) {
     "east-fifteenth-hayward": {
       descriptor: config?.east_fifteenth_hayward_site,
       directory: "east-fifteenth-hayward-review",
+      maxWalkablePaths: 16,
       groundNode: "src-basalt-fountain-terrain",
       walkableGroundNode: "east-fifteenth-hayward-paving",
       terrainGridCutEnabled: true,

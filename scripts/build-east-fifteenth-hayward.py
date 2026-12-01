@@ -21,6 +21,15 @@ TERRAIN = "src-basalt-fountain-terrain"
 FOUNTAIN = "src-basalt-fountain-stone"
 WALLS = "src-basalt-fountain-walls"
 WATER = "src-basalt-fountain-water"
+STAIR_FIXTURES = "src-north-stair-fixtures"
+WEST_FIXTURES = "src-west-approach-fixtures"
+WEST_PLANTS = "src-west-approach-planting"
+BIKE_ROOFS = "src-bike-shelter-roofs"
+BIKE_SUPPORTS = "src-bike-shelter-supports"
+BIKE_RACKS = "src-bike-parking-racks"
+EAST_GARDEN_WALLS = "src-east-garden-masonry"
+EAST_GARDEN_PLANTS = "src-east-garden-planting"
+EAST_ENTRANCE_TREE = "src-east-entrance-tree"
 BRICK = (132, 80, 60)
 COPING = (168, 156, 130)
 PAVERS = (150, 149, 140)
@@ -52,11 +61,13 @@ def bed_borders(rows):
     )
 
 
-def paving(ground, field, spec, buildings, prior, pool):
+def paving(ground, field, spec, buildings, prior, local_cut, promenade_cut):
     road = east.band(spec["west_road"]).difference(buildings)
-    approach = west.surface(spec["west_paving"]).difference(buildings.union(pool))
-    plaza = Polygon(spec["promenade"]).buffer(0).difference(buildings)
-    bed_area = bed_borders(spec["bed_bounds"]).intersection(plaza)
+    approach = west.surface(spec["west_paving"]).difference(buildings.union(local_cut))
+    source_plaza = Polygon(spec["promenade"]).buffer(0).difference(buildings)
+    original_beds = bed_borders(spec["bed_bounds"]).intersection(source_plaza)
+    plaza = source_plaza.difference(promenade_cut)
+    bed_area = original_beds.difference(promenade_cut)
     pavers = plaza.difference(road.union(bed_area).union(prior))
     paved = road.union(approach).union(plaza.difference(bed_area))
     # Use restrained variations on the photographed gray pavers.
@@ -85,7 +96,7 @@ def paving(ground, field, spec, buildings, prior, pool):
             site.drape(ground, field, shape, tint, lift, cell)
     markings = axis.central.buffered_lines(spec["crossings"], 0.19).intersection(road)
     site.drape(ground, field, markings, (218, 215, 200), 0.155, 0.78)
-    return paved, bed_area, [round(s.area, 2) for s in (road, pavers, bed_area)]
+    return paved, original_beds, [round(s.area, 2) for s in (road, pavers, bed_area)]
 
 
 def tables_and_lamps(details, field, spec):
@@ -194,27 +205,32 @@ def powell(details, field, spec):
     return blockers
 
 
-def plantings(parts, field, beds, trees):
+def plantings(parts, field, beds, trees, exclusion):
     for i, tree in enumerate(trees):
         site.canopy(parts, field, tree, i)
     county = np.random.default_rng(1530)
     x0, y0, x1, y1 = beds.bounds
-    count = 0
+    count, omitted = 0, 0
     for e in np.arange(x0 + 0.23, x1, 1.17):
         for n in np.arange(y0 + 0.27, y1, 1.11):
             e2, n2 = (e, n) + county.uniform(-0.21, 0.21, 2)
-            if not beds.contains(Point(e2, n2)):
+            position = Point(e2, n2)
+            if not beds.contains(position):
                 continue
-            z = site.ground_height(field, e2, n2)
             h = float(county.uniform(0.24, 0.58))
-            site.orb(
-                parts,
-                (e2, n2, z + h * 0.68),
-                (h * 1.04, h * 0.91, h * 0.72),
-                (92 + count % 4 * 5, 106 + count % 5 * 4, 68),
-            )
+            if exclusion.distance(position) <= h * 1.04:
+                omitted += 1
+            else:
+                z = site.ground_height(field, e2, n2)
+                site.orb(
+                    parts,
+                    (e2, n2, z + h * 0.68),
+                    (h * 1.04, h * 0.91, h * 0.72),
+                    (92 + count % 4 * 5, 106 + count % 5 * 4, 68),
+                )
+            # Retain the original random sequence and color index outside the cut.
             count += 1
-    return count
+    return count - omitted, omitted
 
 
 def fountain_masonry(parts, field, row):
@@ -395,6 +411,584 @@ def fountain_terrain(parts, field, row, pool):
     return region
 
 
+def stairs_and_terrace(ground, fixtures, field, row, buildings, fountain):
+    landing, terrace = (
+        Polygon(row[key]) for key in ("east_landing_enu_m", "terrace_enu_m")
+    )
+    surfaces, blockers = [landing, terrace], []
+    levels = [row["flights"][1]["high_y_m"], row["flights"][0]["high_y_m"]]
+    step_tint, rail_tint = (176, 170, 155), (121, 132, 124)
+
+    def concrete(plan, height):
+        bottom = min(site.ground_height(field, *p) for p in plan.exterior.coords)
+        site.solid(ground, plan, min(bottom, height) - 0.08, height, step_tint)
+
+    for plan, level in zip(surfaces, levels, strict=True):
+        concrete(plan, level)
+
+    for flight in row["flights"]:
+        start = np.asarray(flight["start_enu_m"])
+        axis = np.asarray(flight["direction_enu"])
+        lateral = np.array([-axis[1], axis[0]])
+        run, count = flight["run_m"], flight["risers"]
+        left = flight["left_m"]
+        low, high = flight["low_y_m"], flight["high_y_m"]
+        right0, right1 = flight["right_m"]
+        edges = np.linspace(0, run, count + 1)
+
+        def xy(along, offset):
+            return start + axis * along + lateral * offset
+
+        def outline(a, b, r0, r1):
+            return Polygon([xy(a, -left), xy(a, r0), xy(b, r1), xy(b, -left)])
+
+        for index, (along0, along1) in enumerate(
+            zip(edges[:-1], edges[1:], strict=True)
+        ):
+            # The east lower tread noses also turn toward the open side.
+            right = right1 + (right0 - right1) * (1 - index / (count - 1))
+            tread = outline(along0, along1, right, right)
+            concrete(tread, low + (high - low) * ((index + 1) / count))
+            surfaces.append(tread)
+
+        taper = flight["toe_taper_m"]
+        if taper > 0:
+            lip = outline(-taper, 0, right0, right0)
+
+            def taper_height(e, n):
+                along = np.dot(np.array([e, n]) - start, axis)
+                original = site.ground_height(field, e, n) + 0.138
+                # Keep the toe above the cross slope at the outside edge.
+                toe = max(low, original - 0.075)
+                return original + (toe - original) * np.clip(1 + along / taper, 0, 1)
+
+            site.landscape.top_surface(ground, lip, taper_height, step_tint, cell=0.24)
+            surfaces.append(lip)
+
+        for offset in flight["rail_offsets_m"]:
+            height = row["rail_height_m"]
+            nose = -0.11
+            end = run + 0.14
+            a, b = xy(nose, offset), xy(end, offset)
+            landings = (
+                ((*a, low + height), (*xy(0, offset), low + height)),
+                ((*xy(run, offset), high + height), (*b, high + height)),
+            )
+            for rail_start, rail_end in ((landings[0][1], landings[1][0]), *landings):
+                site.cylinder_between(fixtures, rail_start, rail_end, 0.023, rail_tint)
+            for along, base, upper in (
+                (nose, low, low),
+                (
+                    run * 0.49,
+                    (low + high) / 2 + (high - low) / count,
+                    low + 0.49 * (high - low),
+                ),
+                (end, high, high),
+            ):
+                x, n = xy(along, offset)
+                site.cylinder_between(
+                    fixtures,
+                    (x, n, base - 0.045),
+                    (x, n, upper + height),
+                    0.022,
+                    rail_tint,
+                )
+            blockers.append(LineString([a, b]).buffer(0.029, cap_style="flat"))
+
+    piers = fountain_masonry(
+        fixtures,
+        field,
+        {
+            "wall_spans_e_m": [],
+            "walls_n_m": [0, 0],
+            "wall_cap_y_m": 0,
+            "pylons": row["pylons"],
+        },
+    )
+    blockers.extend(piers)
+    covered = unary_union(surfaces)
+    assert (
+        covered.is_valid and covered.disjoint(buildings) and covered.disjoint(fountain)
+    )
+    return (
+        covered,
+        blockers,
+        {
+            "risers": [flight["risers"] for flight in row["flights"]],
+            "rises_m": [
+                round(flight["high_y_m"] - flight["low_y_m"], 3)
+                for flight in row["flights"]
+            ],
+            "landing_area_m2": round(landing.area, 3),
+            "terrace_area_m2": round(terrace.area, 3),
+            "rail_runs": sum(
+                len(flight["rail_offsets_m"]) for flight in row["flights"]
+            ),
+            "lantern_piers": len(piers),
+        },
+    )
+
+
+def entrance_name_sign(parts, row, soil):
+    center = np.asarray(row["position_enu_m"])
+    front = np.asarray(row["face_enu"], dtype=float)
+    front /= np.linalg.norm(front)
+    axis = np.array([-front[1], front[0]])
+    w, h = row["panel_m"]
+    low = soil(*center) + row["bottom_above_soil_m"]
+    enamel, lettering = (42, 65, 53), (225, 222, 199)
+
+    def plan(offset, width, depth):
+        at = center + offset * axis
+        return Polygon(
+            [
+                at + u * width * axis + v * depth * front
+                for u, v in ((-0.5, -0.5), (0.5, -0.5), (0.5, 0.5), (-0.5, 0.5))
+            ]
+        )
+
+    outline = plan(0, w, 0.068)
+    site.solid(parts, outline, low, low + h, enamel)
+    for side in (-1, 1):
+        site.solid(
+            parts,
+            plan(side * w * 0.47, 0.055, 0.105),
+            low - 0.27,
+            low + h + 0.025,
+            enamel,
+        )
+
+    def point(dx, dz, base):
+        return (*(center + axis * dx + front * 0.039), low + base + dz)
+
+    for title, bottom, width, text_height in (
+        ("STUDENT", 0.235, 0.077, 0.089),
+        ("RECREATION CENTER", 0.105, 0.060, 0.082),
+    ):
+        site.text_strokes(
+            parts,
+            title,
+            lambda x, y: point(x, y, bottom),
+            width,
+            text_height,
+            lettering,
+        )
+    seal = center + front * 0.035
+    site.cylinder_between(
+        parts,
+        (*seal, low + 0.432),
+        (*(seal + front * 0.008), low + 0.432),
+        0.041,
+        (178, 175, 147),
+        sides=24,
+    )
+    return outline
+
+
+def west_sloped_approach(ground, fixtures, plants, field, row, buildings, terrace):
+    original_bed = Polygon(row["south_bed_enu_m"])
+    bed = original_bed.difference(buildings.buffer(0.06))
+    outline = row["outline_enu_m"]
+    plan = Polygon(outline).difference(bed.union(terrace))
+    assert plan.is_valid and bed.is_valid and plan.disjoint(buildings)
+    assert plan.boundary.intersection(terrace.boundary).length >= 2.7
+    east, level = np.asarray(row["profile_east_y_m"]).T
+    exposed_edge = LineString([*outline[9:], outline[0]])
+
+    def profile(e):
+        return float(np.interp(e, east, level))
+
+    def pavement(e, n):
+        old_surface = site.ground_height(field, e, n) + 0.138
+        entrance = np.clip((-251.85 - n) / 2.6, 0, 1) if e < -256.76 else 1
+        shoulder = min(1, Point(e, n).distance(exposed_edge) / 1.12)
+        return old_surface + min(entrance, shoulder) * (profile(e) - old_surface)
+
+    def soil(e, n):
+        return max(profile(e) + 0.09, site.ground_height(field, e, n) + 0.055)
+
+    site.landscape.top_surface(ground, plan, pavement, CONCRETE, cell=0.42)
+    site.landscape.top_surface(plants, bed, soil, (113, 100, 72), cell=0.39)
+    barriers = fountain_masonry(fixtures, field, row["retaining_wall"])
+
+    # Use low concrete edging at the sign bulb and brick at the raised inner bed.
+    boundary = row["south_bed_enu_m"][:15]
+    for index, (a, b) in enumerate(zip(boundary[:-1], boundary[1:], strict=True)):
+        curb = LineString([a, b]).buffer(0.105, cap_style="flat")
+        mid = np.mean([a, b], axis=0)
+        y = soil(*mid)
+        low = min(site.ground_height(field, *a), site.ground_height(field, *b)) - 0.07
+        if index < 8:
+            site.solid(fixtures, curb, low, y + 0.11, COPING)
+        else:
+            site.solid(fixtures, curb, low, y + 0.15, BRICK)
+            site.solid(fixtures, curb.buffer(0.022), y + 0.15, y + 0.22, COPING)
+
+    palette = ((78, 110, 56), (99, 121, 62), (127, 142, 68), (69, 100, 54))
+    rng = np.random.default_rng(1432)
+    for i, (e, n, height) in enumerate(row["plants"]):
+        assert bed.covers(Point(e, n))
+        z = soil(e, n)
+        site.orb(
+            plants,
+            (e, n, z + height * 0.59),
+            (height * 0.62, height * 0.53, height * 0.58),
+            palette[i % 4],
+        )
+        for _ in range(4):
+            dx, dn = rng.uniform(-0.22, 0.22, 2)
+            site.orb(
+                plants,
+                (e + dx, n + dn, z + height * 0.70),
+                (0.27, 0.22, height * 0.38),
+                palette[(i + 1) % 4],
+            )
+
+    flower_count = 0
+    flower_colors = ((151, 63, 119), (99, 72, 152), (225, 215, 192))
+    for e in np.arange(-253.88, -250.68, 0.29):
+        for n in np.arange(-259.70, -257.94, 0.22):
+            x, y = np.array([e, n]) + rng.uniform(-0.075, 0.075, 2)
+            if bed.boundary.distance(Point(x, y)) < 0.18 or not bed.covers(Point(x, y)):
+                continue
+            site.orb(
+                plants,
+                (x, y, soil(x, y) + 0.064),
+                (0.105, 0.096, 0.080),
+                flower_colors[flower_count % len(flower_colors)],
+                subdivisions=0,
+            )
+            flower_count += 1
+    posts = []
+    for e, n in row["chain_posts_enu_m"]:
+        base = soil(e, n)
+        post = Point(e, n).buffer(0.038, quad_segs=4)
+        assert bed.covers(post)
+        site.solid(fixtures, post, base - 0.015, base + 0.31, COPING)
+        posts.append((e, n, base + 0.247))
+        barriers.append(post)
+    for a, b in zip(posts[:-1], posts[1:], strict=True):
+        mid = (np.asarray(a) + b) / 2
+        mid[2] -= 0.092
+        site.cylinder_between(fixtures, a, mid, 0.008, METAL, sides=7)
+        site.cylinder_between(fixtures, mid, b, 0.008, METAL, sides=7)
+
+    sign = entrance_name_sign(fixtures, row["name_sign"], soil)
+    assert bed.covers(sign)
+    barriers.append(sign)
+    return (
+        plan,
+        bed,
+        barriers,
+        {
+            "walk_area_m2": round(plan.area, 3),
+            "bed_area_m2": round(bed.area, 3),
+            "mixed_shrub_groups": len(row["plants"]),
+            "flower_clusters": flower_count,
+            "chain_posts": len(posts),
+            "brick_wall_m": round(
+                sum(b - a for a, b in row["retaining_wall"]["wall_spans_e_m"]), 3
+            ),
+            "lantern_piers": len(row["retaining_wall"]["pylons"]),
+        },
+    )
+
+
+def bike_hoop(parts, height, e, n, color):
+    floor = height(e, n)
+    half = 0.292
+    bends = [(e - half, n, floor - 0.018)]
+    bends.extend(
+        (e + half * np.cos(t), n, floor + 0.55 + half * np.sin(t))
+        for t in np.linspace(np.pi, 0, 11)
+    )
+    bends.append((e + half, n, floor - 0.018))
+    for a, b in zip(bends[:-1], bends[1:], strict=True):
+        site.cylinder_between(parts, a, b, 0.022, color, sides=8)
+    return box(e - half - 0.024, n - 0.027, e + half + 0.024, n + 0.027)
+
+
+def bike_shelter(roof_parts, frame, height, row, supports_n):
+    e, n = row["center_enu_m"]
+    half = row["roof_width_m"] / 2
+    depth = row["roof_length_m"] / 2
+    n0, n1 = n - depth, n + depth
+    eave = height(e, n) + row["eave_above_paving_m"]
+    bronze, frame_tint = (103, 93, 79), (164, 158, 143)
+
+    def roof_y(dx):
+        return eave + row["barrel_rise_m"] * (1 - (dx / half) ** 2)
+
+    offsets = np.linspace(-half, half, 17)
+    vertices = [(e + dx, roof_y(dx), -edge) for dx in offsets for edge in (n0, n1)]
+    facets = [
+        (a, b, c)
+        for i in range(len(offsets) - 1)
+        for a, b, c in (
+            (2 * i, 2 * i + 2, 2 * i + 1),
+            (2 * i + 1, 2 * i + 2, 2 * i + 3),
+        )
+    ]
+    upper = trimesh.Trimesh(vertices, facets, process=False)
+    assert np.all(upper.face_normals[:, 1] > 0)
+    upper.visual.vertex_colors = [*bronze, 255]
+    soffit = upper.copy()
+    soffit.invert()
+    soffit.apply_translation([0, -0.052, 0])
+    soffit.visual.vertex_colors = [*frame_tint, 255]
+    roof_parts.extend((upper, soffit))
+    for dx in offsets:
+        y = roof_y(dx)
+        site.cylinder_between(
+            roof_parts, (e + dx, n0, y), (e + dx, n1, y), 0.019, (115, 103, 88), sides=7
+        )
+    for x in (e - half, e + half):
+        site.cylinder_between(
+            roof_parts,
+            (x, n0, eave - 0.027),
+            (x, n1, eave - 0.027),
+            0.044,
+            bronze,
+            sides=8,
+        )
+    for north in (n0, n1, *(n + dn for dn in supports_n)):
+        for a, b in zip(offsets[:-1], offsets[1:], strict=True):
+            site.cylinder_between(
+                frame,
+                (e + a, north, roof_y(a) - 0.061),
+                (e + b, north, roof_y(b) - 0.061),
+                0.032,
+                frame_tint,
+                sides=8,
+            )
+
+    # The column heads carry a triangulated longitudinal spine.
+    chord = eave - 0.22
+    site.cylinder_between(
+        frame, (e, n0 + 0.12, chord), (e, n1 - 0.12, chord), 0.046, frame_tint, sides=9
+    )
+    bays = np.linspace(n0 + 0.12, n1 - 0.12, 7)
+    ridge = roof_y(0) - 0.082
+    for a, b in zip(bays[:-1], bays[1:], strict=True):
+        top = (e, (a + b) / 2, ridge)
+        for end in (a, b):
+            site.cylinder_between(
+                frame, (e, end, chord), top, 0.026, frame_tint, sides=8
+            )
+
+    foot_boxes = []
+    for north in (n + dn for dn in supports_n):
+        foot = height(e, north)
+        head = eave - 0.22
+        site.cylinder_between(
+            frame,
+            (e, north, foot - 0.022),
+            (e, north, head),
+            0.147,
+            (153, 145, 127),
+            sides=16,
+        )
+        site.cylinder_between(
+            frame,
+            (e, north, head - 0.064),
+            (e, north, head + 0.035),
+            0.169,
+            frame_tint,
+            sides=12,
+        )
+        for dx in offsets[::2]:
+            site.cylinder_between(
+                frame,
+                (e, north, head),
+                (e + dx, north, roof_y(dx) - 0.087),
+                0.029,
+                frame_tint,
+                sides=8,
+            )
+        foot_boxes.append(box(e - 0.151, north - 0.151, e + 0.151, north + 0.151))
+    return foot_boxes
+
+
+def north_bike_parking(ground, roofs, supports, racks, field, row, buildings):
+    apron = Polygon(row["apron_enu_m"])
+    assert apron.is_valid and apron.disjoint(buildings)
+
+    def grade(e, n):
+        return site.ground_height(field, e, n) + 0.138
+
+    site.landscape.top_surface(ground, apron, grade, (173, 168, 154), cell=0.58)
+    blockers, roof_area, covered_racks = [], 0, 0
+    for shelter in row["shelters"]:
+        e, n = shelter["center_enu_m"]
+        roof_area += shelter["roof_width_m"] * shelter["roof_length_m"]
+        blockers.extend(
+            bike_shelter(roofs, supports, grade, shelter, row["column_north_offsets_m"])
+        )
+        for dx in row["covered_rack_east_offsets_m"]:
+            for dn in row["covered_rack_north_offsets_m"]:
+                blockers.append(
+                    bike_hoop(racks, grade, e + dx, n + dn, (123, 128, 121))
+                )
+                covered_racks += 1
+    for e, n in row["uncovered_racks_enu_m"]:
+        blockers.append(bike_hoop(racks, grade, e, n, (63, 82, 70)))
+    assert all(apron.covers(shape) for shape in blockers)
+    return (
+        apron,
+        blockers,
+        {
+            "shelters": len(row["shelters"]),
+            "roof_plan_area_m2": round(roof_area, 3),
+            "apron_area_m2": round(apron.area, 3),
+            "columns": len(row["shelters"]) * len(row["column_north_offsets_m"]),
+            "covered_hoops": covered_racks,
+            "uncovered_hoops": len(row["uncovered_racks_enu_m"]),
+        },
+    )
+
+
+def east_entrance_tree(parts, row, root):
+    e, n = row["position_enu_m"]
+    height = row["height_m"]
+    wood = (107, 87, 62)
+    root_collar = (e, n, root)
+    fork = (e - 0.06, n + 0.06, root + height * 0.42)
+    site.cylinder_between(parts, root_collar, fork, 0.104, wood, sides=10)
+    for x, y, top in ((-0.63, -0.28, 0.73), (0.81, 0.34, 0.72), (0.04, -0.54, 0.79)):
+        site.cylinder_between(
+            parts, fork, (e + x, n + y, root + height * top), 0.055, wood, sides=8
+        )
+    for dx, dn, z, rx, rn, ry, color in (
+        (-0.72, 0.36, 0.77, 1.17, 1.03, 0.92, (113, 139, 61)),
+        (0.69, 0.46, 0.77, 1.20, 1.02, 0.90, (126, 145, 61)),
+        (0.87, -0.59, 0.76, 1.07, 1.01, 0.95, (115, 136, 63)),
+        (-0.77, -0.62, 0.74, 1.07, 1.01, 0.86, (99, 125, 65)),
+        (0.03, -0.11, 0.85, 1.28, 1.04, 0.75, (139, 150, 65)),
+        (0.15, 0.22, 0.68, 0.87, 0.80, 0.71, (100, 120, 58)),
+    ):
+        site.orb(parts, (e + dx, n + dn, root + height * z), (rx, rn, ry), color)
+    return Point(e, n).buffer(0.113, quad_segs=4)
+
+
+def east_stair_garden(ground, masonry, plants, tree, field, row, buildings, stairs):
+    beds = [Polygon(item["outline_enu_m"]) for item in row["beds"]]
+    levels = [item["soil_y_m"] for item in row["beds"]]
+    planting = unary_union(beds)
+    apron = Polygon(row["apron_enu_m"]).difference(planting.union(stairs))
+    assert apron.is_valid and planting.disjoint(buildings) and apron.disjoint(buildings)
+    assert planting.intersection(stairs).area < 0.0001
+
+    def paving_height(e, n):
+        return site.ground_height(field, e, n) + 0.138
+
+    site.landscape.top_surface(ground, apron, paving_height, CONCRETE, cell=0.44)
+    for e in (-213.05, -209.93, -205.48, -202.12):
+        joint = LineString([(e, -251.92), (e + 0.06, -259.2)]).buffer(0.009)
+        line = apron.intersection(joint)
+        site.landscape.top_surface(
+            masonry,
+            line,
+            lambda e, n: paving_height(e, n) + 0.003,
+            (152, 148, 136),
+            cell=0.64,
+        )
+    for shape, y in zip(beds, levels, strict=True):
+        bottom = min(site.ground_height(field, *p) for p in shape.exterior.coords)
+        site.solid(plants, shape, bottom - 0.10, y, (111, 102, 72))
+
+    blockers = []
+    for west, east, n, cap in row["north_walls"]:
+        blockers.extend(
+            fountain_masonry(
+                masonry,
+                field,
+                {
+                    "wall_spans_e_m": [[west, east]],
+                    "walls_n_m": [n - 0.154, n + 0.154],
+                    "wall_cap_y_m": cap,
+                    "pylons": [],
+                },
+            )
+        )
+    for a, b, cap in row["returns"]:
+        rim = LineString([a, b]).buffer(0.142, cap_style="flat")
+        subgrade = min(site.ground_height(field, *point) for point in (a, b)) - 0.12
+        site.solid(masonry, rim, subgrade, cap - 0.092, BRICK)
+        site.solid(
+            masonry, rim.buffer(0.026, join_style="mitre"), cap - 0.092, cap, COPING
+        )
+        blockers.append(rim)
+
+    colors = [(83, 111, 64), (99, 127, 69), (114, 136, 70), (74, 102, 67)]
+    for index, (bed, e, n, h) in enumerate(row["shrub_groups"]):
+        assert beds[bed].contains(Point(e, n))
+        z = levels[bed]
+        site.orb(
+            plants,
+            (e, n, z + 0.55 * h),
+            (0.72 * h, 0.52 * h, 0.58 * h),
+            colors[index % 4],
+        )
+        for dx, dn in ((0.23, -0.12), (-0.19, -0.15), (0.04, 0.22)):
+            site.orb(
+                plants,
+                (e + dx * h, n + dn * h, z + 0.72 * h),
+                (0.39 * h, 0.33 * h, 0.41 * h),
+                colors[(index + 1) % 4],
+            )
+        if index in (2, 4, 8, 12, 15, 20):
+            site.orb(
+                plants,
+                (e + 0.13, n + 0.06, z + h),
+                (0.115, 0.10, 0.084),
+                (143, 106, 148),
+                subdivisions=0,
+            )
+    cover_count = 0
+    rng = np.random.default_rng(1508)
+    for shape, soil in zip(beds, levels, strict=True):
+        interior = shape.buffer(-0.22)
+        e0, n0, e1, n1 = interior.bounds
+        for e in np.arange(e0 + 0.15, e1, 0.57):
+            for n in np.arange(n0 + 0.15, n1, 0.64):
+                x, y = np.array([e, n]) + rng.uniform(-0.11, 0.11, 2)
+                if not interior.contains(Point(x, y)):
+                    continue
+                size = float(rng.uniform(0.13, 0.25))
+                site.orb(
+                    plants,
+                    (x, y, soil + 0.07),
+                    (size, size * 0.78, size * 0.59),
+                    colors[cover_count % len(colors)],
+                    subdivisions=0,
+                )
+                cover_count += 1
+
+    trunk = east_entrance_tree(tree, row["tree"], levels[2])
+    assert beds[2].covers(trunk)
+    sign = entrance_name_sign(masonry, row["name_sign"], lambda e, n: levels[1])
+    assert beds[1].covers(sign)
+    blockers.extend((trunk, sign))
+    return (
+        apron,
+        planting,
+        blockers,
+        {
+            "paved_apron_m2": round(apron.area, 3),
+            "bed_areas_m2": [round(shape.area, 3) for shape in beds],
+            "wall_length_m": round(
+                sum(b - a for a, b, _, _ in row["north_walls"])
+                + sum(LineString([a, b]).length for a, b, _ in row["returns"]),
+                3,
+            ),
+            "plant_groups": len(row["shrub_groups"]),
+            "groundcover_groups": cover_count,
+            "tree_height_m": row["tree"]["height_m"],
+            "name_sign": True,
+        },
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", required=True, type=Path)
@@ -413,7 +1007,62 @@ def main():
     assert pool.is_valid and pool.disjoint(buildings) and pool.disjoint(prior)
     local_terrain, basin, wall_mesh, water = [], [], [], []
     region = fountain_terrain(local_terrain, field, fountain, pool)
-    paved, beds, areas = paving(ground, field, spec, buildings, prior, pool)
+    stair_fixtures = []
+    stair_surfaces, stair_boxes, stair_audit = stairs_and_terrace(
+        ground, stair_fixtures, field, spec["src_north_stairs"], buildings, pool
+    )
+    west_fixtures, west_plants = [], []
+    west_walk, west_bed, west_boxes, west_audit = west_sloped_approach(
+        ground,
+        west_fixtures,
+        west_plants,
+        field,
+        spec["src_west_walk"],
+        buildings,
+        Polygon(spec["src_north_stairs"]["terrace_enu_m"]),
+    )
+    bike_roofs, bike_supports, bike_racks = [], [], []
+    bike_apron, bike_boxes, bike_audit = north_bike_parking(
+        ground,
+        bike_roofs,
+        bike_supports,
+        bike_racks,
+        field,
+        spec["src_north_bike_parking"],
+        buildings,
+    )
+    east_masonry, east_plants, east_tree = [], [], []
+    east_apron, east_beds, east_boxes, east_audit = east_stair_garden(
+        ground,
+        east_masonry,
+        east_plants,
+        east_tree,
+        field,
+        spec["src_east_entrance_garden"],
+        buildings,
+        stair_surfaces,
+    )
+    east_surface_cut = east_apron.union(east_beds)
+    paved, beds, areas = paving(
+        ground,
+        field,
+        spec,
+        buildings,
+        prior,
+        unary_union(
+            [
+                pool,
+                stair_surfaces,
+                west_walk,
+                west_bed,
+                bike_apron,
+                east_apron,
+                east_beds,
+            ]
+        ),
+        east_surface_cut,
+    )
+    paved = unary_union([paved, stair_surfaces, west_walk, bike_apron, east_apron])
     blockers = tables_and_lamps(detail, field, spec) + powell(detail, field, spec)
     assert len(blockers) <= 16
     wall_boxes = fountain_masonry(wall_mesh, field, fountain)
@@ -421,20 +1070,24 @@ def main():
     visible = unary_union([*wall_boxes, *basin_boxes])
     clearance = LineString(fountain["street_clearance_enu_m"]).distance(visible)
     assert clearance > 0.51 and visible.disjoint(buildings)
-    blockers.extend([*wall_boxes, *basin_boxes])
+    blockers.extend(
+        [*wall_boxes, *basin_boxes, *stair_boxes, *west_boxes, *bike_boxes, *east_boxes]
+    )
 
     trees = [
         row
         for row in spec["trees"]
         if buildings.distance(Point(*row["position_enu_m"])) > 0.34
     ]
-    shrubs = plantings(planting, field, beds, trees)
+    shrubs, retired_shrubs = plantings(planting, field, beds, trees, east_surface_cut)
+    east_audit["retired_legacy_shrubs"] = retired_shrubs
     straub = site.read(metadata / "central-campus-greens-review.json")["zones"][
         "straub"
     ]
     trunks = [
         Point(*row["position_enu_m"]).buffer(0.20) for row in [*trees, *straub["trees"]]
     ]
+    assert len(spec["routes"]) <= 16, "The viewer accepts up to 16 walkable paths."
     edges, lengths = west.check_routes(
         graph,
         spec["routes"],
@@ -464,6 +1117,15 @@ def main():
         (FOUNTAIN, basin, "landscape-detail"),
         (WALLS, wall_mesh, "landscape-detail"),
         (WATER, water, "landscape-surface"),
+        (STAIR_FIXTURES, stair_fixtures, "landscape-detail"),
+        (WEST_FIXTURES, west_fixtures, "landscape-detail"),
+        (WEST_PLANTS, west_plants, "landscape-vegetation"),
+        (BIKE_ROOFS, bike_roofs, "landscape-detail"),
+        (BIKE_SUPPORTS, bike_supports, "landscape-detail"),
+        (BIKE_RACKS, bike_racks, "landscape-detail"),
+        (EAST_GARDEN_WALLS, east_masonry, "landscape-detail"),
+        (EAST_GARDEN_PLANTS, east_plants, "landscape-vegetation"),
+        (EAST_ENTRANCE_TREE, east_tree, "landscape-vegetation"),
         surface_layer=GROUND,
     )
     pins = spec["pins"]
@@ -511,6 +1173,10 @@ def main():
             cut_area_m2=region.area,
             clearance_m=round(clearance, 3),
         ),
+        north_stairs=stair_audit,
+        west_approach=west_audit,
+        north_bike_parking=bike_audit,
+        east_entrance_garden=east_audit,
         plaza_pavers_m2=areas[1],
         planted_m2=areas[2],
         trees=[row["tree_id"] for row in trees],
