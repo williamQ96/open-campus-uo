@@ -1,0 +1,205 @@
+{
+  "pins": {
+    "garden": "6d997598e82a6ea24fbef96225ae5adb982b828850c8c4905f0d53dc3f49f66a",
+    "axis": "ecfd2928ff013175b89900ad731cd141ffbdf7ccbe19dd71f45ac002191926a9"
+  },
+  "landing_east_north": [
+    -570.4,
+    164.285
+  ],
+  "landing_grade_m": 0.24,
+  "centerline_enu_m": [
+    [
+      -570.4,
+      164.285
+    ],
+    [
+      -570.39,
+      163.59
+    ],
+    [
+      -570.13,
+      162.6
+    ],
+    [
+      -569.38,
+      161.73
+    ],
+    [
+      -568.35,
+      161.3
+    ],
+    [
+      -565.24,
+      161.22
+    ],
+    [
+      -562.37,
+      161.28
+    ],
+    [
+      -559.48,
+      161.39
+    ],
+    [
+      -558.87,
+      162.13
+    ],
+    [
+      -558.83,
+      164.57
+    ],
+    [
+      -558.53,
+      165.26
+    ],
+    [
+      -556.83,
+      165.43
+    ],
+    [
+      -553.79,
+      165.43
+    ],
+    [
+      -550.22,
+      165.43
+    ],
+    [
+      -549.35,
+      165.4
+    ],
+    [
+      -547.39,
+      165.4
+    ],
+    [
+      -545.05333,
+      165.4
+    ]
+  ],
+  "paved_width_m": [
+    2.35,
+    2.29,
+    1.78
+  ],
+  "crossing_enu_m": [
+    -549.52,
+    164.52,
+    -544.44,
+    166.26
+  ],
+  "stripe_easting_m": [
+    -548.53,
+    -547.31,
+    -546.08
+  ],
+  "axis_edge_enu_m": [
+    [
+      -545.07,
+      167.71
+    ],
+    [
+      -545.0,
+      158.01
+    ]
+  ],
+  "source_evidence": {
+    "aerial_catalog": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer",
+    "aerial_layers": [
+      26,
+      2,
+      57
+    ],
+    "plan": "https://cpfm.uoregon.edu/sites/default/files/2025-07/mckenzie-hall_preliminary-hp-assessment_2025_sm.pdf#page=8",
+    "axis_survey": "https://cpfm.uoregon.edu/sites/default/files/dads_gates_axis_04_30_07.pdf#page=6",
+    "point_cloud": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+    "registration_note": "The 2023 aerial exposes the continuous south bend, north return and crosswalk. Tree cover on the 2021 and 2025 frames leaves corroborating corners and paving edges. Width, seam position, material colors and the covered grades are estimated. Paint is limited to the three bars visible west of the axis centerline.",
+    "tree_inventory": "https://fass-ig-web1.uoregon.edu/arcgis/rest/services/DistributedEdit/CampusTrees/FeatureServer/0",
+    "tree_dimensions": "Canopy dimensions are modeled estimates from the 2017 point cloud and county imagery. The vine maple uses inventory dimensions because the nearby roof obscures its canopy returns."
+  },
+  "trees": [
+    {
+      "tree_number": 94,
+      "species": "American elm",
+      "position_enu_m": [
+        -555.9778,
+        156.4438
+      ],
+      "modeled_height_m": 27.0,
+      "modeled_spread_m": [
+        14.0,
+        13.4
+      ],
+      "crown_form": "unknown-deciduous"
+    },
+    {
+      "tree_number": 115,
+      "species": "Japanese snowbell",
+      "position_enu_m": [
+        -566.8619,
+        168.0185
+      ],
+      "modeled_height_m": 7.05,
+      "modeled_spread_m": [
+        4.6,
+        4.25
+      ],
+      "crown_form": "unknown-deciduous"
+    },
+    {
+      "tree_number": 4106,
+      "species": "Vine maple",
+      "position_enu_m": [
+        -572.9595,
+        165.8931
+      ],
+      "modeled_height_m": 2.44,
+      "modeled_spread_m": [
+        1.83,
+        1.83
+      ],
+      "crown_form": "maple"
+    },
+    {
+      "tree_number": 119,
+      "species": "Western red cedar",
+      "position_enu_m": [
+        -560.6116,
+        170.2575
+      ],
+      "modeled_height_m": 24.3,
+      "modeled_spread_m": [
+        12.1,
+        11.5
+      ],
+      "crown_form": "conifer"
+    }
+  ],
+  "planting_bed_enu_m": [
+    [
+      -566.1,
+      162.66
+    ],
+    [
+      -565.2,
+      162.54
+    ],
+    [
+      -560.13,
+      162.66
+    ],
+    [
+      -560.2,
+      164.56
+    ],
+    [
+      -561.44,
+      164.73
+    ],
+    [
+      -564.55,
+      164.56
+    ]
+  ]
+}

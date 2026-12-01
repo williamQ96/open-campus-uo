@@ -24,7 +24,7 @@
     },
     "src/campus.js": {
       "upstream_sha256": "4bf2ff010dda83db26ce0907c5b3281edc08ee8bbb68d6848341646304532242",
-      "local_sha256": "ca5350f9fd687f5370475953e7899828a38e1c5ba483a8c626c7e472aa5a196d",
+      "local_sha256": "28d6bd19bc1aa07c65890985abe89cccf9d82af050a86ea6a13a2aff8c569bce",
       "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load. Retain provisional ground during the view-ordered final landscape reveal. Register Glenn Starlin courtyard paving and fixture collisions. Register the Hayward Field 3 apron and University Hall Walk."
     },
     "src/building-card.js": {
@@ -236,7 +236,7 @@
     "scripts/export-friendly-round-shafts.mjs": "0096a2d5755ce92ad01b0d9114debe99948581830afedb2d611d23e447bad19a",
     "scripts/export-annex-exterior.mjs": "13ccbc58dad2803ca6e75358d082a999a384bb7bfc1dd1f3c22651bcd5f049b4",
     "scripts/export-chapman-exterior.mjs": "4f69378cb24a4d71e2562723048f2466da5a781b74ce026f4b3fcf8fce9abf4e",
-    "src/building-site-review.js": "29c22d6b980042764f6450b76cae5e8a7476024d7dec1fcea919bb980ea7e1cf",
+    "src/building-site-review.js": "cbe05b5f7635c838bb63b0e8e4c8bec1a897c060552f1745aea813e866408c73",
     "public/scene/athletic-exterior-review/site.glb": "96d66bbde7a44bbcb2e0aa7551cb20ffee9ef8ef56612bc021acdf5d9356db2c",
     "public/scene/athletic-exterior-review/site.json": "4f629bfdae8049a21ccd81a18900f56c186e9cd58fe7a69a01d99485f2dc3680",
     "src/context-roof-refinements.js": "a5c7b14decedd27d43aa9af199a6a0f29277cd8dae7aec3aa05a9093b0c4c57b",
@@ -257,7 +257,7 @@
     "public/scene/womens-quad-review/site.json": "86472cf50d65dad4c7b95dd5fa7c876f82017ec1db762083e2b9672f280b2152",
     "public/scene/memorial-quad-review/site.glb": "8fb1bb29efab97dd91d5ed3e9051608cb01049a0ea56585b86f6ab6d33670b53",
     "public/scene/memorial-quad-review/site.json": "a844029f35c5c2d4baf5ab0d15f9980d63d452697da6d58c4a2dc0261e8f5861",
-    "public/scene/presentation.json": "7bf95bbea9bdc236e8c9718c16c57874f817439224544bc28fee181aade9e147",
+    "public/scene/presentation.json": "6a290477af4832c416caba2f70635b78c5046a451ca21ddc827ff35cf1b3f0c3",
     "public/scene/fenton-site-review/site.glb": "60464b582614cd6954a185b0b535de09a1d4944d4721c821d5a412671cd0243b",
     "public/scene/fenton-site-review/site.json": "4d960166a0f928fc1dd025f1eb4d613fc6534bd6ae5041574b14aec17c26f7eb",
     "public/scene/heritage-core-review/site.glb": "88ad478f9ae292a32f106a8c432322fc34d4237b25e8e2238a5dc71d44b97e08",
@@ -294,8 +294,8 @@
     "public/scene/oregon-jaqua-review/site.json": "b3bb7c92d108d07583498712ff4d0c1d5ca61f0f4203f93d5391ad14917dc279",
     "public/scene/lillis-complex-review/site.glb": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff",
     "public/scene/lillis-complex-review/site.json": "d3f48e289718256277134eb6f0786eb71c4e2a23e0b1c1e1b7f1b6c890064279",
-    "public/scene/friendly-collier-mckenzie-review/site.glb": "cb301f07aae0588d155d5799e3d9b3b71d239ad50c25034da7fdb8edd7345768",
-    "public/scene/friendly-collier-mckenzie-review/site.json": "0694141682a173c26ea408ac11dbd8536a02e72c1fa1cc12f5288cef97fc621f",
+    "public/scene/friendly-collier-mckenzie-review/site.glb": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc",
+    "public/scene/friendly-collier-mckenzie-review/site.json": "6d997598e82a6ea24fbef96225ae5adb982b828850c8c4905f0d53dc3f49f66a",
     "public/scene/plc-lokey-tykeson-review/site.glb": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8",
     "public/scene/plc-lokey-tykeson-review/site.json": "c0884ac85424815bd3209e2e3964ddc040ee49e6e3bac526bf360afd5cff2485",
     "public/scene/northeast-science-review/site.glb": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e",
@@ -524,8 +524,8 @@
     "public/scene/east-fifteenth-hayward-review/site.glb": "7520ce5aac319ffbbf18774a611e1d28e554da346c41f74dfb4f966431dc4969",
     "public/scene/southwest-campus-green-review/site.glb": "ff19c8fdf43935176aa00cf7c912a204a8055ca156ebc91651ce5342aaca9e86",
     "public/scene/southwest-campus-green-review/site.json": "1f6bc8289440b2ce251d825193982c6e575d4ff72f81d903898c8931c3dcfb53",
-    "src/paved-route-access.js": "98c5cf05a9ace81997f2a06217cd729e373175453fcc9353303e91ec1d0ba0ce",
-    "data/campus-route-surfaces.json": "dfa74d5e5f9b72ae776aed878942f1f6c80529301cec52472a63429e80b534e3",
+    "src/paved-route-access.js": "3d90983947737d867de801680763d898e9ff2f3f018b78a4c6bcdc841efe1a4b",
+    "data/campus-route-surfaces.json": "f39ef71a71a0bb72da58410ac41bf63ef0c1f3b607f390c35566f9d09197e616",
     "public/scene/kincaid-education-landscape-review/site.glb": "229086a9a42a4742451657a79a9650a92375243933387fd879268faaa0494af9",
     "public/scene/kincaid-education-landscape-review/site.json": "b33db62b8d7f1e8807155c832fae9bbac4912a900b87b747ce4d08aef084fb0a",
     "public/scene/kendall-plaza-landscape-review/site.glb": "fb034e7ba495bca4c31e49d32fed3af06e0fe7d3db4d6b8286b54753186d96c4",
@@ -585,10 +585,10 @@
     "public/scene/knight-museum-stair-review/site.glb": "401351329224ff7a241afa0489bedcb0ff1853af8d5587139c6f9846bdc7b4b9",
     "public/scene/gerlinger-south-connection-review/site.json": "f4ff9381a1e80538c5b33a220377703ce7f258bd486ffca4d5ca8f3e1eb630a6",
     "public/scene/gerlinger-south-connection-review/site.glb": "3204d288cf6a289d30b0282c8261c87bc9860ba2096d3c00a94a8e658faea8cc",
-    "src/site-terrain-grid.js": "f2c35168f1f230017219cfe4e457b5451c710e64beedc9fe8836c128676772f2",
+    "src/site-terrain-grid.js": "6c5adcf3d65b94b7e368106bbfaf8c06513ffce07d546bfd90d32f8bf2a90094",
     "src/progressive-buildings.js": "03d2f1f9565a118e60bd533cf0c69a60f9b2258d37378cf5d001f8dc557bc86b",
     "src/progressive-landscape.js": "2aeb15281d94abe32447cb6b018c0fbfaeaadee3f3482f9b325b04f8d3812535",
-    "public/scene/scenery-blocks/blocks.json": "fe7061aaa0be1a02af1655a4b00ba92e6138d9cb0dd0309df84683c3e16678a3",
+    "public/scene/scenery-blocks/blocks.json": "8508df6b725f45ac6326fa3c0c9e3f72d7e4dbcad03e48ac282592b390a14604",
     "src/scenery-blocks.js": "769f6427d438cc6a6f54fc0681a08ff2d5f70adfd6f0b21c31c7675dca55a881",
     "public/scene/pioneer-cemetery-west-entry-review/site.json": "a8d7e6cb06339c34b62be25739e2f8bebd6c01cae9a373184bf4a83c343022ef",
     "public/scene/pioneer-cemetery-west-entry-review/site.glb": "34b192ee1f5617877c9f390019563560811b5135b3267d59092f7287380724fc",
@@ -598,6 +598,8 @@
     "public/scene/scenery-blocks/-5_-1_0.glb": "12a885daf533d0c11b866906313693b223b0f088fd26885eabd1f3eb3a8cb0a9",
     "public/scene/scenery-blocks/-4_-2_0.glb": "beb331577cc710eb495d65591d2a787ecb16cad8452d09a940dd7fa0a872c0a9",
     "public/scene/university-hall-walk-review/site.glb": "b3c49c38e3c8c696e915a388b4f93f5616e1b85a9dfe967f82709b79baa3cae0",
-    "public/scene/university-hall-walk-review/site.json": "d5789040ff4c1480401221aff4697d45954044f451c22594730c0d7a9ea6efe7"
+    "public/scene/university-hall-walk-review/site.json": "d5789040ff4c1480401221aff4697d45954044f451c22594730c0d7a9ea6efe7",
+    "public/scene/mckenzie-campus-approach-review/site.glb": "8771dc2fd364cea731dbf0e3ca48a01ffc2977ccd189886db88e58f96e5c37f2",
+    "public/scene/mckenzie-campus-approach-review/site.json": "63a7d342307b0c786ed6e6aa6411b342bc8d716d7f0307deb2fde307dcab28d2"
   }
 }

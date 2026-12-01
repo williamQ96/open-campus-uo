@@ -512,7 +512,12 @@ export async function loadBuildingSiteReview(
         terrainGridCut.source_foundation_sha256 !==
           config.landcover_l2?.sha256 ||
         (terrainGridCut.cut_lawn_extension !== undefined &&
-          terrainGridCut.cut_lawn_extension !== true))) ||
+          terrainGridCut.cut_lawn_extension !== true) ||
+        (terrainGridCut.lawn_face_count !== undefined &&
+          (terrainGridCut.cut_lawn_extension !== true ||
+            !Number.isInteger(terrainGridCut.lawn_face_count) ||
+            terrainGridCut.lawn_face_count <= 0 ||
+            terrainGridCut.lawn_face_count > 2000)))) ||
     Boolean(priceCourtyardCut) !== Boolean(site.terrain_cut_enu_m) ||
     (priceCourtyardCut &&
       (!Array.isArray(site.terrain_cut_enu_m) ||
@@ -869,6 +874,7 @@ export async function loadBuildingSiteReview(
             baseRoot,
             terrainGridCut.cells_enu_m,
             terrainGridCut.cut_lawn_extension,
+            terrainGridCut.lawn_face_count,
           )
         : priceCourtyardCut
           ? stagePriceCourtyardCut(root, baseRoot, priceCourtyardCut)

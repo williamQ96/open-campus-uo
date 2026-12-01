@@ -1860,16 +1860,16 @@
       "origin": "Registered Lillis complex and Computing Center footprints, nine entrances and a pinned duplicate roof range."
     },
     "apps/web-preview/public/scene/friendly-collier-mckenzie-review/site.glb": {
-      "bytes": 8267744,
-      "sha256": "cb301f07aae0588d155d5799e3d9b3b71d239ad50c25034da7fdb8edd7345768",
+      "bytes": 8478312,
+      "sha256": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc",
       "license": "CC-BY-4.0",
-      "origin": "Original exteriors, porches, steps and sunken courtyard for Friendly Hall, Collier House and McKenzie Hall. McKenzie east court seating, paving and plantings use original geometry from university conditions photographs and dated aerial registration."
+      "origin": "Original campus model and descriptor. See docs/friendly-collier-mckenzie-exterior-review-2026-11-24.md."
     },
     "apps/web-preview/public/scene/friendly-collier-mckenzie-review/site.json": {
-      "bytes": 11242,
-      "sha256": "0694141682a173c26ea408ac11dbd8536a02e72c1fa1cc12f5288cef97fc621f",
+      "bytes": 12383,
+      "sha256": "6d997598e82a6ea24fbef96225ae5adb982b828850c8c4905f0d53dc3f49f66a",
       "license": "CC-BY-4.0",
-      "origin": "Registered Friendly, Collier and McKenzie roof and ground footprints, eight entrances and terrain anchors. McKenzie east court seating, paving and plantings use original geometry from university conditions photographs and dated aerial registration."
+      "origin": "Original campus model and descriptor. See docs/friendly-collier-mckenzie-exterior-review-2026-11-24.md."
     },
     "apps/web-preview/public/scene/plc-lokey-tykeson-review/site.glb": {
       "bytes": 7072768,
@@ -4176,8 +4176,8 @@
       "origin": "Original project environment geometry, spatially repacked from the source-pinned assembled viewer."
     },
     "apps/web-preview/public/scene/scenery-blocks/blocks.json": {
-      "bytes": 57828,
-      "sha256": "fe7061aaa0be1a02af1655a4b00ba92e6138d9cb0dd0309df84683c3e16678a3",
+      "bytes": 57900,
+      "sha256": "8508df6b725f45ac6326fa3c0c9e3f72d7e4dbcad03e48ac282592b390a14604",
       "license": "CC-BY-4.0",
       "origin": "Original project scenery grid, per-block content pins and assembly dependencies."
     },
@@ -4216,6 +4216,18 @@
       "bytes": 2757,
       "license": "CC-BY-4.0",
       "origin": "Original University Hall Walk paving, four dated concrete stamps and the registered Douglas-fir allée. See docs/university-hall-walk-2026-11-30.md."
+    },
+    "apps/web-preview/public/scene/mckenzie-campus-approach-review/site.glb": {
+      "license": "CC-BY-4.0",
+      "sha256": "8771dc2fd364cea731dbf0e3ca48a01ffc2977ccd189886db88e58f96e5c37f2",
+      "bytes": 283104,
+      "origin": "Original campus model and descriptor. See docs/friendly-collier-mckenzie-exterior-review-2026-11-24.md."
+    },
+    "apps/web-preview/public/scene/mckenzie-campus-approach-review/site.json": {
+      "license": "CC-BY-4.0",
+      "sha256": "63a7d342307b0c786ed6e6aa6411b342bc8d716d7f0307deb2fde307dcab28d2",
+      "bytes": 1471,
+      "origin": "Original campus model and descriptor. See docs/friendly-collier-mckenzie-exterior-review-2026-11-24.md."
     }
   },
   "additional_sources": [

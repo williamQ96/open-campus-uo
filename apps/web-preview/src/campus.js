@@ -1497,6 +1497,7 @@ async function loadCampusScene(base, manifest, settings) {
       ids: ["roof-556799cc", "roof-e5accf83", "roof-f61e9b20"],
       groundNode: "friendly-collier-mckenzie-grounds",
       walkableGroundNode: "mckenzie-garden-floor",
+      terrainGridCutEnabled: true,
       navigationUrl: settings.navigation_url,
       replacedDetails: [
         "friendly-west-detail.json",
@@ -2164,6 +2165,18 @@ async function loadCampusScene(base, manifest, settings) {
       groundNode: "dads-gates-approach",
       walkableGroundNode: "dads-gates-approach",
       navigationUrl: settings.navigation_url,
+      ids: [],
+    },
+    "mckenzie-campus-approach": {
+      descriptor: config?.mckenzie_campus_approach_site,
+      directory: "mckenzie-campus-approach-review",
+      groundNode: "mckenzie-campus-approach-paving",
+      walkableGroundNode: "mckenzie-campus-approach-paving",
+      navigationUrl: settings.navigation_url,
+      navigationPredecessors: [
+        config?.friendly_collier_mckenzie_site,
+        config?.dads_gates_landscape_site,
+      ].filter(Boolean),
       ids: [],
     },
     "east-thirteenth-west-gateway": {
@@ -4611,6 +4624,7 @@ async function loadCampusScene(base, manifest, settings) {
     "education-annex-landscape",
     "howe-field-gates",
     "dads-gates-landscape",
+    "mckenzie-campus-approach",
     "east-thirteenth-west-gateway",
     "memorial-quad-plaques",
     "east-thirteenth-central",
@@ -5217,6 +5231,12 @@ try {
     const surfaceRay = new THREE.Raycaster(),
       heightCache = new Map();
     const ground = (x, z) => {
+      const authoredGround = presentation?.terrainHeight(x, z);
+      if (authoredGround !== undefined)
+        return Math.max(
+          authoredGround,
+          presentation?.hardscape?.height(x, z) ?? authoredGround,
+        );
       const key = Math.round(x * 2) + "," + Math.round(z * 2);
       if (heightCache.has(key)) return heightCache.get(key);
       const y = sampleGround(field, x, z) + drapedOffset;
@@ -5240,10 +5260,16 @@ try {
         ]),
       ),
     );
-    const pavedRouteAccess = createPavedRouteAccess([
-      ...activeRouteSurfaces.flatMap(({ polygons_enu_m }) => polygons_enu_m),
-      ...(presentation?.refinedPavingCorridors?.quadRouteCoverage ?? []),
-    ]);
+    const pavedRouteAccess = createPavedRouteAccess(
+      [
+        ...activeRouteSurfaces.flatMap(({ polygons_enu_m }) => polygons_enu_m),
+        ...(presentation?.refinedPavingCorridors?.quadRouteCoverage ?? []),
+      ],
+      activeRouteSurfaces.flatMap(
+        ({ strict_attachment_polygons_enu_m = [] }) =>
+          strict_attachment_polygons_enu_m,
+      ),
+    );
     const router = createRouter(
       pathGraph,
       (a, b) => pavedRouteAccess(a, b) && clearSegment(a, b),

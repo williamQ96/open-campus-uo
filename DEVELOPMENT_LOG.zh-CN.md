@@ -6,6 +6,21 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-01 - 接通 McKenzie 庭院南梯与 Dads’ Gates 轴线
+
+- 按县航片、校方地图及点云配准南侧转折步道，补建 52.529 平方米混凝土、三条横道标线、10.280 平方米植床和四株登记树。新增 30.495 米接驳至现有轴线路网。树冠遮挡下的宽度、坡度和树冠形态为估算。[场地复核](docs/friendly-collier-mckenzie-exterior-review-2026-11-24.md#upper-approach-to-dads-gates-axis)。
+- 桌面 Chrome 和手机模拟冷缓存各加载 611 个室外模型。两端各通过 58.301 米庭院至轴线双向路线的 668 个采样、四处树干碰撞、九个标线探点及 1,540 个周边路线采样。邻近草地路线绕开 119 号雪松后双向各增加 6.442 米。两次模拟 GLB 返回 404 均保留 611 个模型。两次导出一致，80 项路线记录、七个服务文件哈希、格式检查、Ruff、203 项单测、679 项归档、查看器哈希和生产构建均通过。已在研究工作树验证，纳入本次发布。[验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/mckenzie-campus-approach-20261201/verification.json)。
+
+## 2026-12-01 - 重建 McKenzie 下沉庭院南侧下段楼梯
+
+- 依据原始平面图、历史与现状照片及 2017 年点云定位南侧楼梯。补建 12 级踏步、双侧栏杆、混凝土平台及 25.153 米的庭院至平台步行路线。修正六块地形网格及 25 个覆盖踏步的旧草地三角面，路线端点沿实建接驳范围接入。尺寸和上段通往校园步道的走线仍待核实。[场地复核](docs/friendly-collier-mckenzie-exterior-review-2026-11-24.md#south-stair-and-landing)。
+- 桌面 Chrome 和手机模拟各加载 611 个室外模型，各通过 36 个可见踏步探点、24 个栏杆碰撞探点、338 个双向楼梯路线采样和 1,500 个周边路线采样。第一人称键盘双向实走通过。模拟 GLB 返回 404 时保留 611 个模型，1,486 个路线采样通过。两次导出一致，两个相依场地可重现。79 项路线记录、格式检查、Ruff、203 项单测、三栋建筑的浏览器回归、677 项资产归档、查看器哈希和生产构建均通过。已在研究工作树验证，纳入本次发布。[验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/mckenzie-east-stairs-20261201/verification.json)。
+
+## 2026-12-01 - 补建 McKenzie 下沉庭院立石
+
+- 依据 2023 年县航片和校方 2024 至 2025 年照片，把立石配准到南侧长椅旁，建模为折面石体并设置碰撞。立石与 Steve Gillman 1979 年作品《Keeper》的对应关系为推定，1.50 米高度和剖面为估算。[场地复核](docs/friendly-collier-mckenzie-exterior-review-2026-11-24.md#standing-stone-beside-the-south-seat)。
+- 桌面 Chrome 和手机模拟冷缓存各加载 611 个室外模型，各通过五个立石碰撞探点、三个净空对照点、144 个庭院步行采样和 1,500 个周边路线采样。模拟 GLB 返回 404 时保留 611 个室外模型，1,486 个可用路线采样通过。两次导出一致，七个原网格、两个相依场地和 79 项路线记录通过比对。格式检查、Ruff、202 项单测、677 项归档、查看器哈希和生产构建均通过。已在研究工作树验证，纳入本次发布。[验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/mckenzie-keeper-20261201/keeper-verification.json)。
+
 ## 2026-12-01 - 补建 McKenzie Hall 东侧下沉庭院
 
 - 按建成照片补建砾石、排水带、铺面、三处植床、两株代表性针叶树和约 14.66 米木座椅，庭院内加入 14.35 米步道。材质、植栽尺寸为视觉估计，外部台阶连接和石方尖碑待现场复核。[场地复核](docs/friendly-collier-mckenzie-exterior-review-2026-11-24.md#east-sunken-garden-timber-seating-and-walk)。

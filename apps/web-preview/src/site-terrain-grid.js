@@ -37,18 +37,34 @@ function cellKey(e, n) {
   return (e / spacing) * 1000 + n / spacing;
 }
 
-export function stageTerrainGridCut(root, baseRoot, cells, cutLawnExtension) {
+export function stageTerrainGridCut(
+  root,
+  baseRoot,
+  cells,
+  cutLawnExtension,
+  lawnFaceCount,
+) {
   const bounds = terrainGridBounds(cells);
   const wanted = new Set(cells.map(([e, n]) => cellKey(e, n)));
   const [west, south, east, north] = bounds;
   const point = new Vector3();
   const meshes = [
-    baseRoot?.getObjectByName("terrain"),
-    root.getObjectByName("Eugene_terrain_and_land_cover_L2"),
+    [baseRoot?.getObjectByName("terrain"), wanted],
+    [root.getObjectByName("Eugene_terrain_and_land_cover_L2"), wanted],
   ];
-  if (cutLawnExtension)
-    meshes.push(root.getObjectByName("campus-lawn-extension"));
-  return meshes.map((mesh) => {
+  if (cutLawnExtension) {
+    if (
+      lawnFaceCount !== undefined &&
+      cells.length !== ((east - west) / spacing) * ((north - south) / spacing)
+    )
+      throw new Error("An irregular lawn cut needs contiguous terrain cells.");
+    meshes.push([
+      root.getObjectByName("campus-lawn-extension"),
+      wanted,
+      lawnFaceCount,
+    ]);
+  }
+  return meshes.map(([mesh, selected, irregularFaceCount]) => {
     const geometry = mesh?.geometry;
     const index = geometry?.getIndex();
     const position = geometry?.getAttribute("position");
@@ -68,8 +84,8 @@ export function stageTerrainGridCut(root, baseRoot, cells, cutLawnExtension) {
         e <= east &&
         n >= south &&
         n <= north &&
-        e % spacing === 0 &&
-        n % spacing === 0
+        (irregularFaceCount !== undefined ||
+          (e % spacing === 0 && n % spacing === 0))
       ) {
         xs[j] = e;
         ys[j] = n;
@@ -80,16 +96,22 @@ export function stageTerrainGridCut(root, baseRoot, cells, cutLawnExtension) {
     const source = index.array;
     const remove = new Uint8Array(source.length / 3);
     const counts = new Map();
+    let irregularRemoved = 0;
     for (let i = 0; i < source.length; i += 3) {
       const a = source[i];
       const b = source[i + 1];
       const c = source[i + 2];
       if (!local[a] || !local[b] || !local[c]) continue;
+      if (irregularFaceCount !== undefined) {
+        remove[i / 3] = 1;
+        irregularRemoved++;
+        continue;
+      }
       const e = Math.min(xs[a], xs[b], xs[c]);
       const n = Math.min(ys[a], ys[b], ys[c]);
       const key = cellKey(e, n);
       if (
-        wanted.has(key) &&
+        selected.has(key) &&
         Math.max(xs[a], xs[b], xs[c]) - e === spacing &&
         Math.max(ys[a], ys[b], ys[c]) - n === spacing
       ) {
@@ -98,8 +120,10 @@ export function stageTerrainGridCut(root, baseRoot, cells, cutLawnExtension) {
       }
     }
     if (
-      counts.size !== wanted.size ||
-      Array.from(counts.values()).some((count) => count !== 2)
+      irregularFaceCount !== undefined
+        ? irregularRemoved !== irregularFaceCount
+        : counts.size !== selected.size ||
+          Array.from(counts.values()).some((count) => count !== 2)
     )
       throw new Error("Exterior terrain cut does not match the source grid.");
     return {

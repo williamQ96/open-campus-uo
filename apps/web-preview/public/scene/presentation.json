@@ -1803,7 +1803,7 @@
   },
   "friendly_collier_mckenzie_site": {
     "url": "friendly-collier-mckenzie-review/site.json",
-    "sha256": "0694141682a173c26ea408ac11dbd8536a02e72c1fa1cc12f5288cef97fc621f"
+    "sha256": "6d997598e82a6ea24fbef96225ae5adb982b828850c8c4905f0d53dc3f49f66a"
   },
   "plc_lokey_tykeson_site": {
     "url": "plc-lokey-tykeson-review/site.json",
@@ -2358,6 +2358,10 @@
   },
   "scenery_blocks": {
     "url": "scenery-blocks/blocks.json",
-    "sha256": "fe7061aaa0be1a02af1655a4b00ba92e6138d9cb0dd0309df84683c3e16678a3"
+    "sha256": "8508df6b725f45ac6326fa3c0c9e3f72d7e4dbcad03e48ac282592b390a14604"
+  },
+  "mckenzie_campus_approach_site": {
+    "url": "mckenzie-campus-approach-review/site.json",
+    "sha256": "63a7d342307b0c786ed6e6aa6411b342bc8d716d7f0307deb2fde307dcab28d2"
   }
 }

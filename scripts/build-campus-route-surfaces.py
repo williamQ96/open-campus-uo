@@ -32,6 +32,7 @@ science_green_west = import_module("build-science-green-west")
 old_quad = import_module("build-old-campus-quad-landscape")
 university_walk = import_module("build-university-hall-walk")
 mckenzie = import_module("build-friendly-collier-mckenzie-site-review")
+mckenzie_approach = import_module("build-mckenzie-campus-approach")
 cascade_access = import_module("build-cascade-courtyard-access")
 cascade_north = import_module("build-cascade-courtyard-north")
 onyx_green = import_module("build-onyx-green-walks")
@@ -326,13 +327,28 @@ def main():
     )
     court = green.site.read(mckenzie.SPEC)["models"]["030"]
     if "east_garden" in court:
-        rows.append(
-            encode_coverage(
-                mckenzie.DIRECTORY,
-                mckenzie.garden_areas(court)[-1],
-                registration_tolerance=0.0,
-            )
+        footprint = mckenzie.garden_areas(court)[-1]
+        stair = court.get("garden_stair")
+        if stair:
+            stair_footprint = mckenzie.garden_stair_footprint(stair)
+            scope = encode_coverage(
+                mckenzie.DIRECTORY, stair_footprint, registration_tolerance=0.0
+            )["polygons_enu_m"]
+            footprint = footprint.union(stair_footprint)
+        profile = encode_coverage(
+            mckenzie.DIRECTORY, footprint, registration_tolerance=0.0
         )
+        if stair:
+            profile["strict_attachment_polygons_enu_m"] = scope
+        rows.append(profile)
+    if (scene / mckenzie_approach.PACKAGE / "site.json").exists():
+        approach = green.site.read(mckenzie_approach.METADATA)
+        _, _, _, coverage = mckenzie_approach.approach_areas(approach)
+        profile = encode_coverage(
+            mckenzie_approach.PACKAGE, coverage, registration_tolerance=0.0
+        )
+        profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
+        rows.append(profile)
     args.output.write_bytes((json.dumps(rows, separators=(",", ":")) + "\n").encode())
 
 

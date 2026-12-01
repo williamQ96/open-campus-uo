@@ -15,7 +15,7 @@ function insideRing(east, north, ring) {
   return inside;
 }
 
-export function createPavedRouteAccess(polygons) {
+function coveredBy(polygons) {
   const surfaces = polygons.map(([outline, ...holes]) => {
     const east = outline.map((point) => point[0]);
     const north = outline.map((point) => point[1]);
@@ -30,7 +30,7 @@ export function createPavedRouteAccess(polygons) {
       holes,
     };
   });
-  const paved = (east, north) =>
+  return (east, north) =>
     surfaces.some(
       ({ bounds: [west, south, edge, top], outline, holes }) =>
         east >= west &&
@@ -40,11 +40,15 @@ export function createPavedRouteAccess(polygons) {
         insideRing(east, north, outline) &&
         !holes.some((ring) => insideRing(east, north, ring)),
     );
+}
 
+export function createPavedRouteAccess(polygons, strictPolygons = []) {
+  const paved = coveredBy(polygons);
+  const strict = coveredBy(strictPolygons);
   return (point, node) => {
     // Free pins off the surveyed paving retain approximate access. A point
     // already on it uses the registered network to leave the paved area.
-    if (!paved(...point)) return true;
+    if (!paved(...point)) return !strict(...node);
     // Sample closely enough to catch short cuts across pavement corners.
     const steps = Math.ceil(distance(point, node) / 0.05);
     for (let i = 1; i <= steps; i++) {

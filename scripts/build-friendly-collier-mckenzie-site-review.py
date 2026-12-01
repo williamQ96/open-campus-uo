@@ -28,6 +28,8 @@ GROUND = "friendly-collier-mckenzie-grounds"
 GARDEN_FLOOR = "mckenzie-garden-floor"
 GARDEN_BENCHES = "mckenzie-garden-benches"
 GARDEN_PLANTS = "mckenzie-garden-planting"
+GARDEN_STONE = "mckenzie-courtyard-standing-stone"
+GARDEN_STAIR_DETAIL = "mckenzie-courtyard-stair-details"
 
 BRICK = (148, 92, 81)
 RED_BRICK = (158, 99, 85)
@@ -587,47 +589,55 @@ def mckenzie(parts, ground, plan, spec, gates, field, base, datum):
 def courtyard(parts, spec, field, blocked):
     court = Polygon(spec["court_outline"])
     bed = box(*spec["court_bed"])
-    nearby.add_paths(parts, field, court, union([blocked, bed]), COURT)
-    nearby.add_paths(parts, field, bed, blocked, GRASS)
+    stair = spec.get("garden_stair")
+    connector = (
+        LineString(stair["court_connector_enu_m"]).buffer(1.30) if stair else Polygon()
+    )
+    nearby.add_paths(parts, field, court, union([blocked, bed, connector]), COURT)
+    nearby.add_paths(parts, field, bed, union([blocked, connector]), GRASS)
     supports = []
     west, south, east, north = spec["court_stairs"]
-    center = (south + north) * 0.5
-    floor = geometry.sample_ground(field, west, center)
-    upper = geometry.sample_ground(field, east, center)
-    bottom = min(floor, upper) - 0.52
-    heights = []
-    for i, (x0, x1) in enumerate(
-        zip(np.linspace(west, east, 14)[:-1], np.linspace(west, east, 14)[1:])
-    ):
-        z = max(
-            geometry.sample_ground(field, x1, center) + 0.10,
-            floor + (i + 1) * (upper - floor) / 13 + 0.045,
-        )
-        heights.append(z)
-        flat(parts, box(x0, south, x1, north), bottom, z, CONCRETE, PAVING)
-    for y in (south, north):
-        curb = box(west, y - 0.095, east, y + 0.095)
-        site.surface(
-            parts,
-            curb,
-            bottom,
-            lambda x, n: geometry.sample_ground(field, x, center) + 0.27,
-            CONCRETE,
-            CONCRETE,
-        )
-        supports.append(curb)
-        tools.beam(
-            parts,
-            (west, y, heights[0] + 0.83),
-            (east, y, heights[-1] + 0.83),
-            0.061,
-            IRON,
-        )
+    if stair is None:
+        center = (south + north) * 0.5
+        floor = geometry.sample_ground(field, west, center)
+        upper = geometry.sample_ground(field, east, center)
+        bottom = min(floor, upper) - 0.52
+        heights = []
+        for i, (x0, x1) in enumerate(
+            zip(np.linspace(west, east, 14)[:-1], np.linspace(west, east, 14)[1:])
+        ):
+            z = max(
+                geometry.sample_ground(field, x1, center) + 0.10,
+                floor + (i + 1) * (upper - floor) / 13 + 0.045,
+            )
+            heights.append(z)
+            flat(parts, box(x0, south, x1, north), bottom, z, CONCRETE, PAVING)
+        for y in (south, north):
+            curb = box(west, y - 0.095, east, y + 0.095)
+            site.surface(
+                parts,
+                curb,
+                bottom,
+                lambda x, n: geometry.sample_ground(field, x, center) + 0.27,
+                CONCRETE,
+                CONCRETE,
+            )
+            supports.append(curb)
+            tools.beam(
+                parts,
+                (west, y, heights[0] + 0.83),
+                (east, y, heights[-1] + 0.83),
+                0.061,
+                IRON,
+            )
     for a, b in list(face_edges(court))[1:4]:
         side = LineString([a, b])
-        barrier = side.buffer(0.18, cap_style="flat").difference(
-            box(west - 0.4, south - 0.17, east + 0.4, north + 0.17)
+        opening = (
+            connector.buffer(0.16)
+            if stair
+            else box(west - 0.4, south - 0.17, east + 0.4, north + 0.17)
         )
+        barrier = side.buffer(0.18, cap_style="flat").difference(opening)
         if barrier.is_empty:
             continue
 
@@ -700,6 +710,69 @@ def garden_areas(spec):
     paving = candidate.difference(gravel.union(beds))
 
     return candidate, central, east, north, drain, stone, paving
+
+
+def standing_stone_mesh(row, field):
+    e, n = row["location_enu_m"]
+    width, depth, height = row["dimensions_m"]
+    azimuth = np.deg2rad(row["bearing_deg"])
+    grade = geometry.sample_ground(field, e, n) + 0.123
+    # The chamfered shaft widens at the broken crown. The top slopes across it.
+    rim = np.array(
+        [
+            (-0.50, -0.28),
+            (-0.36, -0.50),
+            (0.33, -0.48),
+            (0.50, -0.29),
+            (0.48, 0.26),
+            (0.27, 0.50),
+            (-0.35, 0.46),
+            (-0.50, 0.23),
+        ]
+    )
+    sections = (
+        (-0.02 / height, 0.76, 0.00, 0.00),
+        (0.12, 0.72, -0.02, 0.03),
+        (0.53, 0.74, -0.02, 0.02),
+        (0.67, 0.94, 0.015, -0.02),
+        (0.83, 1.00, 0.00, -0.02),
+        (1.00, 0.91, 0.01, -0.02),
+    )
+    cap = (0.10, 0.13, 0.14, 0.08, 0.055, 0.00, 0.03, 0.085)
+    tone = (0, 10, 18, 9, -3, 5, -9, -13)
+    vertices, faces, colors = [], [], []
+    sides = len(rim)
+    for i, (level, size, offset_u, offset_v) in enumerate(sections):
+        for j, (u, v) in enumerate(rim):
+            u, v = width * (size * u + offset_u), depth * (size * v + offset_v)
+            z = grade + height * (level - (cap[j] if i == len(sections) - 1 else 0))
+            vertices.append(
+                (
+                    e + u * cos(azimuth) - v * sin(azimuth),
+                    z,
+                    -(n + u * sin(azimuth) + v * cos(azimuth)),
+                )
+            )
+            finish = (92, 92, 85) if i < 3 else (124, 123, 108)
+            if i == len(sections) - 1 and j in (4, 5, 6):
+                finish = (145, 147, 115)
+            value = tone[j] + (i % 3 - 1) * 4
+            colors.append((*[channel + value for channel in finish], 255))
+
+    for i in range(len(sections) - 1):
+        for j in range(sides):
+            a, b = i * sides + j, i * sides + (j + 1) % sides
+            faces.extend(((a, b, b + sides), (a, b + sides, a + sides)))
+    end = len(vertices) - sides
+    for j in range(1, sides - 1):
+        faces.extend(((0, j + 1, j), (end, end + j, end + j + 1)))
+    mesh = trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
+    mesh.fix_normals()
+    mesh.visual.vertex_colors = colors
+    mesh.unmerge_vertices()
+    low, high = mesh.bounds
+    footprint = box(low[0], -high[2], high[0], -low[2])
+    return mesh, footprint
 
 
 def mckenzie_garden(spec, field):
@@ -792,6 +865,120 @@ def mckenzie_garden(spec, field):
             "timber_seating_m": round(
                 sum(LineString([b["a"], b["b"]]).length for b in source["benches"]), 3
             ),
+        },
+    )
+
+
+def garden_stair_footprint(row):
+    west, south, east, north = row["flight_enu_m"]
+    connector = LineString(row["court_connector_enu_m"])
+    return union(
+        [
+            connector.buffer(1.17),
+            box(west, row["upper_landing_south_m"], east, north),
+        ]
+    )
+
+
+def garden_stair(row, field):
+    site_tools = import_module("build-university-hall-walk").site
+    terrace, walkable, hardware, obstacles = [], [], [], []
+    west, south, east, north = row["flight_enu_m"]
+    low, high = row["foot_z_m"], row["top_z_m"]
+    rise = (high - low) / row["risers"]
+    assert 0.12 < rise < 0.18
+    divisions = np.linspace(north, south, row["risers"] + 1)
+    cells = union([box(e, n, e + 5, n + 5) for e, n in row["terrain_cells_enu_m"]])
+    connector = LineString(row["court_connector_enu_m"])
+    center = (west + east) * 0.5
+    upper = row["upper_landing_south_m"]
+    path = LineString([*connector.coords, (center, upper)])
+    footprint = garden_stair_footprint(row)
+
+    def grade(e, n):
+        end = row["court_connector_enu_m"][0][1]
+        natural = geometry.sample_ground(field, e, n) + 0.123
+        if n >= north:
+            alpha = np.clip((end - n) / (end - north), 0.0, 1.0)
+            return natural * (1.0 - alpha) + low * alpha
+        alpha = np.clip((north - n) / (north - south), 0.0, 1.0)
+        return float(low + (high - low) * alpha)
+
+    def terrain(e, n):
+        p = Point(e, n)
+        natural = geometry.sample_ground(field, e, n)
+        lateral = max(0.0, 1.0 - footprint.distance(p) / 1.05)
+        blend = min(lateral, cells.boundary.distance(p) / 0.45, 1.0)
+        return float(natural * (1 - blend) + (grade(e, n) - 0.11) * blend)
+
+    top_surface = site_tools.landscape.top_surface
+    top_surface(terrace, cells, terrain, (156, 185, 128), cell=0.45)
+    top_surface(
+        walkable,
+        connector.buffer(1.17).difference(box(west, south, east, north)),
+        grade,
+        (147, 145, 133),
+        cell=0.36,
+    )
+    for i, (northern, southern) in enumerate(zip(divisions[:-1], divisions[1:])):
+        flat(
+            walkable,
+            box(west, southern, east, northern),
+            low - 0.32,
+            low + (i + 1) * rise,
+            CONCRETE,
+            PAVING,
+        )
+    flat(walkable, box(west, upper, east, south), high - 0.29, high, CONCRETE, PAVING)
+    for e in (west - 0.095, east + 0.095):
+        curb = box(e - 0.085, south - 0.09, e + 0.085, north + 0.08)
+        site.surface(
+            hardware,
+            curb,
+            low - 0.32,
+            lambda x, n: grade(x, n) + 0.25,
+            CONCRETE,
+            CONCRETE,
+        )
+        tools.beam(
+            hardware, (e, north, low + 0.88), (e, south, high + 0.88), 0.045, IRON
+        )
+        for n in (north - 0.20, (south + north) / 2, south + 0.20):
+            tools.beam(
+                hardware,
+                (e, n, grade(e, n) + 0.21),
+                (e, n, grade(e, n) + 0.88),
+                0.035,
+                IRON,
+            )
+        obstacles.append(curb)
+
+    stair_centers = [
+        (center, round((a + b) * 0.5, 4)) for a, b in zip(divisions[:-1], divisions[1:])
+    ]
+    points = [
+        *row["court_connector_enu_m"][1:],
+        *map(list, stair_centers),
+        [center, round((upper + south) / 2, 3)],
+    ]
+    route = {"anchor_enu_m": row["court_connector_enu_m"][0], "points_enu_m": points}
+    assert footprint.covers(path)
+    assert all(path.distance(part) > 0.52 for part in obstacles)
+    return (
+        terrace,
+        walkable,
+        hardware,
+        obstacles,
+        route,
+        {
+            "risers": row["risers"],
+            "rise_m": round(rise, 3),
+            "total_rise_m": round(high - low, 3),
+            "run_m": round(north - south, 3),
+            "route_length_m": round(
+                LineString([route["anchor_enu_m"], *points]).length, 3
+            ),
+            "replacement_cells": len(row["terrain_cells_enu_m"]),
         },
     )
 
@@ -891,6 +1078,8 @@ def main():
     glb = output / "site.glb"
     walkable, details, vegetation, boxes, garden_report = {}, {}, {}, [], {}
     mckenzie_spec = spec["models"]["030"]
+    stair = mckenzie_spec.get("garden_stair")
+    stair_route = None
     if "east_garden" in mckenzie_spec:
         floors, furniture, planting, boxes, garden_report = mckenzie_garden(
             mckenzie_spec, field
@@ -898,6 +1087,35 @@ def main():
         walkable[GARDEN_FLOOR] = trimesh.util.concatenate(floors)
         details[GARDEN_BENCHES] = trimesh.util.concatenate(furniture)
         vegetation[GARDEN_PLANTS] = trimesh.util.concatenate(planting)
+        garden = mckenzie_spec["east_garden"]
+        if "standing_stone" in garden:
+            stone = garden["standing_stone"]
+            mesh, footprint = standing_stone_mesh(stone, field)
+            gravel = garden_areas(mckenzie_spec)[5]
+            assert gravel.covers(footprint.buffer(0.10))
+            walk = garden["walk"]
+            centerline = LineString([walk["anchor_enu_m"], *walk["points_enu_m"]])
+            assert centerline.distance(footprint) > 0.52
+            assert all(footprint.distance(other) > 0.52 for other in boxes)
+            details[GARDEN_STONE] = mesh
+            boxes.append(footprint)
+            garden_report["standing_stone"] = {
+                "center_enu_m": stone["location_enu_m"],
+                "dimensions_m": stone["dimensions_m"],
+                "clearance_to_east_walk_m": round(centerline.distance(footprint), 3),
+                "faces": len(mesh.faces),
+            }
+        if stair:
+            terrace, steps, hardware, rail_boxes, stair_route, stair_report = (
+                garden_stair(stair, field)
+            )
+            ground = trimesh.util.concatenate([ground, *terrace])
+            walkable[GARDEN_FLOOR] = trimesh.util.concatenate(
+                [walkable[GARDEN_FLOOR], *steps]
+            )
+            details[GARDEN_STAIR_DETAIL] = trimesh.util.concatenate(hardware)
+            boxes.extend(rail_boxes)
+            garden_report["south_stair"] = stair_report
         nodes = graph["nodes_enu_m"]
         routes = [LineString([nodes[a], nodes[b]]) for a, b, *_ in graph["edges"]]
         minimum = min(line.distance(b) for line in routes for b in boxes)
@@ -932,6 +1150,17 @@ def main():
             "bounds_enu_m": [list(garden_areas(mckenzie_spec)[0].bounds)],
             "paths": [mckenzie_spec["east_garden"]["walk"]],
         }
+    if stair_route:
+        foundation = config["landcover_l2"]["sha256"]
+        payload["terrain_grid_cut"] = {
+            "cells_enu_m": stair["terrain_cells_enu_m"],
+            "source_foundation_sha256": foundation,
+            "cut_lawn_extension": True,
+            "lawn_face_count": stair["lawn_face_count"],
+        }
+        walkable = payload["walkable_ground"]
+        walkable["bounds_enu_m"].append(list(garden_stair_footprint(stair).bounds))
+        walkable["paths"].append(stair_route)
     descriptor.write_text(
         json.dumps(payload, separators=(",", ":")) + "\n", encoding="utf8", newline="\n"
     )

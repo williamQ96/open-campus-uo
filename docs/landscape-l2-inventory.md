@@ -94,3 +94,6 @@
 | McKenzie Hall 东侧下沉庭院 | 纳入 L2 发布 | 补建砾石、排水带、植床和木座椅，加入 14.35 米庭院内部步道。外部台阶连接和石方尖碑待复核。[场地复核](friendly-collier-mckenzie-exterior-review-2026-11-24.md#east-sunken-garden-timber-seating-and-walk) |
 | EMU 圆形广场九根部落旗杆 | 纳入 L2 发布 | 补建旗杆、基座、牌座和升旗绳，并加入对应碰撞。旗面和铭牌图案待复核。[场地复核](pilot-hardscape-l2-2026-11-26.md#many-nations-flag-project-at-the-emu-amphitheater) |
 | Duck Dunes 沙排球场边带和球网 | 纳入 L2 发布 | 补建三片球场的边带、网面、立柱护垫和条纹天线杆，保留场地通行。[场地复核](hamilton-great-lawn-duck-dunes-2026-11-26.md#court-boundary-tapes-and-net-hardware) |
+| McKenzie Hall 庭院南侧下段楼梯与平台 | 纳入本次 L2 发布 | 按校方图照和点云重建南北向下段楼梯、双栏杆和平台，接通庭院内步道。共 12 级、建模高差 1.80 米。楼梯尺寸为估算。上平台以外的接驳见下列。[场地复核](friendly-collier-mckenzie-exterior-review-2026-11-24.md#south-stair-and-landing) |
+| McKenzie Hall 上平台至 Dads’ Gates 轴线的接驳 | 纳入本次 L2 发布 | 补建 30.495 米绕植床步道、三条横道标线、四株登记树及 10.280 平方米植床。庭院到轴线的整条路线约 58.30 米。部分铺装尺寸、坡度与树冠为估算。[场地复核](friendly-collier-mckenzie-exterior-review-2026-11-24.md#upper-approach-to-dads-gates-axis) |
+| McKenzie Hall 东侧下沉庭院的南侧立石 | 纳入本次 L2 发布 | 按 2023 年航片和 2024 至 2025 年地面照片配准立石，补建折面石体和碰撞。推定为 Steve Gillman 的《Keeper》，高度和朝向仍待实测。[场地复核](friendly-collier-mckenzie-exterior-review-2026-11-24.md#standing-stone-beside-the-south-seat) |

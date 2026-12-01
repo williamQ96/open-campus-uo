@@ -89,6 +89,29 @@ test("paved route access catches a short gap at a path join", () => {
   assert.equal(access([0, 0], [1, 0]), false);
 });
 
+test("a registered stair accepts endpoints on its approach and rejects lateral lawn shortcuts", () => {
+  const stairs = [
+    [
+      [10, 0],
+      [12, 0],
+      [12, 10],
+      [10, 10],
+    ],
+  ];
+  const landing = [
+    [
+      [9, 9],
+      [13, 9],
+      [13, 12],
+      [9, 12],
+    ],
+  ];
+  const access = createPavedRouteAccess([stairs, landing], [stairs]);
+  assert.equal(access([11, 11], [11, 4]), true);
+  assert.equal(access([13, 4], [11, 4]), false);
+  assert.equal(access([13.5, 11], [12, 11]), true);
+});
+
 test("paved route access follows a bend and preserves approximate access from a lawn", () => {
   const access = createPavedRouteAccess([
     [
