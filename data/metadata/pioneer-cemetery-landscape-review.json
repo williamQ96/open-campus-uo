@@ -589,7 +589,10 @@
     ],
     "height_m": 7.62,
     "figure_base_height_m": 5.08,
-    "figure_facing_enu": [-1, 0],
+    "figure_facing_enu": [
+      -1,
+      0
+    ],
     "west_inscription": [
       "I BEQUEATH THIS",
       "MONUMENT IN MEMORY OF",
@@ -621,15 +624,58 @@
     {
       "name": "Moon",
       "position_enu_m": [
+        -346.28,
+        -422.36
+      ],
+      "radius_m": 1.1,
+      "flower_color": [
+        243,
+        242,
+        224
+      ],
+      "node": "pioneer-moon-heritage-rose",
+      "old_proxy_enu_m": [
         -343.5,
         -420.1
       ],
-      "radius_m": 0.72,
-      "flower_color": [
-        224,
-        219,
-        192
-      ]
+      "source": "https://eugenepioneercemetery.org/moon-heritage-rose/",
+      "lot": "F 247",
+      "tour_stop": 18,
+      "height_m": 1.27,
+      "cane_tip_height_ratio": 0.77,
+      "flowers_per_cluster": 2,
+      "flower_profile": "open",
+      "light_flower_color": [
+        254,
+        250,
+        236
+      ],
+      "registration": {
+        "tour_map": "https://eugenepioneercemetery.org/self-guided-tour/",
+        "aerial_catalog": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer",
+        "burials": "https://eugenepioneercemetery.org/burial-records/",
+        "photographs": [
+          {
+            "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/moonRose.jpeg",
+            "sha256": "daf1770efef577e37d9a2dfe839013ef207e5f10710f5dabfd0c33dbceb62d15"
+          },
+          {
+            "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/moonRose2.jpeg",
+            "sha256": "8ee3240cc9e751006c8b72a967b9e702595db32792e60f4fda360f86e6fef6a3"
+          }
+        ],
+        "lot_basis": "The tour marker lies over the F 247 row and the burial register lists the Moon monument there. The rose page's block and plot numbers conflict with the tour and register; retain that conflict in the site review.",
+        "placement_basis": "Estimate at the west canopy edge from the group photograph, three county aerial dates and local 2017 low returns. The returns do not distinguish a rose from adjacent ground cover.",
+        "aerial_years": [
+          2017,
+          2021,
+          2025
+        ],
+        "panoramas": [
+          "https://www.google.com/maps/@?api=1&map_action=pano&pano=bSFVmTnfF4m9nFtCESFmdA&heading=266.54",
+          "https://www.google.com/maps/@?api=1&map_action=pano&pano=LowD-1KPdHOC02X0bYZ47A&heading=268.07"
+        ]
+      }
     },
     {
       "name": "Carter",
@@ -663,9 +709,15 @@
         ],
         "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
         "sample_sha256": "f30e1a1eafd8569a3b95e4ebaf92b11d2c33c501c7fd9869cfb5e206dead60b1",
-        "sample_center_enu_m": [-372.15, -446.52],
+        "sample_center_enu_m": [
+          -372.15,
+          -446.52
+        ],
         "sample_radius_m": 1.75,
-        "selected_height_range_m": [0.6, 3.4]
+        "selected_height_range_m": [
+          0.6,
+          3.4
+        ]
       },
       "old_proxy_enu_m": [
         -366.1,
@@ -704,9 +756,15 @@
         ],
         "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
         "sample_sha256": "df0cf920eca56c721e46d6cc02786bc2ecbb5287bcee4fc54b2677201aadafa1",
-        "sample_center_enu_m": [-403.05, -518.64],
+        "sample_center_enu_m": [
+          -403.05,
+          -518.64
+        ],
         "sample_radius_m": 1.75,
-        "selected_height_range_m": [0.6, 3.4]
+        "selected_height_range_m": [
+          0.6,
+          3.4
+        ]
       },
       "old_proxy_enu_m": [
         -399.4,
@@ -716,41 +774,163 @@
     {
       "name": "Baby Warnock",
       "position_enu_m": [
+        -431.47,
+        -547.36
+      ],
+      "radius_m": 0.86,
+      "flower_color": [
+        232,
+        194,
+        201
+      ],
+      "node": "pioneer-baby-warnock-heritage-rose",
+      "old_proxy_enu_m": [
         -431.7,
         -551.4
       ],
-      "radius_m": 0.83,
-      "flower_color": [
-        182,
-        116,
-        131
-      ]
+      "source": "https://eugenepioneercemetery.org/baby-warnock-heritage-rose/",
+      "lot": "A 490A",
+      "tour_stop": 25,
+      "height_m": 1.82,
+      "cane_tip_height_ratio": 0.96,
+      "flowers_per_cluster": 5,
+      "flower_profile": "cupped",
+      "light_flower_color": [
+        251,
+        236,
+        222
+      ],
+      "registration": {
+        "tour_map": "https://eugenepioneercemetery.org/self-guided-tour/",
+        "aerial_catalog": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer",
+        "burials": "https://eugenepioneercemetery.org/burial-records/",
+        "photographs": [
+          {
+            "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/babyWarnockRose.jpeg",
+            "sha256": "b7111f626b7ef5810572b1ea91823ffbc4383cacea892fbc44c244a861af8b7d"
+          },
+          {
+            "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/babyWarnock2.jpeg",
+            "sha256": "72458b89a559b3ea0c4af40dd7e844615280edb0dc968c6087c713795365785e"
+          }
+        ],
+        "lot_basis": "Tour stop 25 and rose catalogue Block 490 match the Warnock family in subdivision A 490A.",
+        "placement_basis": "Persistent small crown north of the upright marker row in the 2021, 2023 and 2025 images. The 2017 tall canopy at this spot ceased to be visible by 2021. Estimate shrub dimensions from the catalogue and ground photograph.",
+        "aerial_years": [
+          2017,
+          2021,
+          2023,
+          2025
+        ]
+      }
     },
     {
       "name": "Wellborn",
       "position_enu_m": [
+        -436.48,
+        -598.03
+      ],
+      "radius_m": 1.36,
+      "flower_color": [
+        247,
+        246,
+        230
+      ],
+      "node": "pioneer-wellborn-heritage-rose",
+      "old_proxy_enu_m": [
         -436.55,
         -596.12
       ],
-      "radius_m": 1.11,
-      "flower_color": [
-        223,
-        217,
-        199
-      ]
+      "source": "https://eugenepioneercemetery.org/wellborn-heritage-rose/",
+      "tour_stop": 26,
+      "height_m": 1.47,
+      "cane_tip_height_ratio": 0.67,
+      "flowers_per_cluster": 5,
+      "canes": 43,
+      "flower_profile": "clustered-white",
+      "light_flower_color": [
+        255,
+        251,
+        235
+      ],
+      "registration": {
+        "tour_map": "https://eugenepioneercemetery.org/self-guided-tour/",
+        "aerial_catalog": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer",
+        "burials": "https://eugenepioneercemetery.org/burial-records/",
+        "photographs": [
+          {
+            "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/wellbornHeritageRose.jpeg",
+            "sha256": "f489c586ab419f178c68d856c9ecf268aa9ed72e2b6d2c7d4ecdbc77cf9e9626"
+          },
+          {
+            "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/wellbornHeritageRose2.jpeg",
+            "sha256": "dc9d1009b1ac7b7d41693194c75732f04b9b469e6e523708c1c1f024b5689d3b"
+          }
+        ],
+        "placement_basis": "A historic white-bloom shrub on East 18th at the recurring upright stone and parking meters. The historic photographed position and the tour's printed marker are about 35 m apart. The source photograph identity is provisional.",
+        "aerial_years": [
+          2017,
+          2021,
+          2023,
+          2025
+        ],
+        "panoramas": [
+          "https://www.google.com/maps/@?api=1&map_action=pano&pano=TQXrOXXUcDNTvuLPtnXatg&heading=16.54",
+          "https://www.google.com/maps/@?api=1&map_action=pano&pano=b6Qv1gvSWll3QOSvkR_jnA&heading=8.12",
+          "https://www.google.com/maps/@?api=1&map_action=pano&pano=YsRXWn2Ds4nNritZyCnrXQ&heading=42.62",
+          "https://www.google.com/maps/@?api=1&map_action=pano&pano=afoINB9WUK17sohKXqIk9Q&heading=39.6",
+          "https://www.google.com/maps/@?api=1&map_action=pano&pano=0vqnPBjlviYrfi01TPRJFw&heading=40.6"
+        ],
+        "conflicting_tour_register_lot": "H 597",
+        "adjacent_cultivar_reference": "https://eugenepioneercemetery.org/wp-content/uploads/2026/04/EPC-newsletter-Sp-Apr.-2026_eNewsletter-1.pdf#page=2",
+        "height_sample": {
+          "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+          "sample_sha256": "796ca214ddea0d3e7fa658d78ffdab730f6eaec2d4ff3c686f2a2b16b131240e",
+          "count": 24,
+          "range_m": [
+            0.54,
+            1.59
+          ],
+          "sample_center_enu_m": [
+            -436.45,
+            -598.75
+          ],
+          "sample_radius_m": 1.5
+        }
+      }
     }
   ],
   "garrett_plot": {
     "lot": "E 44",
     "ground_source_sha256": "0fe58d252bc692bc962d5e70336b6ba27b54089f1aeb95af0e6809d9338d30ee",
     "registration": {
-      "plat_pages": [34, 36],
-      "amended_lot_pixel_bounds": [1930, 601, 1986, 656],
+      "plat_pages": [
+        34,
+        36
+      ],
+      "amended_lot_pixel_bounds": [
+        1930,
+        601,
+        1986,
+        656
+      ],
       "lot_enu_m": [
-        [-336.16, -306.11],
-        [-329.67, -306.11],
-        [-329.97, -312.41],
-        [-336.43, -312.41]
+        [
+          -336.16,
+          -306.11
+        ],
+        [
+          -329.67,
+          -306.11
+        ],
+        [
+          -329.97,
+          -312.41
+        ],
+        [
+          -336.43,
+          -312.41
+        ]
       ],
       "placement": "Association ground photograph and approximate plat fit beneath the tree canopy. Heights and sub-lot placements are estimates."
     },
@@ -763,20 +943,110 @@
       "sha256": "faa524964109e45bc2454b63649d9e424aafa4062994ae56126b0838cb83ebd8"
     },
     "curb_enu_m": [
-      [-336.07, -306.83],
-      [-336.19, -309.15],
-      [-336.31, -311.89]
+      [
+        -336.07,
+        -306.83
+      ],
+      [
+        -336.19,
+        -309.15
+      ],
+      [
+        -336.31,
+        -311.89
+      ]
     ],
     "tablets": [
-      { "position_enu_m": [-335.73, -307.41], "size_m": [0.43, 0.64], "rises_m": [0.26, 0.31], "color": [129, 110, 104] },
-      { "position_enu_m": [-335.78, -308.57], "size_m": [0.48, 0.69], "rises_m": [0.17, 0.27], "color": [111, 113, 109] },
-      { "position_enu_m": [-335.73, -309.97], "size_m": [0.54, 0.87], "rises_m": [0.05, 0.13], "color": [130, 117, 112] },
-      { "position_enu_m": [-335.92, -310.99], "size_m": [0.41, 0.63], "rises_m": [0.24, 0.27], "color": [118, 109, 104] }
+      {
+        "position_enu_m": [
+          -335.73,
+          -307.41
+        ],
+        "size_m": [
+          0.43,
+          0.64
+        ],
+        "rises_m": [
+          0.26,
+          0.31
+        ],
+        "color": [
+          129,
+          110,
+          104
+        ]
+      },
+      {
+        "position_enu_m": [
+          -335.78,
+          -308.57
+        ],
+        "size_m": [
+          0.48,
+          0.69
+        ],
+        "rises_m": [
+          0.17,
+          0.27
+        ],
+        "color": [
+          111,
+          113,
+          109
+        ]
+      },
+      {
+        "position_enu_m": [
+          -335.73,
+          -309.97
+        ],
+        "size_m": [
+          0.54,
+          0.87
+        ],
+        "rises_m": [
+          0.05,
+          0.13
+        ],
+        "color": [
+          130,
+          117,
+          112
+        ]
+      },
+      {
+        "position_enu_m": [
+          -335.92,
+          -310.99
+        ],
+        "size_m": [
+          0.41,
+          0.63
+        ],
+        "rises_m": [
+          0.24,
+          0.27
+        ],
+        "color": [
+          118,
+          109,
+          104
+        ]
+      }
     ],
     "stepped_marker": {
-      "position_enu_m": [-332.06, -310.19],
-      "footing_size_m": [0.75, 1.04],
-      "body_size_m": [0.34, 0.54],
+      "position_enu_m": [
+        -332.06,
+        -310.19
+      ],
+      "footing_size_m": [
+        0.75,
+        1.04
+      ],
+      "body_size_m": [
+        0.34,
+        0.54
+      ],
       "footing_height_m": 0.32,
       "height_m": 0.93
     }
@@ -2089,7 +2359,9 @@
       ],
       "height_m": 19.42,
       "crown_radius_m": 3.04,
-      "form": "rounded"
+      "form": "rounded",
+      "superseded_by": "pioneer-baby-warnock-heritage-rose",
+      "retirement_basis": "Tall crown appears in 2017 lidar and orthophotography; the 2021, 2023 and 2025 orthophotos show only a small shrub in this footprint."
     },
     {
       "position_enu_m": [

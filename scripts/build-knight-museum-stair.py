@@ -6,7 +6,11 @@ from importlib import import_module
 from pathlib import Path
 
 import numpy as np
-from scipy.interpolate import CubicHermiteSpline, PchipInterpolator, RegularGridInterpolator
+from scipy.interpolate import (
+    CubicHermiteSpline,
+    PchipInterpolator,
+    RegularGridInterpolator,
+)
 from shapely import constrained_delaunay_triangles
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
@@ -23,6 +27,7 @@ SOUTH_METADATA = site.root / "data/metadata/knight-museum-south-walk.json"
 GROUND = "knight-museum-stair-terrain"
 WALK = "knight-museum-stair-walk"
 DETAILS = "knight-museum-stair-stonework"
+LOW_RETURN = "knight-museum-north-low-return"
 RETAINING = "knight-museum-west-retaining-wall"
 LAWN_REMAINDER = "knight-museum-stair-lawn-remainder"
 CONCRETE = (167, 159, 144)
@@ -56,6 +61,11 @@ def outlines(spec):
     treads = [Polygon(front + back[::-1]) for front, back in zip(noses, noses[1:])]
     lower = Polygon([*noses[0][::-1], *spec["north_apron_enu_m"]])
     upper = Polygon([*noses[-1], *spec["south_apron_enu_m"]])
+    low_return_apron = Polygon(spec["low_return"]["apron_outline_enu_m"])
+    assert low_return_apron.is_valid and low_return_apron.intersects(lower)
+    assert all(low_return_apron.intersection(tread).area < 1e-8 for tread in treads)
+    lower = lower.union(low_return_apron)
+    assert lower.geom_type == "Polygon"
     assert all(part.is_valid for part in (lower, upper, *treads))
     return lower, treads, upper, noses
 
@@ -265,16 +275,20 @@ def add_west_stair_junction(parts, flight, noses, spec):
         + 0.74
     )
     openings = spec["slit_ranges_m"]
-    knots = sorted({
-        *(line.project(Point(e, n)) for e, n in line.coords),
-        *(d for opening in openings for d in opening),
-    })
+    knots = sorted(
+        {
+            *(line.project(Point(e, n)) for e, n in line.coords),
+            *(d for opening in openings for d in opening),
+        }
+    )
     boxes = []
 
     def section(distance):
         p = np.asarray(line.interpolate(distance).coords[0])
         before = np.asarray(line.interpolate(max(0, distance - 0.04)).coords[0])
-        after = np.asarray(line.interpolate(min(line.length, distance + 0.04)).coords[0])
+        after = np.asarray(
+            line.interpolate(min(line.length, distance + 0.04)).coords[0]
+        )
         de, dn = after - before
         normal = np.array([-dn, de]) / np.hypot(de, dn)
         # Meet the east-west section of the long retaining wall at the upper nose.
@@ -299,15 +313,6 @@ def add_west_stair_junction(parts, flight, noses, spec):
         parts.append(site.geometry.shell(shape, bottom, coping, STONE, COPING))
         boxes.append(shape.bounds)
 
-    a, b = spec["low_return_ends_enu_top_m"]
-    return_line = LineString([a[:2], b[:2]])
-    return_plan = orient(wall_band((a[0] - half, a[1]), (b[0] - half, b[1]), half * 2))
-    parts.append(site.geometry.shell(
-        return_plan, 7.16,
-        lambda e, n: a[2] + (b[2] - a[2]) * return_line.project(Point(e, n), normalized=True),
-        STONE, COPING,
-    ))
-    boxes.append(return_plan.bounds)
     post = pier.buffer(spec["pier_radius_m"], quad_segs=8)
     cap = pier.buffer(spec["pier_cap_radius_m"], quad_segs=8)
     crown = spec["pier_top_m"] - spec["pier_cap_depth_m"]
@@ -315,6 +320,104 @@ def add_west_stair_junction(parts, flight, noses, spec):
     site.solid(parts, cap, crown, spec["pier_top_m"], COPING)
     boxes.append(cap.bounds)
     return boxes
+
+
+def add_low_return(parts, spec, field):
+    controls = np.asarray(spec["crest_enu_top_m"])
+    line = LineString(controls[:, :2])
+    stations = [line.project(Point(p)) for p in controls[:, :2]]
+    ranges = [spec["through_slot_m"], *spec["recess_slots_m"]]
+    knots = sorted({*stations, *(edge for interval in ranges for edge in interval)})
+    assert all(0 < a < b < line.length for a, b in ranges)
+    body = spec["wall_width_m"] / 2
+    lip = spec["coping_width_m"] / 2
+    cap_depth = spec["coping_depth_m"]
+
+    def cross(d, lateral):
+        e, n = line.interpolate(d).coords[0]
+        before = np.asarray(line.interpolate(max(0, d - 0.04)).coords[0])
+        after = np.asarray(line.interpolate(min(line.length, d + 0.04)).coords[0])
+        de, dn = after - before
+        return np.array([e, n]) + lateral * np.array([dn, -de]) / np.hypot(de, dn)
+
+    def band(start, end, inner, outer):
+        return orient(
+            Polygon(
+                [
+                    cross(start, inner),
+                    cross(end, inner),
+                    cross(end, outer),
+                    cross(start, outer),
+                ]
+            )
+        )
+
+    def surface(e, n):
+        return float(np.interp(line.project(Point(e, n)), stations, controls[:, 2]))
+
+    def shell(outline, bottom, top, color):
+        parts.append(site.geometry.shell(outline, bottom, top, color, color))
+
+    def wall_top(e, n):
+        return surface(e, n) - cap_depth
+
+    boxes = []
+    for a, b in zip(knots, knots[1:]):
+        midpoint = (a + b) / 2
+        center = line.interpolate(midpoint)
+        grade = site.ground_height(field, center.x, center.y)
+        footing = grade - 0.12
+        crest = band(a, b, -lip, lip)
+        outline = band(a, b, -body, body)
+        coping = site.geometry.shell(crest, -cap_depth, lambda *_: 0.0, COPING, COPING)
+        coping.vertices[:, 1] += [surface(e, -z) for e, _, z in coping.vertices]
+        parts.append(coping)
+        crosses_slot = ranges[0][0] < midpoint < ranges[0][1]
+        recessed = any(start < midpoint < end for start, end in ranges[1:])
+        lintel = surface(center.x, center.y) - spec["slot_top_below_coping_m"]
+        if crosses_slot:
+            site.solid(parts, outline, footing, grade + 0.035, STONE)
+            shell(outline, lintel, wall_top, STONE)
+        elif recessed:
+            recess = body - spec["recess_depth_m"]
+            shell(band(a, b, -body, recess), footing, wall_top, STONE)
+            shell(band(a, b, recess, body), lintel, wall_top, STONE)
+        else:
+            shell(outline, footing, wall_top, STONE)
+        boxes.append(crest.bounds)
+
+    light = spec["fixture"]
+    station, width = light["center_distance_m"], light["width_m"]
+    e, n = line.interpolate(station).coords[0]
+    lamp_bottom = surface(e, n) - light["below_coping_m"]
+    for inset, depth, color in (
+        (0, 0.016, (135, 128, 111)),
+        (0.023, 0.02, (77, 82, 77)),
+    ):
+        a, b = station - width / 2 + inset, station + width / 2 - inset
+        face = band(a, b, body, body + depth)
+        site.solid(
+            parts,
+            face,
+            lamp_bottom + inset,
+            lamp_bottom + light["height_m"] - inset,
+            color,
+        )
+
+    pier = Point(controls[-1, :2])
+    cap = pier.buffer(spec["pier_cap_radius_m"], quad_segs=8)
+    cap_top = spec["pier_cap_top_m"]
+    cap_base = cap_top - spec["pier_cap_depth_m"]
+    site.solid(
+        parts,
+        pier.buffer(spec["pier_radius_m"], quad_segs=8),
+        spec["pier_footing_m"],
+        cap_base,
+        STONE,
+    )
+    site.solid(parts, cap, cap_base, cap_top, COPING)
+    boxes.append(cap.bounds)
+    return boxes, line.length
 
 
 def retaining_wall(spec, field, flight, upper_nose):
@@ -441,11 +544,13 @@ def garden_understory_clip(laurels, wall_contact):
     source = site.read(metadata / "understory-l2.json")
     layer, index = replaced["source_layer"], replaced["source_index"]
     patch = next(
-        plant for plant in source["plants"]
+        plant
+        for plant in source["plants"]
         if plant["layer"] == layer and plant["index"] == index
     )
     position = next(
-        tree["enu_m"] for tree in laurels["trees"]
+        tree["enu_m"]
+        for tree in laurels["trees"]
         if tree["inventory_id"] == replaced["inventory_id"]
     )
     old_e, _, old_s = patch["anchor_gltf_m"]
@@ -453,7 +558,8 @@ def garden_understory_clip(laurels, wall_contact):
     assert np.hypot(position[0] - old_e, position[1] + old_s) < 0.35
     wall_index = wall_contact["source_index"]
     wall_plant = next(
-        plant for plant in source["plants"]
+        plant
+        for plant in source["plants"]
         if plant["layer"] == layer and plant["index"] == wall_index
     )
     assert wall_plant["anchor_gltf_m"] == wall_contact["source_anchor_gltf_m"]
@@ -475,8 +581,7 @@ def west_bed_laurels(spec, field, paving, existing_boxes):
     retained = spec["retained_pilot_tree"]
     registered = site.read(site.root / "data/metadata/registered-pilot-trees.json")
     fitted = next(
-        tree for tree in registered["trees"]
-        if tree["index"] == retained["pilot_index"]
+        tree for tree in registered["trees"] if tree["index"] == retained["pilot_index"]
     )
     assert (
         str(fitted["observed_tree_number"]) == retained["inventory_id"]
@@ -599,6 +704,13 @@ def main():
     add_treads(paving, treads, levels[1], flight)
     add_paving(paving, upper, levels[1], CONCRETE)
     boxes = add_stonework(fittings, flight, noses, spec["west_stair_junction"])
+    assert (
+        spec["low_return"]["crest_enu_top_m"][0][:2]
+        == spec["west_stair_junction"]["tall_pier_enu_m"]
+    )
+    low_return = []
+    return_boxes, return_length = add_low_return(low_return, spec["low_return"], field)
+    boxes.extend(return_boxes)
     west_wall, wall_boxes = retaining_wall(
         spec["west_retaining_wall"], field, flight, noses[-1]
     )
@@ -655,6 +767,7 @@ def main():
         (GROUND, terrain, "landscape-surface"),
         (WALK, paving, "landscape-surface"),
         (DETAILS, fittings, "landscape-detail"),
+        (LOW_RETURN, low_return, "landscape-detail"),
         (RETAINING, [west_wall], "landscape-detail"),
     ):
         geometry = site.landscape.ordered_mesh(trimesh.util.concatenate(parts))
@@ -709,6 +822,8 @@ def main():
         * south_spec["flight"]["riser_m"],
         minimum_route_clearance_m=clearance,
         collision_boxes=len(boxes),
+        north_low_return_m=round(return_length, 3),
+        north_low_return_boxes=len(return_boxes),
         west_bed_laurels=len(laurels),
         minimum_laurel_paving_clearance_m=laurel_paving_clearance,
         retired_unregistered_pilot_trees=len(pilot_tree_clip["tree_indices"]),

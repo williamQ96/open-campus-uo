@@ -6,6 +6,16 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-01 - 补齐美术馆北阶低回墙与墙脚铺面
+
+- 重建 3.809 米低弧墙、圆形矮柱、一道通缝、两道浅凹槽和矩形壁面设施的可见部分，补齐墙脚 5.381 平方米铺面。2021 年县航片及两组 2011 年地面影像支持点位与约 1.16 米外露柱高。墙体截面和设施深度为估计，南端树冠下的墙体延伸仍待核实。[场地复核](docs/gerlinger-field-green-review-2026-11-26.md#low-return-at-the-museum-north-stair)。
+- 桌面和手机冷缓存预览各加载 611 个室外模型，通过 287 个铺面探点、13 个墙帽探点、一处矮柱、七处开口与设施探点及 853 个路线采样。北阶接近路线双向各缩短 1.23 米，另外两条双向路线与基线一致。模拟 GLB 返回 404 后，保留全部外部模型和可用绕行路线，1,207 个地面采样通过。两次导出、Annex 文件、77 项原路线覆盖、七个服务文件哈希、677 项归档、查看器哈希、202 项单测及生产构建均已核对。已在研究工作树验证，纳入本次 Pages 发布。[同视角对照](D:/github/opencampus-interior-research-20261116/exterior-l2/museum-low-return-20261201/low-return-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/museum-low-return-20261201/low-return-verification.json)。
+
+## 2026-12-01 - 细化 Moon、Baby Warnock 与 East 18th 白玫瑰
+
+- 以协会导览、墓籍和县航片估算 Moon（F 247）与 Baby Warnock（A 490A）的根部位置。用照片中的灌木形态替换 Baby Warnock 位置已消失的旧树冠。按点云、航片和有日期的地面影像重建 East 18th 的历史白花灌木。其与 Wellborn 导览点的对应仍待核实。H 597 刊物另有记录的 Charles Lawson 保留。[场地复核](docs/pioneer-cemetery-landscape-review-2026-11-26.md#moon-baby-warnock-and-the-east-18th-white-rose)。
+- 桌面和手机冷缓存预览各加载 611 个室外模型，五条双向路线共 2,912 个探点与基线一致，三株冠部分别命中 40、57、36 次。模拟墓园 GLB 返回 404 后，保留其余 610 个模型，1,310 个路线探点通过。十个已有网格和 78 项路线覆盖保留。两次一致导出、七个服务文件哈希、202 项单测、677 项归档、查看器哈希及生产构建通过。已在研究工作树验证，纳入本次 Pages 发布。[同视角对照](D:/github/opencampus-interior-research-20261116/exterior-l2/pioneer-three-roses-20261201/rose-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/pioneer-three-roses-20261201/rose-verification.json)。
+
 ## 2026-12-01 - 准备发布 Hayward Field 3 和 University Hall 西侧步道
 
 - 发布 Hayward Field 3 北侧七级台阶、20.299 米曲坡道、护栏和种植岛。复原 University Hall 西侧及 McKenzie 前庭共 1,112.680 平方米铺装、19 株花旗松和四块纪年刻字。台阶高差、材质和种植细节为估计。Hayward 练习场之间的另一处台阶、1906 年刻字和步道西端历史台阶待现场确认。[景观台账](docs/landscape-l2-inventory.md)。

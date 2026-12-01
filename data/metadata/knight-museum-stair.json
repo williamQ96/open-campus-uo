@@ -38,7 +38,7 @@
     [-484.98, -199.76], [-485.39, -202.18], [-489.42, -202.20], [-490.20, -199.75]
   ],
   "west_stair_junction": {
-    "basis": "The tall pier cap is traced in the 2025 county image and checked against both 2011 photographs. Relative heights agree within 0.023 m in the approximate camera fit. Pier diameter, wall section and slit dimensions are estimated from the photographs. The north wing retains its former endpoint while the low return pier is unresolved.",
+    "basis": "The tall pier cap is traced in the 2025 county image and checked against both 2011 photographs. Relative heights agree within 0.023 m in the approximate camera fit. Pier diameter, wall section and slit dimensions are estimated from the photographs. The adjoining low return is registered separately.",
     "tall_pier_enu_m": [-492.1724, -196.3276],
     "pier_footing_m": 7.41,
     "pier_top_m": 9.59,
@@ -48,11 +48,166 @@
     "high_wall_top_m": 9.31,
     "slit_ranges_m": [[0.38, 0.476], [0.611, 0.711], [0.845, 0.941]],
     "slit_footing_m": 8.31,
-    "slit_lintel_m": 9.06,
-    "low_return_ends_enu_top_m": [[-492.2275, -195.445625, 8.22], [-492.1724, -196.3276, 8.42]]
+    "slit_lintel_m": 9.06
+  },
+  "low_return": {
+    "registration": {
+      "low_pier_enu_m": [
+        -494.9655,
+        -193.7586
+      ],
+      "source_epoch": 2021,
+      "height_by_2011_view": {
+        "curve": {
+          "cap_px": [
+            749,
+            333
+          ],
+          "obscured_foot_px": [
+            758,
+            499
+          ],
+          "local_height_m": 1.1553,
+          "lateral_error_m": 0.3616,
+          "reference": {
+            "date": "2011-09",
+            "coord": [
+              -491.9746945340303,
+              -191.98327392339706
+            ],
+            "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=IK77i8KVw_ZiSL69nizusg&heading=235.01",
+            "sha256": "0ee3e82bc49a2287dbce4e17dc721d570f6372c85d31fa8eee8b88abb9de61e4"
+          }
+        },
+        "east": {
+          "cap_px": [
+            682,
+            270
+          ],
+          "obscured_foot_px": [
+            693,
+            340
+          ],
+          "local_height_m": 1.1558,
+          "lateral_error_m": 0.2119,
+          "reference": {
+            "date": "2011-09",
+            "coord": [
+              -481.71244945039507,
+              -191.64267920237035
+            ],
+            "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=cpD-3Um6TEvK-4EJEPbX3Q&heading=253.37",
+            "sha256": "dc21b900d9ae03580a98671c66a7a21669fe20ec33432b8b9f994fc5d11cfbd5"
+          }
+        }
+      },
+      "source_aerials": [
+        {
+          "year": 2013,
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493827.14928888186%2C4876727.282153052%2C493843.14928888186%2C4876740.282153052&bboxSR=3740&imageSR=3740&format=png32&layers=show%3A34&size=736%2C598",
+          "sha256": "74301c38412ad2b975aee30f3803c2ed38827313d73224d05c9752b7680832de"
+        },
+        {
+          "year": 2017,
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493827.14928888186%2C4876727.282153052%2C493843.14928888186%2C4876740.282153052&bboxSR=3740&imageSR=3740&format=png32&layers=show%3A29&size=736%2C598",
+          "sha256": "30375c35b845c2398129c091b34eaf3f9aebc57ee5b3a60dcce42d69de7fc2a8"
+        },
+        {
+          "year": 2021,
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493827.14928888186%2C4876727.282153052%2C493843.14928888186%2C4876740.282153052&bboxSR=3740&imageSR=3740&format=png32&layers=show%3A26&size=736%2C598",
+          "sha256": "00f65d91bc8e4988573bbb4073a0c28724c5c7ab8708414a94b7e2238c8d97a9"
+        },
+        {
+          "year": 2023,
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493827.14928888186%2C4876727.282153052%2C493843.14928888186%2C4876740.282153052&bboxSR=3740&imageSR=3740&format=png32&layers=show%3A2&size=736%2C598",
+          "sha256": "fae510a6195719587885b05027fa2ebdf1187e08c10bedeb9349d2dbdbf54923"
+        },
+        {
+          "year": 2025,
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493827.14928888186%2C4876727.282153052%2C493843.14928888186%2C4876740.282153052&bboxSR=3740&imageSR=3740&format=png32&layers=show%3A57&size=736%2C598",
+          "sha256": "fc59fa353b318da5ebb902e9fcc5076fef445726fb1f05edba8537f1642727d8"
+        }
+      ],
+      "confirmation": "The 2021 bright arc and terminal shadow locate the low return. The 2013, 2017, 2023 and 2025 images show the adjoining alignment with differing foliage. The near edge panorama has no locally controlled photo pose and was used only for the round cap and stone seam shape.",
+      "low_pier_local_ground_m": 7.4176,
+      "visible_apertures": {
+        "through_slits": 1,
+        "recesses": 2,
+        "horizontal_fixture": 1
+      }
+    },
+    "crest_enu_top_m": [
+      [
+        -492.1724,
+        -196.3276,
+        8.42
+      ],
+      [
+        -492.647,
+        -195.875,
+        8.34
+      ],
+      [
+        -493.139,
+        -195.455,
+        8.27
+      ],
+      [
+        -493.636,
+        -195.059,
+        8.212
+      ],
+      [
+        -494.149,
+        -194.662,
+        8.149
+      ],
+      [
+        -494.605,
+        -194.236,
+        8.097
+      ],
+      [
+        -494.9655,
+        -193.7586,
+        8.07
+      ]
+    ],
+    "apron_outline_enu_m": [[-491.55, -196.705625], [-492.1, -196.07], [-492.53, -195.7], [-493.07, -195.24], [-493.55, -194.84], [-494.06, -194.46], [-494.55, -194.01], [-494.91, -193.52], [-495.56, -192.54], [-495.43, -192.27], [-492.6, -192.63], [-491.21, -193.2], [-491.34, -195.94]],
+    "wall_width_m": 0.255,
+    "coping_width_m": 0.305,
+    "coping_depth_m": 0.095,
+    "through_slot_m": [
+      1.31,
+      1.415
+    ],
+    "recess_slots_m": [
+      [
+        2.92,
+        3.02
+      ],
+      [
+        3.1,
+        3.19
+      ]
+    ],
+    "slot_top_below_coping_m": 0.175,
+    "recess_depth_m": 0.055,
+    "fixture": {
+      "center_distance_m": 2.16,
+      "width_m": 0.235,
+      "height_m": 0.104,
+      "below_coping_m": 0.37
+    },
+    "pier_height_m": 1.155,
+    "pier_footing_m": 7.36,
+    "pier_cap_top_m": 8.573,
+    "pier_radius_m": 0.155,
+    "pier_cap_radius_m": 0.177,
+    "pier_cap_depth_m": 0.096
   },
   "west_retaining_wall": {
-    "status": "Visible portion after the north flight. The north plan uses locally aligned 2021 and 2025 county imagery. The southern extension follows the 2021 bright edge checked against the 2013 light strip. The dark 2023 edge and the 2017 and 2025 foliage are corroboration only. The wall and coping dimensions are estimates. The continuation under the trees beyond the southern visible limit and the low return pier remain open.",
+    "status": "Visible portion after the north flight. The north plan uses locally aligned 2021 and 2025 county imagery. The southern extension follows the 2021 bright edge checked against the 2013 light strip. The dark 2023 edge and the 2017 and 2025 foliage are corroboration only. The wall and coping dimensions are estimates. The continuation under the trees beyond the southern visible limit remains open.",
     "controls_enu_top_m": [
       [-490.4775, -198.752945, 9.36375],
       [-490.513, -199.4, 9.61],

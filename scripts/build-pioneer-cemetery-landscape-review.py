@@ -1159,6 +1159,33 @@ def folded_plant_surface(parts, center, axis, length, width, relief, color):
     parts.append(mesh)
 
 
+def rounded_rose_petal(parts, center, axis, length, color):
+    # Rounded outer edge and an inward curl at the base of each petal.
+    across = np.array([-axis[1], axis[0], 0])
+    rim = (
+        (-0.89, -0.22, -0.16),
+        (-0.48, -0.62, -0.10),
+        (0.20, -0.89, 0.08),
+        (0.79, -0.63, 0.32),
+        (1.0, 0.05, 0.40),
+        (0.74, 0.66, 0.27),
+        (0.12, 0.86, 0.05),
+        (-0.52, 0.55, -0.11),
+    )
+    vertices = [
+        center + length * (axis * x + across * y + [0, 0, z]) for x, y, z in rim
+    ]
+    vertices.extend((center + [0, 0, length * 0.16], center - [0, 0, length * 0.06]))
+    pairs = ((i, (i + 1) % len(rim)) for i in range(len(rim)))
+    faces = [face for a, b in pairs for face in ((a, b, 8), (b, a, 9))]
+    vertices = np.asarray(vertices)
+    petal = trimesh.Trimesh(
+        vertices=vertices[:, [0, 2, 1]] * [1, 1, -1], faces=faces, process=False
+    )
+    petal.visual.vertex_colors = np.tile((*color, 255), (len(vertices), 1))
+    parts.append(petal)
+
+
 def ruffled_heritage_rose(parts, row, elevation):
     e, n = row["position_enu_m"]
     z = elevation(e, n)
@@ -1166,7 +1193,19 @@ def ruffled_heritage_rose(parts, row, elevation):
     rng = np.random.default_rng(row["tour_stop"])
     leaf_colors = ((61, 88, 49), (79, 104, 60), (98, 120, 67))
     cane_color = (94, 91, 57)
-    for i in range(27):
+    profile = row.get("flower_profile", "ruffled")
+    # Each ring gives petal count, radial offset, half-length and vertical lift.
+    rings, flower_tilt, stamen_height = {
+        "ruffled": (((7, 0.044, 0.038, 0.008), (5, 0.025, 0.029, 0.024)), 0.5, 0.042),
+        "open": (((8, 0.020, 0.019, 0.003), (5, 0.011, 0.013, 0.009)), 0.26, 0.016),
+        "cupped": (((7, 0.026, 0.026, 0.024), (6, 0.014, 0.017, 0.013)), 0.72, 0.023),
+        "clustered-white": (
+            ((7, 0.027, 0.025, 0.013), (6, 0.014, 0.018, 0.015)),
+            0.48,
+            0.022,
+        ),
+    }[profile]
+    for i in range(row.get("canes", 27)):
         angle = i * 2.39996
         forward = np.array([np.cos(angle), np.sin(angle), 0])
         side = np.array([-forward[1], forward[0], 0])
@@ -1209,30 +1248,48 @@ def ruffled_heritage_rose(parts, row, elevation):
             continue
         for j in range(row["flowers_per_cluster"]):
             stem = (shoulder + tip) / 2 if j == 0 else tip
-            bloom = stem + side * ((j - 0.8) * 0.113) + [0, 0, rng.uniform(0.055, 0.13)]
+            if profile == "ruffled":
+                offset = side * ((j - 0.8) * 0.113)
+            else:
+                if profile == "clustered-white" and j >= 2:
+                    stem = tip * 0.72 + fork * 0.28
+                # Spread flowers around each cane tip. Short inward spurs fill the crown.
+                azimuth = j * 2.39996
+                offset = (forward * np.cos(azimuth) + side * np.sin(azimuth)) * (
+                    0.065 + 0.030 * j
+                )
+                if profile == "clustered-white":
+                    offset += forward * 0.12
+                elif profile == "open":
+                    offset += forward * 0.065
+            bloom = stem + offset + [0, 0, rng.uniform(0.055, 0.13)]
             cylinder_between(
                 parts, tuple(stem), tuple(bloom), 0.003, cane_color, sides=4
             )
             color = row["flower_color"] if (i + j) % 3 else row["light_flower_color"]
-            for count, ring, size, lift in (
-                (7, 0.044, 0.038, 0.008),
-                (5, 0.025, 0.029, 0.024),
-            ):
+            for count, ring, size, lift in rings:
                 for k in range(count):
                     theta = angle + k * np.pi * 2 / count
                     direction = np.array([np.cos(theta), np.sin(theta), 0])
-                    tilt = 0.5 * float(direction @ forward)
+                    tilt = flower_tilt * float(direction @ forward)
                     petal = bloom + direction * ring + [0, 0, lift + tilt * ring]
-                    folded_plant_surface(
-                        parts,
-                        petal,
-                        direction + [0, 0, tilt],
-                        size,
-                        size * 0.86,
-                        size * 0.53,
-                        color,
-                    )
-            orb(parts, bloom + [0, 0, 0.042], (0.016, 0.018, 0.015), (229, 172, 62), 0)
+                    petal_axis = direction + [0, 0, tilt]
+                    if profile == "ruffled":
+                        folded_plant_surface(
+                            parts,
+                            petal,
+                            petal_axis,
+                            size,
+                            size * 0.86,
+                            size * 0.53,
+                            color,
+                        )
+                    else:
+                        rounded_rose_petal(parts, petal, petal_axis, size, color)
+            center_size = (
+                (0.016, 0.018, 0.015) if profile == "ruffled" else (0.009, 0.010, 0.007)
+            )
+            orb(parts, bloom + [0, 0, stamen_height], center_size, (229, 172, 62), 0)
 
 
 def garrett_rose(parts, row, elevation):
@@ -1646,6 +1703,9 @@ def main():
         assert not spread.intersects(site)
         charles_lawson_rose(details, field, row)
     for i, row in enumerate(spec["canopy_estimates"]):
+        if row.get("superseded_by"):
+            assert row["superseded_by"] in {node for node, _, _ in heritage_planting}
+            continue
         canopy(trees, field, row, i)
         assert site.distance(Point(row["position_enu_m"])) >= 1.1
     assert not site.intersects(bed)
@@ -1737,7 +1797,9 @@ def main():
             "stepped_marker_footing": garrett_footing,
         },
         "charles_lawson_rose_clusters": len(lawson_roses),
-        "registered_canopy_estimates": len(spec["canopy_estimates"]),
+        "registered_canopy_estimates": sum(
+            not row.get("superseded_by") for row in spec["canopy_estimates"]
+        ),
         "aerial_marker_estimates": len(marker_centers),
         "rankin_frontage_area_m2": round(frontage_area, 2),
         "rankin_new_route_edges": sum(
