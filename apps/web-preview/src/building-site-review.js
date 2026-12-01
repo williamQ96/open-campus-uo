@@ -282,6 +282,23 @@ function patchedNavigation(graph, { removed_edges, paths }) {
   };
 }
 
+function pathEdgeKey(a, b) {
+  return [a.join(","), b.join(",")].sort().join(":");
+}
+
+function retirePathEdges(graph, coordinates) {
+  if (!coordinates?.length) return graph;
+  const retired = new Set(coordinates.map(([a, b]) => pathEdgeKey(a, b)));
+  const edges = graph.edges.filter(
+    ([a, b, , kind]) =>
+      kind !== "path" ||
+      !retired.delete(pathEdgeKey(graph.nodes_enu_m[a], graph.nodes_enu_m[b])),
+  );
+  if (retired.size)
+    throw new Error("Exterior review replaced route edges changed.");
+  return { ...graph, edges };
+}
+
 function validWalkableGround(ground) {
   const validPoint = (point) =>
     Array.isArray(point) &&
@@ -289,7 +306,19 @@ function validWalkableGround(ground) {
     point.every((value) => Number.isFinite(value) && Math.abs(value) < 1000);
   const bounds = ground?.bounds_enu_m;
   const paths = ground?.paths ?? [ground];
+  const validRetiredEdges = (retired = []) =>
+    Array.isArray(retired) &&
+    retired.length <= 192 &&
+    retired.every(
+      (edge) =>
+        Array.isArray(edge) &&
+        edge.length === 2 &&
+        edge.every(validPoint) &&
+        edge[0].some((coordinate, i) => coordinate !== edge[1][i]),
+    ) &&
+    new Set(retired.map(([a, b]) => pathEdgeKey(a, b))).size === retired.length;
   return (
+    validRetiredEdges(ground?.retired_path_edges_enu_m) &&
     Array.isArray(bounds) &&
     bounds.length > 0 &&
     bounds.length <= 8 &&
@@ -321,22 +350,25 @@ function validWalkableGround(ground) {
 }
 
 function appendWalkablePath(graph, ground) {
-  return (ground.paths ?? [ground]).reduce((current, path) => {
-    const locate = ([east, north]) =>
-      current.nodes_enu_m.findIndex(
-        ([e, n]) => Math.hypot(e - east, n - north) < 0.025,
-      );
-    return patchedNavigation(current, {
-      removed_edges: [],
-      paths: [
-        {
-          anchor: locate(path.anchor_enu_m),
-          points: path.points_enu_m,
-          end: path.end_enu_m && locate(path.end_enu_m),
-        },
-      ],
-    });
-  }, graph);
+  return (ground.paths ?? [ground]).reduce(
+    (current, path) => {
+      const locate = ([east, north]) =>
+        current.nodes_enu_m.findIndex(
+          ([e, n]) => Math.hypot(e - east, n - north) < 0.025,
+        );
+      return patchedNavigation(current, {
+        removed_edges: [],
+        paths: [
+          {
+            anchor: locate(path.anchor_enu_m),
+            points: path.points_enu_m,
+            end: path.end_enu_m && locate(path.end_enu_m),
+          },
+        ],
+      });
+    },
+    retirePathEdges(graph, ground.retired_path_edges_enu_m),
+  );
 }
 
 function stageCorridor(root, patch) {
@@ -463,7 +495,9 @@ export async function loadBuildingSiteReview(
     (terrainGridCut &&
       (!groundNode ||
         terrainGridCut.source_foundation_sha256 !==
-          config.landcover_l2?.sha256)) ||
+          config.landcover_l2?.sha256 ||
+        (terrainGridCut.cut_lawn_extension !== undefined &&
+          terrainGridCut.cut_lawn_extension !== true))) ||
     Boolean(priceCourtyardCut) !== Boolean(site.terrain_cut_enu_m) ||
     (priceCourtyardCut &&
       (!Array.isArray(site.terrain_cut_enu_m) ||
@@ -815,7 +849,12 @@ export async function loadBuildingSiteReview(
       const stagedLawnCut =
         lawnCut && stagePilotLawnCut(root, lawnCut, lawnRemainder);
       const terrainCuts = terrainGridCut
-        ? stageTerrainGridCut(root, baseRoot, terrainGridCut.cells_enu_m)
+        ? stageTerrainGridCut(
+            root,
+            baseRoot,
+            terrainGridCut.cells_enu_m,
+            terrainGridCut.cut_lawn_extension,
+          )
         : priceCourtyardCut
           ? stagePriceCourtyardCut(root, baseRoot, priceCourtyardCut)
           : [];
@@ -837,13 +876,19 @@ export async function loadBuildingSiteReview(
       }
       for (const mesh of prior) mesh.removeFromParent();
       if (terrainGridCut) {
-        const foundation = root.getObjectByName(
-          "Eugene_terrain_and_land_cover_L2",
+        const surface = root.getObjectByName(
+          terrainGridCut.cut_lawn_extension
+            ? "campus-lawn-extension"
+            : "Eugene_terrain_and_land_cover_L2",
         );
-        ground.material = foundation.material;
+        ground.material = terrainGridCut.cut_lawn_extension
+          ? surface.material.clone()
+          : surface.material;
         ground.userData.context_haze_weight =
-          foundation.userData.context_haze_weight;
-        ground.userData.surface_grain = foundation.userData.surface_grain;
+          surface.userData.context_haze_weight;
+        ground.userData.surface_grain = surface.userData.surface_grain;
+        if (terrainGridCut.cut_lawn_extension)
+          ground.userData.lawn_tone = surface.userData.lawn_tone;
       }
       for (const { geometry, index } of terrainCuts) geometry.setIndex(index);
       root.add(scene);

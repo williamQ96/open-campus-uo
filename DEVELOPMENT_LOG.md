@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-01 - Prepare Hayward Field 3 and University Hall Walk for Pages
+
+- Publish the seven-step north flight, 20.299 m curved ramp, guards and planted island at Hayward Field 3. Rebuild 1,112.680 m² of the University Hall Walk and McKenzie court with 19 Douglas firs and four dated concrete inscriptions. The modeled rise, material and planting details use estimates. The separate Hayward divider stair, the 1906 inscription and the historic west stair need field confirmation. [Landscape inventory](docs/landscape-l2-inventory.md).
+- Reproduce both models in the release worktree. Verify tree positions against the release inputs and attach the University Hall Walk to the published Dads’ Gates and Hello Walk paths. Regenerate the 110-block scenery catalog with three revised blocks and preserve the prior 26 route coverage records. Formatting, 205 unit tests, the production build, 661 archive hashes, viewer pins and the expansion, activity and land-cover audits pass. The main-branch push triggers [GitHub Pages](https://github.com/williamQ96/open-campus-uo/actions/workflows/pages.yml).
+
 ## 2026-11-30 - Release four campus landscape L2 refinements
 
 - Refit the Carter and A. J. Niles heritage roses in Pioneer Cemetery. Add the Hayward practice-field divider net and floodlight, and refine the Condon Oak and Class of 1897 plaque in Old Campus Quad. Add the Glenn Starlin courtyard walks, planting beds, timber gateways, Tomanowos display, granite glacial erratic, petrified wood and specimen signs. Photographs and aerials inform placement and appearance. Exact dimensions and some positions remain estimates. [Landscape inventory](docs/landscape-l2-inventory.md).

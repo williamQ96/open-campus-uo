@@ -1,9 +1,9 @@
 {
   "version": 1,
   "block_size_m": 120,
-  "source_faces": 134196,
+  "source_faces": 133908,
   "paving_replaced_faces": 1878,
-  "presentation_sha256": "7234545323c6733c6fee048728ba6ca4c85dcc765f049b43e04d538c2dae0f08",
+  "presentation_sha256": "a5f260549e0059ee084c1558466dc4d7d67969a9c30793840b5c14d851fa8dd5",
   "base_model_sha256": "d126d021e75458a1bbda4b368dedc4744ff017b7d500126eff7abc811100892f",
   "reviews": [
     "016f11e1ad32ff5a0991294ac097b36eed19961fcb2e4cbae2fbc688c2d650e1",
@@ -40,7 +40,6 @@
     "398613d780a1b7e2d3eafeb22948524946db8eae7827c1298580fa996ed8c3e0",
     "39eaf96acf138392ada89a10939ff1e44edc7ee9635217758cddd4bd5f228dc2",
     "3c89e449af2a3d7b351adcbb9b7dbde2b6a16cb47d759c2f5337aeea24f05038",
-    "3d37c5661a40714f95366ea1f364a224a0a61711cc6a8ff99ed1baf8c5356bf2",
     "3e7b09f724c322875f975df5ecf636ddb162ac875ea6f7c30f14a71dcd76823f",
     "41b917e3c60f3ea06dfad80f49c4f6cd74595677f4e6e93de8d72a2d633d526f",
     "44b17abfde67ec823c6081a9b9ef236be5050a7756c36ded594b9da728a6b1ac",
@@ -138,6 +137,8 @@
     "d3f48e289718256277134eb6f0786eb71c4e2a23e0b1c1e1b7f1b6c890064279",
     "d44b44a57a17e3d50b99847b360f25711c8479297570ebc9f0ba9f690b2d141b",
     "d4ef00f4c360678c03a92a43ef6beff01690448fa481b66f3d30b1e540cdc659",
+    "d5789040ff4c1480401221aff4697d45954044f451c22594730c0d7a9ea6efe7",
+    "d771f3666c582af66e2efeed7ac3499172a9fe48427d438eb046809f1616d444",
     "d8107c25546705de16901d304df5f4d91cb3ad09f7f45629e7ac516118182388",
     "d955d2fdbd7613d76ab7b9e0bea314fc4dd887f22ba728488d588b8a1fb13962",
     "df36be6a6eff99e3a92ee41df81baff59db2bad7693c9430d7baade645672b44",
@@ -169,7 +170,7 @@
     "pilot": 161,
     "pilotSha": "9a129558d22a314f8dbddee5ed9f914c5e905665a3c1209a3732612cc5e296ef",
     "omitted": 112,
-    "context": 211,
+    "context": 209,
     "understory": {
       "shrubs": 57,
       "fronds": 5,
@@ -335,35 +336,35 @@
       "x": -5,
       "z": -2,
       "part": 0,
-      "faces": 854,
+      "faces": 720,
       "bounds": [
         -565.0197143554688,
         -0.060055624693632126,
         -223.03245544433594,
-        -479.9540710449219,
+        -489.00054931640625,
         15.390219688415527,
-        -119.91299438476562
+        -157.9812469482422
       ],
       "url": "scenery-blocks/-5_-2_0.glb",
-      "sha256": "d275cfad488cee2f68faf43245fc6b31d68c15f8073e442cf3cab00fca365400",
-      "bytes": 27272
+      "sha256": "37675c41d8c87561317c19b8bb5a09152f045d526c6b898b10d21d5da2d2e71d",
+      "bytes": 23028
     },
     {
       "x": -5,
       "z": -1,
       "part": 0,
-      "faces": 876,
+      "faces": 864,
       "bounds": [
         -571.7569580078125,
         0.4687749445438385,
-        -120.45240020751953,
+        -116.12693786621094,
         -497.5242614746094,
         15.742694854736328,
         -84.47903442382812
       ],
       "url": "scenery-blocks/-5_-1_0.glb",
-      "sha256": "20556b32eb02916c347692e5143907d2d80916c512bf90f69f9fec8077c1d43c",
-      "bytes": 27796
+      "sha256": "12a885daf533d0c11b866906313693b223b0f088fd26885eabd1f3eb3a8cb0a9",
+      "bytes": 27328
     },
     {
       "x": -5,
@@ -726,18 +727,18 @@
       "x": -4,
       "z": -2,
       "part": 0,
-      "faces": 1294,
+      "faces": 1152,
       "bounds": [
-        -480.44158935546875,
+        -476.03228759765625,
         3.138383150100708,
         -228.9072723388672,
         -366.7271728515625,
         18.947917938232422,
-        -125.38040924072266
+        -131.4158172607422
       ],
       "url": "scenery-blocks/-4_-2_0.glb",
-      "sha256": "c2bb743cf0e550117017ba59433a45e7bf75a714a7833c37cb073da9d55fd474",
-      "bytes": 40228
+      "sha256": "beb331577cc710eb495d65591d2a787ecb16cad8452d09a940dd7fa0a872c0a9",
+      "bytes": 35936
     },
     {
       "x": -4,

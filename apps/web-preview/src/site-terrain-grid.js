@@ -37,15 +37,18 @@ function cellKey(e, n) {
   return (e / spacing) * 1000 + n / spacing;
 }
 
-export function stageTerrainGridCut(root, baseRoot, cells) {
+export function stageTerrainGridCut(root, baseRoot, cells, cutLawnExtension) {
   const bounds = terrainGridBounds(cells);
   const wanted = new Set(cells.map(([e, n]) => cellKey(e, n)));
   const [west, south, east, north] = bounds;
   const point = new Vector3();
-  return [
+  const meshes = [
     baseRoot?.getObjectByName("terrain"),
     root.getObjectByName("Eugene_terrain_and_land_cover_L2"),
-  ].map((mesh) => {
+  ];
+  if (cutLawnExtension)
+    meshes.push(root.getObjectByName("campus-lawn-extension"));
+  return meshes.map((mesh) => {
     const geometry = mesh?.geometry;
     const index = geometry?.getIndex();
     const position = geometry?.getAttribute("position");

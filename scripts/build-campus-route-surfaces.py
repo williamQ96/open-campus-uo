@@ -30,6 +30,7 @@ oregon = import_module("build-oregon-hall-southeast-landscape")
 science_green = import_module("build-science-green-sundial")
 science_green_west = import_module("build-science-green-west")
 old_quad = import_module("build-old-campus-quad-landscape")
+university_walk = import_module("build-university-hall-walk")
 cascade_access = import_module("build-cascade-courtyard-access")
 cascade_north = import_module("build-cascade-courtyard-north")
 onyx_green = import_module("build-onyx-green-walks")
@@ -315,6 +316,12 @@ def main():
     )
     rows.append(
         encode_coverage(starlin.PACKAGE, starlin.walkway(green.site.read(starlin.SPEC)))
+    )
+    rows.append(
+        encode_coverage(
+            university_walk.PACKAGE,
+            university_walk.route_coverage(green.site.read(university_walk.SPEC)),
+        )
     )
     args.output.write_bytes((json.dumps(rows, separators=(",", ":")) + "\n").encode())
 

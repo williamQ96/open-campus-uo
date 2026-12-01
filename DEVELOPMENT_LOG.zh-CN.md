@@ -6,6 +6,11 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-01 - 准备发布 Hayward Field 3 和 University Hall 西侧步道
+
+- 发布 Hayward Field 3 北侧七级台阶、20.299 米曲坡道、护栏和种植岛。复原 University Hall 西侧及 McKenzie 前庭共 1,112.680 平方米铺装、19 株花旗松和四块纪年刻字。台阶高差、材质和种植细节为估计。Hayward 练习场之间的另一处台阶、1906 年刻字和步道西端历史台阶待现场确认。[景观台账](docs/landscape-l2-inventory.md)。
+- 在发布工作树重新导出两处模型，核对树木位置，并将 University Hall 步道接入已发布的 Dads’ Gates 和 Hello Walk。重导 110 个环境分块目录，其中三个分块更新，保留原有 26 项路线覆盖。格式、205 项单测、生产构建、661 项归档哈希、查看器哈希及场景扩展、活动和地表审计通过。推送 main 后由 [GitHub Pages](https://github.com/williamQ96/open-campus-uo/actions/workflows/pages.yml) 部署。
+
 ## 2026-11-30 - 发布四处校园 L2 景观细化
 
 - 细化 Pioneer Cemetery 的 Carter 和 A. J. Niles 遗产玫瑰、Hayward 练习场间的挡球网与场灯，以及 Old Campus Quad 的 Condon Oak 和 1897 届纪念牌。补建 Glenn Starlin 庭院的步道、种植床、木门廊、Tomanowos 展示、冰川漂砾、硅化木和解说牌。模型参考航片及地面照片，部分位置及尺寸为估计。[景观台账](docs/landscape-l2-inventory.md)。

@@ -12,6 +12,7 @@ from shapely.ops import unary_union
 
 
 axis = import_module("build-university-south-axis")
+museum = import_module("build-knight-museum-stair")
 east, site, west, practice = axis.east, axis.site, axis.west, axis.practice
 PACKAGE = "hayward-midblock-review"
 GROUND = "hayward-midblock-paving"
@@ -19,6 +20,9 @@ DETAIL = "hayward-midblock-furnishings"
 PLANTING = "hayward-midblock-planting"
 DIVIDER_NET = "hayward-field-divider-net"
 DIVIDER_LIGHT = "hayward-field-divider-light"
+APRON_TERRAIN = "hayward-south-apron-terrain"
+APRON_DETAIL = "hayward-south-apron-rails"
+APRON_PLANTS = "hayward-south-apron-planting"
 WALK = (176, 170, 151)
 ALLEY = (154, 153, 140)
 RAIL = (82, 86, 77)
@@ -45,7 +49,7 @@ def adjoining_paths(meta):
     ), howe
 
 
-def paving(ground, field, spec, buildings, howe, adjacent):
+def paving(ground, field, spec, buildings, howe, adjacent, replacement=None):
     stair = spec["stairs"]
     e0, e1 = stair["west_e"], stair["east_e"]
     n0, n1 = stair["south_n"], stair["north_n"]
@@ -76,6 +80,8 @@ def paving(ground, field, spec, buildings, howe, adjacent):
         ground, landing.difference(howe), landing_height, WALK, cell=0.65
     )
     other = coverage.difference(landing.union(stair_shape).union(adjacent))
+    if replacement is not None:
+        other = other.difference(replacement)
     alley = other.intersection(paving_shapes[1])
     site.drape(ground, field, alley, ALLEY, 0.135, 0.78)
     site.drape(ground, field, other.difference(alley), WALK, 0.138, 0.92)
@@ -283,6 +289,170 @@ def turf_divider(net, light, field, row):
     ], run.length
 
 
+def south_apron_plan(row, buildings):
+    flight = row["stair"]
+    west_e, east_e = flight["east_span_m"]
+    stair = box(
+        west_e, flight["upper_edge_north_m"], east_e, flight["risers_north_m"][0]
+    )
+    apron = Polygon(row["concrete_outline"]).union(
+        Polygon(flight["north_landing_outline"])
+    )
+    ramp = row["ramp"]
+    centerline = LineString(ramp["centerline_enu_m"])
+    ramp_plan = centerline.buffer(ramp["width_m"] / 2, cap_style="flat", quad_segs=4)
+    assert stair.disjoint(buildings) and ramp_plan.disjoint(buildings)
+    bed = Polygon(row["planting_island_enu_m"]).difference(apron.union(ramp_plan))
+    return stair, apron.difference(buildings.union(stair)), centerline, ramp_plan, bed
+
+
+def build_south_apron(ground, structures, green, terrain, field, row, layout, adjacent):
+    stair, apron, centerline, ramp_plan, bed = layout
+    ramp = row["ramp"]
+    flight = row["stair"]
+    west_e, east_e = flight["east_span_m"]
+    norths = [*flight["risers_north_m"], flight["upper_edge_north_m"]]
+    step = (flight["upper_track_z_m"] - flight["low_model_z_m"]) / (len(norths) - 1)
+    lower_z = flight["low_model_z_m"]
+
+    def low_grade(e, n):
+        actual = site.ground_height(field, e, n) + 0.138
+        weight = np.clip((e + 78.2) / 1.15, 0.0, 1.0)
+        return actual * (1 - weight) + lower_z * weight
+
+    def ramp_grade(e, n):
+        along = centerline.project(Point(e, n)) / centerline.length
+        grade = (1 - along) * ramp["low_model_z_m"] + along * ramp["upper_track_z_m"]
+        join = np.clip((along - 0.68) / 0.18, 0.0, 1.0)
+        track_grade = site.ground_height(field, e, n) + 0.146
+        return grade * (1 - join) + track_grade * join
+
+    square = site.read(site.root / "data/metadata/hayward-square-track.json")
+    radius = square["track_radius"]
+    track = box(*square["track_outer"]).buffer(-radius).buffer(radius, quad_segs=18)
+    deck = ramp_plan.difference(track)
+    landing = apron.union(
+        box(west_e - 0.17, norths[0] - 0.012, east_e + 0.17, norths[0] + 0.34)
+    )
+    site.landscape.top_surface(
+        ground,
+        landing.difference(ramp_plan.union(adjacent).union(stair)),
+        low_grade,
+        (157, 154, 139),
+        cell=0.46,
+    )
+    site.landscape.top_surface(ground, deck, ramp_grade, (167, 163, 147), cell=0.38)
+    for i, (north, south) in enumerate(zip(norths, norths[1:]), start=1):
+        top = lower_z + i * step
+        site.solid(
+            ground, box(west_e, south, east_e, north), top - 0.32, top, (166, 162, 149)
+        )
+        line = box(west_e + 0.004, north - 0.041, east_e - 0.004, north - 0.007)
+        site.solid(structures, line, top - 0.019, top + 0.006, (111, 109, 99))
+        for e in (west_e - 0.085, east_e + 0.085):
+            site.solid(
+                structures,
+                box(e - 0.085, south, e + 0.085, north),
+                top - 0.31,
+                top + 0.125,
+                (153, 150, 137),
+            )
+
+    barriers = []
+    for e in (west_e - 0.075, east_e + 0.075):
+        start = (e, norths[0] + 0.12, lower_z + 0.94)
+        end = (e, norths[-1] - 0.14, flight["upper_track_z_m"] + 0.94)
+        site.beam(structures, start, end, 0.043, (77, 80, 73))
+        for i, n in enumerate((norths[0] - 0.17, norths[3] - 0.15, norths[-2] - 0.07)):
+            z = lower_z + (1 + 3 * i) * step
+            site.cylinder_between(
+                structures,
+                (e, n, z + 0.085),
+                (e, n, z + 0.92),
+                0.026,
+                (77, 80, 73),
+                sides=8,
+            )
+        barriers.append(box(e - 0.090, norths[-1] - 0.17, e + 0.09, norths[0] + 0.16))
+
+    # The curved ramp follows the paved band beside the planted island.
+    for sign in (1, -1):
+        rail = centerline.offset_curve(
+            sign * (ramp["width_m"] / 2 - 0.092), quad_segs=4
+        )
+        stations = np.linspace(2.78, rail.length - 0.60, 9)
+        coords = [rail.interpolate(s).coords[0] for s in stations]
+        heights = [ramp_grade(*p) for p in coords]
+        for a, b, za, zb in zip(coords, coords[1:], heights, heights[1:]):
+            site.beam(structures, (*a, za + 0.96), (*b, zb + 0.96), 0.045, RAIL)
+            site.beam(
+                structures, (*a, za + 0.10), (*b, zb + 0.10), 0.165, (158, 151, 135)
+            )
+            segment = LineString([a, b])
+            cuts = np.linspace(
+                0, segment.length, int(np.ceil(segment.length / 0.58)) + 1
+            )
+            for start, end in zip(cuts, cuts[1:]):
+                bit = LineString([segment.interpolate(start), segment.interpolate(end)])
+                barriers.append(bit.buffer(0.088, cap_style="square").envelope)
+        for p, z in zip(coords, heights, strict=True):
+            site.cylinder_between(
+                structures, (*p, z + 0.05), (*p, z + 0.97), 0.028, RAIL, sides=8
+            )
+
+    barriers.extend(
+        practice.fence_run(structures, field, row["fence_line_enu_m"], 1.56)
+    )
+    site.drape(ground, field, bed, (131, 119, 91), 0.065, 0.46)
+    for i, e in enumerate(np.arange(-73.4, -61.5, 0.72)):
+        for n in (-483.35, -482.53, -481.70):
+            x = e + (i % 3 - 1) * 0.09
+            if bed.buffer(-0.28).covers(Point(x, n)):
+                site.orb(
+                    green,
+                    (x, n, site.ground_height(field, x, n) + 0.31),
+                    (0.29, 0.25, 0.24 + 0.035 * (i % 3)),
+                    (112 + 5 * (i % 3), 121 + 3 * (i % 4), 80),
+                    subdivisions=1,
+                )
+
+    config = site.read(site.scene / "presentation.json")
+    foundation = site.scene / config["landcover_l2"]["url"]
+    assert site.pin(foundation) == row["source_foundation_sha256"]
+    cells = row["terrain_cells_enu_m"]
+    correction = landing.union(deck).union(stair)
+
+    def cover_height(e, n):
+        p = Point(e, n)
+        if ramp_plan.covers(p):
+            return ramp_grade(e, n)
+        if n < norths[0] and west_e - 0.3 < e < east_e + 0.3:
+            return np.interp(
+                n, [norths[-1], norths[0]], [flight["upper_track_z_m"], lower_z]
+            )
+        return low_grade(e, n)
+
+    museum.grade_cells(terrain, field, foundation, cells, correction, cover_height)
+    # The replaced extension is uniformly colored across these archive cells.
+    linear_rgb = np.asarray(row["source_lawn_rgb_linear"])
+    srgb = np.where(
+        linear_rgb <= 0.0031308,
+        linear_rgb * 12.92,
+        1.055 * linear_rgb ** (1 / 2.4) - 0.055,
+    )
+    for mesh in terrain:
+        mesh.visual.vertex_colors = [*np.rint(255 * srgb).astype(np.uint8), 255]
+    return barriers, {
+        "risers": len(norths) - 1,
+        "rise_m": round(step * (len(norths) - 1), 3),
+        "stair_clear_width_m": round(east_e - west_e, 3),
+        "ramp_centerline_m": round(centerline.length, 3),
+        "apron_and_ramp_m2": round(landing.difference(adjacent).union(deck).area, 3),
+        "island_m2": round(bed.area, 3),
+        "cut_cells": len(cells),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", required=True, type=Path)
@@ -296,7 +466,25 @@ def main():
     )
     adjacent, howe = adjoining_paths(metadata)
     ground, details, plants = [], [], []
-    paved, height, paving_area = paving(ground, field, spec, buildings, howe, adjacent)
+    apron_terrain, apron_structures, apron_plants = [], [], []
+    apron_spec = spec["south_apron"]
+    layout = south_apron_plan(apron_spec, buildings)
+    stair_plan, apron_plan, _, ramp_plan, bed = layout
+    new_surfaces = stair_plan.union(apron_plan).union(ramp_plan)
+    paved, height, paving_area = paving(
+        ground, field, spec, buildings, howe, adjacent, new_surfaces.union(bed)
+    )
+    apron_boxes, apron_audit = build_south_apron(
+        ground,
+        apron_structures,
+        apron_plants,
+        apron_terrain,
+        field,
+        apron_spec,
+        layout,
+        adjacent,
+    )
+    paved = paved.union(new_surfaces)
     blockers, rise = stairs(ground, details, field, spec["stairs"], height)
     turf, field_fit = field_surface(
         ground, details, field, spec["field2"], buildings, paved
@@ -349,6 +537,7 @@ def main():
     divider_surface = Polygon(spec["field2"]["north_strip"]).difference(buildings)
     assert all(divider_surface.covers(shape) for shape in divider_boxes)
     blockers.extend(divider_boxes)
+    blockers.extend(apron_boxes)
     edges, lengths = west.check_routes(
         original,
         spec["routes"],
@@ -377,6 +566,9 @@ def main():
         (PLANTING, plants, "landscape-vegetation"),
         (DIVIDER_NET, divider_net, "landscape-detail"),
         (DIVIDER_LIGHT, divider_light, "landscape-detail"),
+        (APRON_TERRAIN, apron_terrain, "landscape-surface"),
+        (APRON_DETAIL, apron_structures, "landscape-detail"),
+        (APRON_PLANTS, apron_plants, "landscape-vegetation"),
         surface_layer=GROUND,
     )
     pins = spec["pins"]
@@ -388,7 +580,12 @@ def main():
             source_base_model_sha256=pins["model"],
             source_heightfield_sha256=pins["heightfield"],
             source_navigation_sha256=pins["navigation"],
-            ground_node=GROUND,
+            ground_node=APRON_TERRAIN,
+            terrain_grid_cut=dict(
+                cells_enu_m=apron_spec["terrain_cells_enu_m"],
+                source_foundation_sha256=apron_spec["source_foundation_sha256"],
+                cut_lawn_extension=True,
+            ),
             url=f"{PACKAGE}/site.glb",
             sha256=site.pin(glb),
             buildings=[],
@@ -402,6 +599,7 @@ def main():
     )
     audit = dict(
         paving_m2=paving_area,
+        south_apron=apron_audit,
         field1_m2=round(field1.area, 2),
         field1_grade=list(field1_fit),
         field1_fence_m=round(LineString(spec["field1_fence"]).length, 2),

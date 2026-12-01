@@ -2253,6 +2253,18 @@ async function loadCampusScene(base, manifest, settings) {
       ),
       ids: [],
     },
+    "university-hall-walk": {
+      descriptor: config?.university_hall_walk_site,
+      directory: "university-hall-walk-review",
+      groundNode: "university-hall-walk-paving",
+      walkableGroundNode: "university-hall-walk-paving",
+      navigationUrl: settings.navigation_url,
+      navigationPredecessors: [
+        config?.dads_gates_landscape_site,
+        config?.fenton_site_review,
+      ].filter(Boolean),
+      ids: [],
+    },
     "old-campus-quad-landscape": {
       descriptor: config?.old_campus_quad_landscape_site,
       directory: "old-campus-quad-landscape-review",
@@ -2366,8 +2378,9 @@ async function loadCampusScene(base, manifest, settings) {
     "hayward-midblock": {
       descriptor: config?.hayward_midblock_site,
       directory: "hayward-midblock-review",
-      groundNode: "hayward-midblock-paving",
+      groundNode: "hayward-south-apron-terrain",
       walkableGroundNode: "hayward-midblock-paving",
+      terrainGridCutEnabled: true,
       navigationUrl: settings.navigation_url,
       ids: [],
       prerequisiteIds: ["context-oc-hayward", "roof-a55aea46", "context-b0020"],
@@ -4606,6 +4619,7 @@ async function loadCampusScene(base, manifest, settings) {
     "price-courtyard",
     "science-green-sundial",
     "science-green-west",
+    "university-hall-walk",
     "old-campus-quad-landscape",
     "oregon-hall-southeast-landscape",
     "agate-thirteenth-fifteenth",

@@ -1,0 +1,947 @@
+{
+  "pins": {
+    "dads-gates-landscape-review": "ecfd2928ff013175b89900ad731cd141ffbdf7ccbe19dd71f45ac002191926a9",
+    "fenton-site-review": "4d960166a0f928fc1dd025f1eb4d613fc6534bd6ae5041574b14aec17c26f7eb",
+    "friendly-collier-mckenzie-review": "f5c7bc5b818058584c646022c7103dea2d9a0a9320bc061edc46f11e37800f4c",
+    "lillis-complex-review": "d3f48e289718256277134eb6f0786eb71c4e2a23e0b1c1e1b7f1b6c890064279",
+    "heritage-miller-review": "e0f08268d3162a48998d1e2d72a727d164daeabb1fee40116a29ab9cc290fd1e"
+  },
+  "sources": {
+    "documents": {
+      "survey": {
+        "url": "https://cpfm.uoregon.edu/sites/default/files/deady_hall_walk_axis_04_30_07.pdf",
+        "sha256": "62b552c9b0236f42ab4b53b916f26dfac40d927fcd9d3532e4ce0b0a260b9bed",
+        "pages": [
+          2,
+          3,
+          7,
+          9
+        ]
+      },
+      "assessment": {
+        "url": "https://cpfm.uoregon.edu/sites/default/files/university_hall_preliminary_hp_assessment_0.pdf",
+        "sha256": "4c8c05f84b7abf298a370d0ee7eff92a8c7eaec2ece07690954ae21ce9d01d8b",
+        "pages": [
+          7,
+          51,
+          52
+        ]
+      },
+      "mckenzie": {
+        "url": "https://cpfm.uoregon.edu/sites/default/files/2025-07/mckenzie-hall_preliminary-hp-assessment_2025_sm.pdf",
+        "sha256": "4f8e2fc275b413c16f3d3dc6e078edc7e2fe6094ea1d0f35f19c4bb003664d34",
+        "pages": [
+          73,
+          74,
+          75
+        ]
+      },
+      "obst-1907": null,
+      "akendall-1907": null,
+      "heritage-site-plan": {
+        "url": "https://www.oregon.gov/biz/aboutus/artscommission/Documents/RFQ_UO_Heritage_2024.pdf",
+        "sha256": "b4ef41f0800ba0307a141c239d5819617009b61b7f0da2bffde5fab93862bbf3",
+        "pages": [
+          7,
+          17,
+          18
+        ]
+      }
+    },
+    "aerials": {
+      "2017": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493729.14928888186%2C4877032.282153052%2C493897.14928888186%2C4877102.282153052&bboxSR=3740&imageSR=3740&size=2016%2C840&format=png32&layers=show%3A29",
+        "sha256": "d45bba09be07e3dcfc44a4cb51d3b41108af57ac886fa6695a3e123d55154b5f",
+        "bounds_enu_m": [
+          -600,
+          104,
+          -432,
+          174
+        ]
+      },
+      "2021": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493729.14928888186%2C4877032.282153052%2C493897.14928888186%2C4877102.282153052&bboxSR=3740&imageSR=3740&size=2016%2C840&format=png32&layers=show%3A26",
+        "sha256": "412a40ef56011f9bbcbdd99d8e07873fa9065475cf369d23ae01e690276ba251",
+        "bounds_enu_m": [
+          -600,
+          104,
+          -432,
+          174
+        ]
+      },
+      "2023": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493729.14928888186%2C4877032.282153052%2C493897.14928888186%2C4877102.282153052&bboxSR=3740&imageSR=3740&size=2016%2C840&format=png32&layers=show%3A2",
+        "sha256": "e66d0b3bbd8f6c53811742ec0c9fecbe2049d4a295860f19f98d85267221f694",
+        "bounds_enu_m": [
+          -600,
+          104,
+          -432,
+          174
+        ]
+      },
+      "2025": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493729.14928888186%2C4877032.282153052%2C493897.14928888186%2C4877102.282153052&bboxSR=3740&imageSR=3740&size=2016%2C840&format=png32&layers=show%3A57",
+        "sha256": "999174cb4bb4754a729e66d13f93cccb2fef9cd058143f8b41a7cd6e18db0834",
+        "bounds_enu_m": [
+          -600,
+          104,
+          -432,
+          174
+        ]
+      },
+      "terrain": {
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer/exportImage?f=image&bbox=493729.14928888186%2C4877032.282153052%2C493897.14928888186%2C4877102.282153052&bboxSR=3740&imageSR=3740&size=672%2C280&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B179%5D%7D",
+        "sha256": "cc8b5752439047cd426a98d4039d2f965fb93075eeda45cd75517783a1885ea6",
+        "bounds_enu_m": [
+          -600,
+          104,
+          -432,
+          174
+        ]
+      }
+    },
+    "west_aerials": {
+      "2017": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=493679.14928888186%2C4877032.282153052%2C493789.14928888186%2C4877079.282153052&bboxSR=3740&imageSR=3740&size=1320%2C564&layers=show%3A29",
+        "sha256": "dfb704c6b3484ce8c9d3a662ac5e7c5761e32510176b881068d2be746c430903",
+        "bounds_enu_m": [
+          -650,
+          104,
+          -540,
+          151
+        ]
+      },
+      "2021": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=493679.14928888186%2C4877032.282153052%2C493789.14928888186%2C4877079.282153052&bboxSR=3740&imageSR=3740&size=1320%2C564&layers=show%3A26",
+        "sha256": "a1159b3e4a447d848823976a1c449051a98d5c8e645716606c45e600ef3731f5",
+        "bounds_enu_m": [
+          -650,
+          104,
+          -540,
+          151
+        ]
+      },
+      "2023": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=493679.14928888186%2C4877032.282153052%2C493789.14928888186%2C4877079.282153052&bboxSR=3740&imageSR=3740&size=1320%2C564&layers=show%3A2",
+        "sha256": "48f21253037f6ca6227b71de181ac94ac04e61445e93e98054773dd87800392c",
+        "bounds_enu_m": [
+          -650,
+          104,
+          -540,
+          151
+        ]
+      },
+      "2025": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=493679.14928888186%2C4877032.282153052%2C493789.14928888186%2C4877079.282153052&bboxSR=3740&imageSR=3740&size=1320%2C564&layers=show%3A57",
+        "sha256": "d9c940306372f777c54e010935fc05aab8d8ec75bd884a1ff3898a40d156a759",
+        "bounds_enu_m": [
+          -650,
+          104,
+          -540,
+          151
+        ]
+      }
+    },
+    "west_terrain": {
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer/exportImage?f=image&bbox=493698.14928888186%2C4877032.282153052%2C493755.14928888186%2C4877079.282153052&bboxSR=3740&imageSR=3740&size=228%2C188&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B179%5D%7D",
+      "sha256": "c3d90c933a00334f5768e9b0de48ccc900026bd7a8c98183e65b8db526ecb2cc",
+      "bounds_enu_m": [
+        -631,
+        104,
+        -574,
+        151
+      ]
+    },
+    "trees": {
+      "url": "https://fass-ig-web1.uoregon.edu/arcgis/rest/services/DistributedEdit/CampusTrees/FeatureServer/0/query?f=json&geometry=493702.14928888186%2C4877039.282153052%2C493853.14928888186%2C4877068.282153052&geometryType=esriGeometryEnvelope&inSR=3740&outSR=3740&returnGeometry=true&outFields=%2A&spatialRel=esriSpatialRelIntersects&where=1%3D1",
+      "sha256": "9889244617ee31bc865b596e81ff8316728f462dbd9c268b5f346c7a3292c4cb",
+      "bounds_enu_m": [
+        -627,
+        111,
+        -476,
+        140
+      ],
+      "records": 26
+    },
+    "lidar": {
+      "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+      "bounds_enu_m": [
+        -617,
+        109,
+        -475,
+        140
+      ],
+      "sha256": "a6df7c2cad36ff6683d10a1dd86739ccbbeb42b57ae928d4d8093c5332476d83",
+      "points": 67097,
+      "file_creation": "2017-10-31"
+    },
+    "planning_committee": "https://cpfm.uoregon.edu/sites/default/files/2023-06/record_06_02_23.pdf#page=2"
+  },
+  "west_court": [
+    [
+      -624.9,
+      117.3
+    ],
+    [
+      -622.8,
+      115.05
+    ],
+    [
+      -617.7,
+      114.62
+    ],
+    [
+      -615.5,
+      116.02
+    ],
+    [
+      -618.9,
+      119.3
+    ],
+    [
+      -618.0,
+      120.04
+    ],
+    [
+      -602.5,
+      120.0
+    ],
+    [
+      -597.2,
+      120.24
+    ],
+    [
+      -596.75,
+      118.12
+    ],
+    [
+      -580.0,
+      118.35
+    ],
+    [
+      -577.12,
+      119.14
+    ],
+    [
+      -575.34,
+      122.25
+    ],
+    [
+      -574.98,
+      125.8
+    ],
+    [
+      -575.75,
+      126.34
+    ],
+    [
+      -579.99,
+      127.16
+    ],
+    [
+      -580.8,
+      136.58
+    ],
+    [
+      -582.8,
+      140.9
+    ],
+    [
+      -600.55,
+      140.9
+    ],
+    [
+      -601.08,
+      134.7
+    ],
+    [
+      -602.5,
+      131.64
+    ],
+    [
+      -619.55,
+      131.67
+    ],
+    [
+      -620.24,
+      132.27
+    ],
+    [
+      -624.88,
+      132.34
+    ]
+  ],
+  "axis": {
+    "west": [
+      [
+        -628.913,
+        118.692
+      ],
+      [
+        -625.05,
+        119.13
+      ],
+      [
+        -623.02,
+        119.9
+      ],
+      [
+        -619.85,
+        122.45
+      ],
+      [
+        -616.2,
+        124.7
+      ],
+      [
+        -603.8,
+        124.7
+      ],
+      [
+        -591.2,
+        125.05
+      ],
+      [
+        -577.1,
+        124.75
+      ],
+      [
+        -566,
+        124.66
+      ],
+      [
+        -558.4,
+        124.62
+      ],
+      [
+        -545.845,
+        124.52
+      ]
+    ],
+    "east": [
+      [
+        -545.845,
+        124.52
+      ],
+      [
+        -534.8,
+        124.57
+      ],
+      [
+        -524.8,
+        124.55
+      ],
+      [
+        -515.0,
+        124.54
+      ],
+      [
+        -505.4,
+        124.5
+      ],
+      [
+        -496.1,
+        124.46
+      ],
+      [
+        -487.2,
+        124.43
+      ],
+      [
+        -479.447,
+        124.465
+      ]
+    ],
+    "spread_m": 3.07,
+    "west_paving_start": [
+      -625.0,
+      119.15
+    ]
+  },
+  "terminal_apron": [
+    [
+      -484.65,
+      122.1
+    ],
+    [
+      -483.55,
+      120.68
+    ],
+    [
+      -480.27,
+      120.75
+    ],
+    [
+      -477.36,
+      121.9
+    ],
+    [
+      -477.1,
+      122.23
+    ],
+    [
+      -477.12,
+      125.54
+    ],
+    [
+      -478.06,
+      126.05
+    ],
+    [
+      -480.23,
+      128.48
+    ],
+    [
+      -483.1,
+      127.57
+    ],
+    [
+      -484.84,
+      126.13
+    ]
+  ],
+  "prior_links": [
+    [
+      [
+        -545.86,
+        129.1
+      ],
+      [
+        -545.845,
+        124.52
+      ],
+      [
+        -545.83,
+        120.0
+      ]
+    ],
+    [
+      [
+        -479.5,
+        119.35
+      ],
+      [
+        -479.447,
+        124.465
+      ],
+      [
+        -479.4,
+        129.0
+      ]
+    ]
+  ],
+  "side_link": [
+    [
+      -591.2,
+      125.05
+    ],
+    [
+      -589.45,
+      132.04
+    ],
+    [
+      -589.25,
+      139.8
+    ]
+  ],
+  "landing_link": [
+    [
+      -479.447,
+      124.465
+    ],
+    [
+      -478.42,
+      124.24
+    ],
+    [
+      -477.96,
+      124.16
+    ]
+  ],
+  "rows": [
+    [
+      [
+        -573.1,
+        131.18
+      ],
+      [
+        -553,
+        131.7
+      ],
+      [
+        -534,
+        131.58
+      ],
+      [
+        -516,
+        131.55
+      ],
+      [
+        -496,
+        131.51
+      ],
+      [
+        -484.5,
+        131.7
+      ]
+    ],
+    [
+      [
+        -573.07,
+        118.75
+      ],
+      [
+        -563,
+        118.65
+      ],
+      [
+        -550,
+        117.86
+      ],
+      [
+        -532,
+        117.69
+      ],
+      [
+        -515,
+        117.59
+      ],
+      [
+        -499,
+        117.72
+      ],
+      [
+        -484.7,
+        117.2
+      ]
+    ]
+  ],
+  "trees": [
+    {
+      "id": 85,
+      "position_enu_m": [
+        -486.148,
+        131.711
+      ],
+      "height_m": 30.52,
+      "radius_m": 5.61,
+      "trunk_radius_m": 0.305,
+      "lidar_returns": 951,
+      "recorded_height_ft": 60,
+      "recorded_spread_ft": 30,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 86,
+      "position_enu_m": [
+        -495.164,
+        131.468
+      ],
+      "height_m": 24.78,
+      "radius_m": 4.76,
+      "trunk_radius_m": 0.305,
+      "lidar_returns": 697,
+      "recorded_height_ft": 60,
+      "recorded_spread_ft": 30,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 87,
+      "position_enu_m": [
+        -504.917,
+        131.532
+      ],
+      "height_m": 28.5,
+      "radius_m": 5.32,
+      "trunk_radius_m": 0.305,
+      "lidar_returns": 997,
+      "recorded_height_ft": 55,
+      "recorded_spread_ft": 30,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 88,
+      "position_enu_m": [
+        -515.253,
+        131.555
+      ],
+      "height_m": 31.18,
+      "radius_m": 5.9,
+      "trunk_radius_m": 0.305,
+      "lidar_returns": 676,
+      "recorded_height_ft": 65,
+      "recorded_spread_ft": 35,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 89,
+      "position_enu_m": [
+        -525.067,
+        131.622
+      ],
+      "height_m": 34.44,
+      "radius_m": 6.2,
+      "trunk_radius_m": 0.66,
+      "lidar_returns": 824,
+      "recorded_height_ft": 120,
+      "recorded_spread_ft": 30,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 90,
+      "position_enu_m": [
+        -534.345,
+        131.606
+      ],
+      "height_m": 39.54,
+      "radius_m": 6.2,
+      "trunk_radius_m": 0.66,
+      "lidar_returns": 849,
+      "recorded_height_ft": 120,
+      "recorded_spread_ft": 30,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 92,
+      "position_enu_m": [
+        -550.998,
+        131.768
+      ],
+      "height_m": 32.57,
+      "radius_m": 5.92,
+      "trunk_radius_m": 0.305,
+      "lidar_returns": 917,
+      "recorded_height_ft": 65,
+      "recorded_spread_ft": 30,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 109,
+      "position_enu_m": [
+        -570.387,
+        131.199
+      ],
+      "height_m": 29.08,
+      "radius_m": 5.58,
+      "trunk_radius_m": 0.381,
+      "lidar_returns": 792,
+      "recorded_height_ft": 65,
+      "recorded_spread_ft": 35,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 149,
+      "position_enu_m": [
+        -565.278,
+        118.782
+      ],
+      "height_m": 30.51,
+      "radius_m": 5.24,
+      "trunk_radius_m": 0.254,
+      "lidar_returns": 793,
+      "recorded_height_ft": null,
+      "recorded_spread_ft": 5,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 150,
+      "position_enu_m": [
+        -571.252,
+        118.787
+      ],
+      "height_m": 30.63,
+      "radius_m": 6.11,
+      "trunk_radius_m": 0.254,
+      "lidar_returns": 836,
+      "recorded_height_ft": null,
+      "recorded_spread_ft": 43,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 260,
+      "position_enu_m": [
+        -486.492,
+        117.19
+      ],
+      "height_m": 32.08,
+      "radius_m": 5.66,
+      "trunk_radius_m": 0.305,
+      "lidar_returns": 1030,
+      "recorded_height_ft": 50,
+      "recorded_spread_ft": 25,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 261,
+      "position_enu_m": [
+        -498.807,
+        117.677
+      ],
+      "height_m": 25.41,
+      "radius_m": 4.48,
+      "trunk_radius_m": 0.24,
+      "lidar_returns": 474,
+      "recorded_height_ft": 40,
+      "recorded_spread_ft": 15,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 263,
+      "position_enu_m": [
+        -516.311,
+        117.466
+      ],
+      "height_m": 39.21,
+      "radius_m": 6.2,
+      "trunk_radius_m": 0.24,
+      "lidar_returns": 906,
+      "recorded_height_ft": 50,
+      "recorded_spread_ft": 20,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 264,
+      "position_enu_m": [
+        -526.007,
+        117.5
+      ],
+      "height_m": 40.39,
+      "radius_m": 6.2,
+      "trunk_radius_m": 0.762,
+      "lidar_returns": 691,
+      "recorded_height_ft": 100,
+      "recorded_spread_ft": 25,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 266,
+      "position_enu_m": [
+        -543.236,
+        117.896
+      ],
+      "height_m": 46.02,
+      "radius_m": 6.2,
+      "trunk_radius_m": 0.762,
+      "lidar_returns": 1090,
+      "recorded_height_ft": 110,
+      "recorded_spread_ft": 25,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 267,
+      "position_enu_m": [
+        -552.339,
+        117.832
+      ],
+      "height_m": 24.43,
+      "radius_m": 4.35,
+      "trunk_radius_m": 0.24,
+      "lidar_returns": 886,
+      "recorded_height_ft": 45,
+      "recorded_spread_ft": 20,
+      "registration": "Campus tree inventory, approximate crown from 2017 point cloud"
+    },
+    {
+      "id": 4258,
+      "position_enu_m": [
+        -534.394,
+        118.123
+      ],
+      "height_m": 7.6,
+      "radius_m": 1.6,
+      "trunk_radius_m": 0.095,
+      "lidar_returns": 438,
+      "recorded_height_ft": 6,
+      "recorded_spread_ft": 4,
+      "registration": "Campus tree inventory, reserved crown size where taller crowns obscure the stem in lidar"
+    },
+    {
+      "id": 4259,
+      "position_enu_m": [
+        -542.821,
+        131.032
+      ],
+      "height_m": 8.3,
+      "radius_m": 1.74,
+      "trunk_radius_m": 0.095,
+      "lidar_returns": 306,
+      "recorded_height_ft": 6,
+      "recorded_spread_ft": 4,
+      "registration": "Campus tree inventory, reserved crown size where taller crowns obscure the stem in lidar"
+    },
+    {
+      "id": 4368,
+      "position_enu_m": [
+        -507.312,
+        117.759
+      ],
+      "height_m": 6.2,
+      "radius_m": 1.3,
+      "trunk_radius_m": 0.095,
+      "lidar_returns": 498,
+      "recorded_height_ft": 8,
+      "recorded_spread_ft": 5,
+      "registration": "Campus tree inventory, reserved crown size where taller crowns obscure the stem in lidar"
+    }
+  ],
+  "marks": [
+    {
+      "id": "1911",
+      "position_enu_m": [
+        -551.33,
+        124.63
+      ],
+      "size_m": [
+        1.16,
+        1.07
+      ],
+      "layout": "three rows",
+      "basis": "1907 example proportions and dated text in campus survey"
+    },
+    {
+      "id": "1908",
+      "position_enu_m": [
+        -520.77,
+        124.55
+      ],
+      "size_m": [
+        1.16,
+        1.07
+      ],
+      "layout": "three rows",
+      "basis": "1907 example proportions and dated text in campus survey"
+    },
+    {
+      "id": "1907-west",
+      "position_enu_m": [
+        -504.65,
+        124.5
+      ],
+      "size_m": [
+        1.19,
+        1.11
+      ],
+      "layout": "three rows",
+      "basis": "University ground photograph and survey map"
+    },
+    {
+      "id": "1907-east",
+      "position_enu_m": [
+        -477.71,
+        124.23
+      ],
+      "size_m": [
+        0.97,
+        0.85
+      ],
+      "layout": "three rows",
+      "basis": "University ground photograph and plan; position at estimated outside landing"
+    }
+  ],
+  "unresolved": {
+    "stamp_1906": {
+      "archive_map_enu_approx": [
+        -471.1,
+        134.0
+      ],
+      "detail": "Arch-shaped UNIVERSITY DAY and 1906 photograph exists. Post-renovation north-side surface and exact slab location are unresolved."
+    },
+    "kincaid_stairs": "2007 photo shows a short broad stair. Current aerial and grade profiles do not isolate its run from the adjacent sloped approach and raised bed."
+  },
+  "reference_fit": {
+    "plan_image": "survey-detail.jpg",
+    "plan_numbered_picks_px": {
+      "1911": [
+        495,
+        246
+      ],
+      "1908": [
+        660,
+        244
+      ],
+      "1907-west": [
+        747,
+        248
+      ],
+      "1907-east": [
+        892,
+        249
+      ],
+      "1906": [
+        930,
+        196
+      ]
+    },
+    "west_end_control_enu_m": [
+      -576,
+      124.66
+    ],
+    "east_end_control_enu_m": [
+      -478.52,
+      124.22
+    ],
+    "documented_tree_row_average_north_m": [
+      131.55,
+      117.86
+    ],
+    "estimated_stamp_location_error_m": 2.1,
+    "original_image": "survey-detail.jpg",
+    "north_row_controls": [
+      {
+        "plan_x": 395,
+        "tree_id": 109,
+        "e": -570.387
+      },
+      {
+        "plan_x": 494,
+        "tree_id": 92,
+        "e": -550.998
+      },
+      {
+        "plan_x": 585,
+        "tree_id": 90,
+        "e": -534.345
+      },
+      {
+        "plan_x": 634,
+        "tree_id": 89,
+        "e": -525.067
+      },
+      {
+        "plan_x": 686,
+        "tree_id": 88,
+        "e": -515.253
+      },
+      {
+        "plan_x": 741,
+        "tree_id": 87,
+        "e": -504.917
+      },
+      {
+        "plan_x": 802,
+        "tree_id": 86,
+        "e": -495.164
+      },
+      {
+        "plan_x": 845,
+        "tree_id": 85,
+        "e": -486.148
+      }
+    ],
+    "meters_per_plan_pixel_e": 0.18581158457821098,
+    "east_intercept_m": -643.1443289105362,
+    "rmse_m": 0.521,
+    "mapped_eastings": {
+      "1911": -551.168,
+      "1908": -520.509,
+      "1907-west": -504.343,
+      "1907-east": -477.4,
+      "1906": -470.34
+    }
+  },
+  "context_tree_source_sha256": "2d9642283eba72aee6c1251ec63de3f65104482dc5857dc76b0af8043d4fd506",
+  "omit_context_indices": [
+    54,
+    209
+  ]
+}

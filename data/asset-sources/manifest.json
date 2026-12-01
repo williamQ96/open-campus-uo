@@ -3162,16 +3162,16 @@
       "origin": "Original University Street paving, cemetery and stadium connectors, street fixtures and registered trees. See docs/university-south-axis-review-2026-11-27.md."
     },
     "apps/web-preview/public/scene/hayward-midblock-review/site.json": {
-      "bytes": 3517,
-      "sha256": "3d37c5661a40714f95366ea1f364a224a0a61711cc6a8ff99ed1baf8c5356bf2",
+      "bytes": 6567,
+      "sha256": "d771f3666c582af66e2efeed7ac3499172a9fe48427d438eb046809f1616d444",
       "license": "CC-BY-4.0",
-      "origin": "Original Hayward midblock passage, SRC Fields 1 and 2, sports fixtures, planting and flagpoles. See docs/hayward-midblock-review-2026-11-27.md. The divider net and floodlight are registered to the stadium plan and dated imagery."
+      "origin": "Original Hayward midblock passage, SRC Fields 1 and 2, sports fixtures, planting and flagpoles. See docs/hayward-midblock-review-2026-11-27.md. The divider net and floodlight are registered to the stadium plan and dated imagery. Field 3 north stair and apron follow the county aerials and DOGAMI grade."
     },
     "apps/web-preview/public/scene/hayward-midblock-review/site.glb": {
-      "bytes": 3194404,
-      "sha256": "8a571d0f04074dd68a2df6be2469e12a1c5524755c43cf61ccc28a30a1a6041c",
+      "bytes": 3981364,
+      "sha256": "57f1a3849e751ff593d079df6c241d0b452d0c6b773db6529ab967da1f0e10af",
       "license": "CC-BY-4.0",
-      "origin": "Original Hayward midblock passage, SRC Fields 1 and 2, sports fixtures, planting and flagpoles. See docs/hayward-midblock-review-2026-11-27.md. The divider net and floodlight are registered to the stadium plan and dated imagery."
+      "origin": "Original Hayward midblock passage, SRC Fields 1 and 2, sports fixtures, planting and flagpoles. See docs/hayward-midblock-review-2026-11-27.md. The divider net and floodlight are registered to the stadium plan and dated imagery. Field 3 north stair and apron follow the county aerials and DOGAMI grade."
     },
     "apps/web-preview/public/scene/east-fifteenth-hayward-review/site.json": {
       "bytes": 2636,
@@ -3474,8 +3474,8 @@
       "origin": "Original pavement and class memorial geometry. See docs/old-campus-quad-landscape-2026-11-27.md. The Class of 1897 plaque and Condon Oak use the campus inventory, Villard assessment and dated lidar."
     },
     "apps/web-preview/public/scene/campus-overview.json": {
-      "bytes": 190578,
-      "sha256": "7093b7c3f2fffa3fcba5cbe6453ee17c8b443ff0db82fe6679f1ecfba08fcad4",
+      "bytes": 190646,
+      "sha256": "148142ed0c6f5a178c63c4ff3844543b10de6ef5778ec248b7bb3bb62534678e",
       "license": "CC-BY-4.0",
       "origin": "Lightweight geometry generated from the registered scene with scripts/build-campus-overview.py."
     },
@@ -3726,8 +3726,8 @@
       "origin": "Original project environment geometry, spatially repacked from the source-pinned assembled viewer."
     },
     "apps/web-preview/public/scene/scenery-blocks/-4_-2_0.glb": {
-      "bytes": 40228,
-      "sha256": "c2bb743cf0e550117017ba59433a45e7bf75a714a7833c37cb073da9d55fd474",
+      "bytes": 35936,
+      "sha256": "beb331577cc710eb495d65591d2a787ecb16cad8452d09a940dd7fa0a872c0a9",
       "license": "CC-BY-4.0",
       "origin": "Original project environment geometry, spatially repacked from the source-pinned assembled viewer."
     },
@@ -3834,14 +3834,14 @@
       "origin": "Original project environment geometry, spatially repacked from the source-pinned assembled viewer."
     },
     "apps/web-preview/public/scene/scenery-blocks/-5_-1_0.glb": {
-      "bytes": 27796,
-      "sha256": "20556b32eb02916c347692e5143907d2d80916c512bf90f69f9fec8077c1d43c",
+      "bytes": 27328,
+      "sha256": "12a885daf533d0c11b866906313693b223b0f088fd26885eabd1f3eb3a8cb0a9",
       "license": "CC-BY-4.0",
       "origin": "Original project environment geometry, spatially repacked from the source-pinned assembled viewer."
     },
     "apps/web-preview/public/scene/scenery-blocks/-5_-2_0.glb": {
-      "bytes": 27272,
-      "sha256": "d275cfad488cee2f68faf43245fc6b31d68c15f8073e442cf3cab00fca365400",
+      "bytes": 23028,
+      "sha256": "37675c41d8c87561317c19b8bb5a09152f045d526c6b898b10d21d5da2d2e71d",
       "license": "CC-BY-4.0",
       "origin": "Original project environment geometry, spatially repacked from the source-pinned assembled viewer."
     },
@@ -4176,8 +4176,8 @@
       "origin": "Original project environment geometry, spatially repacked from the source-pinned assembled viewer."
     },
     "apps/web-preview/public/scene/scenery-blocks/blocks.json": {
-      "bytes": 57757,
-      "sha256": "43c48e834bd66adaa614c940c656867148869927181c61c07084dfd1c48397bb",
+      "bytes": 57828,
+      "sha256": "198ccfafd43b6c0135f7c1f1fc5e516f00ef75a3b5d519f0fe7752de5fecbe03",
       "license": "CC-BY-4.0",
       "origin": "Original project scenery grid, per-block content pins and assembly dependencies."
     },
@@ -4204,6 +4204,18 @@
       "bytes": 4142,
       "license": "CC-BY-4.0",
       "origin": "Original Glenn Starlin courtyard paths, timber gateways, planting and fixtures. See docs/glenn-starlin-courtyard-2026-11-28.md. Granite erratic, petrified wood and two signs use original photo-informed geometry."
+    },
+    "apps/web-preview/public/scene/university-hall-walk-review/site.glb": {
+      "sha256": "b3c49c38e3c8c696e915a388b4f93f5616e1b85a9dfe967f82709b79baa3cae0",
+      "bytes": 2899964,
+      "license": "CC-BY-4.0",
+      "origin": "Original University Hall Walk paving, four dated concrete stamps and the registered Douglas-fir allée. See docs/university-hall-walk-2026-11-30.md."
+    },
+    "apps/web-preview/public/scene/university-hall-walk-review/site.json": {
+      "sha256": "d5789040ff4c1480401221aff4697d45954044f451c22594730c0d7a9ea6efe7",
+      "bytes": 2757,
+      "license": "CC-BY-4.0",
+      "origin": "Original University Hall Walk paving, four dated concrete stamps and the registered Douglas-fir allée. See docs/university-hall-walk-2026-11-30.md."
     }
   },
   "additional_sources": [
