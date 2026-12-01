@@ -378,6 +378,7 @@ def canopy(parts, model, field):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", type=Path)
     parser.add_argument("--audit", type=Path, required=True)
     args = parser.parse_args()
     data = json.loads(SPEC.read_bytes())
@@ -413,9 +414,25 @@ def main():
         entries, parts, posts = [], [], []
         for item in model["entries"]:
             assert plan.boundary.distance(Point(item["position_enu_m"])) < 0.002
-            entry, paving = site.approach(lands, field, item)
-            entries.append(entry)
-            paths.append(dict(outline=list(paving.exterior.coords), rgb=PAVING))
+            if "exterior_landing" in item:
+                landing = item["exterior_landing"]
+                gate = {k: v for k, v in item.items() if k != "exterior_landing"}
+                threshold = landing["threshold_z_m"]
+                approach = Polygon(landing["outline_enu_m"])
+                assert approach.area > 5.0 and plan.boundary.distance(approach) < 0.002
+                site.surface(
+                    lands,
+                    approach,
+                    threshold - 0.32,
+                    lambda e, n: threshold,
+                    PAVING,
+                    PAVING,
+                )
+                entries.append(gate | {"threshold_z_m": threshold})
+            else:
+                entry, paving = site.approach(lands, field, item)
+                entries.append(entry)
+                paths.append(dict(outline=list(paving.exterior.coords), rgb=PAVING))
         regions = roof_zones(parts, plan, model, floor, bean)
         wall_details(parts, plan, regions, field, entries, bean, 7.17)
         roof_details(parts, model, regions, bean)
@@ -475,8 +492,8 @@ def main():
         plans, supports, gates, old, manifest, graph, config, set(meshes)
     )
     lands.append(tools.approaches(paths, field, combined))
-    out = SCENE / DIRECTORY
-    out.mkdir(exist_ok=True)
+    out = args.stage or SCENE / DIRECTORY
+    out.mkdir(parents=True, exist_ok=True)
     glb = out / "site.glb"
     ground = trimesh.util.concatenate(lands)
     site.memorial.gerlinger.export(glb, meshes, ground, GROUND, "bean-unthank-paving")
@@ -493,14 +510,15 @@ def main():
     descriptor.write_text(
         json.dumps(payload, separators=(",", ":")) + "\n", encoding="utf8", newline="\n"
     )
-    config["bean_unthank_site"] = dict(
-        url=f"{DIRECTORY}/site.json", sha256=tools.digest(descriptor)
-    )
-    config_path.write_text(
-        json.dumps(config, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf8",
-        newline="\n",
-    )
+    if args.stage is None:
+        config["bean_unthank_site"] = dict(
+            url=f"{DIRECTORY}/site.json", sha256=tools.digest(descriptor)
+        )
+        config_path.write_text(
+            json.dumps(config, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf8",
+            newline="\n",
+        )
     audit = dict(
         footprint_m2={r["id"]: r["area_m2"] for r in records},
         court_m2=[round(Polygon(r).area, 3) for r in plans[0].interiors],

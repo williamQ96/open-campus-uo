@@ -1783,7 +1783,7 @@
   },
   "bean_unthank_site": {
     "url": "bean-unthank-review/site.json",
-    "sha256": "016f11e1ad32ff5a0991294ac097b36eed19961fcb2e4cbae2fbc688c2d650e1"
+    "sha256": "8c59507cab9cb3c81c3559d053771975697d706acf690da1025505141db264f3"
   },
   "cedar_yasui_site": {
     "url": "cedar-yasui-review/site.json",
@@ -2358,10 +2358,22 @@
   },
   "scenery_blocks": {
     "url": "scenery-blocks/blocks.json",
-    "sha256": "5b45638019f0c822e340e69e36df5b794fa3d918c6737a9b23304a5f11bdf0fc"
+    "sha256": "922fbd779db2ae9cf59ce4db576e32419202578d3a8020cecc87f7c898803163"
   },
   "mckenzie_campus_approach_site": {
     "url": "mckenzie-campus-approach-review/site.json",
     "sha256": "63a7d342307b0c786ed6e6aa6411b342bc8d716d7f0307deb2fde307dcab28d2"
+  },
+  "bean_south_stair_site": {
+    "url": "bean-south-stair-review/site.json",
+    "sha256": "7c9b0ce93d00db98a52db803d48032e8269bded4f11af930ffe673b31421547a"
+  },
+  "bean_south_commons_site": {
+    "url": "bean-south-commons-review/site.json",
+    "sha256": "bb44be35b816ff9e8ea3f0191201490561585eab45ad7e2e7debb9d2c395aaa0"
+  },
+  "bean_moss_walk_site": {
+    "url": "bean-moss-walk-review/site.json",
+    "sha256": "b2f7f029317b8d660bdbd7b2d31702ef146bcff1f4c2c7582a2655e9a44111b3"
   }
 }

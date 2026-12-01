@@ -40,6 +40,9 @@ onyx_green = import_module("build-onyx-green-walks")
 onyx_bridge = import_module("build-onyx-bridge-underpass")
 price_courtyard = import_module("build-price-courtyard")
 starlin = import_module("build-glenn-starlin-courtyard")
+bean_stair = import_module("build-bean-south-stair")
+bean_commons = import_module("build-bean-south-commons")
+bean_moss = import_module("build-bean-moss-walk")
 root = green.site.root
 scene = green.site.scene
 
@@ -351,6 +354,30 @@ def main():
         _, _, _, coverage = mckenzie_approach.approach_areas(approach)
         profile = encode_coverage(
             mckenzie_approach.PACKAGE, coverage, registration_tolerance=0.0
+        )
+        profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
+        rows.append(profile)
+    if (scene / bean_stair.PACKAGE / "site.json").exists():
+        profile = encode_coverage(
+            bean_stair.PACKAGE,
+            bean_stair.route_coverage(green.site.read(bean_stair.SPEC)),
+            registration_tolerance=0.0,
+        )
+        profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
+        rows.append(profile)
+    if (scene / bean_commons.PACKAGE / "site.json").exists():
+        profile = encode_coverage(
+            bean_commons.PACKAGE,
+            bean_commons.route_coverage(green.site.read(bean_commons.SPEC)),
+            registration_tolerance=0.0,
+        )
+        profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
+        rows.append(profile)
+    if (scene / bean_moss.PACKAGE / "site.json").exists():
+        profile = encode_coverage(
+            bean_moss.PACKAGE,
+            bean_moss.route_coverage(green.site.read(bean_moss.SPEC)),
+            registration_tolerance=0.0,
         )
         profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
         rows.append(profile)

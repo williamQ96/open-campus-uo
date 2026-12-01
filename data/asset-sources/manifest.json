@@ -1800,16 +1800,16 @@
       "origin": "Registered Knight Law Center outline, three approaches and source pins."
     },
     "apps/web-preview/public/scene/bean-unthank-review/site.glb": {
-      "bytes": 8220404,
-      "sha256": "6f1929c3598e2362b03e1e5b47eae79506e3bfff495847361c5532a3ca2f5475",
+      "bytes": 8219192,
+      "sha256": "8b4f2385e47d9a52e8d1c27bff13d53d3f540b84c6ec0fb8671a3526fe85b9ee",
       "license": "CC-BY-4.0",
-      "origin": "Original paired Bean and Unthank Hall exteriors, courts and approaches."
+      "origin": "Original paired Bean and Unthank Hall exteriors, courts and approaches. The registered Bean south commons threshold and outer landing follow the 2023 elevation profile and 2024 photos."
     },
     "apps/web-preview/public/scene/bean-unthank-review/site.json": {
-      "bytes": 3413,
-      "sha256": "016f11e1ad32ff5a0991294ac097b36eed19961fcb2e4cbae2fbc688c2d650e1",
+      "bytes": 3412,
+      "sha256": "8c59507cab9cb3c81c3559d053771975697d706acf690da1025505141db264f3",
       "license": "CC-BY-4.0",
-      "origin": "Registered Bean and Unthank outlines, six approaches and source pins."
+      "origin": "Registered Bean and Unthank outlines, six approaches and source pins. The registered Bean south commons threshold and outer landing follow the 2023 elevation profile and 2024 photos."
     },
     "apps/web-preview/public/scene/cedar-yasui-review/site.glb": {
       "bytes": 6217308,
@@ -4176,8 +4176,8 @@
       "origin": "Original project environment geometry, spatially repacked from the source-pinned assembled viewer."
     },
     "apps/web-preview/public/scene/scenery-blocks/blocks.json": {
-      "bytes": 57900,
-      "sha256": "5b45638019f0c822e340e69e36df5b794fa3d918c6737a9b23304a5f11bdf0fc",
+      "bytes": 58116,
+      "sha256": "922fbd779db2ae9cf59ce4db576e32419202578d3a8020cecc87f7c898803163",
       "license": "CC-BY-4.0",
       "origin": "Original project scenery grid, per-block content pins and assembly dependencies."
     },
@@ -4228,6 +4228,42 @@
       "sha256": "63a7d342307b0c786ed6e6aa6411b342bc8d716d7f0307deb2fde307dcab28d2",
       "bytes": 1471,
       "origin": "Original campus model and descriptor. See docs/friendly-collier-mckenzie-exterior-review-2026-11-24.md."
+    },
+    "apps/web-preview/public/scene/bean-moss-walk-review/site.glb": {
+      "sha256": "13ffc81667702cc87779e9b0b6e9dd096b457933eeb4ea3199438ac5e9ae37d4",
+      "bytes": 732180,
+      "license": "CC-BY-4.0",
+      "origin": "Original Bean East sidewalks, bike shelters, corner ramps, green globe lamps, hydrant, posts, sign and beds registered from Lane County aerials and July 2024 street views. See docs/glenn-starlin-courtyard-2026-11-28.md."
+    },
+    "apps/web-preview/public/scene/bean-moss-walk-review/site.json": {
+      "sha256": "b2f7f029317b8d660bdbd7b2d31702ef146bcff1f4c2c7582a2655e9a44111b3",
+      "bytes": 4403,
+      "license": "CC-BY-4.0",
+      "origin": "Original Bean East sidewalks, bike shelters, corner ramps, green globe lamps, hydrant, posts, sign and beds registered from Lane County aerials and July 2024 street views. See docs/glenn-starlin-courtyard-2026-11-28.md."
+    },
+    "apps/web-preview/public/scene/bean-south-commons-review/site.glb": {
+      "sha256": "d8af8137b1636c61e2608156819c88a70619d2c6cd94eadd502f26f78725a88e",
+      "bytes": 1974688,
+      "license": "CC-BY-4.0",
+      "origin": "Original Bean Hall south commons stairs, pavements, four beds, handrails and lamp. Locally registered using Lane County aerials, 2024 street views and 2023 DOGAMI grades. See docs/glenn-starlin-courtyard-2026-11-28.md. Retain a cut profile for the gradient tie to Moss."
+    },
+    "apps/web-preview/public/scene/bean-south-commons-review/site.json": {
+      "sha256": "bb44be35b816ff9e8ea3f0191201490561585eab45ad7e2e7debb9d2c395aaa0",
+      "bytes": 3310,
+      "license": "CC-BY-4.0",
+      "origin": "Original Bean Hall south commons stairs, pavements, four beds, handrails and lamp. Locally registered using Lane County aerials, 2024 street views and 2023 DOGAMI grades. See docs/glenn-starlin-courtyard-2026-11-28.md. Retain a cut profile for the gradient tie to Moss."
+    },
+    "apps/web-preview/public/scene/bean-south-stair-review/site.glb": {
+      "sha256": "c5c8395b2e3204c22a841a7b52057d6cef9a4c32885bd5ce3aa62ba3c5c6005b",
+      "bytes": 633556,
+      "license": "CC-BY-4.0",
+      "origin": "Original Bean Hall south exterior stair, apron, walls, handrails and gate geometry from registered aerials and ground views. Source-based terrain uses 2023 DOGAMI elevation controls. See docs/glenn-starlin-courtyard-2026-11-28.md."
+    },
+    "apps/web-preview/public/scene/bean-south-stair-review/site.json": {
+      "sha256": "7c9b0ce93d00db98a52db803d48032e8269bded4f11af930ffe673b31421547a",
+      "bytes": 1329,
+      "license": "CC-BY-4.0",
+      "origin": "Original Bean Hall south exterior stair, apron, walls, handrails and gate geometry from registered aerials and ground views. Source-based terrain uses 2023 DOGAMI elevation controls. See docs/glenn-starlin-courtyard-2026-11-28.md."
     }
   },
   "additional_sources": [

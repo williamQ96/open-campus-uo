@@ -105,6 +105,9 @@
 | Glenn Starlin 北门廊柱脚、球灯与木长椅 | 纳入本次 L2 发布 | 三期航片配准三盏球灯与一张长椅，依据近照补建四根木柱的金属护套，清除与座椅重叠的两块推断石件。灯高、柱脚和椅面尺寸为估算。桌面和手机各通过 1,040 个路线采样。[场地复核](glenn-starlin-courtyard-2026-11-28.md#north-gateway-lamps-bench-and-post-sleeves)。 |
 | Glenn Starlin 北入口东 15 街过街线与博物馆名牌 | 纳入本次 L2 发布 | 三期航片和 2024 年街景配准 12 道标线、345.673 平方米道路与两侧接驳、15.530 米过街路线和双面名牌。桌面与手机各核对 336 个过街采样点，桌面键盘双向实走通过。标牌高度、路缘与接驳高程是估算。[场地复核](glenn-starlin-courtyard-2026-11-28.md#east-15th-crossing-and-museum-wayfinding)。 |
 | 东 15 街北侧人行道、Unthank 南庭院与 Bean 通道 | 纳入本次 L2 发布 | 复建约 127 米北侧人行道、两条斜向步道和楼间通道，接入博物馆过街点。补建 1,066.564 平方米铺面、286.607 平方米植床、20 组灌木和四盏灯，局部用 2023 年点云地面数据重配坡面。向 Agate 的遮挡段与 Bean 楼梯待复核。[场地复核](glenn-starlin-courtyard-2026-11-28.md#east-15th-north-sidewalk-and-the-unthank-approaches)。 |
+| Bean Hall 南侧室外楼梯与栅门平台 | 纳入本次 L2 发布 | 三期航片、2024 年街景和 2023 年 DOGAMI 标高配准 9 级下行台阶、两侧挡墙和扶手、闭合栅门及 24.989 平方米铺面。9 条步行边连至东 15 街，终点设在门前平台。实测双向通行和栅门碰撞。单级尺寸、护栏与外墙面材待核对。[场地复核](glenn-starlin-courtyard-2026-11-28.md#bean-hall-south-exterior-stair-and-gated-landing) |
+| Bean Hall 南入口两段楼梯、斜向步道与花坛 | 纳入本次 L2 发布 | 补建 53.584 米斜向步道、两段共 12 级踏步、门前平台、四处花坛、18 组代表性灌木和一盏球灯。64 条室外步行边接通东 15 街和南入口。桌面与手机实测通过，单级尺寸与植株为影像估算。[场地复核](glenn-starlin-courtyard-2026-11-28.md#bean-hall-south-commons-approach) |
+| Bean East 自行车棚、东 15 街北侧步道与 Moss Street 西北角 | 纳入本次 L2 发布 | 接通约 61.6 米东 15 街步道、Moss 西侧步道和两座车棚。补建两个坡口、触感铺装、两盏球灯、消防栓、尽头标牌及花坛。74 条步行边与两处车棚通道经实测。棚架、车架数量及路缘细部为影像估算。[场地复核](glenn-starlin-courtyard-2026-11-28.md#bean-east-shelters-and-moss-street-west-approach) |
 | Hayward Field 3 北侧台阶与坡道 | 纳入 L2 发布 | 按三期航片和 DOGAMI 地形还原七级台阶、20.299 米曲坡道、栏杆和种植岛。构件和高程为估算。 [场地复核](hayward-midblock-review-2026-11-27.md#field-3-north-stair-curved-ramp-and-planted-island) |
 | University Hall 西侧历史步道与花旗松林荫 | 纳入 L2 发布 | 补建历史轴线、McKenzie 前庭、19 株花旗松和四块 University Day 刻字。1906 年刻字与西端历史台阶待复核。 [场地复核](university-hall-walk-2026-11-30.md) |
 

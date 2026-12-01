@@ -24,8 +24,8 @@
     },
     "src/campus.js": {
       "upstream_sha256": "4bf2ff010dda83db26ce0907c5b3281edc08ee8bbb68d6848341646304532242",
-      "local_sha256": "0f6c821d6fc766377f2be1cae9048fbdac3fef3ff9f8aa7cc153507588c3342c",
-      "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load. Retain provisional ground during the view-ordered final landscape reveal. Register Glenn Starlin courtyard paving and fixture collisions. Register the Hayward Field 3 apron and University Hall Walk. Report distinct named terrain and walkable meshes in the viewer diagnostic. Allow the cemetery package to register the ninth GAR paving bounds box. Apply the Student Recreation Center fountain source-pinned terrain grid cut while retaining the East 15th walkable paving. Allow the SRC north approaches to register up to 16 authored paths. Register the East 15th north sidewalk and source-pinned Unthank terrain cut."
+      "local_sha256": "04287631131025bb87372f0a181cb02afff50c14298fde03a779d58387e5fb65",
+      "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load. Retain provisional ground during the view-ordered final landscape reveal. Register Glenn Starlin courtyard paving and fixture collisions. Register the Hayward Field 3 apron and University Hall Walk. Report distinct named terrain and walkable meshes in the viewer diagnostic. Allow the cemetery package to register the ninth GAR paving bounds box. Apply the Student Recreation Center fountain source-pinned terrain grid cut while retaining the East 15th walkable paving. Allow the SRC north approaches to register up to 16 authored paths. Register the East 15th north sidewalk and source-pinned Unthank terrain cut. Register the Bean south stairs, East 15th sidewalk and Moss approach."
     },
     "src/building-card.js": {
       "upstream_sha256": "d02bbfa215841405730fa2cc2dc35764b44840c03772e20e0395ebc9d4134104",
@@ -236,7 +236,7 @@
     "scripts/export-friendly-round-shafts.mjs": "0096a2d5755ce92ad01b0d9114debe99948581830afedb2d611d23e447bad19a",
     "scripts/export-annex-exterior.mjs": "13ccbc58dad2803ca6e75358d082a999a384bb7bfc1dd1f3c22651bcd5f049b4",
     "scripts/export-chapman-exterior.mjs": "4f69378cb24a4d71e2562723048f2466da5a781b74ce026f4b3fcf8fce9abf4e",
-    "src/building-site-review.js": "d74f3e238d1fa86fe7a2926ffdaf54c522e01463b86dbfeb03923988cff0fe0e",
+    "src/building-site-review.js": "90e44b9b4e71deed18521f39ae1c4f3f39294bdc10bdaad176e9903f6d292da9",
     "public/scene/athletic-exterior-review/site.glb": "96d66bbde7a44bbcb2e0aa7551cb20ffee9ef8ef56612bc021acdf5d9356db2c",
     "public/scene/athletic-exterior-review/site.json": "4f629bfdae8049a21ccd81a18900f56c186e9cd58fe7a69a01d99485f2dc3680",
     "src/context-roof-refinements.js": "a5c7b14decedd27d43aa9af199a6a0f29277cd8dae7aec3aa05a9093b0c4c57b",
@@ -257,7 +257,7 @@
     "public/scene/womens-quad-review/site.json": "86472cf50d65dad4c7b95dd5fa7c876f82017ec1db762083e2b9672f280b2152",
     "public/scene/memorial-quad-review/site.glb": "8fb1bb29efab97dd91d5ed3e9051608cb01049a0ea56585b86f6ab6d33670b53",
     "public/scene/memorial-quad-review/site.json": "a844029f35c5c2d4baf5ab0d15f9980d63d452697da6d58c4a2dc0261e8f5861",
-    "public/scene/presentation.json": "fccef0ef4a5c7ed9b5b8afad673824b5aa57007650bae45ce47373fd9287798d",
+    "public/scene/presentation.json": "ccd76f44193829519c6c4cd220a729bb29265e1aecce6a09c7560e7096f3e04c",
     "public/scene/fenton-site-review/site.glb": "60464b582614cd6954a185b0b535de09a1d4944d4721c821d5a412671cd0243b",
     "public/scene/fenton-site-review/site.json": "4d960166a0f928fc1dd025f1eb4d613fc6534bd6ae5041574b14aec17c26f7eb",
     "public/scene/heritage-core-review/site.glb": "88ad478f9ae292a32f106a8c432322fc34d4237b25e8e2238a5dc71d44b97e08",
@@ -284,8 +284,8 @@
     "public/scene/graduate-village-review/site.json": "6b8a94b316c47200ed7dc127b63391d8648f08e083c14aee13701a0bea5728b4",
     "public/scene/knight-law-review/site.glb": "60c8a0c0e10d9952b337a4ef63a293b5586a0e5667e2d200936a991074078879",
     "public/scene/knight-law-review/site.json": "a76ca721c1fe0de2a93461ea9844f4ff46bd08228b79b218b1223d77c8b23a06",
-    "public/scene/bean-unthank-review/site.glb": "6f1929c3598e2362b03e1e5b47eae79506e3bfff495847361c5532a3ca2f5475",
-    "public/scene/bean-unthank-review/site.json": "016f11e1ad32ff5a0991294ac097b36eed19961fcb2e4cbae2fbc688c2d650e1",
+    "public/scene/bean-unthank-review/site.glb": "8b4f2385e47d9a52e8d1c27bff13d53d3f540b84c6ec0fb8671a3526fe85b9ee",
+    "public/scene/bean-unthank-review/site.json": "8c59507cab9cb3c81c3559d053771975697d706acf690da1025505141db264f3",
     "public/scene/cedar-yasui-review/site.glb": "80148117ff6971b2aee8898e57534406b3b1c8bcdfcaab5dd1ef297e2fde53b0",
     "public/scene/cedar-yasui-review/site.json": "d44b44a57a17e3d50b99847b360f25711c8479297570ebc9f0ba9f690b2d141b",
     "public/scene/carson-llc-review/site.glb": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0",
@@ -525,7 +525,7 @@
     "public/scene/southwest-campus-green-review/site.glb": "dfab5977adbad31416ec988b92910ef2cff057caf84afd2da9eb7d80653acddd",
     "public/scene/southwest-campus-green-review/site.json": "200d2637d229eb8c5d569bfbedd81b0ea9d75bbbbd9c3a54bb83c697b4ad99cf",
     "src/paved-route-access.js": "3d90983947737d867de801680763d898e9ff2f3f018b78a4c6bcdc841efe1a4b",
-    "data/campus-route-surfaces.json": "cbec8a58d3eb6a8794dbb52bd25ebd4bce2b9a5fc88bf03e564009bd55c1148d",
+    "data/campus-route-surfaces.json": "2fe505e697d6e05ef807209b4b7a08937914fd068a1facaa4de8b9c0052da3af",
     "public/scene/kincaid-education-landscape-review/site.glb": "229086a9a42a4742451657a79a9650a92375243933387fd879268faaa0494af9",
     "public/scene/kincaid-education-landscape-review/site.json": "b33db62b8d7f1e8807155c832fae9bbac4912a900b87b747ce4d08aef084fb0a",
     "public/scene/kendall-plaza-landscape-review/site.glb": "fb034e7ba495bca4c31e49d32fed3af06e0fe7d3db4d6b8286b54753186d96c4",
@@ -588,7 +588,7 @@
     "src/site-terrain-grid.js": "6c5adcf3d65b94b7e368106bbfaf8c06513ffce07d546bfd90d32f8bf2a90094",
     "src/progressive-buildings.js": "03d2f1f9565a118e60bd533cf0c69a60f9b2258d37378cf5d001f8dc557bc86b",
     "src/progressive-landscape.js": "2aeb15281d94abe32447cb6b018c0fbfaeaadee3f3482f9b325b04f8d3812535",
-    "public/scene/scenery-blocks/blocks.json": "5b45638019f0c822e340e69e36df5b794fa3d918c6737a9b23304a5f11bdf0fc",
+    "public/scene/scenery-blocks/blocks.json": "922fbd779db2ae9cf59ce4db576e32419202578d3a8020cecc87f7c898803163",
     "src/scenery-blocks.js": "769f6427d438cc6a6f54fc0681a08ff2d5f70adfd6f0b21c31c7675dca55a881",
     "public/scene/pioneer-cemetery-west-entry-review/site.json": "a8d7e6cb06339c34b62be25739e2f8bebd6c01cae9a373184bf4a83c343022ef",
     "public/scene/pioneer-cemetery-west-entry-review/site.glb": "34b192ee1f5617877c9f390019563560811b5135b3267d59092f7287380724fc",
@@ -600,6 +600,12 @@
     "public/scene/university-hall-walk-review/site.glb": "b3c49c38e3c8c696e915a388b4f93f5616e1b85a9dfe967f82709b79baa3cae0",
     "public/scene/university-hall-walk-review/site.json": "d5789040ff4c1480401221aff4697d45954044f451c22594730c0d7a9ea6efe7",
     "public/scene/mckenzie-campus-approach-review/site.glb": "8771dc2fd364cea731dbf0e3ca48a01ffc2977ccd189886db88e58f96e5c37f2",
-    "public/scene/mckenzie-campus-approach-review/site.json": "63a7d342307b0c786ed6e6aa6411b342bc8d716d7f0307deb2fde307dcab28d2"
+    "public/scene/mckenzie-campus-approach-review/site.json": "63a7d342307b0c786ed6e6aa6411b342bc8d716d7f0307deb2fde307dcab28d2",
+    "public/scene/bean-moss-walk-review/site.glb": "13ffc81667702cc87779e9b0b6e9dd096b457933eeb4ea3199438ac5e9ae37d4",
+    "public/scene/bean-moss-walk-review/site.json": "b2f7f029317b8d660bdbd7b2d31702ef146bcff1f4c2c7582a2655e9a44111b3",
+    "public/scene/bean-south-commons-review/site.glb": "d8af8137b1636c61e2608156819c88a70619d2c6cd94eadd502f26f78725a88e",
+    "public/scene/bean-south-commons-review/site.json": "bb44be35b816ff9e8ea3f0191201490561585eab45ad7e2e7debb9d2c395aaa0",
+    "public/scene/bean-south-stair-review/site.glb": "c5c8395b2e3204c22a841a7b52057d6cef9a4c32885bd5ce3aa62ba3c5c6005b",
+    "public/scene/bean-south-stair-review/site.json": "7c9b0ce93d00db98a52db803d48032e8269bded4f11af930ffe673b31421547a"
   }
 }

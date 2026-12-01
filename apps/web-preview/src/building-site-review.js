@@ -668,7 +668,11 @@ export async function loadBuildingSiteReview(
             if (
               predecessor.source_navigation_sha256 !==
                 site.source_navigation_sha256 ||
-              !validWalkableGround(predecessor.walkable_ground)
+              !validWalkableGround(
+                predecessor.walkable_ground,
+                predecessorPin.maxWalkableBounds,
+                predecessorPin.maxWalkablePaths,
+              )
             )
               throw new Error("Exterior review path predecessor changed.");
             baseGraph = appendWalkablePath(

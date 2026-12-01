@@ -6,6 +6,26 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-01 - 发布 Bean Hall 南侧步道、楼梯与自行车棚
+
+- 本次 Pages 发布接通 Bean Hall 两处南侧入口，并将东 15 街北侧步道延伸至 Bean East 自行车棚与 Moss Street 西北角坡口。四套场地各重复导出两次，模型和描述文件均按字节一致。保留既有 30 项路线覆盖，新增三项。110 个景观块模型与上一版逐字节一致，重新生成的目录校验当前场景配置和已安装场地描述。Glenn Starlin 作为前置场地时也按其配置校验 10 条路径。
+- 206 项单元测试、669 项归档资产、查看器哈希、格式、Ruff、生产构建以及地形、场景活动和校园扩展检查均通过。已在 Pages 发布工作树验证。推送到 main 后触发 Pages 部署。
+
+## 2026-12-01 - 接通东 15 街步道、Bean East 车棚与 Moss Street
+
+- 配准 545.128 平方米铺面、48.618 平方米种植地、两座自行车棚和 14 个代表性车架。74 条室外步行边连接东 15 街北侧步道、Moss Street 西侧、车棚和两个坡口。补建触感铺装、路缘、路灯、消防栓、路桩和尽头牌。设施与棚顶断面采用影像估算。[场地复核](docs/glenn-starlin-courtyard-2026-11-28.md#bean-east-shelters-and-moss-street-west-approach)。
+- 桌面和手机冷缓存均加载 611 个建筑外观，并通过 2,342 个新路线点、530 个周边点、18 个棚顶检查点、26 个车架与立柱碰撞点、6 个设施检查和两处触感铺装检查。12 次键盘实走、两次 GLB 404 回退、83 项既有路线覆盖、六个保留的南入口网格、两套场地重复导出、五项服务哈希、685 项归档资产、203 项单元测试、构建、格式、Ruff 和查看器哈希均通过。研究工作树验证通过，纳入本次发布。[前后对照](D:/github/opencampus-interior-research-20261116/exterior-l2/bean-moss-walk-20261201/bean-moss-comparison.jpg) · [验证](D:/github/opencampus-interior-research-20261116/exterior-l2/bean-moss-walk-20261201/verification.json)。
+
+## 2026-12-01 - 接通 Bean Hall 南入口楼梯和斜向步道
+
+- 补建西侧斜向步道、两段楼梯、中层走道、东 15 街延伸段、四处花坛和一盏绿杆球灯。新增 323.286 平方米铺面与 64 条室外步行边，按 2023 年地面剖面校准南侧门槛和平台。踏步的单级尺寸及植株形态采用影像估算。[场地复核](docs/glenn-starlin-courtyard-2026-11-28.md#bean-hall-south-commons-approach)。
+- 桌面和手机冷缓存均加载 611 个建筑外观，并通过 2,172 个新路线采样、616 个邻近路线采样、24 个踏步核验点、扶手与墙体碰撞和四处花坛检查。最大落脚面偏差为 4.00 毫米。六次键盘实走及两次 GLB 404 回退通过。82 项既有路线覆盖、四组对照资产、219 个地形接缝点、七项已服务资源哈希、683 个归档资产、203 项单元测试、构建、Ruff、格式和查看器哈希通过。研究工作树验证通过，纳入本次发布。[前后对照](D:/github/opencampus-interior-research-20261116/exterior-l2/bean-south-walk-20261201/bean-south-commons-comparison.jpg) · [验证](D:/github/opencampus-interior-research-20261116/exterior-l2/bean-south-walk-20261201/verification.json)。
+
+## 2026-12-01 - 复建 Bean Hall 南侧室外楼梯
+
+- 配准下行楼梯、两侧挡墙与扶手、闭合栅门、6 个地形网格和 24.989 平方米接驳、踏步及平台。9 条步行边将东 15 街北侧步道接至门前。9 级踏步总落差约 1.36 米，单级尺寸、扶手和墙体断面参考影像估算。[场地复核](docs/glenn-starlin-courtyard-2026-11-28.md#bean-hall-south-exterior-stair-and-gated-landing)。
+- 桌面和手机冷缓存均加载 611 个建筑外观，并通过 27 个落脚点、6 个扶手、10 个挡墙、228 个楼梯路线采样及 3,962 个周边采样。键盘实走通过上下楼，并在闭合栅门前停住。两次模拟 GLB 404 均恢复原地形并保留全部建筑外观。两次导出一致，343 个接缝标高、81 个既有路线覆盖项目、681 个归档资产、203 项单元测试、生产构建、Ruff、格式及查看器哈希均通过。研究工作树验证通过，纳入本次发布。[前后对照](D:/github/opencampus-interior-research-20261116/exterior-l2/bean-south-stair-20261201/bean-south-stair-comparison.jpg) · [验证](D:/github/opencampus-interior-research-20261116/exterior-l2/bean-south-stair-20261201/verification.json)。
+
 ## 2026-12-01 - 发布博物馆过街线与东 15 街北侧步道
 
 - 本次 Pages 发布纳入 Glenn Starlin 北门廊设施、博物馆过街线与名牌，以及东 15 街北侧步道和 Unthank 接驳。发布工作树两次导出的几何和描述文件均与已验证的研究成果按字节一致。其余 29 项路线覆盖和全部 110 个景观块 GLB 与上一版一致。206 项单元测试、663 项归档资产、查看器哈希、格式、Ruff 与生产构建通过。冷缓存发布预览核对了 611 个建筑外观几何 ID，并通过 10 个新路线方向的 3,398 个采样点。键盘双向实走通过北侧步道和东侧接驳。模拟场地 GLB 404 时保留全部 611 个模型并恢复原地形。Bean Hall 南侧楼梯仍在核对现场资料。

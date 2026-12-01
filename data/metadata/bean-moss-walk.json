@@ -1,0 +1,725 @@
+{
+  "pins": {
+    "commons": "bb44be35b816ff9e8ea3f0191201490561585eab45ad7e2e7debb9d2c395aaa0",
+    "stair": "7c9b0ce93d00db98a52db803d48032e8269bded4f11af930ffe673b31421547a",
+    "starlin": "2db4c7b5e04a15db6db568ac3c61d7e0ac9ddb9040159022e48c5640105d4e4d",
+    "residence": "8c59507cab9cb3c81c3559d053771975697d706acf690da1025505141db264f3",
+    "navigation": "bdaf21f03f7d658f772a253e326668e2052da6fd408f71f01c4668bcbe7e7803",
+    "heightfield": "24630b1b112705400ff1c7063739af77c52194a6f53cad0fefff340c833ed78f"
+  },
+  "sources": {
+    "orthos": {
+      "bounds": [
+        276,
+        -255,
+        359,
+        -188
+      ],
+      "px_per_m": 8,
+      "years": {
+        "2021": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494605.14928888186%2C4876673.282153052%2C494688.14928888186%2C4876740.282153052&bboxSR=3740&imageSR=3740&size=664%2C536&layers=show%3A26",
+          "sha256": "335fffc8b4f53adba67e062aadcf2c2bbe2564f441db04cc3caf54a7395630f0",
+          "bytes": 564947
+        },
+        "2023": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494605.14928888186%2C4876673.282153052%2C494688.14928888186%2C4876740.282153052&bboxSR=3740&imageSR=3740&size=664%2C536&layers=show%3A2",
+          "sha256": "61039590432807092fab76690db382eeb5937e599f4522d6fb67c2d83d7ad920",
+          "bytes": 565428
+        },
+        "2025": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494605.14928888186%2C4876673.282153052%2C494688.14928888186%2C4876740.282153052&bboxSR=3740&imageSR=3740&size=664%2C536&layers=show%3A57",
+          "sha256": "709c2dd3cb9057646c5d21cb15735be05b5ebcbf0ffdc09b6466b9504baf8bbd",
+          "bytes": 575880
+        }
+      }
+    },
+    "detail_aerials": {
+      "bounds": [
+        309,
+        -242,
+        349,
+        -206
+      ],
+      "px_per_m": 20,
+      "years": {
+        "2021": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494638.14928888186%2C4876686.282153052%2C494678.14928888186%2C4876722.282153052&bboxSR=3740&imageSR=3740&size=800%2C720&layers=show%3A26",
+          "sha256": "dea44b0a7c791e93d5de87a6f0a7ace7ddbd829fc46d9e28cf76ea188c276fd7",
+          "bytes": 634440
+        },
+        "2023": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494638.14928888186%2C4876686.282153052%2C494678.14928888186%2C4876722.282153052&bboxSR=3740&imageSR=3740&size=800%2C720&layers=show%3A2",
+          "sha256": "e859a0028c4acc61a9cf489b492fd1703ba5b67996e78c60ea0a16d553b6fdd6",
+          "bytes": 644959
+        },
+        "2025": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494638.14928888186%2C4876686.282153052%2C494678.14928888186%2C4876722.282153052&bboxSR=3740&imageSR=3740&size=800%2C720&layers=show%3A57",
+          "sha256": "8507e78efa3daf0a1f41b3d31fb152aec5dd245d8fe3a307b4986ac167611758",
+          "bytes": 642377
+        }
+      }
+    },
+    "street": {
+      "south-bridge": {
+        "coordinate": [
+          294.7580961105996,
+          -242.42366440035403
+        ],
+        "target": [
+          295,
+          -232.5
+        ],
+        "date": "2024-07",
+        "id": "TY2nuTj4MwnZJZ9OvJe8-Q",
+        "fov": 70,
+        "heading": 1.4,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=TY2nuTj4MwnZJZ9OvJe8-Q&heading=1.4"
+      },
+      "bike-front": {
+        "coordinate": [
+          309.9173170051072,
+          -242.46355327311903
+        ],
+        "target": [
+          323,
+          -216.6
+        ],
+        "date": "2024-07",
+        "id": "r5-htOqPp0WtXnpQYTUK3A",
+        "fov": 60,
+        "heading": 26.83,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=r5-htOqPp0WtXnpQYTUK3A&heading=26.83"
+      },
+      "bike-east": {
+        "coordinate": [
+          328.27160283498233,
+          -246.03526839707047
+        ],
+        "target": [
+          321,
+          -218.9
+        ],
+        "date": "2024-07",
+        "id": "mHHMBA-OXP4n97oJsUC1RA",
+        "fov": 58,
+        "heading": 345.0,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=mHHMBA-OXP4n97oJsUC1RA&heading=345.0"
+      },
+      "moss-corner": {
+        "coordinate": [
+          340.6361040066113,
+          -246.06245297472924
+        ],
+        "target": [
+          340,
+          -234.3
+        ],
+        "date": "2024-07",
+        "id": "2Zl6IgePNIk5xWO0thXocg",
+        "fov": 64,
+        "heading": 356.9,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=2Zl6IgePNIk5xWO0thXocg&heading=356.9"
+      },
+      "parking-turn": {
+        "coordinate": [
+          351.2700189143652,
+          -240.11819200217724
+        ],
+        "target": [
+          338,
+          -223.5
+        ],
+        "date": "2024-07",
+        "id": "ZdoZQ6vIhFvgHbMnXE5ebg",
+        "fov": 67,
+        "heading": 321.39,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ZdoZQ6vIhFvgHbMnXE5ebg&heading=321.39"
+      },
+      "east-to-west": {
+        "coordinate": [
+          351.2700189143652,
+          -240.11819200217724
+        ],
+        "target": [
+          315,
+          -235.3
+        ],
+        "date": "2024-07",
+        "id": "ZdoZQ6vIhFvgHbMnXE5ebg",
+        "fov": 70,
+        "heading": 277.57,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ZdoZQ6vIhFvgHbMnXE5ebg&heading=277.57"
+      }
+    },
+    "surface": {
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer/exportImage?f=image&bbox=494601.14928888186%2C4876685.282153052%2C494678.14928888186%2C4876735.282153052&bboxSR=3740&imageSR=3740&format=tiff&pixelType=F32&size=308%2C200&interpolation=RSP_NearestNeighbor&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B179%5D%7D",
+      "sha256": "f8d53ed243e415bb663254ace0e1ffe0b85e37013b11bea72b6636ffaa306288",
+      "bounds_enu_m": [
+        272,
+        -243,
+        349,
+        -193
+      ],
+      "pixel_m": 0.25
+    },
+    "campus_housing": "https://housing.uoregon.edu/bean",
+    "planning": "https://cpfm.uoregon.edu/sites/default/files/principle_12_design_area_special_conditions_4th_edition_1.pdf#page=53"
+  },
+  "registration_notes": "2021, 2023 and 2025 aerials trace the concrete edges, paired roofs and corner mulch island. July 2024 photos constrain curb ramps, tactile panels, lamp, hydrant, bollards and sign. Roof, rack, curb and planting sections are imagery-based estimates. Both ramps tie into existing roadway at their toes. The authored network runs on the west sidewalk and ends at the curb-ramp landings.",
+  "street_outline": [
+    [
+      281.24,
+      -236.92
+    ],
+    [
+      293.4,
+      -237.34
+    ],
+    [
+      306.6,
+      -237.63
+    ],
+    [
+      325,
+      -237.82
+    ],
+    [
+      337.65,
+      -238.19
+    ],
+    [
+      339.27,
+      -238.38
+    ],
+    [
+      340.15,
+      -237.03
+    ],
+    [
+      342.63,
+      -235.63
+    ],
+    [
+      344.16,
+      -235.55
+    ],
+    [
+      344.15,
+      -233.7
+    ],
+    [
+      341.55,
+      -233.75
+    ],
+    [
+      337.75,
+      -233.5
+    ],
+    [
+      321.4,
+      -233.69
+    ],
+    [
+      312.77,
+      -233.62
+    ],
+    [
+      306.8,
+      -233.73
+    ],
+    [
+      294.4,
+      -233.56
+    ],
+    [
+      288.1,
+      -233.0
+    ],
+    [
+      281.24,
+      -232.99
+    ]
+  ],
+  "street_axis": [
+    [
+      282.27,
+      -234.9
+    ],
+    [
+      289.75,
+      -235.33
+    ],
+    [
+      296.74,
+      -234.8
+    ],
+    [
+      305.18,
+      -235.35
+    ],
+    [
+      314.67,
+      -235.45
+    ],
+    [
+      326.38,
+      -235.36
+    ],
+    [
+      337.95,
+      -235.25
+    ],
+    [
+      338.65,
+      -235.0
+    ],
+    [
+      341.25,
+      -234.78
+    ],
+    [
+      343.75,
+      -234.72
+    ]
+  ],
+  "diagonal_axis": [
+    [
+      282.25,
+      -231.55
+    ],
+    [
+      283.45,
+      -231.77
+    ],
+    [
+      284.55,
+      -231.98
+    ],
+    [
+      286.33,
+      -232.31
+    ],
+    [
+      289.3,
+      -232.86
+    ],
+    [
+      292.8,
+      -233.63
+    ],
+    [
+      295.38,
+      -234.33
+    ],
+    [
+      296.74,
+      -234.8
+    ]
+  ],
+  "diagonal_width_m": 1.97,
+  "west_shed_walk_axis": [
+    [
+      314.67,
+      -235.45
+    ],
+    [
+      314.68,
+      -231.0
+    ],
+    [
+      314.72,
+      -225.66
+    ],
+    [
+      314.7,
+      -221.38
+    ],
+    [
+      314.67,
+      -217.35
+    ],
+    [
+      314.7,
+      -212.9
+    ],
+    [
+      314.94,
+      -209.33
+    ]
+  ],
+  "pad_link_axis": [
+    [
+      314.67,
+      -217.35
+    ],
+    [
+      316.62,
+      -217.35
+    ],
+    [
+      320.48,
+      -217.33
+    ],
+    [
+      332.28,
+      -217.34
+    ],
+    [
+      338.65,
+      -217.35
+    ],
+    [
+      341.75,
+      -217.34
+    ]
+  ],
+  "parking_edge_axis": [
+    [
+      338.65,
+      -235.0
+    ],
+    [
+      338.65,
+      -229.9
+    ],
+    [
+      338.55,
+      -225.1
+    ],
+    [
+      338.55,
+      -221.3
+    ],
+    [
+      338.65,
+      -217.35
+    ]
+  ],
+  "south_ramp_axis": [
+    [
+      338.65,
+      -235.0
+    ],
+    [
+      338.64,
+      -236.58
+    ],
+    [
+      338.64,
+      -237.67
+    ],
+    [
+      338.64,
+      -238.07
+    ]
+  ],
+  "parking_edge_end": [
+    [
+      341.52,
+      -216.48
+    ],
+    [
+      342.65,
+      -216.48
+    ],
+    [
+      342.72,
+      -218.21
+    ],
+    [
+      341.52,
+      -218.29
+    ]
+  ],
+  "shed_pad_enu_m": [
+    [
+      315.3,
+      -221.94
+    ],
+    [
+      332.27,
+      -221.96
+    ],
+    [
+      332.37,
+      -211.61
+    ],
+    [
+      315.34,
+      -211.72
+    ]
+  ],
+  "south_ramp_bounds": [
+    337.7,
+    -238.43,
+    339.67,
+    -235.02
+  ],
+  "east_ramp_bounds": [
+    341.28,
+    -235.54,
+    344.16,
+    -233.93
+  ],
+  "tactile": [
+    [
+      338.64,
+      -237.86,
+      1.66,
+      0.56
+    ],
+    [
+      343.68,
+      -234.72,
+      0.56,
+      1.32
+    ]
+  ],
+  "island_outline": [
+    [
+      339.49,
+      -237.66
+    ],
+    [
+      339.99,
+      -238.32
+    ],
+    [
+      340.64,
+      -238.6
+    ],
+    [
+      341.78,
+      -238.58
+    ],
+    [
+      342.96,
+      -238.42
+    ],
+    [
+      343.65,
+      -238.03
+    ],
+    [
+      344.1,
+      -237.37
+    ],
+    [
+      344.2,
+      -236.35
+    ],
+    [
+      343.98,
+      -235.73
+    ],
+    [
+      342.86,
+      -235.61
+    ],
+    [
+      341.81,
+      -235.75
+    ],
+    [
+      340.43,
+      -236.3
+    ]
+  ],
+  "beds": [
+    [
+      [
+        314.66,
+        -222.7
+      ],
+      [
+        328.84,
+        -222.73
+      ],
+      [
+        331.71,
+        -222.26
+      ],
+      [
+        331.66,
+        -223.5
+      ],
+      [
+        329.44,
+        -225.48
+      ],
+      [
+        326.72,
+        -226.04
+      ],
+      [
+        322.36,
+        -225.73
+      ],
+      [
+        317.9,
+        -224.02
+      ]
+    ],
+    [
+      [
+        283.17,
+        -232.3
+      ],
+      [
+        291.4,
+        -234.16
+      ],
+      [
+        294.02,
+        -234.68
+      ],
+      [
+        294.77,
+        -233.69
+      ],
+      [
+        290.8,
+        -232.76
+      ],
+      [
+        284.98,
+        -231.02
+      ]
+    ]
+  ],
+  "plants": [
+    [
+      318.7,
+      -223.52,
+      0.59,
+      0.47
+    ],
+    [
+      322.15,
+      -224.14,
+      0.86,
+      0.7
+    ],
+    [
+      324.77,
+      -224.71,
+      0.72,
+      0.68
+    ],
+    [
+      327.55,
+      -224.63,
+      0.61,
+      0.6
+    ],
+    [
+      329.83,
+      -223.54,
+      0.55,
+      0.51
+    ]
+  ],
+  "shed_roofs": [
+    {
+      "name": "north",
+      "limits_enu_m": [
+        318.11,
+        -215.54,
+        330.3,
+        -212.39
+      ],
+      "support_east_m": [
+        318.43,
+        324.2,
+        329.98
+      ],
+      "post_inset_m": 0.16,
+      "rack_north_m": -213.96,
+      "eave_m": 2.14,
+      "ridge_m": 0.24,
+      "access_axis": [
+        [
+          316.62,
+          -217.35
+        ],
+        [
+          316.76,
+          -214.76
+        ],
+        [
+          321.55,
+          -214.76
+        ],
+        [
+          327.68,
+          -214.76
+        ]
+      ]
+    },
+    {
+      "name": "south",
+      "limits_enu_m": [
+        318.12,
+        -220.87,
+        330.38,
+        -217.83
+      ],
+      "support_east_m": [
+        318.44,
+        324.25,
+        330.04
+      ],
+      "post_inset_m": 0.16,
+      "rack_north_m": -219.17,
+      "eave_m": 2.12,
+      "ridge_m": 0.26,
+      "access_axis": [
+        [
+          316.62,
+          -217.35
+        ],
+        [
+          316.83,
+          -219.94
+        ],
+        [
+          321.55,
+          -219.94
+        ],
+        [
+          327.65,
+          -219.94
+        ]
+      ]
+    }
+  ],
+  "lamp_enu_m": [
+    [
+      315.93,
+      -218.49
+    ],
+    [
+      337.31,
+      -233.36
+    ]
+  ],
+  "hydrant_enu_m": [
+    341.58,
+    -236.43
+  ],
+  "sign_enu_m": [
+    344.91,
+    -232.81
+  ],
+  "bollards_enu_m": [
+    [
+      344.69,
+      -233.83
+    ],
+    [
+      345.2,
+      -232.4
+    ]
+  ]
+}

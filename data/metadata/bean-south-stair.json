@@ -1,0 +1,273 @@
+{
+  "pins": {
+    "residence": "8c59507cab9cb3c81c3559d053771975697d706acf690da1025505141db264f3",
+    "northwalk": "2db4c7b5e04a15db6db568ac3c61d7e0ac9ddb9040159022e48c5640105d4e4d",
+    "foundation": "0fe58d252bc692bc962d5e70336b6ba27b54089f1aeb95af0e6809d9338d30ee",
+    "navigation": "bdaf21f03f7d658f772a253e326668e2052da6fd408f71f01c4668bcbe7e7803",
+    "heightfield": "24630b1b112705400ff1c7063739af77c52194a6f53cad0fefff340c833ed78f"
+  },
+  "sources": {
+    "ortho": {
+      "bounds": [
+        221,
+        -236,
+        231,
+        -220
+      ],
+      "px_per_m": 26,
+      "years": {
+        "2021": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494550.14928888186%2C4876692.282153052%2C494560.14928888186%2C4876708.282153052&bboxSR=3740&imageSR=3740&size=260%2C416&layers=show%3A26",
+          "sha256": "6ab9ddd72f4a8e12425f38ea9a0ef01601bd21ee7e8846bf75fa51b91f9c191f",
+          "bytes": 99657
+        },
+        "2023": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494550.14928888186%2C4876692.282153052%2C494560.14928888186%2C4876708.282153052&bboxSR=3740&imageSR=3740&size=260%2C416&layers=show%3A2",
+          "sha256": "1906b5f1fc420dc4c93c38dbc8a45d8c40b0dbd1bcf1f2e655cd7c97716df84e",
+          "bytes": 101020
+        },
+        "2025": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494550.14928888186%2C4876692.282153052%2C494560.14928888186%2C4876708.282153052&bboxSR=3740&imageSR=3740&size=260%2C416&layers=show%3A57",
+          "sha256": "541ae2899f5c1e189261ebb0cabcef7ef709073e72c789d3164b16f8f2b39ba8",
+          "bytes": 119278
+        }
+      }
+    },
+    "street": {
+      "bean": {
+        "date": "2024-07",
+        "coord": [
+          223.80426576384343,
+          -241.45373241603374
+        ],
+        "heading": 10.0,
+        "fov": 70,
+        "native_heading": 4.712445439399798,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=BroLPRrQwpfysCW7bArIKQ&heading=10.0",
+        "sha256": "abae64fe03841e815faf4f1e03ef9bcbf134c7c09deac004aabbcf63fb5f2383"
+      },
+      "east": {
+        "date": "2024-07",
+        "coord": [
+          243.83977037406294,
+          -241.63255368266255
+        ],
+        "heading": 351.71,
+        "fov": 70,
+        "native_heading": 4.725678154224187,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=4zyR0nL0HsoRuMcijaNriw&heading=351.71",
+        "sha256": "43a2c00d9e4fd4ee27cf7b55d2aec83d985b1c9ef0daf86584a9590cede01122"
+      },
+      "passage": {
+        "date": "2024-07",
+        "coord": [
+          194.04917014332023,
+          -241.38840675260872
+        ],
+        "heading": 359.86,
+        "fov": 70,
+        "native_heading": 4.71972279339455,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-0OkUkTh-k3oRw684391Ww&heading=359.86",
+        "sha256": "89e68d7d0f0f78cdb071ba013b98f1994d48214ad17e46922c24aa25220cc74f"
+      }
+    },
+    "survey": "https://cpfm.uoregon.edu/sites/default/files/2025-01/beancomplex_2025.pdf",
+    "bare_earth": {
+      "technical_report": "https://pubs.oregon.gov/dogami/ldq/reports/OLC_WillametteValley_2023_NIR_Lidar_Report.pdf",
+      "sample_sha256": "9f2210e028299b0bdbc1b0bc2ed02a389abc659b7f0cc24cdc22a9ba0dcf8ef2",
+      "sample_enu_bounds_m": [
+        110,
+        -241,
+        250,
+        -201
+      ],
+      "sample_enu_step_m": 0.25,
+      "surface_observation_m": {
+        "sidewalk": [
+          225.5,
+          -235.4,
+          4.153
+        ],
+        "upper": [
+          225.5,
+          -229.0,
+          4.135
+        ],
+        "lower": [
+          225.5,
+          -224.5,
+          2.785
+        ],
+        "threshold": [
+          225.5,
+          -223.5,
+          2.745
+        ]
+      },
+      "height_reference": "Subtract 132.3620529175 m from the metre-converted DOGAMI raster. The built approach ties to the installed East 15th pavement. The coarse bare-earth cells estimate the total drop; the exact rise and tread widths use equal construction steps inferred from Lane County imagery."
+    }
+  },
+  "scope": "Exterior descending stair, concrete approach, cheeks, metal handrails and photographed closed gate representation. The route ends at the outside landing. The existing building defines closed collision at the gate.",
+  "geometry_notes": "Nine equally spaced risers are an imagery-based estimate. The opaque shadow backing represents the photographed dark opening against the existing facade. Individual signs and court access are not encoded.",
+  "stair_clear_east_m": [
+    224.56,
+    226.52
+  ],
+  "face_north_m": -223.1,
+  "noses_north_m": [
+    -228.76,
+    -228.38,
+    -228.0,
+    -227.62,
+    -227.24,
+    -226.86,
+    -226.48,
+    -226.1,
+    -225.72
+  ],
+  "platform_heights_m": [
+    3.69,
+    2.33
+  ],
+  "approach_blend_start_north_m": -233.4,
+  "upper_approach_enu_m": [
+    [
+      223.99,
+      -233.82
+    ],
+    [
+      226.88,
+      -233.82
+    ],
+    [
+      227.15,
+      -231.05
+    ],
+    [
+      226.77,
+      -228.76
+    ],
+    [
+      224.27,
+      -228.76
+    ],
+    [
+      223.98,
+      -231.64
+    ]
+  ],
+  "cheeks": [
+    [
+      224.27,
+      224.56,
+      -228.91,
+      -225.47,
+      3.86,
+      3.83
+    ],
+    [
+      226.52,
+      226.77,
+      -228.91,
+      -225.47,
+      3.78,
+      3.71
+    ],
+    [
+      224.27,
+      224.56,
+      -225.47,
+      -223.12,
+      3.83,
+      3.8
+    ],
+    [
+      226.52,
+      226.77,
+      -225.47,
+      -223.12,
+      3.71,
+      3.66
+    ]
+  ],
+  "gate": {
+    "backing_north_m": -223.159,
+    "bars_north_m": -223.208,
+    "head_z_m": 5.04,
+    "pickets": 23
+  },
+  "terrain_cells_enu_m": [
+    [
+      220,
+      -235
+    ],
+    [
+      225,
+      -235
+    ],
+    [
+      220,
+      -230
+    ],
+    [
+      225,
+      -230
+    ],
+    [
+      220,
+      -225
+    ],
+    [
+      225,
+      -225
+    ]
+  ],
+  "lawn_source_faces": 28,
+  "lawn_rgb": [
+    156,
+    185,
+    128
+  ],
+  "route_axis_enu_m": [
+    [
+      224.96,
+      -235.44
+    ],
+    [
+      225.54,
+      -232.68
+    ],
+    [
+      225.54,
+      -229.22
+    ],
+    [
+      225.54,
+      -228.57
+    ],
+    [
+      225.54,
+      -227.81
+    ],
+    [
+      225.54,
+      -227.05
+    ],
+    [
+      225.54,
+      -226.29
+    ],
+    [
+      225.54,
+      -225.48
+    ],
+    [
+      225.54,
+      -224.6
+    ],
+    [
+      225.54,
+      -223.69
+    ]
+  ]
+}

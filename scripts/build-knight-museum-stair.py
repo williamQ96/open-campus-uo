@@ -510,7 +510,15 @@ def retaining_wall(spec, field, flight, upper_nose):
 
 
 def grade_cells(
-    parts, field, foundation, cells, coverage, walking_height, *, cell=0.24
+    parts,
+    field,
+    foundation,
+    cells,
+    coverage,
+    walking_height,
+    *,
+    cell=0.24,
+    blend_width=0.65,
 ):
     region = unary_union([box(e, n, e + 5, n + 5) for e, n in cells])
     (raw,) = trimesh.load_scene(foundation, process=False).geometry.values()
@@ -526,7 +534,7 @@ def grade_cells(
         original = site.ground_height(field, e, n) + 0.018
         point = Point(e, n)
         weight = min(1, point.distance(boundary) / 0.68) * max(
-            0, 1 - point.distance(coverage) / 0.65
+            0, 1 - point.distance(coverage) / blend_width
         )
         return original - weight * max(0, original - walking_height(e, n) + 0.105)
 

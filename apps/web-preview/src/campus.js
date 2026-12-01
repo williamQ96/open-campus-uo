@@ -1180,6 +1180,11 @@ async function loadCampusScene(base, manifest, settings) {
     "roof-04683fef": ["Aldersgate Apartments", "1436 Alder St"],
     "roof-5e7ce49c": ["The 1840", "1840 Agate St"],
   };
+  const starlinPathLimit = 10;
+  const starlinPathPredecessor = config?.glenn_starlin_courtyard_site && {
+    ...config.glenn_starlin_courtyard_site,
+    maxWalkablePaths: starlinPathLimit,
+  };
   const reviewOptions = {
     "knight-terrace": {
       descriptor: config?.knight_terrace_site,
@@ -2418,9 +2423,48 @@ async function loadCampusScene(base, manifest, settings) {
       groundNode: "glenn-starlin-unthank-terrain",
       walkableGroundNode: "glenn-starlin-walks",
       terrainGridCutEnabled: true,
-      maxWalkablePaths: 10,
+      maxWalkablePaths: starlinPathLimit,
       navigationUrl: settings.navigation_url,
       ids: [],
+    },
+    "bean-south-stair": {
+      descriptor: config?.bean_south_stair_site,
+      directory: "bean-south-stair-review",
+      groundNode: "bean-south-stair-terrain",
+      walkableGroundNode: "bean-south-stair-paving",
+      terrainGridCutEnabled: true,
+      navigationUrl: settings.navigation_url,
+      navigationPredecessors: [starlinPathPredecessor].filter(Boolean),
+      ids: [],
+      prerequisiteIds: ["roof-0de7fadb"],
+    },
+    "bean-south-commons": {
+      descriptor: config?.bean_south_commons_site,
+      directory: "bean-south-commons-review",
+      groundNode: "bean-south-commons-terrain",
+      walkableGroundNode: "bean-south-commons-paving",
+      terrainGridCutEnabled: true,
+      navigationUrl: settings.navigation_url,
+      navigationPredecessors: [
+        starlinPathPredecessor,
+        config?.bean_south_stair_site,
+      ].filter(Boolean),
+      ids: [],
+      prerequisiteIds: ["roof-0de7fadb"],
+    },
+    "bean-moss-walk": {
+      descriptor: config?.bean_moss_walk_site,
+      directory: "bean-moss-walk-review",
+      groundNode: "bean-moss-walk-paving",
+      walkableGroundNode: "bean-moss-walk-paving",
+      navigationUrl: settings.navigation_url,
+      navigationPredecessors: [
+        starlinPathPredecessor,
+        config?.bean_south_stair_site,
+        config?.bean_south_commons_site,
+      ].filter(Boolean),
+      ids: [],
+      prerequisiteIds: ["roof-0de7fadb"],
     },
     "neighborhood-exterior-closeout": {
       descriptor: config?.neighborhood_exterior_closeout_site,
@@ -4654,6 +4698,9 @@ async function loadCampusScene(base, manifest, settings) {
     "hayward-midblock",
     "east-fifteenth-hayward",
     "glenn-starlin-courtyard",
+    "bean-south-stair",
+    "bean-south-commons",
+    "bean-moss-walk",
     "neighborhood-exterior-closeout",
     "franklin-riverfront-closeout",
     "hamilton-dunes",

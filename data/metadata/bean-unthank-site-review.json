@@ -160,7 +160,15 @@
           "width_m": 4.1,
           "landing_m": 1.75,
           "rise_m": 0.14,
-          "approach_distance_m": 4.46
+          "approach_distance_m": 4.46,
+          "exterior_landing": {
+            "threshold_z_m": 2.46,
+            "outline_enu_m": [
+              [264.56, -223.046], [269.64, -223.049],
+              [269.64, -224.58], [264.56, -224.58]
+            ],
+            "basis": "The July 2024 street views show a near-flush south door landing. The 2023 DOGAMI profile and the East 15th sidewalk tie place the lower landing around 2.46 m in the scene."
+          }
         }
       ],
       "wings": [
