@@ -10,6 +10,7 @@
 
 - 发布 Hayward Field 3 北侧七级台阶、20.299 米曲坡道、护栏和种植岛。复原 University Hall 西侧及 McKenzie 前庭共 1,112.680 平方米铺装、19 株花旗松和四块纪年刻字。台阶高差、材质和种植细节为估计。Hayward 练习场之间的另一处台阶、1906 年刻字和步道西端历史台阶待现场确认。[景观台账](docs/landscape-l2-inventory.md)。
 - 在发布工作树重新导出两处模型，核对树木位置，并将 University Hall 步道接入已发布的 Dads’ Gates 和 Hello Walk。重导 110 个环境分块目录，其中三个分块更新，保留原有 26 项路线覆盖。格式、205 项单测、生产构建、661 项归档哈希、查看器哈希及场景扩展、活动和地表审计通过。推送 main 后由 [GitHub Pages](https://github.com/williamQ96/open-campus-uo/actions/workflows/pages.yml) 部署。
+- GitHub Pages 已部署 `951a75d`。桌面 Chrome 和手机模拟视口冷加载均匹配全部 611 个外部模型，完成 110 个环境分块与 158 项细化任务，外部模型无降级。核对 145 个线上文件哈希。两个视口各通过两处新景观的三条双向路线共 1,604 个采样点，以及 35 个踏面探点、六处栏杆碰撞、19 株花旗松和四块刻字的检查。[部署记录](https://github.com/williamQ96/open-campus-uo/actions/runs/46608249378) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/landscape-two-pages-20261201/viewer-pages-951a75d-receipt.json)。
 
 ## 2026-11-30 - 发布四处校园 L2 景观细化
 
