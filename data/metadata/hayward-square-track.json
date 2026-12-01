@@ -1001,6 +1001,400 @@
       ]
     }
   },
+  "barn_south_planting": {
+    "basis": "Two irregular soil and vegetation bands flank the southern stair in July 2024 street views and 2023/2025 County orthophotos. Leaf color guides the palette. The modeled shrub groups, limits, heights, and crown spreads are visual estimates. The low groups preserve the sidewalk, flight, apron, and nearby tree meshes.",
+    "aerial_sources": [
+      {
+        "area": "barn",
+        "year": 2023,
+        "source": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=494039.14928888186%2C4876320.282153052%2C494083.14928888186%2C4876358.282153052&bboxSR=3740&imageSR=3740&size=836%2C722&format=png32&layers=show%3A2",
+        "sha256": "a88be1b74d5f6804d2cf0657ea1fb73cdfda3dbf0c8af3d95c373858843a1862"
+      },
+      {
+        "area": "barn",
+        "year": 2025,
+        "source": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=494039.14928888186%2C4876320.282153052%2C494083.14928888186%2C4876358.282153052&bboxSR=3740&imageSR=3740&size=836%2C722&format=png32&layers=show%3A57",
+        "sha256": "c8fc76529ad18454dbb426930aa0ba2db67869da140ff1750d8f408289bd4bcb"
+      }
+    ],
+    "street_view_keys": [
+      "barn-2024-west",
+      "barn-2024-front",
+      "barn-2024-angle"
+    ],
+    "beds": [
+      {
+        "id": "west",
+        "ring_enu_m": [
+          [
+            -269.3,
+            -598.29
+          ],
+          [
+            -268.75,
+            -596.18
+          ],
+          [
+            -266.78,
+            -594.28
+          ],
+          [
+            -264.98,
+            -593.79
+          ],
+          [
+            -262.12,
+            -593.62
+          ],
+          [
+            -260.73,
+            -594.84
+          ],
+          [
+            -260.66,
+            -597.35
+          ],
+          [
+            -262.0,
+            -598.14
+          ],
+          [
+            -265.92,
+            -598.58
+          ]
+        ]
+      },
+      {
+        "id": "east",
+        "ring_enu_m": [
+          [
+            -258.19,
+            -597.4
+          ],
+          [
+            -258.1,
+            -594.98
+          ],
+          [
+            -257.02,
+            -593.5
+          ],
+          [
+            -255.6,
+            -592.64
+          ],
+          [
+            -251.42,
+            -592.4
+          ],
+          [
+            -249.22,
+            -593.5
+          ],
+          [
+            -248.18,
+            -595.76
+          ],
+          [
+            -249.0,
+            -598.54
+          ],
+          [
+            -253.59,
+            -598.58
+          ]
+        ]
+      }
+    ],
+    "shrubs": [
+      {
+        "bed": "west",
+        "position_enu_m": [
+          -267.75,
+          -596.25
+        ],
+        "spread_m": [
+          1.0,
+          1.1
+        ],
+        "height_m": 0.81,
+        "palette": "olive"
+      },
+      {
+        "bed": "west",
+        "position_enu_m": [
+          -266.24,
+          -595.85
+        ],
+        "spread_m": [
+          2.14,
+          2.06
+        ],
+        "height_m": 1.3,
+        "palette": "maroon"
+      },
+      {
+        "bed": "west",
+        "position_enu_m": [
+          -264.8,
+          -596.19
+        ],
+        "spread_m": [
+          1.4,
+          1.35
+        ],
+        "height_m": 0.72,
+        "palette": "olive"
+      },
+      {
+        "bed": "west",
+        "position_enu_m": [
+          -263.92,
+          -595.23
+        ],
+        "spread_m": [
+          2.31,
+          2.05
+        ],
+        "height_m": 1.55,
+        "palette": "green"
+      },
+      {
+        "bed": "west",
+        "position_enu_m": [
+          -262.24,
+          -596.07
+        ],
+        "spread_m": [
+          1.58,
+          1.55
+        ],
+        "height_m": 1.06,
+        "palette": "green"
+      },
+      {
+        "bed": "west",
+        "position_enu_m": [
+          -262.16,
+          -596.7
+        ],
+        "spread_m": [
+          1.18,
+          1.06
+        ],
+        "height_m": 0.51,
+        "palette": "olive"
+      },
+      {
+        "bed": "east",
+        "position_enu_m": [
+          -257.0,
+          -596.35
+        ],
+        "spread_m": [
+          1.7,
+          1.8
+        ],
+        "height_m": 1.53,
+        "palette": "green"
+      },
+      {
+        "bed": "east",
+        "position_enu_m": [
+          -255.25,
+          -595.76
+        ],
+        "spread_m": [
+          2.65,
+          2.2
+        ],
+        "height_m": 2.12,
+        "palette": "dark"
+      },
+      {
+        "bed": "east",
+        "position_enu_m": [
+          -253.2,
+          -594.77
+        ],
+        "spread_m": [
+          2.48,
+          2.4
+        ],
+        "height_m": 2.58,
+        "palette": "green"
+      },
+      {
+        "bed": "east",
+        "position_enu_m": [
+          -252.43,
+          -595.9
+        ],
+        "spread_m": [
+          2.54,
+          2.35
+        ],
+        "height_m": 1.71,
+        "palette": "dark"
+      },
+      {
+        "bed": "east",
+        "position_enu_m": [
+          -250.52,
+          -595.34
+        ],
+        "spread_m": [
+          2.45,
+          2.75
+        ],
+        "height_m": 2.83,
+        "palette": "olive"
+      }
+    ]
+  },
+  "barn_east_18th_street": {
+    "basis": "The north-side verge, curb, and parking marks are registered from 2023/2025 county aerial coverage and confirmed by three July 2024 ground views. The sign location comes from a horizontal sightline fit. Model heights, cabinet orientation, and paint dimensions are estimates. The sign face depicts the July 2024 observation.",
+    "curb_edge_enu_m": [
+      [
+        -294.4,
+        -600.0
+      ],
+      [
+        -291.8,
+        -601.34
+      ],
+      [
+        -288.0,
+        -601.44
+      ],
+      [
+        -281.3,
+        -601.5
+      ],
+      [
+        -274.0,
+        -601.58
+      ],
+      [
+        -268.3,
+        -601.63
+      ],
+      [
+        -263.0,
+        -601.68
+      ],
+      [
+        -252.0,
+        -601.71
+      ],
+      [
+        -246.5,
+        -601.69
+      ],
+      [
+        -242.1,
+        -600.38
+      ]
+    ],
+    "yellow_interval_e_m": [
+      -291.72,
+      -281.05
+    ],
+    "markings": [
+      {
+        "east_m": -281.56,
+        "head_north_m": -603.6,
+        "end_north_m": -603.07
+      },
+      {
+        "east_m": -274.27,
+        "head_north_m": -603.76,
+        "end_north_m": -603.15
+      },
+      {
+        "east_m": -268.67,
+        "head_north_m": -603.75,
+        "end_north_m": -603.15
+      }
+    ],
+    "parking_sign": {
+      "position_enu_m": [
+        -281.284,
+        -601.009
+      ],
+      "outward_enu": [
+        0.754,
+        -0.657
+      ],
+      "width_m": 0.47,
+      "top_m": 2.78,
+      "main_bottom_m": 2.05,
+      "arrow_bottom_m": 1.88,
+      "source_photo_horizontal_residuals_m": [
+        0.0075,
+        0.0052,
+        0.0084
+      ],
+      "street_sources": {
+        "park-west": {
+          "date": "2024-07",
+          "id": "EjF6HpAFQLGnHC6niUMklg",
+          "camera": [
+            -292.2522861692705,
+            -605.3328299764544
+          ],
+          "yaw_deg": 70.07966343937396,
+          "hfov": 46,
+          "pitch_deg": -4,
+          "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=EjF6HpAFQLGnHC6niUMklg&heading=70.08",
+          "sha256": "f9ff8c1fee10e6ad4716cd54399cab58d8f57c049fbeeeef565fca54ccc69c3d",
+          "post_x_px": 678
+        },
+        "park-middle": {
+          "date": "2024-07",
+          "id": "BvkjhhMd4ZMEKu7v-1RFAQ",
+          "camera": [
+            -280.2505622677272,
+            -606.1452877121046
+          ],
+          "yaw_deg": 346.38366892600055,
+          "hfov": 49,
+          "pitch_deg": -4,
+          "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=BvkjhhMd4ZMEKu7v-1RFAQ&heading=346.38",
+          "sha256": "6c5cf2a7cd3ed2c5cb2d3f37251370da5512cefd26188089891a7b2c539399fe",
+          "post_x_px": 785
+        },
+        "park-east": {
+          "date": "2024-07",
+          "id": "z7V3ihODkHzlqBurJJRaEA",
+          "camera": [
+            -260.75473860051716,
+            -606.8518082275987
+          ],
+          "yaw_deg": 284.79246338670407,
+          "hfov": 47,
+          "pitch_deg": -4,
+          "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=z7V3ihODkHzlqBurJJRaEA&heading=284.79",
+          "sha256": "701e7308a90dbb6f3f075e349c424181e42faf133672cc1182c2b7d844c5b962",
+          "post_x_px": 757
+        }
+      }
+    },
+    "aerial_sources": [
+      {
+        "area": "barn",
+        "year": 2023,
+        "source": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=494039.14928888186%2C4876320.282153052%2C494083.14928888186%2C4876358.282153052&bboxSR=3740&imageSR=3740&size=836%2C722&format=png32&layers=show%3A2",
+        "sha256": "a88be1b74d5f6804d2cf0657ea1fb73cdfda3dbf0c8af3d95c373858843a1862"
+      },
+      {
+        "area": "barn",
+        "year": 2025,
+        "source": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=494039.14928888186%2C4876320.282153052%2C494083.14928888186%2C4876358.282153052&bboxSR=3740&imageSR=3740&size=836%2C722&format=png32&layers=show%3A57",
+        "sha256": "c8fc76529ad18454dbb426930aa0ba2db67869da140ff1750d8f408289bd4bcb"
+      }
+    ]
+  },
   "routes": [
     {
       "anchor_enu_m": [

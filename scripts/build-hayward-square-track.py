@@ -6,6 +6,7 @@ from importlib import import_module
 from pathlib import Path
 
 import numpy as np
+from shapely import get_parts
 from shapely.affinity import affine_transform, rotate, translate
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import substring, unary_union
@@ -306,6 +307,107 @@ def southgate_road(spec, junction, walks, buildings):
     )
 
 
+def barn_verge_outline(row):
+    edge = row["curb_edge_enu_m"]
+    return Polygon([*edge, (edge[-1][0], -598), (edge[0][0], -598)])
+
+
+def barn_roadside_geometry(ground, curb, markings, field, row, verge, road, walks):
+    edge = LineString(row["curb_edge_enu_m"])
+    assert verge.is_valid and verge.area > 10
+    site.drape(ground, field, verge, (148, 128, 97), 0.119, 0.48)
+    line = edge.offset_curve(0.09)
+    yellow_start, yellow_end = row["yellow_interval_e_m"]
+    west, south, east_e, north = verge.bounds
+    span = box(yellow_start, south - 1, yellow_end, north + 1)
+    for extent, color in (
+        (
+            box(west - 1, south - 1, east_e + 1, north + 1).difference(span),
+            (149, 143, 130),
+        ),
+        (span, (198, 159, 69)),
+    ):
+        for length in get_parts(line.intersection(extent)):
+            if length.geom_type != "LineString" or length.is_empty:
+                continue
+            site.plot_curb(
+                curb,
+                field,
+                length,
+                color,
+                elevation=lambda e, n: site.ground_height(field, e, n) + 0.106,
+            )
+    for mark in row["markings"]:
+        x = mark["east_m"]
+        head = mark["head_north_m"]
+        arms = box(x - 0.23, head - 0.054, x + 0.23, head + 0.054)
+        stem = box(x - 0.054, head, x + 0.054, mark["end_north_m"])
+        paint = arms.union(stem)
+        assert road.covers(paint) and paint.distance(walks) > 1.2
+        site.drape(markings, field, paint, WHITE, 0.171, 0.19)
+    return {
+        "barn_roadside_verge_m2": round(verge.area, 3),
+        "barn_curbed_verge_m": round(line.length, 3),
+        "barn_parking_marks": len(row["markings"]),
+    }
+
+
+def barn_parking_sign(parts, field, row, verge, walks):
+    e, n = row["position_enu_m"]
+    outward = np.asarray(row["outward_enu"])
+    outward /= np.linalg.norm(outward)
+    tangent = np.array([-outward[1], outward[0]])
+    center = np.array([e, n])
+    grade = site.ground_height(field, e, n) + 0.119
+    green, pale, ink = (71, 124, 88), (225, 224, 210), (52, 66, 58)
+    w = row["width_m"] / 2
+    top, bottom = row["top_m"], row["main_bottom_m"]
+
+    def point(u, depth, rise):
+        x, y = center + u * tangent + depth * outward
+        return x, y, grade + rise
+
+    def panel(shape, front, back, color):
+        for region in site.landscape.geometry.sections(shape):
+            mesh = site.landscape.cap(region, back, front, color)
+            rows = [point(u, depth, -h) for u, depth, h in mesh.vertices]
+            mesh.vertices = [(x, z, -y) for x, y, z in rows]
+            parts.append(mesh)
+
+    footprint = box(e - 0.054, n - 0.054, e + 0.054, n + 0.054)
+    assert verge.covers(footprint) and footprint.distance(walks) > 0.65
+    site.flat_box(
+        parts, e, n, 0.062, 0.062, grade - 0.12, grade + top - 0.06, (146, 147, 137)
+    )
+    panel(box(-w, bottom, w, top), 0.061, 0.024, green)
+    panel(box(-w + 0.013, bottom + 0.013, w - 0.013, top - 0.013), 0.065, 0.061, pale)
+    panel(box(-w + 0.014, top - 0.233, w - 0.014, top - 0.114), 0.069, 0.065, green)
+    site.text_strokes(
+        parts,
+        "5 HOUR LIMIT",
+        lambda u, h: point(u, 0.074, top - 0.207 + h),
+        0.026,
+        0.046,
+        pale,
+    )
+    panel(box(-0.103, bottom + 0.24, 0.103, bottom + 0.335), 0.070, 0.065, ink)
+    for low, width in ((0.260, 0.133), (0.285, 0.155), (0.309, 0.080)):
+        panel(
+            box(-width / 2, bottom + low, width / 2, bottom + low + 0.009),
+            0.075,
+            0.070,
+            pale,
+        )
+    low = row["arrow_bottom_m"]
+    panel(box(-w, low, w, low + 0.125), 0.062, 0.024, green)
+    panel(box(-w + 0.012, low + 0.013, w - 0.012, low + 0.112), 0.066, 0.062, pale)
+    arrow = box(-0.142, low + 0.052, 0.079, low + 0.071).union(
+        Polygon([(0.065, low + 0.030), (0.152, low + 0.061), (0.065, low + 0.094)])
+    )
+    panel(arrow, 0.072, 0.066, green)
+    return footprint
+
+
 def crossing_lines(junction):
     return unary_union(
         [
@@ -548,6 +650,53 @@ def barn_south_access(ground, objects, field, row, existing_walks, buildings):
     )
 
 
+def barn_south_planting(soil, foliage, field, spec, clear):
+    palettes = {
+        "maroon": ((108, 75, 77), (120, 87, 80), (92, 71, 72)),
+        "dark": ((72, 95, 62), (85, 105, 65), (65, 85, 54)),
+        "green": ((89, 112, 65), (103, 126, 72), (76, 101, 61)),
+        "olive": ((111, 126, 75), (124, 136, 82), (100, 116, 71)),
+    }
+    beds = {}
+    for row in spec["beds"]:
+        bed = Polygon(row["ring_enu_m"])
+        assert bed.is_valid, row["id"]
+        bed = bed.difference(clear.buffer(0.075))
+        beds[row["id"]] = bed
+        site.drape(soil, field, bed, (126, 111, 88), 0.113, 0.47)
+
+    min_gap = float("inf")
+    for row in spec["shrubs"]:
+        e, n = row["position_enu_m"]
+        sx, sn = row["spread_m"]
+        height = row["height_m"]
+        z = site.ground_height(field, e, n)
+        color = palettes[row["palette"]]
+        for dx, dn, width, lift, h, shade in (
+            (-0.20, -0.17, 0.29, 0.48, 0.44, 2),
+            (0.23, -0.11, 0.26, 0.47, 0.40, 0),
+            (-0.12, 0.21, 0.29, 0.50, 0.46, 1),
+            (0.11, 0.18, 0.28, 0.49, 0.44, 0),
+            (0, 0, 0.31, 0.51, 0.49, 1),
+        ):
+            x, y = e + dx * sx, n + dn * sn
+            rx, ry = sx * width, sn * width
+            envelope = box(x - rx, y - ry, x + rx, y + ry)
+            assert beds[row["bed"]].covers(envelope), (row["bed"], e, n)
+            min_gap = min(min_gap, envelope.distance(clear))
+            site.orb(
+                foliage,
+                (x, y, z + height * lift),
+                (rx, ry, height * h),
+                color[shade],
+            )
+    return {
+        "barn_planting_beds_m2": [round(bed.area, 3) for bed in beds.values()],
+        "barn_shrub_groups": len(spec["shrubs"]),
+        "barn_planting_clearance_m": round(min_gap, 3),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", type=Path, required=True)
@@ -570,6 +719,14 @@ def main():
         buildings.union(track).union(turf).union(courts)
     )
     road = southgate_road(spec, junction, walks, buildings)
+    roadside = spec["barn_east_18th_street"]
+    verge_outline = barn_verge_outline(roadside)
+    verge = verge_outline.difference(walks.union(buildings))
+    road = road.difference(verge_outline)
+    verge_faces, curb_faces, stall_faces, sign_faces = [], [], [], []
+    roadside_audit = barn_roadside_geometry(
+        verge_faces, curb_faces, stall_faces, field, roadside, verge, road, walks
+    )
     boxes.extend(southgate(land, objects, green, field, spec, junction, road, walks))
     for runs in spec["exterior_fence"]:
         boxes.extend(practice.fence_run(objects, field, runs["points"], runs["height"]))
@@ -579,6 +736,9 @@ def main():
     assert all(shape.distance(buildings) > 0.02 for shape in handrail_boxes)
     boxes.extend(handrail_boxes)
     assert len(boxes) <= 18
+    boxes.append(
+        barn_parking_sign(sign_faces, field, roadside["parking_sign"], verge, walks)
+    )
     for area, color in (
         (
             central.buffered_lines(spec["white_lines"][4:], 0.133).union(
@@ -607,6 +767,14 @@ def main():
         .union(east_seam)
         .union(barn)
     )
+    barn_soil, barn_foliage = [], []
+    planting_audit = barn_south_planting(
+        barn_soil,
+        barn_foliage,
+        field,
+        spec["barn_south_planting"],
+        unary_union([allowed, buildings, road]),
+    )
     edges, lengths = west.check_routes(
         graph,
         spec["routes"],
@@ -620,6 +788,12 @@ def main():
         (GROUND, land, "landscape-surface"),
         (DETAILS, objects, "landscape-detail"),
         (PLANTS, green, "landscape-vegetation"),
+        ("outdoor-program-barn-south-beds", barn_soil, "landscape-detail"),
+        ("outdoor-program-barn-south-shrubs", barn_foliage, "landscape-vegetation"),
+        ("east-18th-barn-verge", verge_faces, "landscape-surface"),
+        ("east-18th-barn-curb", curb_faces, "landscape-detail"),
+        ("east-18th-barn-parking-marks", stall_faces, "landscape-detail"),
+        ("east-18th-barn-parking-sign", sign_faces, "landscape-detail"),
         surface_layer=GROUND,
     )
     descriptor = args.stage / "site.json"
@@ -656,6 +830,8 @@ def main():
     )
     audit = dict(
         **barn_audit,
+        **planting_audit,
+        **roadside_audit,
         track_m2=round(track.area, 2),
         track_outer_m2=round(outer.area, 2),
         sprint_lanes=8,

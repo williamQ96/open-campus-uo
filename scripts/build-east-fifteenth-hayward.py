@@ -17,6 +17,12 @@ PACKAGE = "east-fifteenth-hayward-review"
 GROUND = "east-fifteenth-hayward-paving"
 DETAIL = "east-fifteenth-hayward-furnishings"
 PLANT = "east-fifteenth-hayward-planting"
+TERRAIN = "src-basalt-fountain-terrain"
+FOUNTAIN = "src-basalt-fountain-stone"
+WALLS = "src-basalt-fountain-walls"
+WATER = "src-basalt-fountain-water"
+BRICK = (132, 80, 60)
+COPING = (168, 156, 130)
 PAVERS = (150, 149, 140)
 CONCRETE = (179, 174, 159)
 ASPHALT = (131, 129, 121)
@@ -46,9 +52,9 @@ def bed_borders(rows):
     )
 
 
-def paving(ground, field, spec, buildings, prior):
+def paving(ground, field, spec, buildings, prior, pool):
     road = east.band(spec["west_road"]).difference(buildings)
-    approach = west.surface(spec["west_paving"]).difference(buildings)
+    approach = west.surface(spec["west_paving"]).difference(buildings.union(pool))
     plaza = Polygon(spec["promenade"]).buffer(0).difference(buildings)
     bed_area = bed_borders(spec["bed_bounds"]).intersection(plaza)
     pavers = plaza.difference(road.union(bed_area).union(prior))
@@ -211,6 +217,184 @@ def plantings(parts, field, beds, trees):
     return count
 
 
+def fountain_masonry(parts, field, row):
+    n0, n1 = row["walls_n_m"]
+    cap = row["wall_cap_y_m"]
+    walls = [box(x0, n0, x1, n1) for x0, x1 in row["wall_spans_e_m"]]
+    piers = []
+    for x, n, top in row["pylons"]:
+        pier = box(x - 0.38, n - 0.39, x + 0.38, n + 0.39)
+        piers.append(pier)
+        for w, low, hi, tint in (
+            (0.64, 0.00, 0.06, METAL),
+            (0.54, 0.06, 0.52, (176, 190, 178)),
+            (0.62, 0.52, 0.58, METAL),
+            (0.56, 0.58, 0.63, (64, 69, 62)),
+        ):
+            site.flat_box(parts, x, n, w, w, top + low, top + hi, tint)
+
+        posts = [(dx, dn) for dx in (-0.28, 0.28) for dn in (-0.28, 0.28)]
+        posts += [(-0.278, 0), (0.278, 0), (0, -0.278), (0, 0.278)]
+        for dx, dn in posts:
+            site.flat_box(
+                parts, x + dx, n + dn, 0.034, 0.034, top + 0.05, top + 0.54, METAL
+            )
+        ring = box(x - 0.286, n - 0.286, x + 0.286, n + 0.286).difference(
+            box(x - 0.264, n - 0.264, x + 0.264, n + 0.264)
+        )
+        site.solid(parts, ring, top + 0.405, top + 0.424, METAL)
+
+    vertices, faces, colors = [], [], []
+
+    def joint(x0, x1, n, low, high, color):
+        start = len(vertices)
+        vertices.extend([(x0, low, -n), (x0, high, -n), (x1, high, -n), (x1, low, -n)])
+        faces.extend([(start, start + 1, start + 2), (start, start + 2, start + 3)])
+        colors.extend([(*color, 255)] * 4)
+
+    for plan, top in zip(
+        [*walls, *piers],
+        [cap] * len(walls) + [p[2] for p in row["pylons"]],
+        strict=True,
+    ):
+        x0, y0, x1, y1 = plan.bounds
+        bottom = (
+            min(site.ground_height(field, e, n) for e, n in plan.exterior.coords) - 0.14
+        )
+        site.solid(parts, plan, bottom, top - 0.095, BRICK)
+        site.solid(
+            parts, plan.buffer(0.034, join_style="mitre"), top - 0.095, top, COPING
+        )
+
+        for course, z in enumerate(np.arange(top - 0.18, bottom + 0.02, -0.078)):
+            joint(x0, x1, y1 + 0.003, z, z + 0.006, (165, 127, 107))
+            for x in np.arange(x0 + 0.125 + (course % 2) * 0.108, x1 - 0.04, 0.216):
+                joint(x, x + 0.006, y1 + 0.003, z - 0.072, z, (161, 126, 107))
+    mortar = trimesh.Trimesh(vertices, faces, process=False)
+    mortar.visual.vertex_colors = colors
+    parts.append(mortar)
+    return [*walls, *piers]
+
+
+def basalt_piece(parts, x, n, length, width, bottom, top, angle, i):
+    rng = np.random.default_rng(i + 89)
+    degrees = np.arange(6) * np.pi / 3 + 0.26
+    scale = rng.uniform(0.9, 1.04, len(degrees))
+    uv = (
+        np.column_stack(
+            (np.cos(degrees) * length * 0.58, np.sin(degrees) * width * 0.59)
+        )
+        * scale[:, None]
+    )
+    theta = np.deg2rad(angle)
+    spin = np.array([[np.cos(theta), np.sin(theta)], [-np.sin(theta), np.cos(theta)]])
+    ring = uv @ spin + [x, n]
+    peak = top + rng.uniform(-0.040, 0.027, len(degrees))
+    vertices = []
+    for size, rises in (
+        (0.93, np.full(6, bottom)),
+        (1.0, peak - (top - bottom) * 0.12),
+        (0.84, peak),
+    ):
+        contour = (ring - [x, n]) * size + [x, n]
+        vertices.extend(
+            (e, z, -north) for (e, north), z in zip(contour, rises, strict=True)
+        )
+    stone = trimesh.convex.convex_hull(vertices)
+    lightness = np.clip(stone.face_normals[:, 1], 0, 1)
+    tone = np.asarray(
+        [(92, 90, 82), (108, 102, 89), (82, 84, 79), (112, 107, 94)][i % 4]
+    )
+    colors = np.column_stack(
+        (tone + lightness[:, None] * [28, 26, 20], np.full(len(stone.faces), 255))
+    )
+    stone.visual.face_colors = colors.astype(np.uint8)
+    # Split vertices at the visible facets so that the basalt keeps its planar sections.
+    stone.unmerge_vertices()
+    stone.visual.vertex_colors = np.repeat(colors.astype(np.uint8), 3, axis=0)
+    parts.append(stone)
+    low, high = stone.bounds
+    return box(low[0], -high[2], high[0], -low[2])
+
+
+def basalt_fountain(parts, water, field, pool, row):
+    level = row["water_y_m"]
+    control = 0
+    for e, n, w, d, top in row["back_stones"]:
+        basalt_piece(parts, e, n, w, d, level - 0.20, top, 0, control)
+        control += 1
+    for e, n, w, d, bottom, top, angle in [*row["cascade_stones"], *row["capstones"]]:
+        basalt_piece(parts, e, n, w, d, bottom, top, angle, control)
+        control += 1
+    # The three masonry ledges tie the broad capstones into the column heads.
+    for e, n, w, d, bottom, _, angle in row["capstones"]:
+        shelf = translate(
+            rotate(box(-w * 0.52, -d * 0.48, w * 0.52, d * 0.48), angle, origin=(0, 0)),
+            e,
+            n + 0.13,
+        )
+        site.solid(parts, shelf, bottom - 0.15, bottom + 0.018, COPING)
+    standing = basalt_piece(parts, *row["standing_column"], control)
+    control += 1
+    a, b = map(np.asarray, row["inclined_stone_enu_y_m"])
+    site.cylinder_between(parts, a, b, 0.255, (76, 78, 74), sides=5)
+    seats = []
+    for e, n, w, depth, rise, angle in row["seats"]:
+        outline = translate(
+            rotate(box(-w / 2, -depth / 2, w / 2, depth / 2), angle, origin=(0, 0)),
+            e,
+            n,
+        )
+        z = min(
+            site.ground_height(field, x, y) + 0.12 for x, y in outline.exterior.coords
+        )
+        basalt_piece(parts, e, n, w, depth, z - 0.015, z + rise, angle, control)
+        control += 1
+        seats.append(outline.envelope)
+
+    for mesh in site.landscape.geometry.sections(pool):
+        site.landscape.top_surface(
+            water, mesh, lambda e, n: level, (52, 73, 60), cell=0.35
+        )
+    site.solid(parts, pool, level - 0.32, level - 0.19, (69, 73, 63))
+    points = np.asarray(row["water_cascade"])
+    # Narrow continuous sheets carry an estimated flow over the stepped columns.
+    for offset, width, tone in (
+        (-0.16, 0.055, (157, 176, 162)),
+        (0.0, 0.072, (126, 151, 138)),
+        (0.14, 0.042, (167, 187, 172)),
+    ):
+        verts = []
+        for e, n, z in points:
+            verts.extend(
+                [
+                    (e + offset - width, z, -n - 0.016),
+                    (e + offset + width, z, -n - 0.016),
+                ]
+            )
+        faces = []
+        for j in range(0, len(verts) - 2, 2):
+            faces.extend(((j, j + 1, j + 2), (j + 1, j + 3, j + 2)))
+        ribbon = trimesh.Trimesh(verts, faces, process=False)
+        ribbon.visual.vertex_colors = (*tone, 255)
+        water.append(ribbon)
+    return [pool.envelope, standing, *seats], control + 1
+
+
+def fountain_terrain(parts, field, row, pool):
+    config = site.read(site.scene / "presentation.json")
+    foundation = site.scene / config["landcover_l2"]["url"]
+    assert site.pin(foundation) == row["source_foundation_sha256"]
+    grade = row["water_y_m"] - 0.055
+    cells = row["trim_cells_enu_m"]
+    region = unary_union([box(e, n, e + 5, n + 5) for e, n in cells])
+    assert region.buffer(-0.80).covers(pool)
+    midblock.museum.grade_cells(
+        parts, field, foundation, cells, pool, lambda e, n: grade
+    )
+    return region
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", required=True, type=Path)
@@ -224,9 +408,21 @@ def main():
     )
     prior = nearby_surfaces(metadata)
     ground, detail, planting = [], [], []
-    paved, beds, areas = paving(ground, field, spec, buildings, prior)
+    fountain = spec["src_basalt_fountain"]
+    pool = Polygon(fountain["pool_outline_enu_m"])
+    assert pool.is_valid and pool.disjoint(buildings) and pool.disjoint(prior)
+    local_terrain, basin, wall_mesh, water = [], [], [], []
+    region = fountain_terrain(local_terrain, field, fountain, pool)
+    paved, beds, areas = paving(ground, field, spec, buildings, prior, pool)
     blockers = tables_and_lamps(detail, field, spec) + powell(detail, field, spec)
     assert len(blockers) <= 16
+    wall_boxes = fountain_masonry(wall_mesh, field, fountain)
+    basin_boxes, basalt_count = basalt_fountain(basin, water, field, pool, fountain)
+    visible = unary_union([*wall_boxes, *basin_boxes])
+    clearance = LineString(fountain["street_clearance_enu_m"]).distance(visible)
+    assert clearance > 0.51 and visible.disjoint(buildings)
+    blockers.extend([*wall_boxes, *basin_boxes])
+
     trees = [
         row
         for row in spec["trees"]
@@ -264,6 +460,10 @@ def main():
         (GROUND, ground, "landscape-surface"),
         (DETAIL, detail, "landscape-detail"),
         (PLANT, planting, "landscape-vegetation"),
+        (TERRAIN, local_terrain, "landscape-surface"),
+        (FOUNTAIN, basin, "landscape-detail"),
+        (WALLS, wall_mesh, "landscape-detail"),
+        (WATER, water, "landscape-surface"),
         surface_layer=GROUND,
     )
     pins = spec["pins"]
@@ -282,7 +482,11 @@ def main():
             source_base_model_sha256=pins["model"],
             source_heightfield_sha256=pins["heightfield"],
             source_navigation_sha256=pins["navigation"],
-            ground_node=GROUND,
+            ground_node=TERRAIN,
+            terrain_grid_cut=dict(
+                cells_enu_m=fountain["trim_cells_enu_m"],
+                source_foundation_sha256=fountain["source_foundation_sha256"],
+            ),
             url=f"{PACKAGE}/site.glb",
             sha256=site.pin(glb),
             buildings=[],
@@ -296,6 +500,17 @@ def main():
     )
     audit = dict(
         road_m2=areas[0],
+        fountain=dict(
+            pool_m2=round(pool.area, 3),
+            wall_length_m=round(
+                sum(x1 - x0 for x0, x1 in fountain["wall_spans_e_m"]), 3
+            ),
+            water_y_m=fountain["water_y_m"],
+            basalt_parts=basalt_count,
+            cut_cells=len(fountain["trim_cells_enu_m"]),
+            cut_area_m2=region.area,
+            clearance_m=round(clearance, 3),
+        ),
         plaza_pavers_m2=areas[1],
         planted_m2=areas[2],
         trees=[row["tree_id"] for row in trees],

@@ -6,6 +6,29 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-01 - 发布 Student Recreation Center 喷泉及 Outdoor Program Barn 临街景观
+
+- 本次发布纳入已验收的喷泉、Barn 南梯植床、东 18 街路侧细节。发布工作树复建两个场景包及三个下游包，结果逐字节一致。路线覆盖一致，206 项单元测试、663 项归档校验、查看器哈希、格式检查、Ruff 和生产构建通过。桌面 Chrome 冷缓存核对全部 611 个建筑几何 ID，完成 110 个环境块和 159 项精细任务，并核验喷泉、Barn 台阶、植床、路缘、停车标线、标牌及既有路线。
+
+## 2026-12-01 - 重建 Student Recreation Center 北侧玄武岩喷泉
+
+- 按多期航片和地面影像补建 12.029 平方米下沉水池、19 件代表性玄武岩、11.600 米两翼砖墙和两座柱灯。用四个来源锁定的地形网格暴露池底。水景以静态几何表现照片中的运行状态。[场地复核](docs/east-fifteenth-hayward-review-2026-11-27.md#student-recreation-center-basalt-fountain)。
+- 桌面与手机冷缓存各载入 611 个外部模型，核对 43 处人行道净空及八个方向的 904 个路线采样点。强制模拟 GLB 404 后恢复既有地形与回退路线。两次导出、85 处静态地面控制点、五项本地资源哈希、679 项归档校验、203 项单元测试、格式检查、Ruff 和生产构建通过。已在研究工作树验收，纳入本次发布。[同视角对照](D:/github/opencampus-interior-research-20261116/exterior-l2/src-basalt-fountain-20261201/src-fountain-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/src-basalt-fountain-20261201/verification.json)。
+
+## 2026-12-01 - 配准 Barn 沿东 18 街的路缘和停车标牌
+
+- 校正延伸到路侧的沥青，补建约 52.75 米路缘、85.16 平方米路侧种植带、三处车位标线及 2024 年停车标牌。牌杆由三个街景视角定位。路缘剖面和标牌高度为估算。[场地复核](docs/hayward-square-track-review-2026-11-27.md#east-18th-verge-curb-and-parking-panel)。
+- 桌面与手机冷缓存各载入 611 个外部模型。床土、路缘、标线、标牌碰撞和净空核对通过，八个方向各端合计 944 处路线采样与基线一致。场景 GLB 404 回退、两次导出、66 个带外地面控制点、三个下游包复建、九项本地服务哈希、679 项归档校验、203 项单元测试、格式检查、Ruff 和生产构建通过。已在研究工作树验收，纳入本次发布。[前后对照](D:/github/opencampus-interior-research-20261116/exterior-l2/barn-entry-sign-20261201/east-18th-verge-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/barn-entry-sign-20261201/verification.json)。
+
+## 2026-12-01 - 配准 Outdoor Program Barn 南梯两侧植床
+
+- 按县航片和 2024 年街景配准两处共 65.016 平方米的植床，补建 11 组代表性灌木。沿用台阶、前场、道路、步行面和原有乔木。品种、冠幅和实际株数采用估算。[场地复核](docs/hayward-square-track-review-2026-11-27.md#outdoor-program-barn-south-planting-beds)。
+- 桌面与手机冷缓存各载入 611 个外部模型，核对 11 组灌木、6 处床土、12 处通行净空，并匹配原来八个方向的 944 次路线采样。强制模拟 GLB 404 后仍载入全部外部模型，回退路线与旧版一致。两次导出、三个下游包复建、本地预览服务的九项哈希、679 项归档校验、203 项单元测试、格式检查、Ruff 和生产构建通过。已在研究工作树验收，纳入本次发布。[前后对照](D:/github/opencampus-interior-research-20261116/exterior-l2/barn-south-planting-20261201/barn-planting-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/barn-south-planting-20261201/verification.json)。
+
+## 2026-12-01 - 在线验收 E 171、E 170 墓区及 Barn 南梯
+
+- GitHub Pages 已部署 `c2d2697`。桌面 Chrome 和手机视口冷缓存各核对 611 个外部模型 ID，并加载完 110 个环境块和 159 项精细任务。每端通过 12 处 E 171 墓碑、14 次 E 170 横杆命中、8 根立柱、4 处碑顶、18 处 Barn 踏步、6 处扶手碰撞，以及 Barn 双向 6.264 米路线。墓园路线通过 2,797 个采样。线上 130 个文件的哈希与发布构建一致。[Pages run](https://github.com/williamQ96/open-campus-uo/actions/runs/46646325770) · [Verification](D:/github/opencampus-interior-research-20261116/exterior-l2/uo-bike-repair-l2-20261201/pages-online/release-verification.json).
+
 ## 2026-12-01 - 发布 E 171、E 170 墓区与 Barn 南梯
 
 - 本批次包含三个已验收的室外细化。发布工作树通过 206 项单元测试、663 项归档校验、两个场景包复建、路线覆盖重建、六项资源哈希检查、格式检查和生产构建。

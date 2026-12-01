@@ -2404,8 +2404,9 @@ async function loadCampusScene(base, manifest, settings) {
     "east-fifteenth-hayward": {
       descriptor: config?.east_fifteenth_hayward_site,
       directory: "east-fifteenth-hayward-review",
-      groundNode: "east-fifteenth-hayward-paving",
+      groundNode: "src-basalt-fountain-terrain",
       walkableGroundNode: "east-fifteenth-hayward-paving",
+      terrainGridCutEnabled: true,
       navigationUrl: settings.navigation_url,
       ids: [],
       prerequisiteIds: ["context-oc-hayward", "roof-af9a4442"],

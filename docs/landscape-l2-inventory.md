@@ -8,6 +8,8 @@
 | Pioneer Cemetery 的 E 171 美西战争退伍军人墓区 | 纳入本次 L2 发布 | 用 1930 年编号图、墓园名录、地面照片及点云配准八块立碑和四块低碑。尺寸和位置为估算，逐碑身份及碑文待现场确认。桌面、手机与资源缺失回退已验证。[场地复核](pioneer-cemetery-inner-grid-2026-11-27.md#spanish-american-war-veterans-plot-e-171)。 |
 | Pioneer Cemetery 的 Griffin E 170 铁栏及碑顶 | 纳入本次 L2 发布 | 按地面照片与既有边石重建东、北两侧共 12.150 米双横杆、八根立柱及拱形圆顶。双侧碰撞、旁侧墓碑与路线已验证。门位和其余栏段待现场核对。[场地复核](pioneer-cemetery-inner-grid-2026-11-27.md#griffin-e-170-ironwork-and-monument-cap)。 |
 | Outdoor Program Barn 南侧台阶 | 纳入本次 L2 发布 | 由东 18 街人行道经六级代表性踏步、双侧绿扶手接到北侧低位前场。双向路线长 6.264 米。踏步实数待现场核对。[场地复核](hayward-square-track-review-2026-11-27.md#outdoor-program-barn-south-stair-and-apron)。 |
+| Outdoor Program Barn 南梯两侧植床与灌木 | 纳入本次 L2 发布 | 配准 65.016 平方米植床和 11 组代表性灌木。既有台阶、扶手和八个方向路线通过检查。植株品种、株数和冠幅为估算。[场地复核](hayward-square-track-review-2026-11-27.md#outdoor-program-barn-south-planting-beds)。 |
+| Outdoor Program Barn 东 18 街临街路缘与停车标牌 | 纳入本次 L2 发布 | 配准 52.75 米路缘、85.16 平方米路侧种植带、三处车位标线和 2024 年停车标牌。标牌高度和路缘剖面为估算。独立 Barn 楼名牌的安装点待核对。[场地复核](hayward-square-track-review-2026-11-27.md#east-18th-verge-curb-and-parking-panel)。 |
 | Pioneer Cemetery 入口石牌、GAR 纪念碑和首批墓碑 | 已纳入 L2 发布 | 石牌、纪念碑及 23 处多期航片可辨石件已建模。墓碑尺寸采用估算。 |
 | Pioneer Cemetery 乔木与玫瑰 | 已纳入 L2 发布 | 首批 121 个估算树冠位置和六处玫瑰位置已配准。边界树种和近邻乔木仍需逐点交叉核对。 |
 | Pioneer Cemetery 内部小巷、墓区边石和附属设施 | 已纳入 L2 发布 | 两期航片和历史照片核对四段草地小巷、13 组可辨边石、维护屋和开放式棚架。尺寸仍为估计。 |
@@ -77,6 +79,7 @@
 | Hayward 南侧穿行通道与 Jane Sanders 东侧旗杆步道 | 已纳入 L2 发布 | 补齐 Howe Field 广场至 Agate 的东西向通道。重建北侧窄道和台阶、Field 2 草坪、标线和围栏，复原通向 East 18th 的旗杆带。台阶高差、旗帜和种植为估算。 [场地复核](hayward-midblock-review-2026-11-27.md) |
 | Turf Field 1、Student Recreation Center 东入口与 East 15th 接驳 | 已纳入 L2 发布 | 补建 Field 1 人工草坪、两座球门、标线、北缘围栏及种植带。延伸 Field 2 西侧步道并接 SRC 东入口。分隔带靠体育场一端的台阶待近景核对。 [场地复核](hayward-midblock-review-2026-11-27.md#turf-field-1-and-the-student-recreation-center-approach) |
 | East 15th 与 Powell Plaza | 已纳入 L2 发布 | 接通 University Street、Straub、SRC 与 Agate。Onyx 以西配准街道和双线过街，以东补建铺砖步道、错列花坛、座椅和 Powell Plaza 三根主旗杆与门栏。尺寸、高程和细部采用估算。 [场地复核](east-fifteenth-hayward-review-2026-11-27.md) |
+| Student Recreation Center 北入口玄武岩喷泉 | 纳入本次 L2 发布 | 配准 12.029 平方米下沉水池、19 件代表性玄武岩、11.600 米两翼砖墙和两座柱灯。东 15 街八个方向的路线通过检查。石件、墙帽、水位和灯罩尺寸为估算，两侧通往高位入口的楼梯与坡道待配准。[场地复核](east-fifteenth-hayward-review-2026-11-27.md#student-recreation-center-basalt-fountain)。 |
 | Onyx Bridge 桥下步道、北花园与 Franklin 导览站接驳 | 纳入本次 L2 发布 | 接通 Onyx Green 西侧主路和现有导览站前场，恢复北花园两侧通道。新铺面 203.28 平方米，新增三处植床、两株登记树和 27 条导航边。桥下标高和植物冠形为估算。[场地复核](onyx-bridge-underpass-2026-11-27.md) |
 | Oregon Hall 东南侧植床、Agate 路灯与停车让行标志、校园图站 | 纳入本次 L2 发布 | 补建 105.96 平方米墙脚植床、26.56 平方米图站接驳铺面、13 组代表性灌木、校方图站、绿灯杆及带 ALL WAY 附牌的停车让行标志。图站及东侧补建三张长椅、一个垃圾桶、第二盏路灯和两处共 35.61 平方米的座椅区铺面。八处设施有碰撞，九条导航边接入 East 13th。局部尺寸与植物种类仍待现场核对。[场地复核](oregon-hall-southeast-landscape-2026-11-27.md) |
 | Science Green 东侧步道、Mays 日晷与北侧植床 | 纳入本次 L2 发布 | 补建 409.89 平方米铺面、33.55 平方米植床、Mays 日晷、七组代表性灌木和三株校方登记树，替换一株落在步道上的推断树。25 条导航边连接 East 13th；西侧步道、现存铭牌文字与细部尺寸待核对。[场地复核](science-green-sundial-2026-11-27.md) |

@@ -23,6 +23,383 @@
       "hamilton-dunes-review": "6c62a2d2e7d9168fe24cc74fb3363b0659f0b8d3c416cb4d92c2c3351603745e"
     }
   },
+  "src_basalt_fountain": {
+    "status": "Fountain line and wall sections use 2017, 2023 and 2025 county imagery, 2015 and 2019 ground views, and the designer's project record. Rock grouping, water surface and wall profiles use original estimated geometry.",
+    "pool_outline_enu_m": [
+      [
+        -231.59,
+        -256.67
+      ],
+      [
+        -227.78,
+        -256.67
+      ],
+      [
+        -227.78,
+        -254.15
+      ],
+      [
+        -228.32,
+        -253.62
+      ],
+      [
+        -229.45,
+        -253.56
+      ],
+      [
+        -230.2,
+        -253.04
+      ],
+      [
+        -231.02,
+        -253.35
+      ],
+      [
+        -231.59,
+        -254.14
+      ]
+    ],
+    "water_y_m": 6.8,
+    "trim_cells_enu_m": [
+      [
+        -235,
+        -260
+      ],
+      [
+        -230,
+        -260
+      ],
+      [
+        -235,
+        -255
+      ],
+      [
+        -230,
+        -255
+      ]
+    ],
+    "source_foundation_sha256": "0fe58d252bc692bc962d5e70336b6ba27b54089f1aeb95af0e6809d9338d30ee",
+    "wall_spans_e_m": [
+      [
+        -236.75,
+        -231.59
+      ],
+      [
+        -227.78,
+        -221.34
+      ]
+    ],
+    "walls_n_m": [
+      -254.55,
+      -254.1
+    ],
+    "wall_cap_y_m": 8.76,
+    "pylons": [
+      [
+        -234.05,
+        -254.18,
+        9.27
+      ],
+      [
+        -224.23,
+        -254.19,
+        9.2
+      ]
+    ],
+    "street_clearance_enu_m": [
+      [
+        -240,
+        -251.7
+      ],
+      [
+        -219,
+        -251.7
+      ]
+    ],
+    "back_stones": [
+      [
+        -231.25,
+        -256.05,
+        0.51,
+        0.59,
+        8.34
+      ],
+      [
+        -230.76,
+        -255.97,
+        0.53,
+        0.68,
+        8.3
+      ],
+      [
+        -230.21,
+        -256.07,
+        0.55,
+        0.62,
+        8.33
+      ],
+      [
+        -229.7,
+        -256.11,
+        0.54,
+        0.67,
+        8.27
+      ],
+      [
+        -229.2,
+        -256.18,
+        0.48,
+        0.67,
+        8.37
+      ],
+      [
+        -228.72,
+        -256.33,
+        0.53,
+        0.58,
+        8.32
+      ],
+      [
+        -228.24,
+        -256.27,
+        0.49,
+        0.51,
+        8.37
+      ]
+    ],
+    "capstones": [
+      [
+        -230.69,
+        -256.28,
+        1.63,
+        0.65,
+        8.37,
+        8.87,
+        4
+      ],
+      [
+        -229.25,
+        -256.39,
+        1.38,
+        0.62,
+        8.38,
+        8.83,
+        3
+      ],
+      [
+        -228.32,
+        -256.39,
+        0.74,
+        0.59,
+        8.35,
+        8.8,
+        -8
+      ]
+    ],
+    "cascade_stones": [
+      [
+        -228.43,
+        -255.57,
+        0.62,
+        0.56,
+        6.64,
+        8.17,
+        7
+      ],
+      [
+        -228.87,
+        -255.43,
+        0.48,
+        0.62,
+        6.62,
+        7.97,
+        -6
+      ],
+      [
+        -228.67,
+        -254.98,
+        0.55,
+        0.61,
+        6.66,
+        7.52,
+        13
+      ],
+      [
+        -228.79,
+        -254.45,
+        0.57,
+        0.55,
+        6.62,
+        7.14,
+        -14
+      ],
+      [
+        -230.93,
+        -254.18,
+        0.3,
+        0.35,
+        6.64,
+        7.45,
+        -16
+      ]
+    ],
+    "inclined_stone_enu_y_m": [
+      [
+        -229.81,
+        -253.28,
+        6.71
+      ],
+      [
+        -229.22,
+        -255.21,
+        8.09
+      ]
+    ],
+    "seats": [
+      [
+        -232.08,
+        -253.09,
+        1.87,
+        0.55,
+        0.48,
+        -8
+      ],
+      [
+        -226.47,
+        -252.99,
+        1.41,
+        0.49,
+        0.49,
+        65
+      ]
+    ],
+    "water_cascade": [
+      [
+        -228.57,
+        -255.58,
+        8.1
+      ],
+      [
+        -228.59,
+        -255.32,
+        7.91
+      ],
+      [
+        -228.66,
+        -255.21,
+        7.56
+      ],
+      [
+        -228.66,
+        -254.86,
+        7.49
+      ],
+      [
+        -228.72,
+        -254.61,
+        7.16
+      ],
+      [
+        -228.72,
+        -254.4,
+        6.82
+      ]
+    ],
+    "photo_evidence": {
+      "fountain-east-2019": {
+        "date": "2019-07",
+        "id": "dP0Oeaec46d8rIJcQdUYFA",
+        "camera": [
+          -222.57807291141944,
+          -245.50557722337544
+        ],
+        "yaw_deg": 211.15809635099677,
+        "hfov": 53,
+        "pitch_deg": -4,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=dP0Oeaec46d8rIJcQdUYFA&heading=211.16",
+        "sha256": "90121656adf0fc78fe2b19a528166e5818764a9cf9637c44c106305b57bb4408"
+      },
+      "fountain-west-2019": {
+        "date": "2019-07",
+        "id": "l-bzqDxCZDPj5CYfxlZ1VQ",
+        "camera": [
+          -232.0720203887322,
+          -245.66453463677317
+        ],
+        "yaw_deg": 159.65945493201522,
+        "hfov": 56,
+        "pitch_deg": -4,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=l-bzqDxCZDPj5CYfxlZ1VQ&heading=159.66",
+        "sha256": "eefe0b72c7a835c2725b07c77d5bff49f58586dfc713e6f1b7aca0f677b908c9"
+      },
+      "fountain-east-2015": {
+        "date": "2015-08",
+        "id": "YIAZRa6Wjuy9gb1Xw9Sssg",
+        "camera": [
+          -225.5324762254022,
+          -244.20777061861008
+        ],
+        "yaw_deg": 194.97768330536337,
+        "hfov": 56,
+        "pitch_deg": -4,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=YIAZRa6Wjuy9gb1Xw9Sssg&heading=194.98",
+        "sha256": "1c4a98b652a490bc0d14e3638530078ca42f60b26d02fa71864f610e7d021678"
+      },
+      "fountain-west-2015": {
+        "date": "2015-08",
+        "id": "zi2rKeE5WkCP3nq8WbudNQ",
+        "camera": [
+          -232.042112035444,
+          -244.25949928350747
+        ],
+        "yaw_deg": 162.21225619006105,
+        "hfov": 56,
+        "pitch_deg": -4,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=zi2rKeE5WkCP3nq8WbudNQ&heading=162.21",
+        "sha256": "d3476dced5fd2dfffd23365dcf08241ef4adc6c81a9f55f770488fe25ecefbcd"
+      }
+    },
+    "county_evidence": {
+      "2017.png": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=494071.14928888186%2C4876646.282153052%2C494131.14928888186%2C4876692.282153052&bboxSR=3740&imageSR=3740&size=1200%2C920&format=png32&layers=show%3A29",
+        "sha256": "63c7b1d91905d0198e7b67a597170bf6075a141366b0fdae1f53ab9e256bdd34",
+        "size": 1099573
+      },
+      "2023.png": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=494071.14928888186%2C4876646.282153052%2C494131.14928888186%2C4876692.282153052&bboxSR=3740&imageSR=3740&size=1200%2C920&format=png32&layers=show%3A2",
+        "sha256": "cdbfa520f65d3439fde1e611b235744946a78ab480efd10e63514d94153682eb",
+        "size": 1067500
+      },
+      "2025.png": {
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=494071.14928888186%2C4876646.282153052%2C494131.14928888186%2C4876692.282153052&bboxSR=3740&imageSR=3740&size=1200%2C920&format=png32&layers=show%3A57",
+        "sha256": "8a390c0a46058a8f5578efbffb8a920a573433904407e9702dcff79b50b0c526",
+        "size": 1072696
+      }
+    },
+    "designer": {
+      "url": "https://www.satregroup.com/project/uo-recreation-fitness-center/",
+      "sha256": "f7dfd50dab3979a3217218590835818a41cbb8f40a2b07426de5cffc599af614",
+      "size": 34329
+    },
+    "museum_guide": {
+      "url": "https://mnch.uoregon.edu/sites/default/files/2025-02/Campus%20Scavenger%20Hunt%20ENTIRE%20DOC%201.pdf",
+      "sha256": "69ad0527aab2689d82b715c41cc9b4e4759a8a24de25e3502f208343cc3b9def",
+      "size": 1223357
+    },
+    "dtm": {
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer/exportImage?f=image&bbox=494071.14928888186%2C4876646.282153052%2C494131.14928888186%2C4876692.282153052&bboxSR=3740&imageSR=3740&size=240%2C184&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B179%5D%7D",
+      "sha256": "c49d9e4d82443d277e0fb9cadeeab4296a4cd4f046a4490e605a8951b41167da"
+    },
+    "standing_column": [
+      -227.62,
+      -256.93,
+      0.51,
+      0.48,
+      7.62,
+      9.65,
+      9
+    ]
+  },
   "west_road": [
     [
       -301.1,

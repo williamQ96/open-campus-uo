@@ -6,6 +6,29 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-01 - Release the Student Recreation Center fountain and Outdoor Program Barn streetscape
+
+- This release includes the verified fountain, the Barn planting and the East 18th roadside details. In the release worktree, both site exports and three dependent exports reproduced the installed files byte for byte, the route coverage matched, and 206 unit tests, 663 archive checks, viewer pins, formatting, Ruff and the production build passed. A cold desktop Chrome run matched all 611 exterior geometry IDs, completed 110 scenery blocks and 159 detail jobs, and checked the fountain, the Barn stair, planting, curb, parking paint, sign and existing routes.
+
+## 2026-12-01 - Reconstruct the Student Recreation Center basalt fountain
+
+- Fit a 12.029 m² recessed basin, 19 representative basalt pieces, 11.600 m of flanking brickwork and two lanterns from dated views and orthophotos. Recess the basin through four source-pinned terrain cells. Water models the documented running state with static geometry. [Site review](docs/east-fifteenth-hayward-review-2026-11-27.md#student-recreation-center-basalt-fountain).
+- Desktop and phone each loaded 611 exteriors, checked 43 clear sidewalk points and 904 samples on eight retained route directions. The forced GLB 404 restored the prior terrain and fallback routes. Two matching exports, 85 static sidewalk controls, five served hashes, 679 archive checks, 203 unit tests, formatting, Ruff and the production build passed. Verified in the research worktree and included in this release. [Matched views](D:/github/opencampus-interior-research-20261116/exterior-l2/src-basalt-fountain-20261201/src-fountain-comparison.jpg) · [Verification](D:/github/opencampus-interior-research-20261116/exterior-l2/src-basalt-fountain-20261201/verification.json).
+
+## 2026-12-01 - Register the East 18th curb and parking panel at the Barn
+
+- Fit 52.75 m of curb and 85.16 m² of roadside soil. Trim the former asphalt, restore three stall marks and use three ground views to locate the July 2024 parking panel. Heights and profiles are estimated. [Site review](docs/hayward-square-track-review-2026-11-27.md#east-18th-verge-curb-and-parking-panel).
+- Cold-cache desktop and mobile loaded 611 exteriors each. The pavement, sign, collision and three clear-point probes passed. Eight prior route directions matched 944 samples per profile. The forced site GLB 404 matched the earlier fallback. Two deterministic exports, 66 off-verge ground controls, three byte-identical dependent rebuilds, nine served hashes, 679 archive checks, 203 unit tests, formatting, Ruff and production build passed. Verified in the research worktree and included in this release. [Before and after](D:/github/opencampus-interior-research-20261116/exterior-l2/barn-entry-sign-20261201/east-18th-verge-comparison.jpg) · [Verification](D:/github/opencampus-interior-research-20261116/exterior-l2/barn-entry-sign-20261201/verification.json).
+
+## 2026-12-01 - Register planting beside the Outdoor Program Barn south stair
+
+- Fit two soil beds covering 65.016 m² and eleven representative shrub groups to the registered imagery. Retain the prior stair, apron, road, walkable surfaces and existing trees. Species, crown sizes and individual planting counts are estimates. [Site review](docs/hayward-square-track-review-2026-11-27.md#outdoor-program-barn-south-planting-beds).
+- Cold-cache desktop and phone each loaded 611 exteriors and verified eleven shrub centers, six soil samples, twelve clear points and 944 samples along eight unchanged route directions. The forced GLB 404 retained all exterior models and the earlier fallback routes. Two deterministic exports, three byte-identical dependent packages, nine served file hashes, 679 archived files, 203 unit tests, formatting, Ruff and production build passed. Verified in the research worktree and included in this release. [Before and after](D:/github/opencampus-interior-research-20261116/exterior-l2/barn-south-planting-20261201/barn-planting-comparison.jpg) · [Verification](D:/github/opencampus-interior-research-20261116/exterior-l2/barn-south-planting-20261201/verification.json).
+
+## 2026-12-01 - Verify the E 171 and E 170 cemetery plots and the Barn stair on Pages
+
+- GitHub Pages deployed `c2d2697`. Cold-cache desktop and mobile Chrome each matched 611 exterior geometry IDs and completed 110 scenery blocks and 159 detail jobs. Each checked 12 E 171 markers, 14 E 170 rail hits, eight posts, four crown points, 18 Barn tread probes, six rail collision points and the Barn's 6.264 m route in both directions. Each matched 2,797 cemetery route samples. The 130 deployed file hashes matched the release build. [Pages run](https://github.com/williamQ96/open-campus-uo/actions/runs/46646325770) · [Verification](D:/github/opencampus-interior-research-20261116/exterior-l2/uo-bike-repair-l2-20261201/pages-online/release-verification.json).
+
 ## 2026-12-01 - Release the E 171 and E 170 cemetery features and the Barn stairs
 
 - This batch includes the three verified exterior refinements. The release worktree passed 206 unit tests, 663 archive checks, both deterministic site rebuilds, the route coverage regeneration, six asset pins, formatting and the production build.
