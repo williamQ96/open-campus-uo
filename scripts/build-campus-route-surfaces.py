@@ -318,7 +318,11 @@ def main():
         ]
     )
     rows.append(
-        encode_coverage(starlin.PACKAGE, starlin.walkway(green.site.read(starlin.SPEC)))
+        encode_coverage(
+            starlin.PACKAGE,
+            starlin.route_coverage(green.site.read(starlin.SPEC)),
+            registration_tolerance=-0.03,
+        )
     )
     rows.append(
         encode_coverage(

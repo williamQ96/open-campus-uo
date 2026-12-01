@@ -509,7 +509,9 @@ def retaining_wall(spec, field, flight, upper_nose):
     return mesh, boxes
 
 
-def grade_cells(parts, field, foundation, cells, coverage, walking_height):
+def grade_cells(
+    parts, field, foundation, cells, coverage, walking_height, *, cell=0.24
+):
     region = unary_union([box(e, n, e + 5, n + 5) for e, n in cells])
     (raw,) = trimesh.load_scene(foundation, process=False).geometry.values()
     rgb = raw.visual.vertex_attributes["color"]
@@ -529,7 +531,9 @@ def grade_cells(parts, field, foundation, cells, coverage, walking_height):
         return original - weight * max(0, original - walking_height(e, n) + 0.105)
 
     for e, n in cells:
-        add_paving(parts, box(e, n, e + 5, n + 5), elevation, CONCRETE)
+        site.landscape.top_surface(
+            parts, box(e, n, e + 5, n + 5), elevation, CONCRETE, cell=cell
+        )
     for mesh in parts:
         e, _, z = mesh.vertices.T
         mesh.visual.vertex_colors = np.rint(

@@ -6,6 +6,25 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-01 - 发布博物馆过街线与东 15 街北侧步道
+
+- 本次 Pages 发布纳入 Glenn Starlin 北门廊设施、博物馆过街线与名牌，以及东 15 街北侧步道和 Unthank 接驳。发布工作树两次导出的几何和描述文件均与已验证的研究成果按字节一致。其余 29 项路线覆盖和全部 110 个景观块 GLB 与上一版一致。206 项单元测试、663 项归档资产、查看器哈希、格式、Ruff 与生产构建通过。冷缓存发布预览核对了 611 个建筑外观几何 ID，并通过 10 个新路线方向的 3,398 个采样点。键盘双向实走通过北侧步道和东侧接驳。模拟场地 GLB 404 时保留全部 611 个模型并恢复原地形。Bean Hall 南侧楼梯仍在核对现场资料。
+
+## 2026-12-01 - 接通东 15 街北侧步道与 Unthank 南庭院
+
+- 补建 1,066.564 平方米人行道与室外前场铺面、两条 Unthank 南侧斜道及 Bean 楼间通道。五条支路共 74 条导航边接入博物馆过街点。补建 286.607 平方米植床、20 组代表性灌木和四盏灯，按 DOGAMI 2023 年地形数据配准 60 格局部地形。构件尺寸、道路剖面和植被为估算。[场地复核](docs/glenn-starlin-courtyard-2026-11-28.md#east-15th-north-sidewalk-and-the-unthank-approaches)。
+- 桌面和手机冷缓存各加载 611 个建筑外部模型，通过 3,398 个新路线采样、1,046 个邻近路线采样、四个灯具和五个坡面检查。桌面键盘在人行道和东侧坡道双向实走通过。强制 GLB 404 恢复既有地形并保留全部 611 个外部模型。重复导出、12 个既有网格、6,740 个既有铺装三角面、340 个地形边界控制点、Knight Museum 楼梯按字节复现、六项服务资源、203 项单测、679 项归档校验、查看器哈希、Ruff、格式及生产构建通过。改动留在研究工作树验证通过，纳入本次发布。[前后对照](D:/github/opencampus-interior-research-20261116/exterior-l2/museum-fifteenth-north-walk-20261201/north-sidewalk-comparison.jpg) · [验收记录](D:/github/opencampus-interior-research-20261116/exterior-l2/museum-fifteenth-north-walk-20261201/verification.json)。
+
+## 2026-12-01 - 复建博物馆过街线与路边名牌
+
+- 按三期航片与 2024 年 7 月街景配准 12 道过街标线、两侧接驳和双面博物馆名牌。加入 15.530 米过街路线及十条导航边，替换一条偏移的步行边。牌高、路缘与接驳高程为估算。[场地复核](docs/glenn-starlin-courtyard-2026-11-28.md#east-15th-crossing-and-museum-wayfinding)。
+- 桌面和手机 Chrome 冷缓存各加载 611 个外部建筑模型，通过 336 个过街采样、1,044 个附近路线采样、标线及名牌检查。桌面键盘双向各实走 14.95 米。强制场地 GLB 404 仍保留 611 个外部模型及 1,020 个可用路线采样。重复导出、十个既有网格、3,676 个既有步道三角面、其余 80 项路线覆盖、五项服务资源、203 项单测、679 项归档校验、查看器哈希、格式、Ruff 和生产构建通过。改动留在研究工作树验证通过，纳入本次发布。[同视角对照](D:/github/opencampus-interior-research-20261116/exterior-l2/museum-north-sign-20261201/museum-frontage-comparison.jpg) · [验收记录](D:/github/opencampus-interior-research-20261116/exterior-l2/museum-north-sign-20261201/verification.json)。
+
+## 2026-12-01 - 细化 Glenn Starlin 庭院北门廊和座椅
+
+- 按三期航片、博物馆近照和开放许可庭院照片配准三盏球灯和一张木长椅，为四根圆木柱补建金属护套。清除与座椅重叠的两块推断石件。具体落点及构件尺寸为影像估算。[场地复核](docs/glenn-starlin-courtyard-2026-11-28.md#north-gateway-lamps-bench-and-post-sleeves)。
+- 桌面和手机 Chrome 冷缓存各加载 611 个室外建筑模型，通过三盏球灯、四个柱脚护套、六根坐面木条、八个通行点及八个方向的 1,040 个步行采样。强制 GLB 404 仍保留 611 个外部模型，并通过 1,020 个可用线路采样。两次导出、八个既有网格、路线覆盖、五项服务资源、203 项单测、679 项归档校验、查看器哈希、格式、Ruff 和生产构建通过。改动在研究工作树验证通过，纳入本次发布。[同视角前后对照](D:/github/opencampus-interior-research-20261116/exterior-l2/museum-basalt-courtyard-20261201/north-entry-comparison.jpg) · [验收记录](D:/github/opencampus-interior-research-20261116/exterior-l2/museum-basalt-courtyard-20261201/verification.json)。
+
 ## 2026-12-01 - 发布 SRC 北门廊与 Mays 日晷细节
 
 - 本次纳入 SRC 北门廊、Mays 晷面、时差表和镶嵌，以及 Science Walk 东侧长椅与前场。两个场地的模型与描述文件均按字节复现研究版本。西侧 Science Green 描述文件更新东侧依赖。导航覆盖保留其余 28 项。重建环境块索引，110 个块模型按字节一致。206 项单元测试、663 个归档资产校验、查看器哈希、格式、Ruff 和生产构建通过。

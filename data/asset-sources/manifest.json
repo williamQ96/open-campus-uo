@@ -4177,7 +4177,7 @@
     },
     "apps/web-preview/public/scene/scenery-blocks/blocks.json": {
       "bytes": 57900,
-      "sha256": "390fce45342378a4037c75f10d76447baf68c2d90912bd106ae635cd18e7282a",
+      "sha256": "5b45638019f0c822e340e69e36df5b794fa3d918c6737a9b23304a5f11bdf0fc",
       "license": "CC-BY-4.0",
       "origin": "Original project scenery grid, per-block content pins and assembly dependencies."
     },
@@ -4194,16 +4194,16 @@
       "origin": "Original pedestrian tread geometry registered to county aerials and the mapped connection from Lot 20. See docs/pioneer-cemetery-landscape-review-2026-11-26.md#lot-20-and-the-west-pedestrian-entry."
     },
     "apps/web-preview/public/scene/glenn-starlin-courtyard-review/site.glb": {
-      "sha256": "a39d61c4141b6d83658867de86ecd825d5a80a05010baabd7e98b6fe2f38a4e5",
-      "bytes": 1123064,
+      "sha256": "741d8f432b0d25ec0d656528f5a51b3209fd12a02c7098f2884c5965276effbb",
+      "bytes": 3453812,
       "license": "CC-BY-4.0",
-      "origin": "Original Glenn Starlin courtyard paths, timber gateways, planting and fixtures. See docs/glenn-starlin-courtyard-2026-11-28.md. Granite erratic, petrified wood and two signs use original photo-informed geometry."
+      "origin": "Original Glenn Starlin courtyard paths, timber gateways, planting and fixtures. See docs/glenn-starlin-courtyard-2026-11-28.md. Granite erratic, petrified wood and two signs use original photo-informed geometry. Includes the north entry lamps, bench and post sleeves, the East 15th Avenue crossing and museum sign, and the north sidewalk and Unthank approaches. Local grades use 2023 DOGAMI terrain."
     },
     "apps/web-preview/public/scene/glenn-starlin-courtyard-review/site.json": {
-      "sha256": "39eaf96acf138392ada89a10939ff1e44edc7ee9635217758cddd4bd5f228dc2",
-      "bytes": 4142,
+      "sha256": "2db4c7b5e04a15db6db568ac3c61d7e0ac9ddb9040159022e48c5640105d4e4d",
+      "bytes": 7574,
       "license": "CC-BY-4.0",
-      "origin": "Original Glenn Starlin courtyard paths, timber gateways, planting and fixtures. See docs/glenn-starlin-courtyard-2026-11-28.md. Granite erratic, petrified wood and two signs use original photo-informed geometry."
+      "origin": "Original Glenn Starlin courtyard paths, timber gateways, planting and fixtures. See docs/glenn-starlin-courtyard-2026-11-28.md. Granite erratic, petrified wood and two signs use original photo-informed geometry. Includes the north entry lamps, bench and post sleeves, the East 15th Avenue crossing and museum sign, and the north sidewalk and Unthank approaches. Local grades use 2023 DOGAMI terrain."
     },
     "apps/web-preview/public/scene/university-hall-walk-review/site.glb": {
       "sha256": "b3c49c38e3c8c696e915a388b4f93f5616e1b85a9dfe967f82709b79baa3cae0",

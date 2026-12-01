@@ -2415,8 +2415,10 @@ async function loadCampusScene(base, manifest, settings) {
     "glenn-starlin-courtyard": {
       descriptor: config?.glenn_starlin_courtyard_site,
       directory: "glenn-starlin-courtyard-review",
-      groundNode: "glenn-starlin-walks",
+      groundNode: "glenn-starlin-unthank-terrain",
       walkableGroundNode: "glenn-starlin-walks",
+      terrainGridCutEnabled: true,
+      maxWalkablePaths: 10,
       navigationUrl: settings.navigation_url,
       ids: [],
     },

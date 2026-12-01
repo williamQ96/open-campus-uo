@@ -102,6 +102,9 @@
 | Hayward 两片练习场之间的挡球网和场灯 | 纳入 L2 发布 | 按航片、建筑师平面图和建成照片添加 42.39 米挡球网及双排投光灯。网高和灯杆高为估计。[场地复核](hayward-midblock-review-2026-11-27.md#turf-field-divider-ball-stop-net-and-floodlight)。 |
 | Old Campus Quad 的 Condon Oak 和 1897 届纪念牌 | 纳入 L2 发布 | 按校方树木台账、点云与照片细化树干、偏心树冠和青铜牌。牌的高度、尺寸及朝向为估计。[场地复核](old-campus-quad-landscape-2026-11-27.md#condon-oak-and-class-of-1897-plaque)。 |
 | Glenn Starlin 原生植物庭院和地质展示 | 纳入 L2 发布 | 新增 312.014 平方米铺面、42 条步行边、木门廊、Tomanowos 复制品、柱状玄武岩、冰川漂砾、硅化木及解说牌。展品位置和尺寸为估计。[场地复核](glenn-starlin-courtyard-2026-11-28.md)。 |
+| Glenn Starlin 北门廊柱脚、球灯与木长椅 | 纳入本次 L2 发布 | 三期航片配准三盏球灯与一张长椅，依据近照补建四根木柱的金属护套，清除与座椅重叠的两块推断石件。灯高、柱脚和椅面尺寸为估算。桌面和手机各通过 1,040 个路线采样。[场地复核](glenn-starlin-courtyard-2026-11-28.md#north-gateway-lamps-bench-and-post-sleeves)。 |
+| Glenn Starlin 北入口东 15 街过街线与博物馆名牌 | 纳入本次 L2 发布 | 三期航片和 2024 年街景配准 12 道标线、345.673 平方米道路与两侧接驳、15.530 米过街路线和双面名牌。桌面与手机各核对 336 个过街采样点，桌面键盘双向实走通过。标牌高度、路缘与接驳高程是估算。[场地复核](glenn-starlin-courtyard-2026-11-28.md#east-15th-crossing-and-museum-wayfinding)。 |
+| 东 15 街北侧人行道、Unthank 南庭院与 Bean 通道 | 纳入本次 L2 发布 | 复建约 127 米北侧人行道、两条斜向步道和楼间通道，接入博物馆过街点。补建 1,066.564 平方米铺面、286.607 平方米植床、20 组灌木和四盏灯，局部用 2023 年点云地面数据重配坡面。向 Agate 的遮挡段与 Bean 楼梯待复核。[场地复核](glenn-starlin-courtyard-2026-11-28.md#east-15th-north-sidewalk-and-the-unthank-approaches)。 |
 | Hayward Field 3 北侧台阶与坡道 | 纳入 L2 发布 | 按三期航片和 DOGAMI 地形还原七级台阶、20.299 米曲坡道、栏杆和种植岛。构件和高程为估算。 [场地复核](hayward-midblock-review-2026-11-27.md#field-3-north-stair-curved-ramp-and-planted-island) |
 | University Hall 西侧历史步道与花旗松林荫 | 纳入 L2 发布 | 补建历史轴线、McKenzie 前庭、19 株花旗松和四块 University Day 刻字。1906 年刻字与西端历史台阶待复核。 [场地复核](university-hall-walk-2026-11-30.md) |
 
