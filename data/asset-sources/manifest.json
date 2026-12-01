@@ -4176,8 +4176,8 @@
       "origin": "Original project environment geometry, spatially repacked from the source-pinned assembled viewer."
     },
     "apps/web-preview/public/scene/scenery-blocks/blocks.json": {
-      "bytes": 58116,
-      "sha256": "922fbd779db2ae9cf59ce4db576e32419202578d3a8020cecc87f7c898803163",
+      "bytes": 58404,
+      "sha256": "77fd7f9404e7904c5bd1847f726611569b84d1ff1ab124b79f28bf3f79e31173",
       "license": "CC-BY-4.0",
       "origin": "Original project scenery grid, per-block content pins and assembly dependencies."
     },
@@ -4264,6 +4264,54 @@
       "bytes": 1329,
       "license": "CC-BY-4.0",
       "origin": "Original Bean Hall south exterior stair, apron, walls, handrails and gate geometry from registered aerials and ground views. Source-based terrain uses 2023 DOGAMI elevation controls. See docs/glenn-starlin-courtyard-2026-11-28.md."
+    },
+    "apps/web-preview/public/scene/moss-east-seventeenth-review/site.glb": {
+      "sha256": "049fac3e047a3d435618734443afba5c94490baef65c355d4b92315ce028b032",
+      "bytes": 1098112,
+      "license": "CC-BY-4.0",
+      "origin": "Original registered approach to the East 17th and Moss junction, including city-inventoried crossings, curb ramps, roadside plantings and parking markings from dated imagery. See docs/glenn-starlin-courtyard-2026-11-28.md."
+    },
+    "apps/web-preview/public/scene/moss-east-seventeenth-review/site.json": {
+      "sha256": "f7bcac79ebc2ddf58ebb3f4b1bfee18e923a6a8cf285fb625793f51e4ddf9d38",
+      "bytes": 2954,
+      "license": "CC-BY-4.0",
+      "origin": "Original registered approach to the East 17th and Moss junction, including city-inventoried crossings, curb ramps, roadside plantings and parking markings from dated imagery. See docs/glenn-starlin-courtyard-2026-11-28.md."
+    },
+    "apps/web-preview/public/scene/moss-fifteenth-junction-review/site.glb": {
+      "sha256": "7bc93e25eb00f638910765e747bb207c39efbdc7222d72a7934bca9e6f7083bc",
+      "bytes": 613452,
+      "license": "CC-BY-4.0",
+      "origin": "Original registered East 15th Avenue and Moss Street junction, driveway markings, six curb transitions and landscape fixtures. See docs/glenn-starlin-courtyard-2026-11-28.md."
+    },
+    "apps/web-preview/public/scene/moss-fifteenth-junction-review/site.json": {
+      "sha256": "00598bf8f4cf336fc5661e0c8028391598ff7e9b2e1398fbe89cbb78e54db3a2",
+      "bytes": 2509,
+      "license": "CC-BY-4.0",
+      "origin": "Original registered East 15th Avenue and Moss Street junction, driveway markings, six curb transitions and landscape fixtures. See docs/glenn-starlin-courtyard-2026-11-28.md."
+    },
+    "apps/web-preview/public/scene/moss-seventeenth-review/site.glb": {
+      "sha256": "24ad13d6a04917604041671e087f1351cb59b0de41654dbb8cc1a098d2103382",
+      "bytes": 1659076,
+      "license": "CC-BY-4.0",
+      "origin": "Original reconstruction of the campus cross-path and south Moss Street pavement, parking-lot approach, curb ramps, three crossing bars, planting, fixtures and connecting walks using dated imagery. See docs/glenn-starlin-courtyard-2026-11-28.md."
+    },
+    "apps/web-preview/public/scene/moss-seventeenth-review/site.json": {
+      "sha256": "2fab12f9a7fddc56298b54293e94a554bba473d965e68d5a1cbd5cd6691b4da9",
+      "bytes": 2768,
+      "license": "CC-BY-4.0",
+      "origin": "Original reconstruction of the campus cross-path and south Moss Street pavement, parking-lot approach, curb ramps, three crossing bars, planting, fixtures and connecting walks using dated imagery. See docs/glenn-starlin-courtyard-2026-11-28.md."
+    },
+    "apps/web-preview/public/scene/moss-south-walk-review/site.glb": {
+      "sha256": "2255cfbd7db5133139687f51f4f58cfdce87c1394ed5b34987634c1403c9cfd1",
+      "bytes": 1690504,
+      "license": "CC-BY-4.0",
+      "origin": "Original Moss Street parking frontage, both sidewalks, loading aprons, paint, traffic-calming geometry and planting between East 15th and the campus cross-path. See docs/glenn-starlin-courtyard-2026-11-28.md."
+    },
+    "apps/web-preview/public/scene/moss-south-walk-review/site.json": {
+      "sha256": "15dbb09ec3832a050e08a517453446d64de5d7c68ec98a9b578f9489d18b8028",
+      "bytes": 3786,
+      "license": "CC-BY-4.0",
+      "origin": "Original Moss Street parking frontage, both sidewalks, loading aprons, paint, traffic-calming geometry and planting between East 15th and the campus cross-path. See docs/glenn-starlin-courtyard-2026-11-28.md."
     }
   },
   "additional_sources": [

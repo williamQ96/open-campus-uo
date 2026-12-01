@@ -6,6 +6,14 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-01 - Complete the Moss Street corridor through East 17th Avenue
+
+- Register both street junctions, the paired Moss sidewalks, the campus cross-path, the south parking crossing and the Kalapuya Ilihi east walk. The four packages add 263 outdoor route edges. At East 17th, model inventory crossings 435 and 3144, eight curb ramp pieces, two unmarked links, curbside parking and low planting. The 2025 TIGER centerline places the named vehicular junction about 118 m south of the campus cross-path. Corrected the two earlier site headings and inventory labels while retaining their evidence anchors. The geometry represents dated aerial and street imagery. [Site review](docs/glenn-starlin-courtyard-2026-11-28.md#moss-street-and-the-verified-east-17th-avenue-junction).
+
+- Cold desktop and phone Chrome in the research preview each loaded 611 exteriors and passed 2,192 new route probes, 854 preceding probes, 36 stripe checks, 18 colored disk checks and 40 ramp checks at East 17th. Ten keyboard walks and two injected 404 fallback cases passed. [Research verification](D:/github/opencampus-interior-research-20261116/exterior-l2/moss-east17-junction-20261201/verification.json).
+
+- In the release checkout, all four packages rebuilt twice with byte-identical outputs and retained all 33 preceding route coverage records. Re-exported the scenery catalog, matching all 110 block GLBs byte for byte. Verified 677 archived assets, viewer pins, 206 unit tests, the production build, formatting and Ruff. Publish this batch through the downstream GitHub Pages workflow.
+
 ## 2026-12-01 - Release the Bean Hall south walks, stairs and bicycle shelters
 
 - This Pages release connects the two Bean Hall south approaches and extends the East 15th sidewalk to the Bean East bicycle shelters and the Moss Street northwest curb ramps. Four packages each rebuilt twice with byte-identical geometry and descriptors. All 30 earlier route coverage records were retained and three site records added. All 110 scenery block meshes match the preceding release byte for byte. The regenerated catalog pins the current presentation and installed site descriptors. The release also applies Glenn Starlin's configured ten-path limit when validating it as a predecessor.

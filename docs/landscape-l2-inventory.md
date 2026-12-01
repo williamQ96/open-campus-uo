@@ -108,6 +108,10 @@
 | Bean Hall 南侧室外楼梯与栅门平台 | 纳入本次 L2 发布 | 三期航片、2024 年街景和 2023 年 DOGAMI 标高配准 9 级下行台阶、两侧挡墙和扶手、闭合栅门及 24.989 平方米铺面。9 条步行边连至东 15 街，终点设在门前平台。实测双向通行和栅门碰撞。单级尺寸、护栏与外墙面材待核对。[场地复核](glenn-starlin-courtyard-2026-11-28.md#bean-hall-south-exterior-stair-and-gated-landing) |
 | Bean Hall 南入口两段楼梯、斜向步道与花坛 | 纳入本次 L2 发布 | 补建 53.584 米斜向步道、两段共 12 级踏步、门前平台、四处花坛、18 组代表性灌木和一盏球灯。64 条室外步行边接通东 15 街和南入口。桌面与手机实测通过，单级尺寸与植株为影像估算。[场地复核](glenn-starlin-courtyard-2026-11-28.md#bean-hall-south-commons-approach) |
 | Bean East 自行车棚、东 15 街北侧步道与 Moss Street 西北角 | 纳入本次 L2 发布 | 接通约 61.6 米东 15 街步道、Moss 西侧步道和两座车棚。补建两个坡口、触感铺装、两盏球灯、消防栓、尽头标牌及花坛。74 条步行边与两处车棚通道经实测。棚架、车架数量及路缘细部为影像估算。[场地复核](glenn-starlin-courtyard-2026-11-28.md#bean-east-shelters-and-moss-street-west-approach) |
+| Moss Street 与东 15 街路口 | 纳入本次 L2 发布 | 三期航片与 2024 年街景配准沥青、混凝土、六处坡口、两道停车线、四个自行车标记、五处植床与路侧设施。场景内保留四处无标线步行接驳，50 条步行边接入既有 Bean East 路网。坡度、苗木和设施细部采用估算。[场地复核](glenn-starlin-courtyard-2026-11-28.md#moss-street-and-east-15th-avenue-junction)。 |
+| Moss Street 南段、Global Scholars Hall 停车带与校园横向步道接驳 | 纳入本次 L2 发布 | 配准 227.18 米双侧步道、沥青和混凝土铺面、52 道停车分隔线、四块无障碍标记、九处植岛及两处带标记的减速带。82 条步行边接入两端路网。坡面、灯具和树形采用影像估算。[场地复核](glenn-starlin-courtyard-2026-11-28.md#moss-street-south-frontage-and-east-17th-avenue-connection)。 |
+| 校园横向步道、Moss 南侧停车场过街与 Kalapuya Ilihi 东步道 | 纳入本次 L2 发布 | 依据 2023–2025 年航片和 2024 年街景复建三道过街线、两个坡口、101 道停车分隔线、12 处植岛与南向步道。52 条步行边接入既有 Moss 路网。市府公告记录附近施工持续至 2027 年夏季，模型采用已注明日期的影像。[场地复核](glenn-starlin-courtyard-2026-11-28.md#east-17th-approaches-and-the-south-moss-parking-crossing)。 |
+| Moss Street 与实际东 17 街路口 | 纳入本次 L2 发布 | 依据市府过街编号 435、3144、2025 年航片和 2024 年街景，复建两处标线过街、八处坡口、路侧停车、花坛及两条无标线步行接驳。79 条步行边。尺寸与高程为影像估算。[场地复核](glenn-starlin-courtyard-2026-11-28.md#moss-street-and-the-verified-east-17th-avenue-junction) |
 | Hayward Field 3 北侧台阶与坡道 | 纳入 L2 发布 | 按三期航片和 DOGAMI 地形还原七级台阶、20.299 米曲坡道、栏杆和种植岛。构件和高程为估算。 [场地复核](hayward-midblock-review-2026-11-27.md#field-3-north-stair-curved-ramp-and-planted-island) |
 | University Hall 西侧历史步道与花旗松林荫 | 纳入 L2 发布 | 补建历史轴线、McKenzie 前庭、19 株花旗松和四块 University Day 刻字。1906 年刻字与西端历史台阶待复核。 [场地复核](university-hall-walk-2026-11-30.md) |
 

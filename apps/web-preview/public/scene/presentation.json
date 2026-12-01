@@ -2358,7 +2358,7 @@
   },
   "scenery_blocks": {
     "url": "scenery-blocks/blocks.json",
-    "sha256": "922fbd779db2ae9cf59ce4db576e32419202578d3a8020cecc87f7c898803163"
+    "sha256": "77fd7f9404e7904c5bd1847f726611569b84d1ff1ab124b79f28bf3f79e31173"
   },
   "mckenzie_campus_approach_site": {
     "url": "mckenzie-campus-approach-review/site.json",
@@ -2375,5 +2375,21 @@
   "bean_moss_walk_site": {
     "url": "bean-moss-walk-review/site.json",
     "sha256": "b2f7f029317b8d660bdbd7b2d31702ef146bcff1f4c2c7582a2655e9a44111b3"
+  },
+  "moss_fifteenth_junction_site": {
+    "url": "moss-fifteenth-junction-review/site.json",
+    "sha256": "00598bf8f4cf336fc5661e0c8028391598ff7e9b2e1398fbe89cbb78e54db3a2"
+  },
+  "moss_south_walk_site": {
+    "url": "moss-south-walk-review/site.json",
+    "sha256": "15dbb09ec3832a050e08a517453446d64de5d7c68ec98a9b578f9489d18b8028"
+  },
+  "moss_seventeenth_site": {
+    "url": "moss-seventeenth-review/site.json",
+    "sha256": "2fab12f9a7fddc56298b54293e94a554bba473d965e68d5a1cbd5cd6691b4da9"
+  },
+  "moss_east_seventeenth_site": {
+    "url": "moss-east-seventeenth-review/site.json",
+    "sha256": "f7bcac79ebc2ddf58ebb3f4b1bfee18e923a6a8cf285fb625793f51e4ddf9d38"
   }
 }

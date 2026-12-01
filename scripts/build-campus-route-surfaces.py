@@ -43,6 +43,10 @@ starlin = import_module("build-glenn-starlin-courtyard")
 bean_stair = import_module("build-bean-south-stair")
 bean_commons = import_module("build-bean-south-commons")
 bean_moss = import_module("build-bean-moss-walk")
+moss_junction = import_module("build-moss-fifteenth-junction")
+moss_south = import_module("build-moss-south-walk")
+moss_seventeenth = import_module("build-moss-seventeenth")
+moss_east_seventeenth = import_module("build-moss-east-seventeenth")
 root = green.site.root
 scene = green.site.scene
 
@@ -377,6 +381,40 @@ def main():
         profile = encode_coverage(
             bean_moss.PACKAGE,
             bean_moss.route_coverage(green.site.read(bean_moss.SPEC)),
+            registration_tolerance=0.0,
+        )
+        profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
+        rows.append(profile)
+    if (scene / moss_junction.PACKAGE / "site.json").exists():
+        profile = encode_coverage(
+            moss_junction.PACKAGE,
+            moss_junction.route_coverage(green.site.read(moss_junction.SPEC)),
+            registration_tolerance=0.0,
+        )
+        profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
+        rows.append(profile)
+    if (scene / moss_south.PACKAGE / "site.json").exists():
+        profile = encode_coverage(
+            moss_south.PACKAGE,
+            moss_south.route_coverage(green.site.read(moss_south.SPEC)),
+            registration_tolerance=0.0,
+        )
+        profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
+        rows.append(profile)
+    if (scene / moss_seventeenth.PACKAGE / "site.json").exists():
+        profile = encode_coverage(
+            moss_seventeenth.PACKAGE,
+            moss_seventeenth.route_coverage(green.site.read(moss_seventeenth.SPEC)),
+            registration_tolerance=0.0,
+        )
+        profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
+        rows.append(profile)
+    if (scene / moss_east_seventeenth.PACKAGE / "site.json").exists():
+        profile = encode_coverage(
+            moss_east_seventeenth.PACKAGE,
+            moss_east_seventeenth.route_coverage(
+                green.site.read(moss_east_seventeenth.SPEC)
+            ),
             registration_tolerance=0.0,
         )
         profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]

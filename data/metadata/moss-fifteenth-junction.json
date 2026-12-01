@@ -1,0 +1,961 @@
+{
+  "pins": {
+    "moss": "b2f7f029317b8d660bdbd7b2d31702ef146bcff1f4c2c7582a2655e9a44111b3",
+    "commons": "bb44be35b816ff9e8ea3f0191201490561585eab45ad7e2e7debb9d2c395aaa0",
+    "stair": "7c9b0ce93d00db98a52db803d48032e8269bded4f11af930ffe673b31421547a",
+    "starlin": "2db4c7b5e04a15db6db568ac3c61d7e0ac9ddb9040159022e48c5640105d4e4d",
+    "navigation": "bdaf21f03f7d658f772a253e326668e2052da6fd408f71f01c4668bcbe7e7803",
+    "heightfield": "24630b1b112705400ff1c7063739af77c52194a6f53cad0fefff340c833ed78f"
+  },
+  "sources": {
+    "aerials": {
+      "bounds": [
+        336,
+        -260,
+        367,
+        -228
+      ],
+      "px_per_m": 24,
+      "years": {
+        "2021": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494665.14928888186%2C4876668.282153052%2C494696.14928888186%2C4876700.282153052&bboxSR=3740&imageSR=3740&size=744%2C768&layers=show%3A26",
+          "sha256": "e151cd2ca22804d5c259367167ef17581c75ac394a17afb3035ea5cd5061ac01",
+          "bytes": 483201
+        },
+        "2023": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494665.14928888186%2C4876668.282153052%2C494696.14928888186%2C4876700.282153052&bboxSR=3740&imageSR=3740&size=744%2C768&layers=show%3A2",
+          "sha256": "bf0a11895b929faf047c712bf17a40798d2ed2d08aef742dcf3c236f6c10ad5f",
+          "bytes": 504321
+        },
+        "2025": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494665.14928888186%2C4876668.282153052%2C494696.14928888186%2C4876700.282153052&bboxSR=3740&imageSR=3740&size=744%2C768&layers=show%3A57",
+          "sha256": "d0fe08e3c798dd3d4f27b59adc314f5a8da4e990ce5cf7fb51e430f994857157",
+          "bytes": 478991
+        }
+      }
+    },
+    "extent": {
+      "bounds": [
+        326,
+        -276,
+        391,
+        -227
+      ],
+      "px_per_m": 13,
+      "years": {
+        "2021": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494655.14928888186%2C4876652.282153052%2C494720.14928888186%2C4876701.282153052&bboxSR=3740&imageSR=3740&size=845%2C637&layers=show%3A26",
+          "sha256": "91e2aa2ad3c4923679f519d03680bbb95edb669813428b1e94bdf001630e6685",
+          "bytes": 672914
+        },
+        "2023": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494655.14928888186%2C4876652.282153052%2C494720.14928888186%2C4876701.282153052&bboxSR=3740&imageSR=3740&size=845%2C637&layers=show%3A2",
+          "sha256": "f21e548bcf3f8f258fb432794a1894fd77ca5642e310fb6878e70fd05e946de9",
+          "bytes": 694916
+        },
+        "2025": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494655.14928888186%2C4876652.282153052%2C494720.14928888186%2C4876701.282153052&bboxSR=3740&imageSR=3740&size=845%2C637&layers=show%3A57",
+          "sha256": "d0470fdc14c9816b62d503fe759f90de4bcb3f43350ca1b976b5784af33fa32e",
+          "bytes": 692384
+        }
+      }
+    },
+    "street": {
+      "northeast": {
+        "coordinate": [
+          351.2700189143652,
+          -240.11819200217724
+        ],
+        "target": [
+          355.1,
+          -236.2
+        ],
+        "date": "2024-07",
+        "id": "ZdoZQ6vIhFvgHbMnXE5ebg",
+        "fov": 62,
+        "heading": 44.35,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ZdoZQ6vIhFvgHbMnXE5ebg&heading=44.35"
+      },
+      "southeast": {
+        "coordinate": [
+          360.8506823562784,
+          -245.61620605550706
+        ],
+        "target": [
+          356.5,
+          -255.1
+        ],
+        "date": "2024-07",
+        "id": "nVH7RwaZS38Xe8WHo_Lvkw",
+        "fov": 66,
+        "heading": 204.64,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=nVH7RwaZS38Xe8WHo_Lvkw&heading=204.64"
+      },
+      "southwest": {
+        "coordinate": [
+          351.2700189143652,
+          -240.11819200217724
+        ],
+        "target": [
+          340,
+          -252.5
+        ],
+        "date": "2024-07",
+        "id": "ZdoZQ6vIhFvgHbMnXE5ebg",
+        "fov": 66,
+        "heading": 222.31,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ZdoZQ6vIhFvgHbMnXE5ebg&heading=222.31"
+      },
+      "parking-south": {
+        "coordinate": [
+          351.0819124961272,
+          -255.0345824630931
+        ],
+        "target": [
+          353.5,
+          -255
+        ],
+        "date": "2024-07",
+        "id": "C8b9lkiHHxCOTuClQ_ukMA",
+        "fov": 54,
+        "heading": 89.18,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=C8b9lkiHHxCOTuClQ_ukMA&heading=89.18"
+      },
+      "east-approach": {
+        "coordinate": [
+          371.503180945816,
+          -246.4052862552926
+        ],
+        "target": [
+          355.0,
+          -243.4
+        ],
+        "date": "2024-07",
+        "id": "TJafcIAedGXMsAehN5e2mA",
+        "fov": 70,
+        "heading": 280.32,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=TJafcIAedGXMsAehN5e2mA&heading=280.32"
+      },
+      "north-parking": {
+        "coordinate": [
+          351.2700189143652,
+          -240.11819200217724
+        ],
+        "target": [
+          351,
+          -232.7
+        ],
+        "date": "2024-07",
+        "id": "ZdoZQ6vIhFvgHbMnXE5ebg",
+        "fov": 75,
+        "heading": 357.92,
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ZdoZQ6vIhFvgHbMnXE5ebg&heading=357.92"
+      }
+    },
+    "bare_earth": {
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer/exportImage?f=image&bbox=494650.14928888186%2C4876651.282153052%2C494732.14928888186%2C4876701.282153052&bboxSR=3740&imageSR=3740&format=tiff&pixelType=F32&size=328%2C200&interpolation=RSP_NearestNeighbor&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B179%5D%7D",
+      "sha256": "c1870ca1e758d382042e5a4f7f44b59d018fd8b6685a38df77e070a6fe990f75",
+      "bounds_enu_m": [
+        321,
+        -277,
+        403,
+        -227
+      ],
+      "pixel_m": 0.25
+    },
+    "crosswalk_query": {
+      "request": "https://gis2.eugene-or.gov/arcgisserver/rest/services/Hosted/Crosswalks/FeatureServer/1/query?f=geojson&outFields=%2A&geometryType=esriGeometryEnvelope&geometry=-123.06661570573496%2C44.04309859758463%2C-123.06621673665612%2C44.04350398436282&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true",
+      "response": {
+        "features": [],
+        "type": "FeatureCollection",
+        "properties": {
+          "exceededTransferLimit": false
+        }
+      }
+    },
+    "campus_plan": "https://cpfm.uoregon.edu/sites/default/files/principle_12_design_area_special_conditions_2022.pdf#page=64"
+  },
+  "notes": "Three dates of county imagery and six July 2024 views constrain the asphalt junction, concrete approaches, four faded bicycle markings, two driveway stop bars and unmarked walk links. The model uses estimated curb heights, planting forms and pavement contrast. Only the northeast west-facing ramp has a clearly visible yellow tactile panel. The graph represents the modeled paving connections without asserting a designated crossing or field accessibility.",
+  "asphalt_outline": [
+    [
+      346.88,
+      -228.25
+    ],
+    [
+      353.93,
+      -228.25
+    ],
+    [
+      353.97,
+      -235.34
+    ],
+    [
+      354.25,
+      -237.2
+    ],
+    [
+      355.07,
+      -238.3
+    ],
+    [
+      356.36,
+      -238.98
+    ],
+    [
+      360.24,
+      -239.12
+    ],
+    [
+      360.24,
+      -249.32
+    ],
+    [
+      357.85,
+      -249.39
+    ],
+    [
+      356.12,
+      -250.37
+    ],
+    [
+      354.95,
+      -251.62
+    ],
+    [
+      354.16,
+      -253.35
+    ],
+    [
+      354.12,
+      -257.9
+    ],
+    [
+      344.8,
+      -257.9
+    ],
+    [
+      344.62,
+      -254.35
+    ],
+    [
+      344.08,
+      -252.91
+    ],
+    [
+      343.1,
+      -251.29
+    ],
+    [
+      341.16,
+      -250.17
+    ],
+    [
+      341.14,
+      -238.86
+    ],
+    [
+      342.78,
+      -238.78
+    ],
+    [
+      344.06,
+      -238.12
+    ],
+    [
+      344.76,
+      -237.04
+    ],
+    [
+      345.0,
+      -234.99
+    ],
+    [
+      346.68,
+      -234.67
+    ]
+  ],
+  "concrete_approaches": [
+    [
+      [
+        334.9,
+        -239.05
+      ],
+      [
+        341.14,
+        -238.86
+      ],
+      [
+        341.16,
+        -250.17
+      ],
+      [
+        334.9,
+        -249.95
+      ]
+    ],
+    [
+      [
+        360.24,
+        -239.12
+      ],
+      [
+        373.4,
+        -239.34
+      ],
+      [
+        373.4,
+        -249.21
+      ],
+      [
+        360.24,
+        -249.32
+      ]
+    ]
+  ],
+  "sidewalks": [
+    {
+      "id": "northeast-walk",
+      "axis": [
+        [
+          355.0,
+          -235.4
+        ],
+        [
+          360.5,
+          -235.65
+        ],
+        [
+          364.1,
+          -235.8
+        ],
+        [
+          374.9,
+          -235.81
+        ]
+      ],
+      "width": 1.6
+    },
+    {
+      "id": "northeast-connector",
+      "axis": [
+        [
+          360.5,
+          -235.65
+        ],
+        [
+          360.52,
+          -239.16
+        ]
+      ],
+      "width": 1.72
+    },
+    {
+      "id": "southeast-connector",
+      "axis": [
+        [
+          360.54,
+          -249.55
+        ],
+        [
+          360.6,
+          -253.14
+        ],
+        [
+          360.62,
+          -258.55
+        ]
+      ],
+      "width": 1.65
+    },
+    {
+      "id": "southeast-walk",
+      "axis": [
+        [
+          354.43,
+          -253.16
+        ],
+        [
+          360.6,
+          -253.14
+        ],
+        [
+          366.2,
+          -253.16
+        ],
+        [
+          374.95,
+          -253.31
+        ]
+      ],
+      "width": 1.62
+    },
+    {
+      "id": "southwest-connector",
+      "axis": [
+        [
+          338.61,
+          -249.59
+        ],
+        [
+          338.6,
+          -253.18
+        ],
+        [
+          338.56,
+          -258.5
+        ]
+      ],
+      "width": 1.72
+    },
+    {
+      "id": "southwest-walk",
+      "axis": [
+        [
+          333.0,
+          -253.1
+        ],
+        [
+          338.6,
+          -253.18
+        ],
+        [
+          343.95,
+          -253.18
+        ]
+      ],
+      "width": 1.7
+    }
+  ],
+  "ramps": [
+    {
+      "side": "northeast-west",
+      "bounds": [
+        354.46,
+        -236.25,
+        356.38,
+        -234.55
+      ],
+      "axis": 0,
+      "lift": [
+        0.067,
+        0.085
+      ]
+    },
+    {
+      "side": "northeast-south",
+      "bounds": [
+        359.51,
+        -239.71,
+        361.51,
+        -237.45
+      ],
+      "axis": 1,
+      "lift": [
+        0.067,
+        0.085
+      ]
+    },
+    {
+      "side": "southeast-north",
+      "bounds": [
+        359.7,
+        -251.6,
+        361.48,
+        -249.05
+      ],
+      "axis": 1,
+      "lift": [
+        0.085,
+        0.067
+      ]
+    },
+    {
+      "side": "southeast-west",
+      "bounds": [
+        353.95,
+        -254.01,
+        356.02,
+        -252.31
+      ],
+      "axis": 0,
+      "lift": [
+        0.067,
+        0.085
+      ]
+    },
+    {
+      "side": "southwest-east",
+      "bounds": [
+        342.5,
+        -254.07,
+        344.49,
+        -252.28
+      ],
+      "axis": 0,
+      "lift": [
+        0.085,
+        0.067
+      ]
+    },
+    {
+      "side": "southwest-north",
+      "bounds": [
+        337.6,
+        -251.55,
+        339.57,
+        -249.05
+      ],
+      "axis": 1,
+      "lift": [
+        0.085,
+        0.067
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "north-parking-leg",
+      "points": [
+        [
+          343.75,
+          -234.72
+        ],
+        [
+          346.35,
+          -234.95
+        ],
+        [
+          350.15,
+          -235.12
+        ],
+        [
+          354.9,
+          -235.4
+        ],
+        [
+          360.5,
+          -235.65
+        ],
+        [
+          364.1,
+          -235.8
+        ],
+        [
+          374.5,
+          -235.81
+        ]
+      ]
+    },
+    {
+      "id": "east-road-leg",
+      "points": [
+        [
+          360.5,
+          -235.65
+        ],
+        [
+          360.52,
+          -239.16
+        ],
+        [
+          360.52,
+          -242.25
+        ],
+        [
+          360.53,
+          -246.06
+        ],
+        [
+          360.54,
+          -249.55
+        ],
+        [
+          360.6,
+          -253.14
+        ],
+        [
+          366.2,
+          -253.16
+        ],
+        [
+          374.44,
+          -253.3
+        ]
+      ]
+    },
+    {
+      "id": "west-road-leg",
+      "points": [
+        [
+          338.64,
+          -238.07
+        ],
+        [
+          338.63,
+          -240.2
+        ],
+        [
+          338.62,
+          -244.12
+        ],
+        [
+          338.61,
+          -249.59
+        ],
+        [
+          338.6,
+          -253.18
+        ],
+        [
+          333.4,
+          -253.1
+        ]
+      ]
+    },
+    {
+      "id": "south-parking-leg",
+      "end_link": true,
+      "points": [
+        [
+          338.6,
+          -253.18
+        ],
+        [
+          343.95,
+          -253.18
+        ],
+        [
+          348.46,
+          -253.18
+        ],
+        [
+          354.43,
+          -253.16
+        ],
+        [
+          360.6,
+          -253.14
+        ]
+      ]
+    },
+    {
+      "id": "southeast-south",
+      "points": [
+        [
+          360.6,
+          -253.14
+        ],
+        [
+          360.62,
+          -257.95
+        ]
+      ]
+    },
+    {
+      "id": "southwest-south",
+      "points": [
+        [
+          338.6,
+          -253.18
+        ],
+        [
+          338.56,
+          -257.93
+        ]
+      ]
+    }
+  ],
+  "drive_bars": [
+    [
+      347.63,
+      -233.74,
+      350.34,
+      -233.42
+    ],
+    [
+      349.73,
+      -256.17,
+      353.45,
+      -255.85
+    ]
+  ],
+  "sharrows": [
+    [
+      338.75,
+      -242.71,
+      -1
+    ],
+    [
+      338.96,
+      -245.52,
+      1
+    ],
+    [
+      365.2,
+      -242.79,
+      -1
+    ],
+    [
+      365.42,
+      -245.64,
+      1
+    ]
+  ],
+  "tactile": [
+    355.03,
+    -235.41,
+    0.63,
+    1.35
+  ],
+  "beds": [
+    {
+      "id": "northeast-outer",
+      "outline": [
+        [
+          354.02,
+          -230.6
+        ],
+        [
+          359.61,
+          -230.8
+        ],
+        [
+          359.57,
+          -234.72
+        ],
+        [
+          355.22,
+          -234.54
+        ],
+        [
+          354.02,
+          -234.4
+        ]
+      ],
+      "color": [
+        127,
+        122,
+        94
+      ]
+    },
+    {
+      "id": "northeast-bulb",
+      "outline": [
+        [
+          354.22,
+          -236.32
+        ],
+        [
+          359.54,
+          -236.53
+        ],
+        [
+          359.68,
+          -239.02
+        ],
+        [
+          356.33,
+          -238.85
+        ],
+        [
+          355.31,
+          -238.24
+        ],
+        [
+          354.59,
+          -237.36
+        ]
+      ],
+      "color": [
+        99,
+        124,
+        69
+      ]
+    },
+    {
+      "id": "southeast-bulb",
+      "outline": [
+        [
+          356.07,
+          -251.35
+        ],
+        [
+          357.88,
+          -249.81
+        ],
+        [
+          359.64,
+          -249.58
+        ],
+        [
+          359.66,
+          -252.26
+        ],
+        [
+          355.51,
+          -252.23
+        ]
+      ],
+      "color": [
+        117,
+        112,
+        77
+      ]
+    },
+    {
+      "id": "southeast-planting",
+      "outline": [
+        [
+          354.19,
+          -254.03
+        ],
+        [
+          359.69,
+          -254.0
+        ],
+        [
+          359.72,
+          -257.85
+        ],
+        [
+          354.24,
+          -257.77
+        ]
+      ],
+      "color": [
+        118,
+        112,
+        75
+      ]
+    },
+    {
+      "id": "southwest-bulb",
+      "outline": [
+        [
+          339.56,
+          -249.92
+        ],
+        [
+          341.37,
+          -250.19
+        ],
+        [
+          342.62,
+          -250.94
+        ],
+        [
+          343.77,
+          -252.28
+        ],
+        [
+          339.64,
+          -252.31
+        ]
+      ],
+      "color": [
+        106,
+        115,
+        80
+      ]
+    }
+  ],
+  "fixtures": {
+    "lamp": [
+      354.82,
+      -233.63
+    ],
+    "sign": [
+      355.63,
+      -233.85
+    ],
+    "yellow_posts": [
+      [
+        359.47,
+        -254.47
+      ],
+      [
+        359.48,
+        -255.24
+      ],
+      [
+        359.49,
+        -256.02
+      ],
+      [
+        359.51,
+        -256.78
+      ]
+    ],
+    "trees": [
+      [
+        357.13,
+        -255.49,
+        4.2,
+        1.76
+      ],
+      [
+        357.07,
+        -232.77,
+        5.37,
+        2.07
+      ]
+    ],
+    "shrubs": [
+      [
+        356.1,
+        -255.36,
+        0.52,
+        0.58
+      ],
+      [
+        358.42,
+        -256.31,
+        0.62,
+        0.76
+      ],
+      [
+        358.7,
+        -254.6,
+        0.51,
+        0.49
+      ],
+      [
+        357.8,
+        -251.08,
+        0.55,
+        0.4
+      ],
+      [
+        356.91,
+        -251.63,
+        0.32,
+        0.38
+      ],
+      [
+        341.21,
+        -251.34,
+        0.66,
+        0.48
+      ],
+      [
+        340.32,
+        -250.77,
+        0.5,
+        0.46
+      ]
+    ]
+  },
+  "pavement_color_reference": {
+    "existing_asphalt_srgb": [
+      95,
+      99,
+      98
+    ],
+    "existing_concrete_srgb": [
+      160,
+      158,
+      144
+    ],
+    "source": "corridors-road vertex colors near the four existing approaches. Transition into the existing asphalt color over 3.3 m at the edge."
+  }
+}
