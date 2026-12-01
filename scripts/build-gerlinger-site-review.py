@@ -439,15 +439,18 @@ def export(
     ground_layer="gerlinger-paving",
     vegetation=None,
     walkable=None,
+    details=None,
 ):
     scene = trimesh.Scene()
     vegetation = vegetation or {}
     walkable = walkable or {}
+    details = details or {}
     for name, mesh in (
         *buildings.items(),
         (ground_node, terrain),
         *vegetation.items(),
         *walkable.items(),
+        *details.items(),
     ):
         colors = mesh.visual.vertex_colors.copy()
         srgb = colors[:, :3].astype(float) / 255
@@ -479,6 +482,8 @@ def export(
                     "asset_kind": "landscape-detail",
                     "detail_kind": "vegetation",
                 }
+            elif name in details:
+                node["extras"] = {"asset_kind": "landscape-detail", "asset_id": name}
             elif name in walkable:
                 node["extras"] = {"asset_kind": "landscape-surface", "asset_id": name}
         for mesh in tree["meshes"]:
@@ -495,6 +500,7 @@ def export(
         ground_node,
         *vegetation,
         *walkable,
+        *details,
     }
     assert np.allclose(scene.bounds, reload.bounds, atol=0.00005)
 

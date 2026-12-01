@@ -6,6 +6,21 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-01 - 补建 McKenzie Hall 东侧下沉庭院
+
+- 按建成照片补建砾石、排水带、铺面、三处植床、两株代表性针叶树和约 14.66 米木座椅，庭院内加入 14.35 米步道。材质、植栽尺寸为视觉估计，外部台阶连接和石方尖碑待现场复核。[场地复核](docs/friendly-collier-mckenzie-exterior-review-2026-11-24.md#east-sunken-garden-timber-seating-and-walk)。
+- 桌面和手机冷缓存各加载 611 个室外模型，各通过 144 个庭院内步行采样和 1,500 个周边路线采样。键盘实走 10.43 米，模拟 GLB 返回 404 时保留 611 个室外模型。两次导出一致，四个原有网格缓冲区一致。已在研究工作树验证，纳入本次发布。[同视角对照](D:/github/opencampus-interior-research-20261116/exterior-l2/mckenzie-east-garden-20261201/mckenzie-garden-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/mckenzie-east-garden-20261201/garden-verification.json)。
+
+## 2026-12-01 - 配准 EMU 圆形广场九根部落旗杆
+
+- 按两期县航片、校方资料和地面影像配准九根旗杆。重建渐缩杆体、圆形混凝土基座、牌座、杆圈与升旗绳。7.62 米杆体高度与设施剖面为估计。旗面和单件铭牌图案仍待核对。[场地复核](docs/pilot-hardscape-l2-2026-11-26.md#many-nations-flag-project-at-the-emu-amphitheater)。
+- 桌面和手机冷缓存各加载 611 个室外模型，通过九个杆顶、45 个基座碰撞探点、九个牌座探点和 2,468 个步行采样。五条双向路线与基线一致，另一条绕开基座后双向各增加 0.201 米。第一人称键盘实走在西侧基座前停下。模拟 GLB 返回 404 时恢复六条原路线，保留 611 个室外模型。两个原网格、三个相依场地重导、78 项路线覆盖、九个服务文件哈希、677 项归档、202 项单测及生产构建均通过。已在研究工作树验证，纳入本次发布。[同视角对照](D:/github/opencampus-interior-research-20261116/exterior-l2/emu-tribal-flagpoles-20261201/emu-plaza-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/emu-tribal-flagpoles-20261201/flagpole-verification.json)。
+
+## 2026-12-01 - 细化 Duck Dunes 三片沙排球场
+
+- 按场地平面、2026 年开幕照片和 USA Volleyball 尺寸补建 5 厘米边带、深色包边、黄色织字的开孔网面、立柱护垫及条纹天线杆。设施剖面和字样尺寸为估算。沙地标高、通行开口和碰撞边界与基线一致。[场地复核](docs/hamilton-great-lawn-duck-dunes-2026-11-26.md#court-boundary-tapes-and-net-hardware)。
+- 桌面和手机冷缓存预览各加载 611 个室外模型，通过 72 个边带探点、12 个立柱与天线探点和 852 个路线采样。俯视图的 72 个边带像素探点均可辨。模拟 GLB 返回 404 时恢复原有建筑，保留两条双向入口路线，通过 248 个采样。两次导出、四个相依场地重导、78 项路线覆盖、七个服务文件哈希、677 项归档、查看器哈希、格式检查、202 项单测和生产构建均通过。已在研究工作树验证，纳入本次发布。[同视角对照](D:/github/opencampus-interior-research-20261116/exterior-l2/duck-dunes-court-fixtures-20261201/duck-dunes-net-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/duck-dunes-court-fixtures-20261201/court-verification.json)。
+
 ## 2026-12-01 - 补齐美术馆北阶低回墙与墙脚铺面
 
 - 重建 3.809 米低弧墙、圆形矮柱、一道通缝、两道浅凹槽和矩形壁面设施的可见部分，补齐墙脚 5.381 平方米铺面。2021 年县航片及两组 2011 年地面影像支持点位与约 1.16 米外露柱高。墙体截面和设施深度为估计，南端树冠下的墙体延伸仍待核实。[场地复核](docs/gerlinger-field-green-review-2026-11-26.md#low-return-at-the-museum-north-stair)。

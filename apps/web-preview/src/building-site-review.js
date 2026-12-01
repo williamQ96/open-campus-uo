@@ -339,6 +339,8 @@ function validWalkableGround(ground) {
     paths.length <= 8 &&
     paths.every(
       (path) =>
+        (path?.independent === undefined ||
+          (path.independent === true && path.end_enu_m === undefined)) &&
         validPoint(path?.anchor_enu_m) &&
         Array.isArray(path.points_enu_m) &&
         path.points_enu_m.length > 0 &&
@@ -356,11 +358,24 @@ function appendWalkablePath(graph, ground) {
         current.nodes_enu_m.findIndex(
           ([e, n]) => Math.hypot(e - east, n - north) < 0.025,
         );
-      return patchedNavigation(current, {
+      const existingAnchor = locate(path.anchor_enu_m);
+      if (path.independent && existingAnchor >= 0)
+        throw new Error(
+          "Independent exterior review path touches an existing node.",
+        );
+      const source = path.independent
+        ? {
+            ...current,
+            nodes_enu_m: [...current.nodes_enu_m, path.anchor_enu_m],
+          }
+        : current;
+      return patchedNavigation(source, {
         removed_edges: [],
         paths: [
           {
-            anchor: locate(path.anchor_enu_m),
+            anchor: path.independent
+              ? source.nodes_enu_m.length - 1
+              : existingAnchor,
             points: path.points_enu_m,
             end: path.end_enu_m && locate(path.end_enu_m),
           },

@@ -31,6 +31,7 @@ science_green = import_module("build-science-green-sundial")
 science_green_west = import_module("build-science-green-west")
 old_quad = import_module("build-old-campus-quad-landscape")
 university_walk = import_module("build-university-hall-walk")
+mckenzie = import_module("build-friendly-collier-mckenzie-site-review")
 cascade_access = import_module("build-cascade-courtyard-access")
 cascade_north = import_module("build-cascade-courtyard-north")
 onyx_green = import_module("build-onyx-green-walks")
@@ -323,6 +324,15 @@ def main():
             university_walk.route_coverage(green.site.read(university_walk.SPEC)),
         )
     )
+    court = green.site.read(mckenzie.SPEC)["models"]["030"]
+    if "east_garden" in court:
+        rows.append(
+            encode_coverage(
+                mckenzie.DIRECTORY,
+                mckenzie.garden_areas(court)[-1],
+                registration_tolerance=0.0,
+            )
+        )
     args.output.write_bytes((json.dumps(rows, separators=(",", ":")) + "\n").encode())
 
 

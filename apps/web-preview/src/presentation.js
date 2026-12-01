@@ -680,6 +680,7 @@ export async function loadPresentation(
   const hardscape = siteSurfaces.length
     ? {
         boxes: pilotHardscape?.boxes ?? [],
+        flagpoleBoxes: pilotHardscape?.flagpoleBoxes ?? [],
         height(x, z) {
           let height = pilotHardscape?.height(x, z);
           for (const sample of siteSurfaces) {

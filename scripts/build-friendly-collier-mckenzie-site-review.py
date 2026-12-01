@@ -2,12 +2,13 @@
 """Build Friendly Hall, Collier House and McKenzie Hall from registered exteriors."""
 
 import argparse
+from importlib import import_module
 from importlib.util import module_from_spec, spec_from_file_location
 import json
+from math import cos, sin
 from pathlib import Path
 
 import numpy as np
-import shapely
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
 import trimesh
@@ -24,6 +25,9 @@ SCENE = tools.SCENE
 SPEC = geometry.ROOT / "data/metadata/friendly-collier-mckenzie-site-review.json"
 DIRECTORY = "friendly-collier-mckenzie-review"
 GROUND = "friendly-collier-mckenzie-grounds"
+GARDEN_FLOOR = "mckenzie-garden-floor"
+GARDEN_BENCHES = "mckenzie-garden-benches"
+GARDEN_PLANTS = "mckenzie-garden-planting"
 
 BRICK = (148, 92, 81)
 RED_BRICK = (158, 99, 85)
@@ -105,7 +109,9 @@ def roof_partition(parts, footprint, sections, floor, wall_color, inset=0.34):
         if ridge - eave < 0.18:
             flat(parts, shell, floor, eave, wall_color, ROOF)
             flat(parts, outside, eave - 0.12, eave + 0.08, METAL, ROOF)
-            top = lambda e, n, z=eave + 0.06: z
+
+            def top(e, n, z=eave + 0.06):
+                return z
         else:
             planes = hip_planes(outside.bounds, eave, ridge)
             if label == "main-house":
@@ -635,6 +641,161 @@ def courtyard(parts, spec, field, blocked):
     return supports
 
 
+def timber_seat(parts, row, height):
+    start, stop = np.array(row["a"]), np.array(row["b"])
+    line = LineString([start, stop])
+    direction = (stop - start) / line.length
+    side = np.array((-direction[1], direction[0]))
+    width = row["width_m"]
+
+    def footprint(a, b, left, right):
+        return Polygon(
+            [
+                start + direction * u + side * v
+                for u, v in ((a, left), (b, left), (b, right), (a, right))
+            ]
+        )
+
+    length = line.length
+    for offset in np.linspace(0.30, length - 0.30, round(length / 1.2) + 1):
+        foot = footprint(
+            offset - 0.045, offset + 0.045, -width / 2 + 0.035, width / 2 - 0.035
+        )
+        top = height(*foot.centroid.coords[0])
+        flat(parts, foot, top - 0.028, top + 0.398, (86, 70, 52))
+    bare = (147, 103, 62)
+    for a, b in zip(np.linspace(0, length, 5)[:-1], np.linspace(0, length, 5)[1:]):
+        for i in range(4):
+            margin = -width / 2 + i * width / 4
+            slat = footprint(
+                a + 0.004, b - 0.004, margin + 0.003, margin + width / 4 - 0.003
+            )
+            site.surface(
+                parts,
+                slat,
+                min(height(*start), height(*stop)) + 0.35,
+                lambda e, n: height(e, n) + 0.445,
+                bare,
+                (170 + 4 * i, 125 + 3 * i, 78 + 2 * i),
+            )
+    return footprint(0, length, -width / 2, width / 2).envelope
+
+
+def garden_areas(spec):
+    source = spec["east_garden"]
+    court = Polygon(spec["court_outline"]).buffer(-0.23)
+    stairs = box(*spec["court_stairs"]).buffer(0.16)
+    built = Polygon(spec["ground_footprint_enu_m"]).union(stairs)
+    candidate = court.difference(built).intersection(
+        box(-582.99, 171.95, -569.6, 193.45)
+    )
+    central, east, north = [
+        Polygon(source[key]).intersection(candidate)
+        for key in ("central_bed", "east_bed", "north_bed")
+    ]
+    beds = union([central, east, north])
+    gravel = Polygon(source["gravel"]).intersection(candidate)
+    drain = Polygon(source["drain"]).intersection(gravel).difference(beds)
+    stone = gravel.difference(beds.union(drain))
+    paving = candidate.difference(gravel.union(beds))
+
+    return candidate, central, east, north, drain, stone, paving
+
+
+def mckenzie_garden(spec, field):
+    source = spec["east_garden"]
+    planting_tools = import_module("build-university-hall-walk")
+    mesh_helper = planting_tools.site
+    top_surface = mesh_helper.landscape.top_surface
+
+    # Curtain walls and the stair retain their established footprint and levels.
+    floors, furniture, planting = [], [], []
+    candidate, central, east, north, drain, stone, paving = garden_areas(spec)
+    beds = union([central, east, north])
+
+    def height(e, n):
+        return geometry.sample_ground(field, e, n) + 0.123
+
+    top_surface(floors, beds, height, (104, 88, 65), cell=0.64)
+    top_surface(floors, stone, height, (132, 128, 118), cell=0.59)
+    top_surface(floors, drain, height, (104, 104, 98), cell=0.43)
+    top_surface(floors, paving, height, (133, 128, 115), cell=0.74)
+    west, south, right, end = paving.bounds
+    for i, x in enumerate(np.arange(west, right, 1.15)):
+        for j, y in enumerate(np.arange(south, end, 1.12)):
+            tile = paving.intersection(box(x + 0.008, y + 0.008, x + 1.142, y + 1.112))
+            if tile.is_empty:
+                continue
+            tint = (151, 155, 158)[(2 * i + j) % 3]
+            top_surface(
+                floors,
+                tile,
+                lambda e, n: height(e, n) + 0.014,
+                (tint, tint - 4, tint - 14),
+                cell=0.62,
+            )
+
+    solids = [timber_seat(furniture, row, height) for row in source["benches"]]
+    for tree in source["conifers"]:
+        e, n = tree["position_enu_m"]
+        assert central.covers(Point(e, n).buffer(tree["radius_m"] * 0.38))
+        solids.append(planting_tools.douglas_fir(planting, planting, field, tree))
+    rng = np.random.default_rng(202512)
+    for bed in (central, east, north):
+        left, low, right, high = bed.bounds
+        for x in np.arange(left + 0.18, right, 0.57):
+            for y in np.arange(low + 0.18, high, 0.63):
+                x1, y1 = x + rng.uniform(-0.16, 0.16), y + rng.uniform(-0.14, 0.14)
+                if not bed.contains(Point(x1, y1).buffer(0.19)):
+                    continue
+                z = height(x1, y1)
+                size = rng.uniform(0.16, 0.29)
+                for i in range(5):
+                    angle = i * 1.2566 + rng.uniform(-0.08, 0.08)
+                    mesh_helper.orb(
+                        planting,
+                        (
+                            x1 + cos(angle) * size * 0.41,
+                            y1 + sin(angle) * size * 0.41,
+                            z + size * 0.58,
+                        ),
+                        (size * 0.64, size * 0.61, size * 0.48),
+                        [(77, 106, 58), (91, 122, 63), (115, 134, 74)][i % 3],
+                        subdivisions=0,
+                    )
+    walk = source["walk"]
+    centerline = LineString([walk["anchor_enu_m"], *walk["points_enu_m"]])
+    assert paving.covers(centerline.buffer(0.50))
+    assert all(centerline.distance(solid) > 0.52 for solid in solids)
+    for n in np.arange(172.35, 188.67, 0.25):
+        e = rng.uniform(-573.10, -572.71)
+        if drain.buffer(-0.05).contains(Point(e, n)):
+            z = height(e, n)
+            mesh_helper.orb(
+                furniture,
+                (e, n, z + 0.018),
+                (0.043, 0.034, 0.024),
+                (118, 116, 107),
+                subdivisions=0,
+            )
+    return (
+        floors,
+        furniture,
+        planting,
+        solids,
+        {
+            "gravel_m2": round(stone.area, 3),
+            "east_walk_m": round(centerline.length, 3),
+            "drain_m2": round(drain.area, 3),
+            "beds_m2": round(beds.area, 3),
+            "pavers_m2": round(paving.area, 3),
+            "timber_seating_m": round(
+                sum(LineString([b["a"], b["b"]]).length for b in source["benches"]), 3
+            ),
+        },
+    )
+
+
 def build(spec, manifest, config, field, graph):
     meshes, records, terrain, solids, site_supports, gates = {}, [], [], [], [], []
     grade_paths = []
@@ -713,6 +874,7 @@ def build(spec, manifest, config, field, graph):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--audit", type=Path, required=True)
+    cli.add_argument("--stage", type=Path)
     args = cli.parse_args()
     spec = json.loads(SPEC.read_bytes())
     manifest = json.loads((SCENE / "manifest.json").read_bytes())
@@ -724,11 +886,34 @@ def main():
     meshes, records, ground, (count, clearance) = build(
         spec, manifest, config, field, graph
     )
-    output = SCENE / DIRECTORY
+    output = args.stage or (SCENE / DIRECTORY)
     output.mkdir(exist_ok=True)
     glb = output / "site.glb"
+    walkable, details, vegetation, boxes, garden_report = {}, {}, {}, [], {}
+    mckenzie_spec = spec["models"]["030"]
+    if "east_garden" in mckenzie_spec:
+        floors, furniture, planting, boxes, garden_report = mckenzie_garden(
+            mckenzie_spec, field
+        )
+        walkable[GARDEN_FLOOR] = trimesh.util.concatenate(floors)
+        details[GARDEN_BENCHES] = trimesh.util.concatenate(furniture)
+        vegetation[GARDEN_PLANTS] = trimesh.util.concatenate(planting)
+        nodes = graph["nodes_enu_m"]
+        routes = [LineString([nodes[a], nodes[b]]) for a, b, *_ in graph["edges"]]
+        minimum = min(line.distance(b) for line in routes for b in boxes)
+        assert minimum > 0.55
+        garden_report.update(
+            legacy_route_clearance_m=round(minimum, 3), collision_envelopes=len(boxes)
+        )
     site.memorial.gerlinger.export(
-        glb, meshes, ground, GROUND, "friendly-collier-mckenzie-paving"
+        glb,
+        meshes,
+        ground,
+        GROUND,
+        "friendly-collier-mckenzie-paving",
+        vegetation=vegetation,
+        walkable=walkable,
+        details=details,
     )
     descriptor = output / "site.json"
     payload = dict(
@@ -740,17 +925,25 @@ def main():
         sha256=tools.digest(glb),
         buildings=records,
     )
+    if boxes:
+        payload["closed_site_boxes_enu_m"] = [list(b.bounds) for b in boxes]
+        payload["source_navigation_sha256"] = tools.digest(SCENE / "navigation.json")
+        payload["walkable_ground"] = {
+            "bounds_enu_m": [list(garden_areas(mckenzie_spec)[0].bounds)],
+            "paths": [mckenzie_spec["east_garden"]["walk"]],
+        }
     descriptor.write_text(
         json.dumps(payload, separators=(",", ":")) + "\n", encoding="utf8", newline="\n"
     )
-    config["friendly_collier_mckenzie_site"] = dict(
-        url=f"{DIRECTORY}/site.json", sha256=tools.digest(descriptor)
-    )
-    config_path.write_text(
-        json.dumps(config, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf8",
-        newline="\n",
-    )
+    if args.stage is None:
+        config["friendly_collier_mckenzie_site"] = dict(
+            url=f"{DIRECTORY}/site.json", sha256=tools.digest(descriptor)
+        )
+        config_path.write_text(
+            json.dumps(config, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf8",
+            newline="\n",
+        )
     result = dict(
         buildings={
             b["id"]: {
@@ -761,6 +954,7 @@ def main():
             for b in records
         },
         route_edges=count,
+        mckenzie_east_garden=garden_report,
         nearest_route_m=round(clearance, 3),
         glb_sha256=payload["sha256"],
         descriptor_sha256=tools.digest(descriptor),

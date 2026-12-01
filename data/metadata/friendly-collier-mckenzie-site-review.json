@@ -1330,7 +1330,298 @@
           -568.91,
           217.5
         ]
-      ]
+      ],
+      "east_garden": {
+        "gravel": [
+          [
+            -581.7,
+            172.1
+          ],
+          [
+            -572.55,
+            172.1
+          ],
+          [
+            -572.48,
+            187.35
+          ],
+          [
+            -572.51,
+            190.05
+          ],
+          [
+            -573.76,
+            190.05
+          ],
+          [
+            -573.79,
+            193.38
+          ],
+          [
+            -581.68,
+            193.38
+          ]
+        ],
+        "central_bed": [
+          [
+            -580.75,
+            178.55
+          ],
+          [
+            -579.8,
+            176.92
+          ],
+          [
+            -578.12,
+            177.67
+          ],
+          [
+            -577.06,
+            179.36
+          ],
+          [
+            -577.19,
+            181.43
+          ],
+          [
+            -576.72,
+            182.84
+          ],
+          [
+            -576.51,
+            184.54
+          ],
+          [
+            -577.23,
+            186.62
+          ],
+          [
+            -578.34,
+            188.42
+          ],
+          [
+            -579.7,
+            189.77
+          ],
+          [
+            -580.41,
+            188.94
+          ],
+          [
+            -580.77,
+            187.05
+          ],
+          [
+            -580.35,
+            185.22
+          ],
+          [
+            -580.07,
+            183.74
+          ],
+          [
+            -580.46,
+            181.8
+          ]
+        ],
+        "east_bed": [
+          [
+            -570.94,
+            176.13
+          ],
+          [
+            -570.11,
+            176.6
+          ],
+          [
+            -569.78,
+            187.86
+          ],
+          [
+            -570.78,
+            187.62
+          ]
+        ],
+        "north_bed": [
+          [
+            -572.43,
+            190.55
+          ],
+          [
+            -570.2,
+            190.54
+          ],
+          [
+            -570.14,
+            193.05
+          ],
+          [
+            -572.42,
+            193.05
+          ]
+        ],
+        "drain": [
+          [
+            -573.18,
+            172.2
+          ],
+          [
+            -572.67,
+            172.2
+          ],
+          [
+            -572.62,
+            188.71
+          ],
+          [
+            -573.12,
+            188.7
+          ]
+        ],
+        "benches": [
+          {
+            "name": "east-wall-seat",
+            "a": [
+              -570.92,
+              177.06
+            ],
+            "b": [
+              -570.82,
+              185.25
+            ],
+            "width_m": 0.434
+          },
+          {
+            "name": "gravel-south-seat",
+            "a": [
+              -580.96,
+              172.99
+            ],
+            "b": [
+              -574.49,
+              172.99
+            ],
+            "width_m": 0.42
+          }
+        ],
+        "conifers": [
+          {
+            "id": 197110,
+            "position_enu_m": [
+              -579.08,
+              185.11
+            ],
+            "height_m": 4.15,
+            "radius_m": 1.53,
+            "trunk_radius_m": 0.105
+          },
+          {
+            "id": 197112,
+            "position_enu_m": [
+              -578.71,
+              179.25
+            ],
+            "height_m": 2.68,
+            "radius_m": 0.91,
+            "trunk_radius_m": 0.076
+          }
+        ],
+        "obelisk_reference": {
+          "location_enu_m": [
+            -576.26,
+            181.55
+          ],
+          "status": "Approximate aerial candidate, sculpture reproduction unverified."
+        },
+        "sources": {
+          "historic_assessment": {
+            "url": "https://cpfm.uoregon.edu/sites/default/files/2025-07/mckenzie-hall_preliminary-hp-assessment_2025_sm.pdf",
+            "sha256": "4f8e2fc275b413c16f3d3dc6e078edc7e2fe6094ea1d0f35f19c4bb003664d34",
+            "pages": 109,
+            "completed_garden_page": 67
+          },
+          "aerials": {
+            "bounds_enu_m": [
+              -589,
+              163,
+              -556,
+              201
+            ],
+            "sources": {
+              "2017": {
+                "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=493740.14928888186%2C4877091.282153052%2C493773.14928888186%2C4877129.282153052&bboxSR=3740&imageSR=3740&size=1386%2C1596&layers=show%3A29",
+                "sha256": "daf70395f217582854d6e4220336fe0d92ad4057b0e9edc3598b50aacda6ef6e",
+                "bytes": 1582267
+              },
+              "2021": {
+                "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=493740.14928888186%2C4877091.282153052%2C493773.14928888186%2C4877129.282153052&bboxSR=3740&imageSR=3740&size=1386%2C1596&layers=show%3A26",
+                "sha256": "e3260e29c3ee9d663b50a43781283ba4c2cf62ab2f1906961cc25fb005c2c31c",
+                "bytes": 1389833
+              },
+              "2023": {
+                "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=493740.14928888186%2C4877091.282153052%2C493773.14928888186%2C4877129.282153052&bboxSR=3740&imageSR=3740&size=1386%2C1596&layers=show%3A2",
+                "sha256": "95c0f117afceff870da80f79053dad25614c8dd6ffd0d5f256dd1e2d5d773c64",
+                "bytes": 1617554
+              },
+              "2025": {
+                "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=493740.14928888186%2C4877091.282153052%2C493773.14928888186%2C4877129.282153052&bboxSR=3740&imageSR=3740&size=1386%2C1596&layers=show%3A57",
+                "sha256": "8d6e70782162eb6cd105f69800c6d8d0518c5c001a0782477ea832f2b2062bd4",
+                "bytes": 1645553
+              }
+            }
+          },
+          "historical_lidar": {
+            "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+            "bounds_enu_m": [
+              -584,
+              169,
+              -564,
+              194
+            ],
+            "sha256": "1957607307de8bad87b42b154aa5897b58ff49fd86cf3092bee59c83864acf94",
+            "points": 7048,
+            "file_creation": "2017-10-31"
+          },
+          "fit_basis": "2023 aerial defines the exposed plan, 2024 and 2025 ground photos corroborate the material and fixture arrangement, and overlays follow the existing scene grade and stable entrance approaches."
+        },
+        "walk": {
+          "anchor_enu_m": [
+            -572.02,
+            175.0
+          ],
+          "independent": true,
+          "points_enu_m": [
+            [
+              -572.02,
+              177.0
+            ],
+            [
+              -572.01,
+              179.0
+            ],
+            [
+              -572.0,
+              181.0
+            ],
+            [
+              -571.98,
+              183.0
+            ],
+            [
+              -571.96,
+              185.0
+            ],
+            [
+              -571.95,
+              187.0
+            ],
+            [
+              -571.96,
+              189.35
+            ]
+          ]
+        }
+      }
     }
   }
 }

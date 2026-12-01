@@ -108,8 +108,11 @@ export async function installPilotHardscape(root, base, config, reviews) {
         await readPinnedScene(base + descriptor.url, descriptor.sha256),
       ),
     );
-    const { collision_boxes_enu_m: boxes, walkable_bounds_enu_m: bounds } =
-      data;
+    const {
+      collision_boxes_enu_m: boxes,
+      flagpole_boxes_enu_m: flagpoleBoxes = [],
+      walkable_bounds_enu_m: bounds,
+    } = data;
     const replacedKnight = reviews.some(
       ({ descriptorSha }) =>
         descriptorSha === config.knight_terrace_site?.sha256,
@@ -130,6 +133,9 @@ export async function installPilotHardscape(root, base, config, reviews) {
       !Array.isArray(boxes) ||
       boxes.length !== 6 ||
       !boxes.every(validBox) ||
+      !Array.isArray(flagpoleBoxes) ||
+      (flagpoleBoxes.length !== 0 && flagpoleBoxes.length !== 9) ||
+      !flagpoleBoxes.every(validBox) ||
       !Array.isArray(bounds) ||
       bounds.length !== 4 ||
       !bounds.every(validBox)
@@ -144,7 +150,10 @@ export async function installPilotHardscape(root, base, config, reviews) {
     if (
       !surface?.isMesh ||
       surface.userData.asset_kind !== "landscape-surface" ||
-      !detail?.isMesh
+      !detail?.isMesh ||
+      (flagpoleBoxes.length > 0 &&
+        (!scene.getObjectByName("emu-tribal-flagpoles")?.isMesh ||
+          !scene.getObjectByName("emu-tribal-flagpole-plinths")?.isMesh))
     )
       throw Error("Missing pilot hardscape meshes.");
     const cuts = data.cuts
@@ -176,6 +185,7 @@ export async function installPilotHardscape(root, base, config, reviews) {
     root.add(scene);
     return {
       boxes: remainingBoxes,
+      flagpoleBoxes,
       height: sampleSurface(surface, remainingBounds),
     };
   } catch (error) {

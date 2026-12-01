@@ -1496,6 +1496,8 @@ async function loadCampusScene(base, manifest, settings) {
       directory: "friendly-collier-mckenzie-review",
       ids: ["roof-556799cc", "roof-e5accf83", "roof-f61e9b20"],
       groundNode: "friendly-collier-mckenzie-grounds",
+      walkableGroundNode: "mckenzie-garden-floor",
+      navigationUrl: settings.navigation_url,
       replacedDetails: [
         "friendly-west-detail.json",
         "collier-house-detail.json",
@@ -4979,6 +4981,7 @@ try {
     .concat(
       presentation?.furnishingBoxes ?? [],
       presentation?.hardscape?.boxes ?? [],
+      presentation?.hardscape?.flagpoleBoxes ?? [],
       presentation?.refinedPavingCorridors?.oakBoxes ?? [],
     );
   const extraCollisionBoxes = attachCollisionBoxes(

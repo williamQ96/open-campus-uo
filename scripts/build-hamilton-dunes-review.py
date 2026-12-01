@@ -3,6 +3,7 @@
 
 import argparse
 from importlib import import_module
+from itertools import groupby
 import json
 from pathlib import Path
 
@@ -26,6 +27,8 @@ BUILDING = "uo-duck-dunes-support"
 GROUND = "hamilton-dunes-landscape"
 WALK = "hamilton-dunes-walkable"
 PARK = "hamilton-dunes-park-surface"
+NETS = "duck-dunes-court-nets"
+TAPES = "duck-dunes-boundary-tapes"
 NAME = "Duck Dunes Support Building"
 ADDRESS = "1680 East 13th Avenue"
 
@@ -164,61 +167,150 @@ def support_building(spec, field, paving, elevation):
     return ordered_mesh(trimesh.util.concatenate(parts)), data, shape
 
 
-def court_hardware(spec, parts, collision):
+# Original block lettering for the mesh inlays and pole sleeves.
+COURT_LETTERS = {
+    "D": ("11110", "11011", "11011", "11011", "11011", "11011", "11110"),
+    "U": ("11011", "11011", "11011", "11011", "11011", "11011", "11111"),
+    "C": ("11111", "11000", "11000", "11000", "11000", "11000", "11111"),
+    "K": ("11011", "11011", "11110", "11100", "11110", "11011", "11011"),
+    "S": ("11111", "11000", "11000", "11111", "00011", "00011", "11111"),
+}
+NET_CLOTH = (36, 35, 37)
+NET_WIRE = (44, 43, 42)
+NET_LETTERING = (222, 194, 40)
+
+
+def add_court_ribbons(parts, rectangles, north, color):
+    """Batch flat colored strips on the vertical net or padding face."""
+    corners = [
+        [(a, c, -north), (b, c, -north), (b, d, -north), (a, d, -north)]
+        for a, b, c, d in rectangles
+    ]
+    faces = np.arange(4 * len(corners)).reshape(-1, 4)[:, [0, 1, 2, 0, 2, 3]]
+    parts.append(
+        trimesh.Trimesh(
+            vertices=np.asarray(corners).reshape(-1, 3),
+            faces=faces.reshape(-1, 3),
+            vertex_colors=np.tile((*color, 255), (4 * len(corners), 1)),
+            process=False,
+        )
+    )
+
+
+def marked_runs(row):
+    """Return the half-open spans of the marked cells of a mask row."""
+    groups = groupby(enumerate(row), key=lambda item: item[1])
+    runs = []
+    for mark, group in groups:
+        if mark:
+            indices = [i for i, _ in group]
+            runs.append((indices[0], indices[-1] + 1))
+    return runs
+
+
+def court_net(parts, e, n, low, high, size, tape):
+    left, right = e - size / 2, e + size / 2
+    lower, upper = low + tape, high - tape
+    grid_x = np.linspace(left, right, round(size / 0.074) + 1)
+    grid_y = np.linspace(lower, upper, round((upper - lower) / 0.074) + 1)
+    wire = 0.0035
+    add_court_ribbons(
+        parts,
+        [(x - wire, x + wire, lower, upper) for x in grid_x]
+        + [(left, right, y - wire, y + wire) for y in grid_y],
+        n,
+        NET_WIRE,
+    )
+    for bottom in (low, upper):
+        parts.append(
+            cap(
+                box(left, n - 0.018, right, n + 0.018), bottom, bottom + tape, NET_CLOTH
+            )
+        )
+
+    # Use a closer mesh weave inside the gold lettering, with open cells.
+    glyphs = [tuple(row[::-1] for row in COURT_LETTERS[c]) for c in reversed("DUCKS")]
+    rows = ["00".join(letter[row] for letter in glyphs) for row in range(7)]
+    mask = np.array([[cell == "1" for cell in row] for row in rows])
+    mask = mask[::-1].repeat(4, axis=0).repeat(4, axis=1)
+    height = 0.77
+    middle = (lower + upper) / 2
+    x = np.linspace(e - 1.56, e + 1.56, mask.shape[1] + 1)
+    y = np.linspace(middle - height / 2, middle + height / 2, mask.shape[0] + 1)
+    wire = 0.0025
+    lettering = [
+        (x[a], x[b], level - wire, level + wire)
+        for j, row in enumerate(mask)
+        for level in [(y[j] + y[j + 1]) / 2]
+        for a, b in marked_runs(row)
+    ]
+    lettering += [
+        (pos - wire, pos + wire, y[a], y[b])
+        for i, col in enumerate(mask.T)
+        for pos in [(x[i] + x[i + 1]) / 2]
+        for a, b in marked_runs(col)
+    ]
+    add_court_ribbons(parts, lettering, n + 0.002, NET_LETTERING)
+
+
+def padded_post(parts, x, n, z):
+    post = Point(x, n).buffer(0.053, quad_segs=5)
+    parts.append(cap(post, z, z + 2.72, (205, 208, 201)))
+    half = 0.126
+    sleeve = box(x - half, n - half, x + half, n + half)
+    parts.append(cap(sleeve, z + 0.015, z + 1.81, (47, 42, 48)))
+    # Side straps secure the pad and leave the large lettered face clear.
+    for h in (0.25, 0.66, 1.08, 1.54):
+        band = box(x + half, n - 0.10, x + half + 0.013, n + 0.10)
+        parts.append(cap(band, z + h, z + h + 0.037, NET_CLOTH))
+
+    letters = []
+    for i, char in enumerate("DUCKS"):
+        top = z + 1.57 - i * 0.274
+        for row, cells in enumerate(COURT_LETTERS[char]):
+            d = top - row * 0.024
+            for a, b in marked_runs(cells):
+                # Read westward from the public north-side approach.
+                letters.append((x + 0.05 - b * 0.02, x + 0.05 - a * 0.02, d - 0.024, d))
+    add_court_ribbons(parts, letters, n + half + 0.002, NET_LETTERING)
+
+
+def court_hardware(spec, parts, tapes, collision):
     z = spec["sand_grade_m"]
     sand = box(*spec["sand_enu_m"])
+    finish = spec["court_finish"]
+    half_width, half_length = finish["width_m"] / 2, finish["length_m"] / 2
+    high = z + finish["net_top_m"]
+    low = high - finish["net_height_m"]
+    panel = finish["net_span_m"]
     sizes = []
     for e, n in spec["courts_enu_m"]:
-        playing = box(e - 4.0, n - 8.0, e + 4.0, n + 8.0)
+        playing = box(e - half_width, n - half_length, e + half_width, n + half_length)
         assert sand.buffer(-3.0).covers(playing)
-        a, b = (e - 4.55, n), (e + 4.55, n)
         sizes.append(round(playing.area, 3))
-        beam = LineString([a, b])
-        for point in (a, b):
-            parts.append(
-                cap(
-                    Point(point).buffer(0.084, quad_segs=6),
-                    z,
-                    z + 2.51,
-                    (119, 119, 110),
-                )
-            )
-            parts.append(
-                cap(
-                    Point(point).buffer(0.137, quad_segs=5),
-                    z + 0.04,
-                    z + 1.89,
-                    CHARCOAL,
-                )
-            )
-        low, high = z + 1.28, z + 2.24
-        for level in (low, high):
-            parts.append(
-                cap(
-                    beam.buffer(0.026, cap_style="flat"),
-                    level - 0.021,
-                    level + 0.022,
-                    CHARCOAL,
-                )
-            )
-        for t in np.linspace(0.014, 0.986, 70):
-            parts.append(
-                cap(
-                    beam.interpolate(t, normalized=True).buffer(0.008, quad_segs=1),
-                    low,
-                    high,
-                    (92, 88, 71),
-                )
-            )
-        for level in np.linspace(low + 0.12, high - 0.12, 7):
-            parts.append(
-                cap(
-                    beam.buffer(0.012, cap_style="flat"),
-                    level - 0.008,
-                    level + 0.008,
-                    (92, 88, 71),
-                )
-            )
+        outline = playing.difference(playing.buffer(-finish["line_width_m"]))
+        top_surface(tapes, outline, lambda *_: z + 0.006, NET_CLOTH, cell=5.0)
+        court_net(parts, e, n, low, high, panel, finish["net_tape_width_m"])
+        for sign in (-1, 1):
+            post_x = e + sign * 4.55
+            edge_x = e + sign * panel / 2
+            padded_post(parts, post_x, n, z)
+            tension = sorted((post_x, edge_x))
+            for level in (low + 0.045, high - 0.024):
+                rope = box(tension[0], n - 0.008, tension[1], n + 0.008)
+                parts.append(cap(rope, level - 0.008, level + 0.008, (161, 164, 155)))
+
+            line_x = e + sign * (half_width - finish["line_width_m"] / 2)
+            bottom = box(line_x - 0.024, n - 0.027, line_x + 0.024, n + 0.019)
+            parts.append(cap(bottom, low, high, NET_CLOTH))
+            parts.append(cap(bottom, high - 0.09, high + 0.105, NET_LETTERING))
+            shaft = Point(line_x, n + 0.011).buffer(0.007, quad_segs=3)
+            for segment in range(4):
+                level = high + segment * 0.2
+                color = ((216, 207, 182), (144, 52, 37))[segment % 2]
+                parts.append(cap(shaft, level, level + 0.2, color))
+
+        beam = LineString([(e - 4.55, n), (e + 4.55, n)])
         collision.append(list(beam.buffer(0.12, cap_style="square").bounds))
     return sizes
 
@@ -291,7 +383,7 @@ def scoreboard(spec, parts, collision, height):
             )
 
 
-def fittings(parts, height, path):
+def fittings(parts, height, path, retired):
     for e, n in (
         (130, -69.5),
         (139.5, -70.7),
@@ -301,7 +393,7 @@ def fittings(parts, height, path):
         (178.1, -124.4),
     ):
         p = Point(e, n)
-        if path.distance(p) < 0.60:
+        if (e, n) in retired or path.distance(p) < 0.60:
             continue
         top = height(e, n) + 0.44
         for a in (-0.60, 0.60):
@@ -318,6 +410,8 @@ def fittings(parts, height, path):
         (184.0, -11.2),
         (126.8, -10.9),
     ):
+        if (e, n) in retired:
+            continue
         z = height(e, n)
         point = Point(e, n)
         parts.append(
@@ -362,8 +456,7 @@ def land(spec, field):
     walk_region = box(a - 8.7, b - 11.75, c + 17.75, -5.0)
     paving = park_paving(spec, lawn, lane, sand, building)
     lawn = lawn.difference(paving)
-    colors = ([], [], [])
-    walk, base, detail = colors
+    walk, base, detail, nets, tapes = [], [], [], [], []
 
     def terrain_z(e, n):
         return absolute_grade(field, e, n) + 0.134
@@ -378,7 +471,7 @@ def land(spec, field):
         ]
     )
     top_surface(walk, sand.difference(lines), lambda *_: level, SAND, cell=2.65)
-    top_surface(walk, lines, lambda *_: level, (82, 77, 64), cell=2.65)
+    top_surface(walk, lines, lambda *_: level, SAND, cell=2.65)
     top_surface(walk, paving.intersection(walk_region), slope_z, PAVING)
     top_surface(base, paving.difference(walk_region), terrain_z, PAVING, cell=1.8)
     top_surface(base, lawn, lambda e, n: terrain_z(e, n) - 0.019, TURF, cell=1.55)
@@ -401,11 +494,16 @@ def land(spec, field):
     )
 
     collision = []
-    areas = court_hardware(spec, detail, collision)
+    areas = court_hardware(spec, nets, tapes, collision)
     curbs(spec, field, detail, collision)
     fence(spec, detail, collision, slope_z)
     scoreboard(spec, detail, collision, slope_z)
-    fittings(detail, terrain_z, paving)
+    fittings(
+        detail,
+        terrain_z,
+        paving,
+        set(map(tuple, spec.get("retired_fitting_anchors_enu_m", ()))),
+    )
     model, record, footprint = support_building(spec, field, walk, slope_z)
     assert len(collision) <= 16
     assert paving.buffer(0.025).covers(lane)
@@ -426,7 +524,18 @@ def land(spec, field):
             min(clearance_line.distance(box(*r)) for r in collision), 3
         ),
     )
-    return model, record, walk, base, detail, walk_region, collision, measurements
+    return (
+        model,
+        record,
+        walk,
+        base,
+        detail,
+        nets,
+        tapes,
+        walk_region,
+        collision,
+        measurements,
+    )
 
 
 def verify_sources(spec, config):
@@ -457,13 +566,15 @@ def verify_sources(spec, config):
     return removals
 
 
-def export_glb(path, model, walk, park, details):
+def export_glb(path, model, walk, park, details, nets, tapes):
     scene = trimesh.Scene()
     for name, mesh, kind in (
         (BUILDING, model, "building"),
         (WALK, walk, "landscape-surface"),
         (PARK, park, "landscape-surface"),
         (GROUND, details, "landscape-detail"),
+        (NETS, nets, "landscape-detail"),
+        (TAPES, tapes, "landscape-surface"),
     ):
         colors = mesh.visual.vertex_colors.copy()
         srgb = colors[:, :3] / 255
@@ -473,6 +584,9 @@ def export_glb(path, model, walk, park, details):
         colors[:, :3] = (linear * 255).round().astype(np.uint8)
         mesh.visual.vertex_colors = colors
         mesh.metadata.update(asset_id=name, asset_kind=kind)
+        if name == TAPES:
+            # Use the sand's render depth treatment without adding a standing surface.
+            mesh.metadata["heightfield_offset_m"] = 0.0
         scene.add_geometry(mesh, node_name=name, geom_name=name)
 
     def materials(tree):
@@ -482,8 +596,9 @@ def export_glb(path, model, walk, park, details):
         tree["materials"] = [
             {"pbrMetallicRoughness": {"metallicFactor": 0.025, "roughnessFactor": 0.86}}
         ]
+        tree["materials"].append({**tree["materials"][0], "doubleSided": True})
         for mesh in tree["meshes"]:
-            mesh["primitives"][0]["material"] = 0
+            mesh["primitives"][0]["material"] = int(mesh["name"] == NETS)
 
     path.write_bytes(
         trimesh.exchange.gltf.export_glb(
@@ -491,7 +606,14 @@ def export_glb(path, model, walk, park, details):
         )
     )
     reload = trimesh.load(path, force="scene", process=False)
-    assert set(reload.graph.nodes_geometry) == {BUILDING, WALK, PARK, GROUND}
+    assert set(reload.graph.nodes_geometry) == {
+        BUILDING,
+        WALK,
+        PARK,
+        GROUND,
+        NETS,
+        TAPES,
+    }
     assert np.allclose(scene.bounds, reload.bounds, atol=0.00005)
 
 
@@ -515,7 +637,9 @@ def main():
         assert digest(scene / name) == spec[f"source_{key}_sha256"]
     removals = verify_sources(spec, config)
     retired = [r["id"] for r in removals]
-    model, record, surfaces, park, details, region, boxes, metrics = land(spec, field)
+    (model, record, surfaces, park, details, nets, tapes, region, boxes, metrics) = (
+        land(spec, field)
+    )
     route = spec["visit_route"]
 
     edges, clearance = (
@@ -560,7 +684,9 @@ def main():
 
     args.stage.mkdir(parents=True, exist_ok=True)
     glb = args.stage / "site.glb"
-    export_glb(glb, model, walk, park_mesh, context)
+    net_mesh = ordered_mesh(trimesh.util.concatenate(nets))
+    boundary_mesh = ordered_mesh(trimesh.util.concatenate(tapes))
+    export_glb(glb, model, walk, park_mesh, context, net_mesh, boundary_mesh)
     payload = dict(
         source_presentation_sha256=config["asset_sha256"],
         source_base_model_sha256=manifest["model"]["sha256"],
@@ -596,6 +722,8 @@ def main():
         walkable_triangles=len(walk.faces),
         park_triangles=len(park_mesh.faces),
         detail_triangles=len(context.faces),
+        court_net_triangles=len(net_mesh.faces),
+        boundary_tape_triangles=len(boundary_mesh.faces),
     )
     fairmount.write_json(args.audit, metrics)
     print(json.dumps(metrics, indent=2))

@@ -256,7 +256,277 @@
         ],
         "height_m": 0.34
       }
-    ]
+    ],
+    "tribal_flagpoles": {
+      "title": "Many Nations Flag Project",
+      "dedicated": "2014-10-02",
+      "measurements": "Base centers estimated from 2023 and 2025 registered aerials, checked against 2017 and 2021 imagery and 2019 and 2026 ground views. Base elevations fit the current public scene. Pedestal, pole and plaque profiles are photo-based estimates.",
+      "aerial_control": {
+        "bounds_enu_m": [
+          -303,
+          -54,
+          -250,
+          -9
+        ],
+        "review_image_size_px": [
+          1272,
+          1080
+        ],
+        "sources": {
+          "2017": {
+            "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494026.14928888186%2C4876874.282153052%2C494079.14928888186%2C4876919.282153052&bboxSR=3740&imageSR=3740&size=1590%2C1350&layers=show%3A29",
+            "sha256": "2eea2c2299023e1bcf0d83befb56606ec175a9b624e33e0da85877b6687513cc",
+            "bytes": 1705228
+          },
+          "2021": {
+            "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494026.14928888186%2C4876874.282153052%2C494079.14928888186%2C4876919.282153052&bboxSR=3740&imageSR=3740&size=1590%2C1350&layers=show%3A26",
+            "sha256": "ee51f24212c889efd81d1ad0ba67048423777221358c7d48998b59d280c251b3",
+            "bytes": 1760043
+          },
+          "2023": {
+            "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494026.14928888186%2C4876874.282153052%2C494079.14928888186%2C4876919.282153052&bboxSR=3740&imageSR=3740&size=1590%2C1350&layers=show%3A2",
+            "sha256": "0f4e5574c6507382eec0d7a6d1abd71690c7055fccf9b0518b1f63c06f27fbc0",
+            "bytes": 1764487
+          },
+          "2025": {
+            "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&format=png32&bbox=494026.14928888186%2C4876874.282153052%2C494079.14928888186%2C4876919.282153052&bboxSR=3740&imageSR=3740&size=1590%2C1350&layers=show%3A57",
+            "sha256": "797083884453452531da586c6b1e07a47bb7b88f30527bf99fb97b9f027421cf",
+            "bytes": 1830607
+          }
+        }
+      },
+      "sources": {
+        "university_dedication": "https://news.uoregon.edu/content/nine-flags-ceremony-raises-banners-tribal-nations",
+        "proposal": {
+          "url": "https://business.uoregon.edu/sites/default/files/media/native-american-tribes-of-oregon-flagpole-project.pdf",
+          "sha256": "a866b4ec00e761de8d8315e69ebbce71a1f276dcff51517bee0dd06f635f7277",
+          "bytes": 5751740,
+          "pages": 6
+        },
+        "ground_photo": {
+          "url": "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/18eaf609-7572-4f71-907b-db9b130bf628/content",
+          "sha256": "78702c4b6742b85ea7043b46ebb1d0ac3ae5c046f6347503502a31be810d70d9",
+          "bytes": 3570950,
+          "pages": 57,
+          "pdf_page": 51
+        },
+        "retention_plan": {
+          "url": "https://cpfm.uoregon.edu/sites/default/files/2024-12/13th-ave-cpc-sd-presentation-copy-reduced.pdf#page=22",
+          "sha256": "3af639976dae22a1097cb1dabe1d035d92364398193f964b2783eedcffc34157"
+        },
+        "west_2019": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ZDh9HC9DWiZ3SyfBHJ0Uug&heading=86.72",
+        "north_2026": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIABIhBaHV_kT89yghUEdlPwcCPw&heading=154.84"
+      },
+      "poles": [
+        {
+          "id": "west-north",
+          "enu_m": [
+            -300.271,
+            -21.292
+          ],
+          "photo_centers_2023_2025": [
+            [
+              63,
+              297
+            ],
+            [
+              68,
+              293
+            ]
+          ],
+          "ground_m": 4.299,
+          "embed_to_m": 4.22,
+          "radius_m": 0.39,
+          "rise_m": 0.4,
+          "shaft_m": 7.62,
+          "top_m": 12.457
+        },
+        {
+          "id": "west-south",
+          "enu_m": [
+            -300.229,
+            -30.458
+          ],
+          "photo_centers_2023_2025": [
+            [
+              69,
+              516
+            ],
+            [
+              64,
+              514
+            ]
+          ],
+          "ground_m": 4.572,
+          "embed_to_m": 4.493,
+          "radius_m": 0.39,
+          "rise_m": 0.4,
+          "shaft_m": 7.62,
+          "top_m": 12.73
+        },
+        {
+          "id": "outer-west",
+          "enu_m": [
+            -292.542,
+            -42.062
+          ],
+          "photo_centers_2023_2025": [
+            [
+              251,
+              793
+            ],
+            [
+              251,
+              794
+            ]
+          ],
+          "ground_m": 4.288,
+          "embed_to_m": 4.195,
+          "radius_m": 0.34,
+          "rise_m": 0.34,
+          "shaft_m": 7.62,
+          "top_m": 12.386
+        },
+        {
+          "id": "outer-southwest",
+          "enu_m": [
+            -290.292,
+            -47.292
+          ],
+          "photo_centers_2023_2025": [
+            [
+              308,
+              920
+            ],
+            [
+              302,
+              918
+            ]
+          ],
+          "ground_m": 4.808,
+          "embed_to_m": 4.693,
+          "radius_m": 0.39,
+          "rise_m": 0.4,
+          "shaft_m": 7.62,
+          "top_m": 12.966
+        },
+        {
+          "id": "tier-southwest",
+          "enu_m": [
+            -285.708,
+            -37.979
+          ],
+          "photo_centers_2023_2025": [
+            [
+              413,
+              695
+            ],
+            [
+              417,
+              696
+            ]
+          ],
+          "ground_m": 3.601,
+          "embed_to_m": 3.496,
+          "radius_m": 0.37,
+          "rise_m": 0.4,
+          "shaft_m": 7.62,
+          "top_m": 11.759
+        },
+        {
+          "id": "tier-north",
+          "enu_m": [
+            -277.146,
+            -21.0
+          ],
+          "photo_centers_2023_2025": [
+            [
+              620,
+              289
+            ],
+            [
+              621,
+              287
+            ]
+          ],
+          "ground_m": 3.67,
+          "embed_to_m": 3.564,
+          "radius_m": 0.39,
+          "rise_m": 0.34,
+          "shaft_m": 7.62,
+          "top_m": 11.768
+        },
+        {
+          "id": "stage-north",
+          "enu_m": [
+            -272.0,
+            -17.312
+          ],
+          "photo_centers_2023_2025": [
+            [
+              745,
+              200
+            ],
+            [
+              743,
+              199
+            ]
+          ],
+          "ground_m": 4.1,
+          "embed_to_m": 3.987,
+          "radius_m": 0.39,
+          "rise_m": 0.4,
+          "shaft_m": 7.62,
+          "top_m": 12.258
+        },
+        {
+          "id": "outer-south",
+          "enu_m": [
+            -272.646,
+            -44.542
+          ],
+          "photo_centers_2023_2025": [
+            [
+              728,
+              850
+            ],
+            [
+              729,
+              856
+            ]
+          ],
+          "ground_m": 3.121,
+          "embed_to_m": 3.048,
+          "radius_m": 0.39,
+          "rise_m": 0.4,
+          "shaft_m": 7.62,
+          "top_m": 11.279
+        },
+        {
+          "id": "stage-southeast",
+          "enu_m": [
+            -267.167,
+            -41.292
+          ],
+          "photo_centers_2023_2025": [
+            [
+              861,
+              774
+            ],
+            [
+              859,
+              776
+            ]
+          ],
+          "ground_m": 3.439,
+          "embed_to_m": 3.334,
+          "radius_m": 0.32,
+          "rise_m": 0.4,
+          "shaft_m": 7.62,
+          "top_m": 11.597
+        }
+      ]
+    }
   },
   "planter": {
     "outline_enu_m": [

@@ -9,6 +9,7 @@ from pathlib import Path
 import struct
 
 import numpy as np
+from shapely.affinity import rotate, translate
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
 import trimesh
@@ -18,6 +19,8 @@ tools = import_module("build-athletic-exterior-review")
 decode = import_module("build-pilot-tree-clearance").mesh_arrays
 ROOT, SCENE = geometry.ROOT, geometry.SCENE
 PACKAGE = "pilot-hardscape-review"
+FLAGPOLES = "emu-tribal-flagpoles"
+FLAGPOLE_PLINTHS = "emu-tribal-flagpole-plinths"
 STONE = (176, 170, 151)
 COURT = (165, 160, 148)
 TRIM = (185, 173, 146)
@@ -214,6 +217,96 @@ def amphitheater(walkable, detail, data, field):
     return walls, ring_points
 
 
+def lathe(parts, e, n, profile, color):
+    mesh = trimesh.creation.revolve(np.asarray(profile), sections=16)
+    xyz = mesh.vertices.copy()
+    mesh.vertices = np.column_stack((xyz[:, 0] + e, xyz[:, 2], -xyz[:, 1] - n))
+    mesh.visual.vertex_colors = (*color, 255)
+    parts.append(mesh)
+
+
+def tribal_flagpoles(masts, plinths, spec, lines, center):
+    boxes, audits = [], []
+    for row in spec["poles"]:
+        e, n = row["enu_m"]
+        r = row["radius_m"]
+        ground = row["ground_m"]
+        cap = ground + row["rise_m"]
+        base = cap + 0.053
+        top = base + row["shaft_m"]
+        monument = Point(e, n).buffer(r, quad_segs=8)
+        seat = box(*monument.bounds)
+        clearance = min(line.distance(seat) for line in lines)
+        assert clearance > 0.62, row["id"]
+        boxes.append(seat)
+        lathe(
+            plinths,
+            e,
+            n,
+            [
+                (0, row["embed_to_m"]),
+                (r - 0.032, row["embed_to_m"]),
+                (r - 0.032, cap - 0.066),
+                (r, cap - 0.058),
+                (r, cap - 0.021),
+                (r - 0.025, cap),
+                (0, cap),
+            ],
+            (157, 151, 135),
+        )
+        plate_bearing = np.arctan2(center[1] - n, center[0] - e)
+        plaque = translate(
+            rotate(
+                box(0.155, -0.095, r - 0.055, 0.095),
+                plate_bearing,
+                origin=(0, 0),
+                use_radians=True,
+            ),
+            e,
+            n,
+        )
+        assert monument.covers(plaque), row["id"]
+        tools.flat(plinths, plaque, cap - 0.002, cap + 0.012, (111, 87, 61))
+        lathe(
+            masts,
+            e,
+            n,
+            [
+                (0, cap),
+                (0.132, cap),
+                (0.132, cap + 0.033),
+                (0.092, base),
+                (0.057, base),
+                (0.028, top),
+                (0.034, top + 0.012),
+                (0.038, top + 0.043),
+                (0.027, top + 0.071),
+                (0, top + 0.085),
+            ],
+            (193, 195, 190),
+        )
+        assert abs(top + 0.085 - row["top_m"]) < 0.0001
+        for angle in np.linspace(0, 2 * np.pi, 4, endpoint=False) + np.pi / 4:
+            x, y = e + 0.096 * np.cos(angle), n + 0.096 * np.sin(angle)
+            nut = Point(x, y).buffer(0.012, quad_segs=2)
+            tools.flat(masts, nut, cap + 0.027, cap + 0.047, (153, 157, 151))
+        tie = Point(e + 0.059, n + 0.034).buffer(0.0045, quad_segs=3)
+        tools.flat(masts, tie, cap + 1.02, top - 0.07, (139, 145, 142))
+        clamp = box(e + 0.014, n + 0.039, e + 0.068, n + 0.059)
+        tools.flat(masts, clamp, cap + 0.92, cap + 1.065, (161, 167, 163))
+        audits.append(
+            {
+                "id": row["id"],
+                "enu_m": [e, n],
+                "cap_m": round(cap, 3),
+                "top_m": row["top_m"],
+                "legacy_route_clearance_m": round(clearance, 3),
+            }
+        )
+    assert len(boxes) == 9
+    return boxes, audits
+
+
 def planter(parts, spec, field):
     area = box(*spec["outline_enu_m"])
     lip, soil = spec["coping_height_m"], spec["soil_height_m"]
@@ -324,6 +417,15 @@ def main():
         min(line.distance(piece) for line in lines) for piece in rail_boxes
     ]
     assert min(rail_clearance) > 0.53, rail_clearance
+    flagpole_meshes, plinth_meshes, flagpole_boxes, flagpole_audit = [], [], [], []
+    if flagpole_spec := spec["amphitheater"].get("tribal_flagpoles"):
+        flagpole_boxes, flagpole_audit = tribal_flagpoles(
+            flagpole_meshes,
+            plinth_meshes,
+            flagpole_spec,
+            lines,
+            spec["amphitheater"]["center_enu_m"],
+        )
     walkable_mesh = trimesh.util.concatenate(walkable)
     detail_mesh = trimesh.util.concatenate(detail)
     stage = trimesh.Scene()
@@ -333,6 +435,15 @@ def main():
     stage.add_geometry(
         detail_mesh, node_name="hardscape-detail", geom_name="hardscape-detail"
     )
+
+    for name, meshes in (
+        (FLAGPOLES, flagpole_meshes),
+        (FLAGPOLE_PLINTHS, plinth_meshes),
+    ):
+        if meshes:
+            stage.add_geometry(
+                trimesh.util.concatenate(meshes), node_name=name, geom_name=name
+            )
 
     def metadata(tree):
         tree["asset"]["copyright"] = (
@@ -344,7 +455,7 @@ def main():
         for node in tree["nodes"]:
             if node.get("name") == "hardscape-walkable":
                 node["extras"] = {"asset_kind": "landscape-surface"}
-            if node.get("name") == "hardscape-detail":
+            if node.get("name") in ("hardscape-detail", FLAGPOLES, FLAGPOLE_PLINTHS):
                 node["extras"] = {"asset_kind": "landscape-detail"}
         for mesh in tree["meshes"]:
             mesh["primitives"][0]["material"] = 0
@@ -384,6 +495,10 @@ def main():
         ]
         + [[-288.5, -43.5, -263.5, -18.5]],
     }
+    if flagpole_boxes:
+        payload["flagpole_boxes_enu_m"] = [
+            list(piece.bounds) for piece in flagpole_boxes
+        ]
     write(descriptor, payload, True)
     if args.stage is None:
         config["pilot_hardscape_site"] = {
@@ -395,6 +510,7 @@ def main():
         "flights": readings,
         "amphitheater_tread_probes": stage_readings,
         "route_edges": len(lines),
+        "tribal_flagpole_registrations": flagpole_audit,
         "rail_route_clearance_m": rail_clearance,
         "terrace_wall_segments": len(curved),
         "triangles": [len(walkable_mesh.faces), len(detail_mesh.faces)],

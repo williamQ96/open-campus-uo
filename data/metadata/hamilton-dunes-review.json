@@ -9,7 +9,9 @@
     "lawn": "https://news.uoregon.edu/content/get-update-construction-activity-around-university-0",
     "court_photos": "https://rowellbrokaw.com/blog/2026/9/23/uo-first-serve-event",
     "scoreboard": "https://cpfm.uoregon.edu/sites/default/files/2026-03/record_02_20_2026.pdf",
-    "survey_crosscheck": "https://www.openstreetmap.org/copyright"
+    "survey_crosscheck": "https://www.openstreetmap.org/copyright",
+    "court_finish_rules": "https://usavolleyball.org/wp-content/uploads/2023/09/2025-2027-USAV-Beach-Rules-Book_FINAL.pdf#page=19",
+    "court_finish_event": "https://goducks.com/news/2026/9/23/womens-beach-volleyball-oregon-beach-volleyball-opens-duck-dunes-with-first-serve-ceremony"
   },
   "batch": {
     "source_asset_sha256": "29f22c38eb5737fba2c8b3ab9618e049443c052e169e175f19428e66174ae896",
@@ -342,6 +344,20 @@
     [
       167.339,
       -30.901
+    ]
+  ],
+  "retired_fitting_anchors_enu_m": [
+    [
+      130,
+      -69.5
+    ],
+    [
+      139.5,
+      -70.7
+    ],
+    [
+      141.1,
+      -73.8
     ]
   ],
   "lawn_enu_m": [
@@ -937,5 +953,15 @@
         -21.069
       ]
     }
-  ]
+  ],
+  "court_finish": {
+    "width_m": 8.0,
+    "length_m": 16.0,
+    "line_width_m": 0.05,
+    "net_top_m": 2.24,
+    "net_height_m": 1.0,
+    "net_span_m": 8.5,
+    "net_tape_width_m": 0.075,
+    "interpretation": "Opening views support dark boundaries, a dark woven panel with central yellow lettering, folded dark pads, bright shafts, and striped court-limit antennae. Equipment profiles and lettering size are photo-based estimates."
+  }
 }
