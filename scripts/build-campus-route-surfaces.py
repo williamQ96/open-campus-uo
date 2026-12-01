@@ -35,6 +35,7 @@ cascade_north = import_module("build-cascade-courtyard-north")
 onyx_green = import_module("build-onyx-green-walks")
 onyx_bridge = import_module("build-onyx-bridge-underpass")
 price_courtyard = import_module("build-price-courtyard")
+starlin = import_module("build-glenn-starlin-courtyard")
 root = green.site.root
 scene = green.site.scene
 
@@ -311,6 +312,9 @@ def main():
                 ),
             ),
         ]
+    )
+    rows.append(
+        encode_coverage(starlin.PACKAGE, starlin.walkway(green.site.read(starlin.SPEC)))
     )
     args.output.write_bytes((json.dumps(rows, separators=(",", ":")) + "\n").encode())
 

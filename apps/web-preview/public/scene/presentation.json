@@ -2174,7 +2174,7 @@
   },
   "pioneer_cemetery_landscape_site": {
     "url": "pioneer-cemetery-landscape-review/site.json",
-    "sha256": "d9fbfa8d8159ebf7864adf1e392c6ab75eafa6c64bc4231ae4511e8a3aabd65c"
+    "sha256": "0c98200e102a590a0e420bf53386ee9b04c508cbc61b3661ad14ca762dc756b1"
   },
   "gerlinger_field_green_site": {
     "url": "gerlinger-field-green-review/site.json",
@@ -2230,7 +2230,7 @@
   },
   "hayward_midblock_site": {
     "url": "hayward-midblock-review/site.json",
-    "sha256": "dfd08a060df3bd9892fdba19aed98635cc095604cccf52a06313bb5685ec3364"
+    "sha256": "3d37c5661a40714f95366ea1f364a224a0a61711cc6a8ff99ed1baf8c5356bf2"
   },
   "east_fifteenth_hayward_site": {
     "url": "east-fifteenth-hayward-review/site.json",
@@ -2266,7 +2266,7 @@
   },
   "pioneer_cemetery_inner_grid_site": {
     "url": "pioneer-cemetery-inner-grid-review/site.json",
-    "sha256": "b940c220d3ac836873efbaf3b2e1631ebcb0c8141781cbd778ae2ec289dca92b"
+    "sha256": "749de75509ca5d8b60adee84fb11750adf813e8894f60dbfb0823645b11745b1"
   },
   "east_18th_west_approach_site": {
     "url": "east-eighteenth-west-approach-review/site.json",
@@ -2274,7 +2274,7 @@
   },
   "rankin_frontage_site": {
     "url": "rankin-frontage-review/site.json",
-    "sha256": "6aeb3b84e37c43a2724c4593ddabf827ab59e2eed603b8a7838c8a795058e49b"
+    "sha256": "62ad82468ade2af61b293fb276781b271dd8f7b263eb5eb5f9995145b445e5f5"
   },
   "northeast_campus_wayfinding_site": {
     "url": "northeast-campus-wayfinding-review/site.json",
@@ -2330,7 +2330,7 @@
   },
   "old_campus_quad_landscape_site": {
     "url": "old-campus-quad-landscape-review/site.json",
-    "sha256": "1b2f8ae408869f1a0c922ecd73f432f6a973fe0fb8ab4f6ae45a7c134c03934e"
+    "sha256": "e815a7d144e8fc33299a74b09fd61d3f3a2f2d2d50dc9065f882b5ac62e4023d"
   },
   "knight_terrace_site": {
     "url": "knight-library-terrace-review/site.json",
@@ -2346,10 +2346,14 @@
   },
   "scenery_blocks": {
     "url": "scenery-blocks/blocks.json",
-    "sha256": "9241c11ff1168a7f4c86a8835d696d3d59d503c3c4441c496e78d00105111e5c"
+    "sha256": "43c48e834bd66adaa614c940c656867148869927181c61c07084dfd1c48397bb"
   },
   "pioneer_cemetery_west_entry_site": {
     "url": "pioneer-cemetery-west-entry-review/site.json",
     "sha256": "a8d7e6cb06339c34b62be25739e2f8bebd6c01cae9a373184bf4a83c343022ef"
+  },
+  "glenn_starlin_courtyard_site": {
+    "url": "glenn-starlin-courtyard-review/site.json",
+    "sha256": "39eaf96acf138392ada89a10939ff1e44edc7ee9635217758cddd4bd5f228dc2"
   }
 }

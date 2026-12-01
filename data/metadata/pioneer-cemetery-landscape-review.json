@@ -633,28 +633,84 @@
     },
     {
       "name": "Carter",
+      "node": "pioneer-carter-heritage-rose",
+      "lot": "F 288",
+      "tour_stop": 19,
       "position_enu_m": [
+        -372.39,
+        -446.56
+      ],
+      "radius_m": 1.22,
+      "height_m": 1.72,
+      "cane_tip_height_ratio": 0.76,
+      "flowers_per_cluster": 3,
+      "flower_color": [
+        178,
+        52,
+        111
+      ],
+      "light_flower_color": [
+        228,
+        125,
+        174
+      ],
+      "source": "https://eugenepioneercemetery.org/carter-rose/",
+      "height_sample": {
+        "count": 29,
+        "range_m": [
+          0.62,
+          1.77
+        ],
+        "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+        "sample_sha256": "f30e1a1eafd8569a3b95e4ebaf92b11d2c33c501c7fd9869cfb5e206dead60b1",
+        "sample_center_enu_m": [-372.15, -446.52],
+        "sample_radius_m": 1.75,
+        "selected_height_range_m": [0.6, 3.4]
+      },
+      "old_proxy_enu_m": [
         -366.1,
         -446.6
-      ],
-      "radius_m": 0.92,
-      "flower_color": [
-        164,
-        92,
-        117
       ]
     },
     {
       "name": "A. J. Niles",
+      "node": "pioneer-niles-heritage-rose",
+      "lot": "G 448",
+      "tour_stop": 23,
       "position_enu_m": [
+        -403.51,
+        -519.0
+      ],
+      "radius_m": 1.18,
+      "height_m": 1.41,
+      "cane_tip_height_ratio": 0.91,
+      "flowers_per_cluster": 2,
+      "flower_color": [
+        170,
+        42,
+        105
+      ],
+      "light_flower_color": [
+        222,
+        100,
+        158
+      ],
+      "source": "https://eugenepioneercemetery.org/aj-niles-heritage-rose/",
+      "height_sample": {
+        "count": 49,
+        "range_m": [
+          0.62,
+          1.42
+        ],
+        "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+        "sample_sha256": "df0cf920eca56c721e46d6cc02786bc2ecbb5287bcee4fc54b2677201aadafa1",
+        "sample_center_enu_m": [-403.05, -518.64],
+        "sample_radius_m": 1.75,
+        "selected_height_range_m": [0.6, 3.4]
+      },
+      "old_proxy_enu_m": [
         -399.4,
         -516.3
-      ],
-      "radius_m": 0.66,
-      "flower_color": [
-        180,
-        106,
-        143
       ]
     },
     {

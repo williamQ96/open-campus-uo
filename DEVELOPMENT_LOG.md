@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-11-30 - Release four campus landscape L2 refinements
+
+- Refit the Carter and A. J. Niles heritage roses in Pioneer Cemetery. Add the Hayward practice-field divider net and floodlight, and refine the Condon Oak and Class of 1897 plaque in Old Campus Quad. Add the Glenn Starlin courtyard walks, planting beds, timber gateways, Tomanowos display, granite glacial erratic, petrified wood and specimen signs. Photographs and aerials inform placement and appearance. Exact dimensions and some positions remain estimates. [Landscape inventory](docs/landscape-l2-inventory.md).
+- Reproduce all four asset exports in the release worktree. Preserve the 25 existing route coverage footprints and add courtyard coverage. Regenerate the scenery catalog with the updated site hashes and verify that all 110 scenery meshes match the previous release byte for byte. Formatting, 205 unit tests, Vite production build, viewer pins and 659 archive checks pass. The main-branch push triggers the [GitHub Pages workflow](https://github.com/williamQ96/open-campus-uo/actions/workflows/pages.yml).
+
 ## 2026-11-29 - Prepare the Pioneer Cemetery west pedestrian entry for Pages
 
 - Add the 34.041 m footway from Lot 20 to Dorris Avenue, with 87.341 m² of asphalt, 24.260 m² of gravel and 14 pedestrian edges. The bend, widths and surface transition under canopy use estimates. The research browser checks measured 33.53 m between the entry junctions and restored the original detour when the GLB was unavailable. [Site review](docs/pioneer-cemetery-landscape-review-2026-11-26.md#lot-20-and-the-west-pedestrian-entry).

@@ -622,6 +622,109 @@
     ]
   ],
   "grade_note": "2023 ground mosaic minus a fitted 0.33 m offset. Blend exact Fenton path height at the west ties and clamp rises to the active terrain profile to avoid abrupt sides. The 2023 raster contains some tree and construction influence.",
+  "condon_oak": {
+    "tree_inventory_id": "2",
+    "recorded_caliper_inches": 48,
+    "inventory_dimensions_m": {
+      "height": 15.24,
+      "crown_width": 15.24
+    },
+    "point_cloud_q99_height_m": 28.265,
+    "point_cloud_max_height_m": 28.655,
+    "point_cloud_radius_m": 7.62,
+    "point_cloud": {
+      "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+      "bounds_enu_m": [
+        -440,
+        215,
+        -405,
+        249
+      ],
+      "sha256": "c4d74e58946f31ca43b15276d8a4b174b8b1bf30fa5d2adb5008e4f6d5aadd6f",
+      "points": 15359,
+      "file_creation": "2017-10-31"
+    },
+    "plaque": {
+      "title_lines": [
+        "CLASS",
+        "OF",
+        "1897"
+      ],
+      "width_m": 0.238,
+      "height_m": 0.185,
+      "center_height_m": 1.38,
+      "bearing_north_of_east_deg": -122.0
+    },
+    "sources": {
+      "inventory": {
+        "url": "https://fass-ig-web1.uoregon.edu/arcgis/rest/services/DistributedEdit/CampusTrees/FeatureServer/0/query?f=json&geometry=493856.14928888%2C4876998.28215305%2C493979.14928888%2C4877170.28215305&geometryType=esriGeometryEnvelope&inSR=3740&outSR=3740&returnGeometry=true&outFields=%2A&spatialRel=esriSpatialRelIntersects&where=1%3D1",
+        "file": "quad-campus-tree-inventory.json",
+        "sha256": "5baaee90129a3d5d25f2d6c5f255f426eb0a5e388ffc0a16be4d8e640c194c12",
+        "bounds": [
+          -473,
+          70,
+          -350,
+          242
+        ]
+      },
+      "assessment": {
+        "url": "https://cpfm.uoregon.edu/sites/default/files/villard_historicassessment_2022_0.pdf#page=37",
+        "sha256": "71c4e7afbf5380187c1701a13eef5b58e834c2132629c83319bf3ddc6308c550"
+      },
+      "tree_photograph": {
+        "photo_page": "https://news.uoregon.edu/campus-tree-dimensions-northwest-natives",
+        "url": "https://news.uoregon.edu/sites/default/files/styles/custom_xl/public/2025-04/240620_trees-on-campus_076-white-oak.jpg?itok=58NiDpNv",
+        "sha256": "566bd3999d71174411d8f383aa47a510679f017eb876cb2f99f7f4bd85d18108"
+      },
+      "aerials": [
+        {
+          "file": "villard-north-2017.png",
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493863.14928888%2C4877101.28215305%2C493964.14928888%2C4877181.28215305&bboxSR=3740&imageSR=3740&size=2020%2C1600&layers=show%3A29&format=png32",
+          "sha256": "67bafaa3c81aa05a13ae0f993b81d02b99f48af5d129b37f3a93547c43964bf9",
+          "bounds_enu_m": [
+            -466,
+            173,
+            -365,
+            253
+          ]
+        },
+        {
+          "file": "villard-north-2021.png",
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493863.14928888%2C4877101.28215305%2C493964.14928888%2C4877181.28215305&bboxSR=3740&imageSR=3740&size=2020%2C1600&layers=show%3A26&format=png32",
+          "sha256": "f7156f2bcacd464c9b2b64056d91a0cf72b90da9348bc692618ed8655dc7d8a8",
+          "bounds_enu_m": [
+            -466,
+            173,
+            -365,
+            253
+          ]
+        },
+        {
+          "file": "villard-north-2023.png",
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493863.14928888%2C4877101.28215305%2C493964.14928888%2C4877181.28215305&bboxSR=3740&imageSR=3740&size=2020%2C1600&layers=show%3A2&format=png32",
+          "sha256": "36f317d9f55d79b58339d7b0bee481dc58897eea6227e9f11f124dd9301df283",
+          "bounds_enu_m": [
+            -466,
+            173,
+            -365,
+            253
+          ]
+        },
+        {
+          "file": "villard-north-2025.png",
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493863.14928888%2C4877101.28215305%2C493964.14928888%2C4877181.28215305&bboxSR=3740&imageSR=3740&size=2020%2C1600&layers=show%3A57&format=png32",
+          "sha256": "1e77801c7c331044849bfc16dd671255e36b1fdfcdf755c02860a79f845412c6",
+          "bounds_enu_m": [
+            -466,
+            173,
+            -365,
+            253
+          ]
+        }
+      ]
+    },
+    "registration": "Oak center from recorded trunk point. Broad crown envelope guided by archived returns and dated aerials. Branch connections and scar geometry approximate the 2022 and 2024 photographs. Plaque wording, raised border and mounting on bark are documented. Its height, width and southwest bearing are display estimates."
+  },
   "trees": [
     {
       "id": "39",

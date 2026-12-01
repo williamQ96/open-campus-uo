@@ -2381,6 +2381,14 @@ async function loadCampusScene(base, manifest, settings) {
       ids: [],
       prerequisiteIds: ["context-oc-hayward", "roof-af9a4442"],
     },
+    "glenn-starlin-courtyard": {
+      descriptor: config?.glenn_starlin_courtyard_site,
+      directory: "glenn-starlin-courtyard-review",
+      groundNode: "glenn-starlin-walks",
+      walkableGroundNode: "glenn-starlin-walks",
+      navigationUrl: settings.navigation_url,
+      ids: [],
+    },
     "neighborhood-exterior-closeout": {
       descriptor: config?.neighborhood_exterior_closeout_site,
       directory: "neighborhood-exterior-closeout-review",
@@ -4610,6 +4618,7 @@ async function loadCampusScene(base, manifest, settings) {
     "onyx-bridge-underpass",
     "hayward-midblock",
     "east-fifteenth-hayward",
+    "glenn-starlin-courtyard",
     "neighborhood-exterior-closeout",
     "franklin-riverfront-closeout",
     "hamilton-dunes",

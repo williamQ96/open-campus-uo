@@ -68,6 +68,63 @@
       -466.56
     ]
   },
+  "turf_divider": {
+    "north_m": -359.73,
+    "posts_east_m": [
+      -126.7,
+      -120.64,
+      -114.57,
+      -108.54,
+      -102.46,
+      -96.36,
+      -90.34,
+      -84.31
+    ],
+    "net_height_m": 5.4,
+    "net_mesh_spacing_m": 0.32,
+    "floodlight": {
+      "east_m": -83.34,
+      "plan_fit_east_m": -82.49,
+      "height_m": 14.6,
+      "head_span_m": 2.94
+    },
+    "sources": {
+      "architect_gallery": "https://www.archdaily.com/983099/hayward-field-srg-partnership",
+      "west_field_photograph": {
+        "file": "architect-15.jpg",
+        "url": "https://images.adsttc.com/media/images/6299/ed0a/1c9d/bc01/6637/2b3a/large_jpg/hayward-field-srg-partnership_1.jpg?1654254893",
+        "sha256": "e224d8b59401c8b7440dff47415b96839e35aee82420cb148ea3c133b6bc6f14",
+        "size": [
+          2000,
+          1294
+        ]
+      },
+      "practice_level_plan": {
+        "file": "architect-53.jpg",
+        "url": "https://images.adsttc.com/media/images/6299/ec6d/1c9d/bc01/6637/2b2d/original/hayward-field-practice-level-plan-srg-1-6.jpg?1654254815",
+        "sha256": "69c26d5f8174d8babee5a50e1e64b481ba1fae828fb0cf06de3d960e3cdf5dcf",
+        "size": [
+          8400,
+          6000
+        ]
+      },
+      "orthophotos": {
+        "2021": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=494184.14928888186%2C4876563.282153052%2C494249.14928888186%2C4876577.282153052&bboxSR=3740&imageSR=3740&size=1170%2C252&layers=show%3A26&format=png32",
+          "sha256": "2434e8057b4e0b522cc149b4de11e193cf08fb65787cd21ea339e542660d5d2f"
+        },
+        "2023": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=494184.14928888186%2C4876563.282153052%2C494249.14928888186%2C4876577.282153052&bboxSR=3740&imageSR=3740&size=1170%2C252&layers=show%3A2&format=png32",
+          "sha256": "2177e7e95653493ab51b2f58780617b96aa778f06c869acfb31663c8facf27f9"
+        },
+        "2025": {
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=494184.14928888186%2C4876563.282153052%2C494249.14928888186%2C4876577.282153052&bboxSR=3740&imageSR=3740&size=1170%2C252&layers=show%3A57&format=png32",
+          "sha256": "472d5135c4f598ac1046346f36bc7def7eba962a8537dbc6ada41fa1a7241a52"
+        }
+      }
+    },
+    "registration": "Eight base shadows in the 2025 aerials align with eight circles along the divider in the SRG practice-level plan. The faint plan centerline ties the adjacent light mast to the same row. The modeled mast sits 0.85 m west of the plan estimate to clear the stadium footprint in the current scene. The 2021 and 2023 aerials confirm repeated spans. The net height and mesh spacing, floodlight height and fixture size are modeled estimates. The stadium-side stair and access at the east end remain unresolved."
+  },
   "pins": {
     "presentation": "29f22c38eb5737fba2c8b3ab9618e049443c052e169e175f19428e66174ae896",
     "model": "d126d021e75458a1bbda4b368dedc4744ff017b7d500126eff7abc811100892f",
@@ -1119,7 +1176,7 @@
     "venue_corridor": "https://hayward.uoregon.edu/about",
     "campus_plan": "https://cpfm.uoregon.edu/sites/default/files/finaldraft_20220531_proposed_amendments_secampusda.pdf",
     "flag_display": "https://hayward.uoregon.edu/hayward-field-flags",
-    "source_inferred_trees_sha256": "56b6fbb9e08c65f20e2a78d5ffca0f9a79d92ecabd49c888dda2f548286551e6",
+    "source_inferred_trees_sha256": "2d9642283eba72aee6c1251ec63de3f65104482dc5857dc76b0af8043d4fd506",
     "src_fields": {
       "campus_plan": "https://cpfm.uoregon.edu/sites/default/files/principle_12_design_area_special_conditions_2021_2.pdf",
       "university_recreation": "https://rec.uoregon.edu/fields",

@@ -6,6 +6,11 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-11-30 - 发布四处校园 L2 景观细化
+
+- 细化 Pioneer Cemetery 的 Carter 和 A. J. Niles 遗产玫瑰、Hayward 练习场间的挡球网与场灯，以及 Old Campus Quad 的 Condon Oak 和 1897 届纪念牌。补建 Glenn Starlin 庭院的步道、种植床、木门廊、Tomanowos 展示、冰川漂砾、硅化木和解说牌。模型参考航片及地面照片，部分位置及尺寸为估计。[景观台账](docs/landscape-l2-inventory.md)。
+- 四个场地包均在发布工作树重导一致。保留原有 25 个路线覆盖范围，新增庭院覆盖。用新场地哈希重导环境目录，110 个环境分块网格与上一版逐字节一致。格式、205 项单测、生产构建、查看器哈希和 659 项归档检查通过。推送 main 后由 [GitHub Pages](https://github.com/williamQ96/open-campus-uo/actions/workflows/pages.yml) 部署。
+
 ## 2026-11-29 - 准备发布 Pioneer Cemetery 西侧步行入口
 
 - 补建 Lot 20 至 Dorris Avenue 的 34.041 米步道，包括 87.341 平方米沥青面、24.260 平方米碎石面及 14 条步行边。树冠下的弯道、宽度及面层分界采用估算。研究预览实测两端入口之间为 33.53 米，模拟 GLB 缺失时恢复原绕行。[场地复核](docs/pioneer-cemetery-landscape-review-2026-11-26.md#lot-20-and-the-west-pedestrian-entry)。

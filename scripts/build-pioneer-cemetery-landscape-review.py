@@ -1138,6 +1138,103 @@ def rose(parts, field, row, index):
             )
 
 
+def folded_plant_surface(parts, center, axis, length, width, relief, color):
+    across = np.array([-axis[1], axis[0], 0])
+    vertices = np.array(
+        [
+            center - axis * length,
+            center + across * width,
+            center + axis * length,
+            center - across * width,
+            center + [0, 0, relief],
+            center - [0, 0, relief * 0.25],
+        ]
+    )
+    rim = [(i, (i + 1) % 4) for i in range(4)]
+    faces = [(b, a, 4) for a, b in rim] + [(a, b, 5) for a, b in rim]
+    mesh = trimesh.Trimesh(
+        vertices=vertices[:, [0, 2, 1]] * [1, 1, -1], faces=faces, process=False
+    )
+    mesh.visual.vertex_colors = np.tile((*color, 255), (len(vertices), 1))
+    parts.append(mesh)
+
+
+def ruffled_heritage_rose(parts, row, elevation):
+    e, n = row["position_enu_m"]
+    z = elevation(e, n)
+    radius, height = row["radius_m"], row["height_m"]
+    rng = np.random.default_rng(row["tour_stop"])
+    leaf_colors = ((61, 88, 49), (79, 104, 60), (98, 120, 67))
+    cane_color = (94, 91, 57)
+    for i in range(27):
+        angle = i * 2.39996
+        forward = np.array([np.cos(angle), np.sin(angle), 0])
+        side = np.array([-forward[1], forward[0], 0])
+        high = height * rng.uniform(0.43, 0.99)
+        spread = radius * rng.uniform(0.35, 0.92)
+        root = np.array([e, n, z - 0.055]) + forward * 0.09
+        shoulder = root + forward * (spread * 0.65) + [0, 0, high]
+        tip = root + forward * spread + [0, 0, high * row["cane_tip_height_ratio"]]
+        fork = root + forward * (spread * 0.27) + [0, 0, high * 0.55]
+        for a, b, width in (
+            (root, fork, 0.012),
+            (fork, shoulder, 0.008),
+            (shoulder, tip, 0.005),
+        ):
+            cylinder_between(parts, tuple(a), tuple(b), width, cane_color, sides=5)
+        for j, point in enumerate(
+            (fork, (fork + shoulder) / 2, shoulder, (shoulder + tip) / 2, tip)
+        ):
+            leaf_stem = side * rng.uniform(0.095, 0.19) * (-1 if j % 2 else 1)
+            end = point + leaf_stem + forward * 0.055 - [0, 0, 0.02]
+            cylinder_between(
+                parts, tuple(point), tuple(end), 0.004, cane_color, sides=4
+            )
+            for k in range(3):
+                leaf = (
+                    point
+                    + (end - point) * (0.65 + 0.26 * k)
+                    - forward * (k - 1) * 0.042
+                )
+                folded_plant_surface(
+                    parts,
+                    leaf,
+                    (forward if k == 1 else side) + [0, 0, rng.uniform(-0.64, 0.54)],
+                    0.124,
+                    0.075,
+                    0.036,
+                    leaf_colors[(i + j + k) % 3],
+                )
+        if i % 5 == 0:
+            continue
+        for j in range(row["flowers_per_cluster"]):
+            stem = (shoulder + tip) / 2 if j == 0 else tip
+            bloom = stem + side * ((j - 0.8) * 0.113) + [0, 0, rng.uniform(0.055, 0.13)]
+            cylinder_between(
+                parts, tuple(stem), tuple(bloom), 0.003, cane_color, sides=4
+            )
+            color = row["flower_color"] if (i + j) % 3 else row["light_flower_color"]
+            for count, ring, size, lift in (
+                (7, 0.044, 0.038, 0.008),
+                (5, 0.025, 0.029, 0.024),
+            ):
+                for k in range(count):
+                    theta = angle + k * np.pi * 2 / count
+                    direction = np.array([np.cos(theta), np.sin(theta), 0])
+                    tilt = 0.5 * float(direction @ forward)
+                    petal = bloom + direction * ring + [0, 0, lift + tilt * ring]
+                    folded_plant_surface(
+                        parts,
+                        petal,
+                        direction + [0, 0, tilt],
+                        size,
+                        size * 0.86,
+                        size * 0.53,
+                        color,
+                    )
+            orb(parts, bloom + [0, 0, 0.042], (0.016, 0.018, 0.015), (229, 172, 62), 0)
+
+
 def garrett_rose(parts, row, elevation):
     e, n = row["position_enu_m"]
     radius, height = row["radius_m"], row["height_m"]
@@ -1504,18 +1601,25 @@ def main():
     assert pin(foundation) == garrett_plot["ground_source_sha256"]
     ground_mesh = trimesh.load(foundation, force="mesh", process=False)
 
-    def garrett_grade(e, n):
+    def planting_grade(e, n):
         hits, _, _ = ground_mesh.ray.intersects_location([(e, 100, -n)], [(0, -1, 0)])
         assert len(hits), (e, n)
         return float(hits[:, 1].max())
 
+    heritage_planting = []
     for i, row in enumerate(spec["heritage_rose_positions"]):
         if row["name"] == "Garrett":
-            garrett_rose(garrett_plant, row, garrett_grade)
+            garrett_rose(garrett_plant, row, planting_grade)
+        elif "node" in row:
+            center = Point(row["position_enu_m"])
+            assert not center.buffer(row["radius_m"] + 0.25).intersects(site)
+            parts = []
+            ruffled_heritage_rose(parts, row, planting_grade)
+            heritage_planting.append((row["node"], parts, "landscape-vegetation"))
         else:
             rose(details, field, row, i)
     garrett_footing = garrett_stonework(
-        garrett_stones, field, garrett_plot, site, garrett_grade
+        garrett_stones, field, garrett_plot, site, planting_grade
     )
     perimeter = spec["perimeter_refinement"]
     old_markers = spec["marker_estimates"]
@@ -1559,6 +1663,7 @@ def main():
         (GAR_MONUMENT, gar, "landscape-detail"),
         (GAR_INSCRIPTIONS, gar_letters, "landscape-detail"),
         (GARRETT_ROSE, garrett_plant, "landscape-vegetation"),
+        *heritage_planting,
         (GARRETT_PLOT, garrett_stones, "landscape-detail"),
         (CANOPY, trees, "landscape-vegetation"),
         ("pioneer-cemetery-support", support, "landscape-detail"),
@@ -1622,6 +1727,7 @@ def main():
         "stair_treads": stair["treads"],
         "nominal_rise_m": round(rise, 4),
         "registered_rose_clusters": len(spec["heritage_rose_positions"]),
+        "refitted_heritage_rose_nodes": [node for node, _, _ in heritage_planting],
         "garrett_plot": {
             "lot": spec["garrett_plot"]["lot"],
             "curb_length_m": round(

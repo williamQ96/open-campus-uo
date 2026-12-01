@@ -6,6 +6,7 @@ from importlib import import_module
 from pathlib import Path
 
 import numpy as np
+import trimesh
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -16,6 +17,8 @@ PACKAGE = "hayward-midblock-review"
 GROUND = "hayward-midblock-paving"
 DETAIL = "hayward-midblock-furnishings"
 PLANTING = "hayward-midblock-planting"
+DIVIDER_NET = "hayward-field-divider-net"
+DIVIDER_LIGHT = "hayward-field-divider-light"
 WALK = (176, 170, 151)
 ALLEY = (154, 153, 140)
 RAIL = (82, 86, 77)
@@ -220,6 +223,66 @@ def src_edge(details, field, spec):
     return blockers
 
 
+def turf_divider(net, light, field, row):
+    n = row["north_m"]
+    height = row["net_height_m"]
+    positions = [
+        (e, n, site.ground_height(field, e, n) + 0.045) for e in row["posts_east_m"]
+    ]
+    steel, padding = (57, 61, 58), (43, 45, 42)
+    for e, n, z in positions:
+        site.cylinder_between(
+            net, (e, n, z - 0.09), (e, n, z + height + 0.1), 0.052, steel, sides=9
+        )
+        site.cylinder_between(
+            net, (e, n, z + 0.018), (e, n, z + 1.58), 0.074, padding, sides=8
+        )
+    for a, b in zip(positions[:-1], positions[1:], strict=True):
+        practice.mesh_barrier(net, a, b, height, row["net_mesh_spacing_m"], z_low=0.075)
+        for h in (0.075, height):
+            site.beam(net, (*a[:2], a[2] + h), (*b[:2], b[2] + h), 0.022, steel)
+    run = LineString([p[:2] for p in positions])
+
+    spec = row["floodlight"]
+    e = spec["east_m"]
+    z = site.ground_height(field, e, n) + 0.045
+    top = z + spec["height_m"]
+    half_span = spec["head_span_m"] / 2
+    galvanized, housing, lens = (133, 140, 136), (167, 171, 164), (216, 216, 203)
+    site.cylinder_between(
+        light, (e, n, z - 0.07), (e, n, z + 0.14), 0.29, WALK, sides=12
+    )
+    site.cylinder_between(
+        light, (e, n, z + 0.08), (e, n, z + 2.24), 0.097, galvanized, sides=10
+    )
+    site.cylinder_between(
+        light, (e, n, z + 2.17), (e, n, top + 0.07), 0.071, galvanized, sides=10
+    )
+    for direction, tier in ((1, top), (-1, top - 0.49)):
+        site.beam(
+            light, (e, n - half_span, tier), (e, n + half_span, tier), 0.093, galvanized
+        )
+        for offset in (-0.88, -0.28, 0.28, 0.88):
+            y = n + offset * half_span
+            face = trimesh.creation.box(extents=[0.36, 0.12, 0.30])
+            frame = trimesh.transformations.rotation_matrix(
+                np.deg2rad(-27 * direction), [1, 0, 0]
+            )
+            frame[:3, 3] = [e + direction * 0.135, tier - 0.096, -y]
+            face.apply_transform(frame)
+            face.visual.vertex_colors = (*housing, 255)
+            light.append(face)
+            glass = trimesh.creation.box(extents=[0.29, 0.018, 0.23])
+            glass.apply_translation([0, -0.061, 0])
+            glass.apply_transform(frame)
+            glass.visual.vertex_colors = (*lens, 255)
+            light.append(glass)
+    return [
+        box(*run.buffer(0.082).bounds),
+        box(e - 0.29, n - 0.29, e + 0.29, n + 0.29),
+    ], run.length
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", required=True, type=Path)
@@ -279,6 +342,13 @@ def main():
         [-161, -334.3, -72, -245.3],
     ]
     assert len(blockers) <= 16
+    divider_net, divider_light = [], []
+    divider_boxes, divider_length = turf_divider(
+        divider_net, divider_light, field, spec["turf_divider"]
+    )
+    divider_surface = Polygon(spec["field2"]["north_strip"]).difference(buildings)
+    assert all(divider_surface.covers(shape) for shape in divider_boxes)
+    blockers.extend(divider_boxes)
     edges, lengths = west.check_routes(
         original,
         spec["routes"],
@@ -305,6 +375,8 @@ def main():
         (GROUND, ground, "landscape-surface"),
         (DETAIL, details, "landscape-detail"),
         (PLANTING, plants, "landscape-vegetation"),
+        (DIVIDER_NET, divider_net, "landscape-detail"),
+        (DIVIDER_LIGHT, divider_light, "landscape-detail"),
         surface_layer=GROUND,
     )
     pins = spec["pins"]
@@ -334,6 +406,9 @@ def main():
         field1_grade=list(field1_fit),
         field1_fence_m=round(LineString(spec["field1_fence"]).length, 2),
         src_lights=len(spec["field_lights"]),
+        divider_net_m=round(divider_length, 3),
+        divider_net_posts=len(spec["turf_divider"]["posts_east_m"]),
+        divider_floodlight_m=spec["turf_divider"]["floodlight"]["height_m"],
         src_benches=len(spec["field1_benches"]),
         field2_m2=round(turf.area, 2),
         field2_grade=list(field_fit),
