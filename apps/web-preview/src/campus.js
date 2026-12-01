@@ -2030,6 +2030,7 @@ async function loadCampusScene(base, manifest, settings) {
       directory: "pioneer-cemetery-inner-grid-review",
       groundNode: "pioneer-inner-grid-grass",
       walkableGroundNode: "pioneer-inner-grid-grass",
+      maxWalkableBounds: 9,
       navigationUrl: settings.navigation_url,
       navigationPredecessors: [config?.pioneer_cemetery_landscape_site].filter(
         Boolean,
@@ -5642,6 +5643,16 @@ try {
         .getObjectsByProperty("isMesh", true)
         .find((mesh) => mesh.userData.surface_layer === "foundation")
     : null;
+  const reviewTerrainSurfaces = new Map();
+  for (const { ground, walkableMesh } of buildingReviews) {
+    if (ground)
+      reviewTerrainSurfaces.set(
+        ground.userData.surface_layer ?? ground.name,
+        ground,
+      );
+    if (walkableMesh && walkableMesh !== ground)
+      reviewTerrainSurfaces.set(walkableMesh.name, walkableMesh);
+  }
   window.__campus = {
     getState: () => ({
       ready: true,
@@ -5803,12 +5814,10 @@ try {
           bridge: ray.intersectObject(cascadeReview.link, false)[0]?.point.y,
         }),
         ...Object.fromEntries(
-          buildingReviews
-            .filter((review) => review.ground)
-            .map(({ ground }) => [
-              ground.userData.surface_layer,
-              ray.intersectObject(ground, false)[0]?.point.y,
-            ]),
+          Array.from(reviewTerrainSurfaces, ([name, surface]) => [
+            name,
+            ray.intersectObject(surface, false)[0]?.point.y,
+          ]),
         ),
       };
     },

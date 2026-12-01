@@ -10,6 +10,7 @@ import {
   KENDALL_CONTEXT_TREE_REMOVALS,
   KINCAID_CONTEXT_TREE_REMOVALS,
   KINCAID_PILOT_TREE_REMOVALS,
+  MUSEUM_STAIR_PILOT_TREE_REMOVALS,
   SOUTHWEST_CONTEXT_TREE_REMOVALS,
   SOUTHWEST_PILOT_TREE_REMOVALS,
 } from "./exterior-counts.js";
@@ -140,6 +141,19 @@ test("a damaged Southwest Campus Green bundle restores both sites' tree layers",
       DEFAULT_PILOT_TREES +
       SOUTHWEST_PILOT_TREE_REMOVALS +
       KINCAID_PILOT_TREE_REMOVALS,
+  });
+});
+
+test("a damaged museum stair bundle restores the tree at the wall", async ({
+  page,
+}) => {
+  await page.route("**/knight-museum-stair-review/site.glb", (route) =>
+    route.fulfill({ body: "damaged museum stair mesh" }),
+  );
+  expect(await readScene(page)).toMatchObject({
+    buildings: DEFAULT_SELECTABLE_BUILDINGS,
+    pilotTrees: DEFAULT_PILOT_TREES + MUSEUM_STAIR_PILOT_TREE_REMOVALS,
+    contextTrees: DEFAULT_BACKGROUND_TREES,
   });
 });
 

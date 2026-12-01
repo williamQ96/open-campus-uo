@@ -6,6 +6,32 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-01 - 发布 Spangler 庭院、Walton 西段与 GAR 墓区
+
+- 本批次含 Spangler 庭院座椅与植床、西 Walton 草地与墓碑边石、GAR 墓区铺装与纪念牌，以及 Hayward 地形与铺装诊断。参见下方本地证据及墓园的[西段墓碑](docs/pioneer-cemetery-inner-grid-2026-11-27.md#walton-avenue-west-plot-stones)和 [GAR 墓区](docs/pioneer-cemetery-landscape-review-2026-11-26.md#gar-plot-paving-and-the-2007-rededication-tablet)复核。
+- 发布工作树重建两套场景资源后逐字节一致，29 项路线记录一致。生产构建、206 项单测、格式检查、663 个归档文件、查看器哈希和 128 个本地服务文件哈希通过。仅为墓园场景放行第九个步行地面范围，以覆盖 GAR 铺装。场景分块索引更新为两套新版描述文件的哈希。
+
+## 2026-12-01 - 恢复景观地形与铺装的独立诊断
+
+- 对采用独立地形与可行走网格的场地，按名称分别报告两层。Hayward 南侧平台可独立核对铺装和替换地形。按已锁定的植被裁切校准浏览器台账，包括美术馆挡墙旁的 230 号程序树。[Hayward 复核](docs/hayward-midblock-review-2026-11-27.md#hayward-pavement-and-terrain-diagnostics)。
+- 桌面 Chrome 和手机模拟各在 12 处位置核对 15 个独立网格探点。两次模拟 GLB 返回 404 均保留 611 个室外模型。Hayward 回退恢复十株周边树，美术馆回退恢复一株程序树。生产构建、203 项单测、五个服务文件哈希、679 项归档、查看器哈希与格式检查均通过。改动保留在研究工作树。[验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/hayward-landscape-diagnostics-20261201/verification.json)。
+- 历史景观与周边树木两组浏览器回归共 12 项通过。此前的两项历史景观失败已通过复测。[完整浏览器日志](D:/github/opencampus-interior-research-20261116/exterior-l2/hayward-landscape-diagnostics-20261201/dev-suite.log)。
+
+## 2026-12-01 - 细化 Knight Library 南侧 Spangler 庭院
+
+- 按县航片和艺术家的现场照片配准四张木长椅和两处嵌入式植床，恢复长椅下的铺装凹位，并调整 48.591 米庭院支路以绕开植床和灯杆。座椅尺寸、植床边框和植物形态为估算。三件雕塑灯的实际锚点及作品几何仍待核实。[场地复核](docs/southwest-campus-green-review-2026-11-27.md#spangler-south-garden-seating-and-inset-planting)。
+- 桌面 Chrome 和手机模拟冷缓存各加载 611 个室外模型，均通过 12 个长椅探点、8 个植床碰撞探点、2,020 个登记路线探点和 2,112 个导航探点。模拟 GLB 返回 404 后，新旧版本均回退到 610 个室外模型。两次导出、六个字节一致的相邻资产包、80 项路径覆盖、15 个服务文件哈希、203 项单测、679 项归档检查、查看器哈希、格式检查、Ruff 和生产构建均通过。改动保留在研究工作树。[验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/spangler-south-garden-20261201/verification.json)。
+- 整体历史景观浏览器测试的 Hayward 中段地表和示范树数量与断言有差异。用改动前的庭院文件复测后复现相同读数，座椅和植床碰撞以外的状态字段一致。[测试日志](D:/github/opencampus-interior-research-20261116/exterior-l2/spangler-south-garden-20261201/historic-landscape.log) · [基线对照](D:/github/opencampus-interior-research-20261116/exterior-l2/spangler-south-garden-20261201/historic-control.json)。
+
+## 2026-12-01 - 接合 Walton Avenue 西段可核实的草地
+
+- 依据多期 Lane County 航片与 2017 年点云的 65 个地面回波，补齐中央草地缺口并延伸靠 Kelley 的草地边缘。新增 49.961 平方米草地沿用既有坡面，草地宽度采用估算。其余树冠遮挡段的贯通仍待近期地面证据。[场地复核](docs/pioneer-cemetery-inner-grid-2026-11-27.md#walton-avenue-west-grass-continuity)。
+- 桌面 Chrome 和手机模拟冷缓存各加载 611 个室外模型，均通过 27 个新增草地探点、13 个对照探点及 2,338 个支撑和碰撞探点。八条方向的路线与基线一致，西段仍绕行 293.037 米。模拟 GLB 返回 404 后仍加载 611 个室外模型，1,374 个路线探点通过。两次导出一致，1,590 个坡面探点、36 个保留网格、七个服务文件哈希、203 项单测、679 项归档、查看器哈希、格式检查及生产构建均通过。改动保留在研究工作树。[同视角对照](D:/github/opencampus-interior-research-20261116/exterior-l2/pioneer-walton-west-continuity-20261201/walton-west-continuity-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/pioneer-walton-west-continuity-20261201/verification.json)。
+
+## 2026-12-01 - 发布 McKenzie 庭院南梯与 Dads’ Gates 接驳
+
+- GitHub Pages 已部署 `fbd5e54`。桌面 Chrome 和手机模拟均以冷缓存核对 611 个室外模型 ID，加载完 110 个环境分块和 159 项细化任务，各通过 58.301 米路线双向共 668 个探点、36 个踏面探点、5 个立石碰撞点、4 个树干碰撞点和 9 个横道标线探点。126 个线上文件哈希与发布构建一致。本地两次注入 404 均保留 611 个模型。[部署](https://github.com/williamQ96/open-campus-uo/actions/runs/46630945618) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/mckenzie-approach-pages-20261201/online/release-verification.json)。
+
 ## 2026-12-01 - 接通 McKenzie 庭院南梯与 Dads’ Gates 轴线
 
 - 按县航片、校方地图及点云配准南侧转折步道，补建 52.529 平方米混凝土、三条横道标线、10.280 平方米植床和四株登记树。新增 30.495 米接驳至现有轴线路网。树冠遮挡下的宽度、坡度和树冠形态为估算。[场地复核](docs/friendly-collier-mckenzie-exterior-review-2026-11-24.md#upper-approach-to-dads-gates-axis)。

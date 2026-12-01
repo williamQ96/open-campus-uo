@@ -4174,7 +4174,7 @@
     "basis": "The source orthophotos show vegetated ground continuous across the legacy lawn limit at north -345 m. This cover is clipped inside Dorris Avenue, Kelley Drive, Shelley Lane and Risdon Lane. The sparse spots are visual estimates from open parts of the 2017, 2021, 2023 and 2025 photos. Existing turf and woodland shadows are compared across dates; the navigation and base relief remain authoritative."
   },
   "walton_east": {
-    "source_sha256": "bafeec52623f72bcb17f282da41e3abc6add2c6095e3bdded3dc51e11c4a1e20",
+    "source_sha256": "e9a94c812601ec5d0ef3ac8d770a1fa6c9709769fad8f766d518f0c662b2eabc",
     "grass_centerline_enu_m": [
       [
         -423.0290194460813,
@@ -4300,17 +4300,82 @@
     "basis": "The open eastern reach repeatedly shows a grassy lane between grave rows. Kelley Drive and Risdon Lane each remain gravel. The modeled tread follows the existing lane footprint. Western canopy openings are insufficient to register a continuous through route."
   },
   "walton_west_openings": {
-    "status": "Grass cover on exposed parts of the modeled Walton alignment. Under-canopy gaps retain the previous surface until direct evidence is available. The record supplies surface cover only.",
+    "status": "Two grass reaches on the modeled Walton alignment, with the central join and east opening margin refined against dated imagery and 2017 classified ground returns. Current through access and covered intervals require field review. This record supplies surface cover.",
     "reaches": [
-      {"east_range_m": [-504.2, -496.2], "visible_years": [2013, 2017]},
-      {"east_range_m": [-487.8, -467.3], "visible_years": [2017, 2021, 2023, 2025]},
-      {"east_range_m": [-451.6, -434.4], "visible_years": [2017, 2021, 2023, 2025]}
+      {
+        "east_range_m": [
+          -504.2,
+          -467.3
+        ],
+        "visible_years": [
+          2008,
+          2013,
+          2017,
+          2021,
+          2023,
+          2025
+        ]
+      },
+      {
+        "east_range_m": [
+          -454.4,
+          -434.4
+        ],
+        "visible_years": [
+          2017,
+          2021,
+          2023,
+          2025
+        ]
+      }
     ],
     "cover_width_m": 4.46,
-    "grass_rgb": [146, 168, 112],
-    "edge_grass_rgb": [156, 183, 125],
-    "sparse_grass_rgb": [156, 157, 111],
-    "sparse_grass_enu_m": []
+    "grass_rgb": [
+      146,
+      168,
+      112
+    ],
+    "edge_grass_rgb": [
+      156,
+      183,
+      125
+    ],
+    "sparse_grass_rgb": [
+      156,
+      157,
+      111
+    ],
+    "sparse_grass_enu_m": [],
+    "continuity_review": {
+      "county_orthophotos": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer",
+      "lidar_tile": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+      "lidar_date": "2017-10-31",
+      "central_join": {
+        "east_range_m": [
+          -496.2,
+          -487.8
+        ],
+        "visible_years": [
+          2008,
+          2017,
+          2023
+        ],
+        "ground_return_count_in_1m_each_side": 51,
+        "low_return_count_in_1m_each_side": 0
+      },
+      "east_opening_west_margin": {
+        "east_range_m": [
+          -454.4,
+          -451.6
+        ],
+        "visible_years": [
+          2017,
+          2023
+        ],
+        "ground_return_count_in_1m_each_side": 14,
+        "low_return_count_in_1m_each_side": 0
+      }
+    }
   },
   "walton_family_memorial": {
     "center_enu_m": [
@@ -5318,5 +5383,432 @@
         "height_m": 0.21
       }
     ]
+  },
+  "walton_west_plots": {
+    "markers": [
+      {
+        "id": "walton-west-middle-01",
+        "position_enu_m": [
+          -474.261,
+          -487.522
+        ],
+        "width_m": 0.63,
+        "depth_m": 0.43,
+        "height_m": 0.46,
+        "silhouette": "upright",
+        "observed_in": [
+          2017,
+          2023,
+          2025
+        ]
+      },
+      {
+        "id": "walton-west-middle-02",
+        "position_enu_m": [
+          -474.13,
+          -489.261
+        ],
+        "width_m": 0.66,
+        "depth_m": 0.4,
+        "height_m": 0.4,
+        "silhouette": "upright",
+        "observed_in": [
+          2017,
+          2023,
+          2025
+        ]
+      },
+      {
+        "id": "walton-west-middle-03",
+        "position_enu_m": [
+          -477.261,
+          -490.478
+        ],
+        "width_m": 0.68,
+        "depth_m": 0.44,
+        "height_m": 0.38,
+        "silhouette": "upright",
+        "observed_in": [
+          2017,
+          2023,
+          2025
+        ]
+      },
+      {
+        "id": "walton-west-middle-04",
+        "position_enu_m": [
+          -474.261,
+          -491.391
+        ],
+        "width_m": 0.6,
+        "depth_m": 0.38,
+        "height_m": 0.44,
+        "silhouette": "upright",
+        "observed_in": [
+          2017,
+          2023,
+          2025
+        ]
+      },
+      {
+        "id": "walton-west-middle-05",
+        "position_enu_m": [
+          -477.13,
+          -494.478
+        ],
+        "width_m": 0.62,
+        "depth_m": 0.36,
+        "height_m": 0.3,
+        "silhouette": "upright",
+        "observed_in": [
+          2017,
+          2023,
+          2025
+        ]
+      },
+      {
+        "id": "walton-west-middle-06",
+        "position_enu_m": [
+          -476.304,
+          -494.478
+        ],
+        "width_m": 0.53,
+        "depth_m": 0.35,
+        "height_m": 0.24,
+        "silhouette": "low",
+        "observed_in": [
+          2017,
+          2023,
+          2025
+        ]
+      },
+      {
+        "id": "walton-west-middle-07",
+        "position_enu_m": [
+          -483.13,
+          -497.261
+        ],
+        "width_m": 0.96,
+        "depth_m": 0.4,
+        "height_m": 0.24,
+        "silhouette": "low",
+        "observed_in": [
+          2017,
+          2023,
+          2025
+        ]
+      },
+      {
+        "id": "walton-west-middle-08",
+        "position_enu_m": [
+          -468.391,
+          -500.174
+        ],
+        "width_m": 0.68,
+        "depth_m": 0.43,
+        "height_m": 0.22,
+        "silhouette": "low",
+        "observed_in": [
+          2017,
+          2025
+        ]
+      },
+      {
+        "id": "walton-west-middle-09",
+        "position_enu_m": [
+          -468.348,
+          -501.261
+        ],
+        "width_m": 0.74,
+        "depth_m": 0.5,
+        "height_m": 0.27,
+        "silhouette": "low",
+        "observed_in": [
+          2017,
+          2025
+        ]
+      },
+      {
+        "id": "walton-west-middle-10",
+        "position_enu_m": [
+          -466.739,
+          -500.217
+        ],
+        "width_m": 0.69,
+        "depth_m": 0.4,
+        "height_m": 0.24,
+        "silhouette": "low",
+        "observed_in": [
+          2017,
+          2025
+        ]
+      },
+      {
+        "id": "walton-west-middle-11",
+        "position_enu_m": [
+          -477.13,
+          -488.478
+        ],
+        "width_m": 0.48,
+        "depth_m": 0.36,
+        "height_m": 0.63,
+        "silhouette": "upright",
+        "observed_in": [
+          2017,
+          2023,
+          2025
+        ]
+      },
+      {
+        "id": "walton-west-kelley-01",
+        "position_enu_m": [
+          -444.304,
+          -487.826
+        ],
+        "width_m": 0.65,
+        "depth_m": 0.37,
+        "height_m": 0.39,
+        "silhouette": "upright",
+        "observed_in": [
+          2017,
+          2023
+        ]
+      },
+      {
+        "id": "walton-west-kelley-02",
+        "position_enu_m": [
+          -444.261,
+          -488.783
+        ],
+        "width_m": 0.6,
+        "depth_m": 0.36,
+        "height_m": 0.41,
+        "silhouette": "upright",
+        "observed_in": [
+          2017,
+          2023
+        ]
+      },
+      {
+        "id": "walton-west-kelley-03",
+        "position_enu_m": [
+          -444.304,
+          -491.174
+        ],
+        "width_m": 0.58,
+        "depth_m": 0.36,
+        "height_m": 0.36,
+        "silhouette": "upright",
+        "observed_in": [
+          2017,
+          2023
+        ]
+      },
+      {
+        "id": "walton-west-kelley-04",
+        "position_enu_m": [
+          -444.261,
+          -492.348
+        ],
+        "width_m": 0.67,
+        "depth_m": 0.4,
+        "height_m": 0.4,
+        "silhouette": "upright",
+        "observed_in": [
+          2017,
+          2023
+        ]
+      },
+      {
+        "id": "walton-west-kelley-05",
+        "position_enu_m": [
+          -438.13,
+          -487.826
+        ],
+        "width_m": 0.6,
+        "depth_m": 0.37,
+        "height_m": 0.33,
+        "silhouette": "upright",
+        "observed_in": [
+          2017,
+          2023
+        ]
+      },
+      {
+        "id": "walton-west-kelley-06",
+        "position_enu_m": [
+          -431.957,
+          -488.522
+        ],
+        "width_m": 0.96,
+        "depth_m": 0.42,
+        "height_m": 0.24,
+        "silhouette": "low",
+        "observed_in": [
+          2017,
+          2023
+        ]
+      }
+    ],
+    "curbs": [
+      {
+        "id": "walton-west-middle-open-curb",
+        "points_enu_m": [
+          [
+            -483.261,
+            -496.435
+          ],
+          [
+            -483.261,
+            -495.826
+          ],
+          [
+            -480.435,
+            -495.826
+          ],
+          [
+            -480.391,
+            -496.739
+          ]
+        ],
+        "closed": false,
+        "observed_in": [
+          2017,
+          2023
+        ]
+      }
+    ],
+    "notes": [
+      "Use the 2023 orthophoto for most positions. Use the 2025 view for the three southeast stones visible there and in 2017. The 2017 image has a local eastward shift of about 0.7 m around these features.",
+      "Anonymous markers use repeated footprints and representative low or upright profiles. Width, depth, finished height, surface finish and facing are estimates. The lidar is historical and only a few low returns are consistent with features near the most exposed markers.",
+      "Trace only the north rim and its short returns where the verge is visible in both epochs. The open curb uses a representative low stone section. Shadowed continuations, other boundaries and inscriptions remain unresolved."
+    ],
+    "sources": {
+      "orthophotos": [
+        {
+          "grid_region": "middle",
+          "year": "2017",
+          "bounds_enu_m": [
+            -506,
+            -503,
+            -465,
+            -486
+          ],
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493823.14928888186%2C4876425.282153052%2C493864.14928888186%2C4876442.282153052&bboxSR=3740&imageSR=3740&size=943%2C391&format=png32&layers=show%3A29",
+          "sha256": "05dfa20ce06c3fc29d1fd278da31e80f992df54a866b29d8d9cf3ed1d720d3e3",
+          "dimensions": [
+            943,
+            391
+          ]
+        },
+        {
+          "grid_region": "middle",
+          "year": "2023",
+          "bounds_enu_m": [
+            -506,
+            -503,
+            -465,
+            -486
+          ],
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493823.14928888186%2C4876425.282153052%2C493864.14928888186%2C4876442.282153052&bboxSR=3740&imageSR=3740&size=943%2C391&format=png32&layers=show%3A2",
+          "sha256": "d6d1068bfb6ba81c9d902db848917646fbb456443522d6a88b4030b13abaa7bb",
+          "dimensions": [
+            943,
+            391
+          ]
+        },
+        {
+          "grid_region": "middle",
+          "year": "2025",
+          "bounds_enu_m": [
+            -506,
+            -503,
+            -465,
+            -486
+          ],
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493823.14928888186%2C4876425.282153052%2C493864.14928888186%2C4876442.282153052&bboxSR=3740&imageSR=3740&size=943%2C391&format=png32&layers=show%3A57",
+          "sha256": "0aa5ba74d6c31f3edf33a49b1d9d59febc0a05bb332ca1d27263bd36701d6a0e",
+          "dimensions": [
+            943,
+            391
+          ]
+        },
+        {
+          "grid_region": "kelley",
+          "year": "2017",
+          "bounds_enu_m": [
+            -451,
+            -504,
+            -422,
+            -479
+          ],
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493878.14928888186%2C4876424.282153052%2C493907.14928888186%2C4876449.282153052&bboxSR=3740&imageSR=3740&size=667%2C575&format=png32&layers=show%3A29",
+          "sha256": "d1b65d597d58dfd47bcfc5c6fbb4f6b226f016a62f367a35ce16ebbbe6564c7a",
+          "dimensions": [
+            667,
+            575
+          ]
+        },
+        {
+          "grid_region": "kelley",
+          "year": "2023",
+          "bounds_enu_m": [
+            -451,
+            -504,
+            -422,
+            -479
+          ],
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493878.14928888186%2C4876424.282153052%2C493907.14928888186%2C4876449.282153052&bboxSR=3740&imageSR=3740&size=667%2C575&format=png32&layers=show%3A2",
+          "sha256": "cf8e9fc2a04975eb5f245d2149d9abf24bcd60c28d4d8bba1f09d4a7e312a6b6",
+          "dimensions": [
+            667,
+            575
+          ]
+        },
+        {
+          "grid_region": "kelley",
+          "year": "2025",
+          "bounds_enu_m": [
+            -451,
+            -504,
+            -422,
+            -479
+          ],
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493878.14928888186%2C4876424.282153052%2C493907.14928888186%2C4876449.282153052&bboxSR=3740&imageSR=3740&size=667%2C575&format=png32&layers=show%3A57",
+          "sha256": "3fd8200fd7189170b3265aff4876760bc450557f5889e552e8ee504fe98cb27b",
+          "dimensions": [
+            667,
+            575
+          ]
+        }
+      ],
+      "point_cloud_catalog": "https://www.fisheries.noaa.gov/inport/item/57407/full-list",
+      "point_cloud_clips": [
+        {
+          "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+          "bounds_enu_m": [
+            -506,
+            -503,
+            -465,
+            -486
+          ],
+          "sha256": "6f329ef25f04174ccfe5ad674da988927fb662a045b5c7d67ffc40962e0ca758",
+          "points": 9268,
+          "file_creation": "2017-10-31"
+        },
+        {
+          "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+          "bounds_enu_m": [
+            -451,
+            -504,
+            -422,
+            -479
+          ],
+          "sha256": "91e1b29e4bdab0507a013b2f522a6ae24a1c8b9d08844580ac9ca63aee115949",
+          "points": 10659,
+          "file_creation": "2017-10-31"
+        }
+      ]
+    }
   }
 }

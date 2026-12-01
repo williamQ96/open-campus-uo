@@ -1,0 +1,322 @@
+{
+  "photo_fit": {
+    "vanishing_points_px": [
+      [2272.687, 1245.798],
+      [2373.167, 1281.606]
+    ],
+    "west_edge_east_m": -438.78,
+    "reference_plinth_front_corners_px": [
+      [1844, 1961],
+      [2353, 1963]
+    ],
+    "note": "Ground-plane fit of the 2025 front photograph to the existing west base course and the exposed west edge candidate, checked on multiple county aerials. The 2007 and 2011 photographs confirm paving form and relative placement. Ground elevations, marker sizes and shadowed row positions are estimates. The model covers the visible portion of the plot."
+  },
+  "west_curb_enu_m": [
+    [-438.78, -459.98],
+    [-438.78, -472.972]
+  ],
+  "pavement_rings_enu_m": [
+    [
+      [-438.704, -463.078],
+      [-438.704, -464.544],
+      [-438.066, -464.468],
+      [-437.377, -464.417],
+      [-436.197, -464.341],
+      [-435.077, -464.4],
+      [-434.114, -464.627],
+      [-432.461, -464.473],
+      [-430.661, -464.321],
+      [-430.51, -463.568],
+      [-431.835, -463.439],
+      [-432.995, -463.294],
+      [-434.451, -463.249],
+      [-435.479, -463.199],
+      [-436.837, -463.101],
+      [-437.907, -463.136]
+    ],
+    [
+      [-438.704, -467.589],
+      [-438.704, -469.103],
+      [-437.754, -469.091],
+      [-436.467, -469.123],
+      [-435.061, -469.135],
+      [-433.43, -469.098],
+      [-431.128, -469.117],
+      [-430.571, -468.987],
+      [-430.571, -467.578],
+      [-433.345, -467.445],
+      [-434.684, -467.569],
+      [-436.029, -467.619],
+      [-437.52, -467.61]
+    ],
+    [
+      [-434.875, -463.116],
+      [-434.892, -468.979],
+      [-433.72, -468.997],
+      [-433.821, -463.141]
+    ]
+  ],
+  "plaque": {
+    "center_enu_m": [-435.51, -466.09],
+    "size_east_north_m": [0.54, 0.755],
+    "setting_enu_m": [
+      [-436.334, -465.598],
+      [-436.334, -466.542],
+      [-435.127, -466.609],
+      [-435.127, -465.376]
+    ],
+    "sloped_height_m": [0.1, 0.23],
+    "lines": [
+      "G A R MEMORIAL PLOT",
+      "ESTABLISHED 1887",
+      "GEN J W GEARY POST NO 7",
+      "RENOVATION AND REDEDICATION",
+      "MAY 28 2007"
+    ]
+  },
+  "headstones": [
+    {
+      "position_enu_m": [-438.475, -460.024],
+      "row": 1,
+      "width_m": 0.44,
+      "thickness_m": 0.138,
+      "height_m": 0.99,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-438.475, -461.578],
+      "row": 1,
+      "width_m": 0.486,
+      "thickness_m": 0.138,
+      "height_m": 0.99,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-438.475, -462.662],
+      "row": 1,
+      "width_m": 0.5,
+      "thickness_m": 0.119,
+      "height_m": 0.99,
+      "tone": "pale",
+      "profile": "round",
+      "shield": true
+    },
+    {
+      "position_enu_m": [-438.475, -470.345],
+      "row": 1,
+      "width_m": 0.5,
+      "thickness_m": 0.138,
+      "height_m": 0.975,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-438.475, -471.942],
+      "row": 1,
+      "width_m": 0.5,
+      "thickness_m": 0.138,
+      "height_m": 0.79,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-435.273, -458.576],
+      "row": 2,
+      "width_m": 0.5,
+      "thickness_m": 0.138,
+      "height_m": 0.915,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-435.305, -460.539],
+      "row": 2,
+      "width_m": 0.5,
+      "thickness_m": 0.138,
+      "height_m": 0.887,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-435.192, -462.243],
+      "row": 2,
+      "width_m": 0.5,
+      "thickness_m": 0.138,
+      "height_m": 0.782,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-435.321, -470.948],
+      "row": 2,
+      "width_m": 0.5,
+      "thickness_m": 0.119,
+      "height_m": 0.99,
+      "tone": "pale",
+      "profile": "round",
+      "shield": true
+    },
+    {
+      "position_enu_m": [-435.495, -472.077],
+      "row": 2,
+      "width_m": 0.5,
+      "thickness_m": 0.138,
+      "height_m": 0.878,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-435.633, -473.617],
+      "row": 2,
+      "width_m": 0.5,
+      "thickness_m": 0.138,
+      "height_m": 0.968,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-430.479, -454.345],
+      "row": 3,
+      "width_m": 0.5,
+      "thickness_m": 0.138,
+      "height_m": 0.842,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-430.571, -455.78],
+      "row": 3,
+      "width_m": 0.5,
+      "thickness_m": 0.119,
+      "height_m": 0.896,
+      "tone": "pale",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-430.661, -457.623],
+      "row": 3,
+      "width_m": 0.5,
+      "thickness_m": 0.138,
+      "height_m": 0.616,
+      "tone": "weathered",
+      "profile": "block"
+    },
+    {
+      "position_enu_m": [-430.661, -459.294],
+      "row": 3,
+      "width_m": 0.5,
+      "thickness_m": 0.138,
+      "height_m": 0.768,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-430.631, -461.049],
+      "row": 3,
+      "width_m": 0.452,
+      "thickness_m": 0.138,
+      "height_m": 0.799,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-430.78, -462.844],
+      "row": 3,
+      "width_m": 0.472,
+      "thickness_m": 0.138,
+      "height_m": 0.99,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-430.104, -467.316],
+      "row": 3,
+      "width_m": 0.388,
+      "thickness_m": 0.119,
+      "height_m": 0.854,
+      "tone": "pale",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-430.751, -469.633],
+      "row": 3,
+      "width_m": 0.5,
+      "thickness_m": 0.119,
+      "height_m": 0.99,
+      "tone": "pale",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-430.956, -471.051],
+      "row": 3,
+      "width_m": 0.478,
+      "thickness_m": 0.138,
+      "height_m": 0.945,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-430.985, -472.334],
+      "row": 3,
+      "width_m": 0.5,
+      "thickness_m": 0.119,
+      "height_m": 0.817,
+      "tone": "pale",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-431.071, -473.991],
+      "row": 3,
+      "width_m": 0.447,
+      "thickness_m": 0.138,
+      "height_m": 0.807,
+      "tone": "weathered",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-430.898, -475.57],
+      "row": 3,
+      "width_m": 0.5,
+      "thickness_m": 0.119,
+      "height_m": 0.96,
+      "tone": "pale",
+      "profile": "round"
+    },
+    {
+      "position_enu_m": [-430.78, -477.155],
+      "row": 3,
+      "width_m": 0.5,
+      "thickness_m": 0.119,
+      "height_m": 0.914,
+      "tone": "pale",
+      "profile": "round"
+    }
+  ],
+  "sources": {
+    "current_photo": {
+      "url": "https://lookouteugene-springfield.com/story/columnists/2025/05/26/memorial-day-tracking-down-a-living-relative-of-the-old-soldier/",
+      "credit": "Craig Strobeck / Lookout Eugene-Springfield",
+      "date": "2025-05-22",
+      "sha256": "56d1398c649820432eeb2857ea86f835155f3d888dc98d81526b2ad9e292f8c8"
+    },
+    "2007_photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:GAR_Plot_Eugene_Pioneer_Cemetery_2007.jpg",
+      "credit": "Randy Fletcher",
+      "sha256": "abd4cd60bc550a33949f9d5d441b0b3ccd51475f29530bb11ee3f605ba715ebf"
+    },
+    "2011_photo": {
+      "url": "https://commons.wikimedia.org/wiki/File:Covell_Statue_and_Civil_War_Graves,_Pioneer_Cemetery_(Eugene,_Oregon).jpg",
+      "credit": "Visitor7",
+      "sha256": "b3c0b7a3fc33ca155294e6b57bea82da22097d55efad98f4f9055869b342c6ed"
+    },
+    "tablet_assessment": {
+      "url": "https://suvcw.org/sites/default/files/2023-09/OR_Lane_County_Eugene_GAR_Soldier_Monument_Pioneer_Cemetery_redacted.pdf#page=6",
+      "source_pdf_page": 6,
+      "sha256": "9365b5b9f830898bd7701291af8c1e9bc159ef6df6fc91719f4175658089a438",
+      "note": "The plaque face dates the rededication May 28, 2007. The caption below the ceremony image gives May 29."
+    },
+    "aerials": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer"
+  }
+}

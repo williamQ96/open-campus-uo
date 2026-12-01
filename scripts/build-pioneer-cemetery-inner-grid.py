@@ -22,6 +22,8 @@ PLANTS = "pioneer-inner-grid-shrubs"
 NORTHEAST_COVER = "pioneer-northeast-ground-cover"
 WALTON_GRASS = "pioneer-walton-east-grass"
 WALTON_WEST_GRASS = "pioneer-walton-west-grass"
+WALTON_WEST_MARKERS = "pioneer-walton-west-markers"
+WALTON_WEST_CURB = "pioneer-walton-west-curb"
 WALTON_MEMORIAL = "pioneer-walton-family-memorial"
 WALTON_INSCRIPTION = "pioneer-walton-family-inscription"
 SHELTON_STONE = "pioneer-shelton-mcmurphey-stone"
@@ -48,6 +50,9 @@ EARLY_ZINC = "pioneer-kitchen-kompp-jennings-zinc"
 EARLY_ZINC_TEXT = "pioneer-kitchen-kompp-jennings-tablets"
 JENNINGS_PILLOWS = "pioneer-jennings-pillow-markers"
 JENNINGS_PILLOW_TEXT = "pioneer-jennings-pillow-inscriptions"
+GAR_STONES = "pioneer-gar-plot-stones"
+GAR_TABLET = "pioneer-gar-rededication-tablet"
+GAR_JOINTS = "pioneer-gar-paving-joints"
 
 
 def footprint(row):
@@ -1645,6 +1650,119 @@ def jennings_zinc(parts, letters, record, grade):
     return box(e - a, n - b, e + a, n + b)
 
 
+def gar_headstone(parts, row, grade):
+    e, n = row["position_enu_m"]
+    width, thickness, height = (row[k] for k in ("width_m", "thickness_m", "height_m"))
+    z = grade(e, n)
+    _, _, _, _, point, slab = cemetery.fairmount.chapter.setup_face(
+        parts, (e, n + width / 2), (e, n - width / 2)
+    )
+    shoulder = z + height - min(0.12, width * 0.27)
+    if row["profile"] == "round":
+        crown = [
+            (width * f, shoulder + (z + height - shoulder) * rise)
+            for f, rise in [
+                (1, 0),
+                (0.86, 0.64),
+                (0.68, 0.91),
+                (0.5, 1),
+                (0.32, 0.91),
+                (0.14, 0.64),
+                (0, 0),
+            ]
+        ]
+    else:
+        crown = [(width, z + height), (0, z + height)]
+    color = {"pale": (195, 191, 167), "weathered": (119, 122, 109)}[row["tone"]]
+    slab(
+        Polygon([(0, z - 0.08), (width, z - 0.08), *crown]),
+        -thickness / 2,
+        thickness / 2,
+        color,
+    )
+    if row.get("shield"):
+        shield = [
+            (0.27, 0.69),
+            (0.73, 0.69),
+            (0.70, 0.55),
+            (0.50, 0.49),
+            (0.30, 0.55),
+            (0.27, 0.69),
+        ]
+        marks = [
+            point(x * width, thickness / 2 + 0.001, z + y * height) for x, y in shield
+        ]
+        for a, b in zip(marks[:-1], marks[1:], strict=True):
+            cemetery.beam(parts, a, b, 0.003, (151, 148, 133))
+    return box(e - thickness / 2, n - width / 2, e + thickness / 2, n + width / 2)
+
+
+def gar_tablet(parts, ground, row, grade):
+    e, n = row["center_enu_m"]
+    dx, dy = (size / 2 for size in row["size_east_north_m"])
+    low, high = row["sloped_height_m"]
+    pad = Polygon(row["setting_enu_m"])
+    z = grade(e, n)
+    cemetery.landscape.top_surface(
+        ground, pad, lambda x, y: grade(x, y) + 0.038, (140, 127, 111), cell=0.36
+    )
+    face = box(e - dx, n - dy, e + dx, n + dy)
+
+    def top(x, _):
+        return z + low + (x - e + dx) * (high - low) / (2 * dx)
+
+    base = min(grade(x, y) for x, y in face.exterior.coords) - 0.022
+    parts.append(
+        cemetery.geometry.shell(face, base, top, (179, 177, 164), (139, 133, 119))
+    )
+    for index, line in enumerate(row["lines"]):
+
+        def point(u, v):
+            x = e + 0.15 - index * 0.085 + v
+            return x, n - u, top(x, n - u) + 0.0015
+
+        cemetery.text_strokes(
+            parts,
+            line,
+            point,
+            min(0.032, (2 * dy - 0.09) / (len(line) * 1.23)),
+            0.031,
+            (66, 64, 55),
+        )
+    return pad, face
+
+
+def gar_plot(spec, ground, grade):
+    footing = box(-433.72, -467.3276, -431.08, -464.8724)
+    curb_axis = LineString(spec["west_curb_enu_m"])
+    curb = curb_axis.buffer(0.076, cap_style="flat")
+    pavement = unary_union([Polygon(ring) for ring in spec["pavement_rings_enu_m"]])
+    pavement = pavement.difference(footing.buffer(0.015, join_style="mitre"))
+    cemetery.landscape.top_surface(
+        ground, pavement, lambda e, n: grade(e, n) + 0.032, (165, 160, 144), cell=0.58
+    )
+
+    joints = []
+    e0, n0, e1, n1 = pavement.bounds
+    # Cut narrow seams into the footprint so they stop at the paving edges.
+    for e in np.arange(e0 + 1.26, e1, 1.41):
+        seam = pavement.intersection(box(e - 0.009, n0, e + 0.009, n1))
+        cemetery.landscape.top_surface(
+            joints, seam, lambda x, y: grade(x, y) + 0.046, (123, 118, 104), cell=0.42
+        )
+
+    stones = draped_plot_curb(curb_axis, grade, 0.076, 0.082, (139, 137, 122))
+    footprints = [gar_headstone(stones, row, grade) for row in spec["headstones"]]
+    tablet = []
+    pad, plaque = gar_tablet(tablet, ground, spec["plaque"], grade)
+    for i, mark in enumerate(footprints):
+        assert not mark.intersects(pavement.union(curb).union(pad).union(footing))
+        assert all(mark.distance(other) > 0.02 for other in footprints[:i])
+    assert not pad.intersects(pavement.union(footing))
+    extent = unary_union([curb, pavement, pad, *footprints])
+    return stones, tablet, joints, extent, [plaque, *footprints], pavement
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", type=Path, required=True)
@@ -2001,7 +2119,51 @@ def main():
         paving_mesh, west, west_plan.difference(protect), 0.018
     )
 
+    west_plots = spec["walton_west_plots"]
+    plot_paths = unary_union([main_paths, available, trails, west_plan, walton_outline])
+    protected = unary_union(
+        [plot_paths.buffer(0.6), all_edges.buffer(0.22), stems.buffer(0.07)]
+        + [center.buffer(0.82) for center in centers]
+        + [box(*bounds).buffer(0.22) for bounds in obstacles]
+    )
+    west_curb, west_markers = [], []
+    west_curb_shapes, west_marker_shapes = [], []
+    for row in west_plots["curbs"]:
+        shape = footprint(row)
+        assert parcel.covers(shape) and protected.disjoint(shape), row["id"]
+        cemetery.plot_curb(
+            west_curb, field, LineString(row["points_enu_m"]), (153, 146, 130)
+        )
+        west_curb_shapes.append(shape)
+    for index, row in enumerate(west_plots["markers"]):
+        e, n = row["position_enu_m"]
+        half_e = 0.58 * row["width_m"]
+        half_n = max(0.55 * row["depth_m"], 0.5 * row["width_m"])
+        shape = box(e - half_e, n - half_n, e + half_e, n + half_n)
+        assert parcel.covers(shape) and protected.disjoint(shape), row["id"]
+        assert all(
+            shape.distance(other) > 0.08
+            for other in [*west_curb_shapes, *west_marker_shapes]
+        ), row["id"]
+        assert row["height_m"] < 0.9, row["id"]
+        cemetery.marker(west_markers, field, row, index)
+        west_marker_shapes.append(shape)
+    west_stonework = unary_union([*west_curb_shapes, *west_marker_shapes])
+
+    gar_source = metadata / "pioneer-gar-plot-landscape.json"
+    gar = cemetery.read(gar_source)
+    gar_stones, gar_plaque, gar_joints, gar_extent, gar_boxes, gar_paving = gar_plot(
+        gar, ground, plot_grade
+    )
+    assert parcel.covers(gar_extent) and main_paths.distance(gar_extent) > 0.6
+    gar_solid = unary_union(gar_boxes)
+    assert stems.distance(gar_solid) > 0.07
+    assert min(gar_solid.distance(marker) for marker in centers) > 0.65
+    assert all(gar_solid.distance(box(*bounds)) > 0.1 for bounds in obstacles)
+    obstacles.extend(shape.bounds for shape in gar_boxes)
+
     links = spec["gravel_way_links"]
+    walkable = {**links, "bounds_enu_m": [*links["bounds_enu_m"], gar_paving.bounds]}
     original = cemetery.read(navigation)["nodes_enu_m"]
     parent_nodes = [
         p
@@ -2030,6 +2192,8 @@ def main():
         (NORTHEAST_COVER, cover, "landscape-surface"),
         (WALTON_GRASS, walton_grass, "landscape-surface"),
         (WALTON_WEST_GRASS, west_grass, "landscape-surface"),
+        (WALTON_WEST_MARKERS, west_markers, "landscape-detail"),
+        (WALTON_WEST_CURB, west_curb, "landscape-detail"),
         (WALTON_MEMORIAL, monument, "landscape-detail"),
         (WALTON_INSCRIPTION, inscription, "landscape-detail"),
         (SHELTON_STONE, shelton, "landscape-detail"),
@@ -2056,6 +2220,9 @@ def main():
         (EARLY_ZINC_TEXT, early_letters, "landscape-detail"),
         (JENNINGS_PILLOWS, jennings_pillows, "landscape-detail"),
         (JENNINGS_PILLOW_TEXT, jennings_letters, "landscape-detail"),
+        (GAR_STONES, gar_stones, "landscape-detail"),
+        (GAR_TABLET, gar_plaque, "landscape-detail"),
+        (GAR_JOINTS, gar_joints, "landscape-surface"),
         surface_layer=GROUND,
     )
     asset_sha = cemetery.pin(asset)
@@ -2072,7 +2239,7 @@ def main():
             "sha256": asset_sha,
             "buildings": [],
             "closed_site_boxes_enu_m": obstacles,
-            "walkable_ground": links,
+            "walkable_ground": walkable,
         },
         compact=True,
     )
@@ -2091,6 +2258,15 @@ def main():
         "walton_east_grass_m2": round(walton_area, 2),
         "walton_west_openings_grass_m2": round(west_area, 2),
         "walton_west_openings_length_m": round(sum(r.length for r in west_reaches), 2),
+        "walton_west_markers": len(west_marker_shapes),
+        "walton_west_curb_length_m": round(
+            sum(LineString(row["points_enu_m"]).length for row in west_plots["curbs"]),
+            3,
+        ),
+        "walton_west_plot_path_clearance_m": round(
+            plot_paths.distance(west_stonework), 3
+        ),
+        "walton_west_plot_stem_clearance_m": round(stems.distance(west_stonework), 3),
         "walton_monument_ground_m": round(monument_grade, 4),
         "walton_monument_clearance_to_gravel_m": round(
             main_paths.distance(monument_bounds), 3
@@ -2143,6 +2319,14 @@ def main():
         ),
         "dorris_footing": dorris_footing.bounds,
         "dorris_clearance_to_gravel_m": round(main_paths.distance(dorris_footing), 3),
+        "gar_plot_pavement_m2": round(gar_paving.area, 3),
+        "gar_plot_gravel_clearance_m": round(main_paths.distance(gar_extent), 3),
+        "gar_plot_tree_stem_clearance_m": round(stems.distance(gar_solid), 3),
+        "gar_plot_prior_marker_clearance_m": round(
+            min(gar_solid.distance(marker) for marker in centers), 3
+        ),
+        "gar_plot_headstones": len(gar["headstones"]),
+        "gar_plot_metadata_sha256": cemetery.pin(gar_source),
         "shrubs": len(spec["low_shrubs"]),
         "collisions": len(obstacles),
         "gravel_link_edges": sum(

@@ -15,6 +15,8 @@ PACKAGE = "southwest-campus-green-review"
 GROUND = "southwest-campus-green-paving"
 DETAIL = "southwest-campus-green-furnishings"
 PLANTING = "southwest-campus-green-planting"
+GARDEN_BENCHES = "spangler-garden-benches"
+GARDEN_EDGES = "spangler-garden-planter-edges"
 CONCRETE = (175, 169, 154)
 SOIL = (118, 99, 77)
 METAL = (59, 70, 60)
@@ -22,8 +24,13 @@ ASPHALT = (130, 127, 118)
 
 
 def surface_footprints(spec, buildings):
-    beds = [Polygon(outline).difference(buildings) for outline in spec["beds"]]
+    garden = spec["spangler_garden"]
+    aprons = unary_union([box(*bounds) for bounds in garden["seat_aprons_enu_m"]])
+    insets = [box(*bounds) for bounds in garden["inset_beds_enu_m"]]
+    replaced = unary_union([buildings, aprons, *insets])
+    beds = [Polygon(outline).difference(replaced) for outline in spec["beds"]]
     beds = [bed for bed in beds if bed.area > 1]
+    beds.extend(insets)
     soil = unary_union(beds)
     paths = unary_union(
         [
@@ -33,7 +40,7 @@ def surface_footprints(spec, buildings):
     )
     terrace = Polygon(spec["terrace"])
     open_space = buildings.union(soil)
-    walks = paths.union(terrace).difference(open_space)
+    walks = paths.union(terrace).union(aprons).difference(open_space)
     parking = Polygon(spec["parking"]).difference(open_space.union(walks))
     lawn = Polygon(spec["lawn"]).difference(open_space.union(walks).union(parking))
     assert lawn.area > 4800 and walks.area > 750 and parking.area > 750
@@ -114,33 +121,55 @@ def markings(detail, field, spec, parking, *, stall_color=(179, 151, 84)):
     return len(spans)
 
 
-def furnishings(detail, field, spec, concrete, built):
+def garden_benches(parts, field, benches, concrete, built):
     boxes = []
-    for x, n in spec["benches"]:
-        foot = box(x - 0.83, n - 0.26, x + 0.83, n + 0.26)
+    frame = (121, 108, 85)
+    slats = (150, 133, 106)
+    cap = (140, 122, 98)
+    for bench in benches:
+        x, n = bench["center_enu_m"]
+        width = bench["width_m"]
+        half = width / 2
+        foot = box(x - half, n - 0.295, x + half, n + 0.295)
         assert built.distance(foot) > 0.05 and concrete.buffer(0.13).covers(foot)
-        z = site.ground_height(field, x, n) + 0.12
-        for offset in (-0.63, 0.63):
-            site.flat_box(detail, x + offset, n, 0.095, 0.38, z - 0.04, z + 0.43, METAL)
-        for i in range(4):
+        z = site.ground_height(field, x, n) + 0.126
+        side = half - 0.07
+        for e in (x - side, x + side):
+            site.flat_box(parts, e, n - 0.19, 0.07, 0.08, z - 0.04, z + 0.67, frame)
+            site.flat_box(parts, e, n + 0.24, 0.08, 0.08, z - 0.04, z + 0.88, frame)
+            site.flat_box(parts, e, n + 0.013, 0.085, 0.485, z + 0.61, z + 0.675, cap)
+        for offset in (-0.17, -0.072, 0.026, 0.124, 0.222):
             site.flat_box(
-                detail,
-                x,
-                n + 0.112 * (i - 1.5),
-                1.66,
-                0.084,
-                z + 0.41,
-                z + 0.466,
-                (139, 107, 78),
+                parts, x, n + offset, width, 0.088, z + 0.422, z + 0.463, slats
             )
-        site.flat_box(
-            detail, x, n + 0.22, 1.66, 0.072, z + 0.69, z + 0.88, (152, 119, 85)
-        )
-        for offset in (-0.63, 0.63):
-            site.flat_box(
-                detail, x + offset, n + 0.209, 0.055, 0.08, z + 0.43, z + 0.72, METAL
-            )
+        site.flat_box(parts, x, n + 0.24, width, 0.064, z + 0.49, z + 0.55, frame)
+        for u in np.linspace(-0.89, 0.89, 15):
+            top = z + 0.84 + 0.09 * (1 - u * u)
+            e = x + u * side
+            site.flat_box(parts, e, n + 0.246, 0.050, 0.048, z + 0.53, top, slats)
+        rail = [
+            (x + u * side, n + 0.245, z + 0.87 + 0.09 * (1 - u * u))
+            for u in np.linspace(-1, 1, 11)
+        ]
+        for a, b in zip(rail, rail[1:]):
+            site.cylinder_between(parts, a, b, 0.033, cap, sides=6)
         boxes.append(foot)
+    return boxes
+
+
+def garden_planters(parts, field, bounds, buildings, walks):
+    footprints = []
+    for bounds_row in bounds:
+        bed = box(*bounds_row)
+        assert buildings.distance(bed) > 0.05 and bed.intersection(walks).area < 1e-8
+        edge = bed.difference(bed.buffer(-0.11)).intersection(walks.buffer(0.12))
+        site.drape(parts, field, edge, (152, 139, 119), 0.174, 0.54)
+        footprints.append(bed)
+    return footprints
+
+
+def furnishings(detail, field, spec):
+    boxes = []
     for x, n in spec["lamps"]:
         z = site.ground_height(field, x, n)
         site.cylinder_between(
@@ -236,14 +265,22 @@ def main():
     assert clip["source_legacy_sha256"] == spec["pins"]["presentation"]
     assert clip["source_refined_sha256"] == site.pin(scene / "pilot-trees-l2/trees.glb")
 
-    ground, details, plants = [], [], []
+    ground, details, plants, benches, rims = [], [], [], [], []
     lawn, walks, parking, beds = surfaces(ground, field, spec, buildings, approach)
     assert all(
         parking.distance(Point(row["position_enu_m"])) > 0.28 for row in spec["trees"]
     )
     lines = markings(details, field, spec, parking)
     curb_length = parking_curbs(details, field, spec)
-    furniture_boxes = furnishings(details, field, spec, walks, buildings)
+    garden = spec["spangler_garden"]
+    furniture_boxes = furnishings(details, field, spec)
+    furniture_boxes.extend(
+        garden_benches(benches, field, garden["benches"], walks, buildings)
+    )
+    planter_footprints = garden_planters(
+        rims, field, garden["inset_beds_enu_m"], buildings, walks
+    )
+    furniture_boxes.extend(planter_footprints)
     shrubs = plantings(plants, field, spec["trees"], beds)
     assert len(furniture_boxes) <= 16
     trees = unary_union(
@@ -274,6 +311,8 @@ def main():
         (GROUND, ground, "landscape-surface"),
         (DETAIL, details, "landscape-detail"),
         (PLANTING, plants, "landscape-vegetation"),
+        (GARDEN_BENCHES, benches, "landscape-detail"),
+        (GARDEN_EDGES, rims, "landscape-detail"),
         surface_layer=GROUND,
     )
     p = spec["pins"]
@@ -305,6 +344,8 @@ def main():
         "parking_m2": round(parking.area, 2),
         "beds": len(beds),
         "bed_m2": round(sum(b.area for b in beds), 2),
+        "spangler_benches": len(garden["benches"]),
+        "spangler_inset_bed_m2": round(sum(b.area for b in planter_footprints), 3),
         "parking_dividers": lines,
         "parking_curb_m": curb_length,
         "accessible_symbols": len(spec["access_centers"]),

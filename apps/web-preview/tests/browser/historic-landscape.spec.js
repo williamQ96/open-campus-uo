@@ -17,6 +17,7 @@ async function landscapeState(page) {
       const { sampled, standing } = campus.terrainCheck(x, -north);
       return standing - sampled > 0.07;
     };
+    const haywardApron = campus.terrainCheck(-74, 477.85);
     return {
       buildings: campus.getState().buildings,
       pilotTrees: campus.getState().presentation.refinedPilotTrees,
@@ -258,6 +259,10 @@ async function landscapeState(page) {
           blocked(x, north),
         ];
       }),
+      haywardApronLayers: [
+        Number.isFinite(haywardApron["hayward-south-apron-terrain"]),
+        Number.isFinite(haywardApron["hayward-midblock-paving"]),
+      ],
       haywardMidblockSolids: [
         [-110, -259.48],
         [-103.1, -254.59],
@@ -332,9 +337,17 @@ async function landscapeState(page) {
         return [surface - sampled > 0.038, blocked(x, north)];
       }),
       southwestGreenFurniture: [
-        [-572.84, -321.87],
+        [-572.65, -319.98],
+        [-569.59, -319.98],
+        [-544.58, -320.34],
+        [-541.58, -320.36],
+        [-564, -322],
+        [-550.5, -322.25],
         [-589.04, -326.8],
         [-592.95, -421.43],
+        [-572.84, -321.87],
+        [-553.9, -322.31],
+        [-538.85, -322.6],
       ].map(([x, north]) => blocked(x, north)),
       cemeteryNorthwest: [
         [-533, -330.4],
@@ -431,6 +444,7 @@ test("historic landscape solids leave Cherry Avenue and Hello Walk open", async 
     universityAxisWalks: Array(6).fill([true, false]),
     universityAxisFixtures: Array(4).fill(true),
     haywardMidblockSurfaces: Array(9).fill([true, false]),
+    haywardApronLayers: [true, true],
     haywardMidblockSolids: Array(5).fill(true),
     eastFifteenthSurfaces: Array(6).fill([true, false]),
     eastFifteenthFixtures: Array(4).fill(true),
@@ -442,7 +456,7 @@ test("historic landscape solids leave Cherry Avenue and Hello Walk open", async 
     ],
     cemeteryNorthwest: Array(5).fill([true, false]),
     southwestGreenSurfaces: Array(5).fill([true, false]),
-    southwestGreenFurniture: Array(3).fill(true),
+    southwestGreenFurniture: [...Array(8).fill(true), false, false, false],
     rankinWalks: Array(4).fill([true, false]),
     rankinWalls: [true, false, true],
     heritageWalks: Array(5).fill([true, false]),
@@ -503,6 +517,7 @@ test("failed historic site bundles restore the preceding ground and access", asy
     universityAxisWalks: Array(6).fill([false, false]),
     universityAxisFixtures: Array(4).fill(false),
     haywardMidblockSurfaces: Array(9).fill([false, false]),
+    haywardApronLayers: [false, false],
     haywardMidblockSolids: Array(5).fill(false),
     eastFifteenthSurfaces: Array(6).fill([false, false]),
     eastFifteenthFixtures: Array(4).fill(false),
@@ -511,7 +526,7 @@ test("failed historic site bundles restore the preceding ground and access", asy
     southgateCemeteryEdge: Array(2).fill([false, false, false]),
     cemeteryNorthwest: Array(5).fill([false, false]),
     southwestGreenSurfaces: Array(5).fill([false, false]),
-    southwestGreenFurniture: Array(3).fill(false),
+    southwestGreenFurniture: Array(11).fill(false),
     rankinWalks: Array(4).fill([false, false]),
     rankinWalls: Array(3).fill(false),
     heritageWalks: Array(5).fill([false, false]),

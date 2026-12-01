@@ -20,7 +20,11 @@
 | Pioneer Cemetery 西缘乔木带与林下植被 | 纳入本次 L2 发布 | 配准 18 株成年乔木、4 株藤槭及 6 组低植。16 处树干加入碰撞，补覆 181.98 平方米旧路肩。Conger Lane 边两株待核树木仍需地面证据。[场地复核](pioneer-west-tree-belt-2026-11-27.md) |
 | Pioneer Cemetery 西侧 Lot 20 步行入口 | L2 | 配准 34.041 米步道和 14 条导航边，接通 Lot 20 与 Dorris Avenue。枝冠覆盖处的弯道和面层分界为估计。[入口复核](pioneer-cemetery-landscape-review-2026-11-26.md#lot-20-and-the-west-pedestrian-entry) |
 | Pioneer Cemetery 的 Covell 雕塑、Garrett 墓区与具名墓碑 | 纳入本次 L2 发布 | 地面照片与历史资料用于补建雕塑、玫瑰、边石和碑形。个别碑文、尺寸和被遮挡部分仍属估算。[墓园景观复核](pioneer-cemetery-landscape-review-2026-11-26.md) · [内部墓区复核](pioneer-cemetery-inner-grid-2026-11-27.md) |
-| Pioneer Cemetery 东北地被、Risdon Lane 和 Walton Avenue | 纳入本次 L2 发布 | 修正东北地被接缝及 Risdon 接驳。东 Walton 补建 399.59 平方米草地并连通 94.24 米步行路线。西 Walton 配准三处已见草地，合计 203.85 平方米，沿用既有绕行路线。[墓区复核](pioneer-cemetery-inner-grid-2026-11-27.md#walton-avenue-east-grass-lane-november-28) |
+| Pioneer Cemetery 东北地被、Risdon Lane 和 Walton Avenue | 纳入本次 L2 发布 | 修正东北地被接缝及 Risdon 接驳。东 Walton 补建 399.59 平方米草地并连通 94.24 米步行路线。西 Walton 的细化见下列草地、墓碑与边石条目。[墓区复核](pioneer-cemetery-inner-grid-2026-11-27.md#walton-avenue-east-grass-lane-november-28) |
+| Pioneer Cemetery 的 GAR 墓区铺装和 2007 年纪念牌 | 纳入本次 L2 发布 | 2025 年正面照片、两张早期照片和四期航片支持 25.72 平方米铺面、12.99 米边石、斜面纪念牌及 24 块无名代表性墓碑。点位、尺寸和碑形采用估算。桌面、手机及缺件回退已验证。[场地复核](pioneer-cemetery-landscape-review-2026-11-26.md#gar-plot-paving-and-the-2007-rededication-tablet)。 |
+| Pioneer Cemetery 的 Walton Avenue 西段露天区 | 纳入本次 L2 发布 | Conger 与 Kelley 之间的草地接合后为两段，共 253.815 平方米。按航片及 2017 年点云补齐中央缺口和靠 Kelley 的西缘。其余树冠遮挡区的连续通行待核实。[西段复核](pioneer-cemetery-inner-grid-2026-11-27.md#walton-avenue-west-grass-continuity) |
+| Pioneer Cemetery 的 Walton 西段墓碑与边石 | 纳入本次 L2 发布 | 多期航片定位 17 处碑形及 4.349 米外露边石，核对与通道和树干的间隔。碑形、材质和高度为估算，遮挡区和碑文待核对。[墓区复核](pioneer-cemetery-inner-grid-2026-11-27.md#walton-avenue-west-plot-stones) |
+| Knight Library 南侧 Spangler 庭院座椅和植床 | 纳入本次 L2 发布 | 按多期航片重排四张木长椅，补建两个共 8.668 平方米的嵌入式植床，调整约 48.59 米庭院支路以绕开植床和原灯杆。座椅、边框尺寸为估算，三件铜灯的实际锚点和作品几何待核实。[场地复核](southwest-campus-green-review-2026-11-27.md#spangler-south-garden-seating-and-inset-planting) |
 | Pioneer Cemetery 其余墓区 | 待细化 | 核对树冠遮挡的小巷、边石、历史玫瑰和边界乔木。 |
 | Southwest Campus Green、Knight Library 南侧平台与 Lot 20 | 已纳入 L2 发布 | 配准开敞草坪、南侧平台、11 处种植区、29 株登记树和 40 条导航边，补建停车路缘、无障碍标线、长椅、路灯和场地牌。《Trees of Knowledge》约 1.22 米高，已记录作品群位置。单件底座与可再发布几何待核对。[场地复核](southwest-campus-green-review-2026-11-27.md) |
 | 墓园与 Southwest Campus Green 的铺面导航接入 | 已纳入 L2 发布 | 五条曾走草地的端点连线已校正，同一组路线控制在建模铺面边缘 0.13 米配准容差内。已核对五组偏移落点的双向路线及北段 Risdon Lane 对照路线。[路线复核](southwest-campus-green-review-2026-11-27.md#paved-route-access) |

@@ -299,7 +299,7 @@ function retirePathEdges(graph, coordinates) {
   return { ...graph, edges };
 }
 
-function validWalkableGround(ground) {
+function validWalkableGround(ground, maxBounds = 8) {
   const validPoint = (point) =>
     Array.isArray(point) &&
     point.length === 2 &&
@@ -321,7 +321,7 @@ function validWalkableGround(ground) {
     validRetiredEdges(ground?.retired_path_edges_enu_m) &&
     Array.isArray(bounds) &&
     bounds.length > 0 &&
-    bounds.length <= 8 &&
+    bounds.length <= maxBounds &&
     bounds.every(
       (box) =>
         Array.isArray(box) &&
@@ -438,6 +438,7 @@ export async function loadBuildingSiteReview(
     groundNode,
     walkableGroundNode,
     walkableGroundOnly = false,
+    maxWalkableBounds,
     absorbedIds = [],
     replacedDetails = [],
     identityMoves = {},
@@ -528,7 +529,8 @@ export async function loadBuildingSiteReview(
     site.ground_node !== groundNode ||
     Boolean(walkableGroundNode) !== (walkableGround !== undefined) ||
     (walkableGroundNode &&
-      (!navigationUrl || !validWalkableGround(walkableGround))) ||
+      (!navigationUrl ||
+        !validWalkableGround(walkableGround, maxWalkableBounds))) ||
     !Array.isArray(batches) ||
     !Array.isArray(closedSiteBoxes) ||
     closedSiteBoxes.length > 128 ||
@@ -737,6 +739,7 @@ export async function loadBuildingSiteReview(
       pilotUnderstory &&
       ((root) =>
         removeVegetationRanges(root, pilotUnderstory, /^understory_1$/)),
+    walkableMesh: surface,
     walkableHeight:
       surface && sampleSurface(surface, walkableGround.bounds_enu_m),
     appendNavigation:
