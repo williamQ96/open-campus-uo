@@ -10,6 +10,7 @@
 
 - 细化 Pioneer Cemetery 的 Carter 和 A. J. Niles 遗产玫瑰、Hayward 练习场间的挡球网与场灯，以及 Old Campus Quad 的 Condon Oak 和 1897 届纪念牌。补建 Glenn Starlin 庭院的步道、种植床、木门廊、Tomanowos 展示、冰川漂砾、硅化木和解说牌。模型参考航片及地面照片，部分位置及尺寸为估计。[景观台账](docs/landscape-l2-inventory.md)。
 - 四个场地包均在发布工作树重导一致。保留原有 25 个路线覆盖范围，新增庭院覆盖。用新场地哈希重导环境目录，110 个环境分块网格与上一版逐字节一致。格式、205 项单测、生产构建、查看器哈希和 659 项归档检查通过。推送 main 后由 [GitHub Pages](https://github.com/williamQ96/open-campus-uo/actions/workflows/pages.yml) 部署。
+- GitHub Pages 已部署 `94b19a6`。桌面与手机视口冷加载均匹配 611 个室外模型、110 个环境分块、157 项细化任务及 141 个线上文件哈希。两个视口各通过四处景观的五条双向路线共 2,130 个步行探点，以及墓园西入口的 1,310 个探点。[部署记录](https://github.com/williamQ96/open-campus-uo/actions/runs/46600813480) · [桌面验证](D:/github/opencampus-interior-research-20261116/exterior-l2/landscape-four-pages-20261130/viewer-pages-94b19a6-desktop-receipt.json) · [手机验证](D:/github/opencampus-interior-research-20261116/exterior-l2/landscape-four-pages-20261130/viewer-pages-94b19a6-phone-receipt.json)。
 
 ## 2026-11-29 - 准备发布 Pioneer Cemetery 西侧步行入口
 
