@@ -5,6 +5,9 @@
 | 地点或构件 | 现状 | 证据与待核对内容 |
 | --- | --- | --- |
 | Pioneer Cemetery 八条主路与东入口 | 已纳入 L2 发布 | 地籍、三期航片和 2024 街景核对砂石道、石墙与 11 级台阶。University Street 至 Memorial Square 的模型路线通过。 |
+| Pioneer Cemetery 的 E 171 美西战争退伍军人墓区 | 纳入本次 L2 发布 | 用 1930 年编号图、墓园名录、地面照片及点云配准八块立碑和四块低碑。尺寸和位置为估算，逐碑身份及碑文待现场确认。桌面、手机与资源缺失回退已验证。[场地复核](pioneer-cemetery-inner-grid-2026-11-27.md#spanish-american-war-veterans-plot-e-171)。 |
+| Pioneer Cemetery 的 Griffin E 170 铁栏及碑顶 | 纳入本次 L2 发布 | 按地面照片与既有边石重建东、北两侧共 12.150 米双横杆、八根立柱及拱形圆顶。双侧碰撞、旁侧墓碑与路线已验证。门位和其余栏段待现场核对。[场地复核](pioneer-cemetery-inner-grid-2026-11-27.md#griffin-e-170-ironwork-and-monument-cap)。 |
+| Outdoor Program Barn 南侧台阶 | 纳入本次 L2 发布 | 由东 18 街人行道经六级代表性踏步、双侧绿扶手接到北侧低位前场。双向路线长 6.264 米。踏步实数待现场核对。[场地复核](hayward-square-track-review-2026-11-27.md#outdoor-program-barn-south-stair-and-apron)。 |
 | Pioneer Cemetery 入口石牌、GAR 纪念碑和首批墓碑 | 已纳入 L2 发布 | 石牌、纪念碑及 23 处多期航片可辨石件已建模。墓碑尺寸采用估算。 |
 | Pioneer Cemetery 乔木与玫瑰 | 已纳入 L2 发布 | 首批 121 个估算树冠位置和六处玫瑰位置已配准。边界树种和近邻乔木仍需逐点交叉核对。 |
 | Pioneer Cemetery 内部小巷、墓区边石和附属设施 | 已纳入 L2 发布 | 两期航片和历史照片核对四段草地小巷、13 组可辨边石、维护屋和开放式棚架。尺寸仍为估计。 |

@@ -6,6 +6,30 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-01 - Release the E 171 and E 170 cemetery features and the Barn stairs
+
+- This batch includes the three verified exterior refinements. The release worktree passed 206 unit tests, 663 archive checks, both deterministic site rebuilds, the route coverage regeneration, six asset pins, formatting and the production build.
+
+## 2026-12-01 - Reconstruct the Outdoor Program Barn south stair
+
+- Reconstruct the south approach with six representative treads, two green handrails and an 18.627 m² apron. Join the existing East 18th sidewalk. The flight drops 0.86 m and the calculated route is 6.264 m in either direction. The exact tread count awaits field confirmation. [Site review](docs/hayward-square-track-review-2026-11-27.md#outdoor-program-barn-south-stair-and-apron).
+- Cold-cache desktop and phone each loaded 611 exteriors and passed 18 tread checks, six rail collision checks and 56 branch samples. Six existing route distances matched, keyboard traversal passed in both directions, and the forced site GLB 404 retained all exteriors. Repeat export, three unchanged dependent exports, 203 unit tests, 679 archive files, viewer pins, formatting and the production build passed in the research worktree. Verified in the research worktree and included in this release. [Browser evidence](D:/github/opencampus-interior-research-20261116/exterior-l2/uo-bike-repair-l2-20261201/verification.json) · [Before and after](D:/github/opencampus-interior-research-20261116/exterior-l2/uo-bike-repair-l2-20261201/barn-approach-comparison.jpg).
+
+## 2026-12-01 - Reconstruct Griffin E 170 railing and the shaft crown
+
+- Fit 12.150 m of double rail and eight posts to the existing east and north curb traces and the 2016 ground view. Add two narrow collision strips. Refit the shaft’s stepped base and four arches around a raised dome. Its height remains 2.14 m. Rail widths, crown dimensions and finish are estimates. Gate location and the remaining rails need field confirmation. [Site review](docs/pioneer-cemetery-inner-grid-2026-11-27.md#griffin-e-170-ironwork-and-monument-cap).
+- Cold-cache desktop and phone each loaded 611 exteriors and matched 14 rail hits, eight post tops, four crown details, 12 neighboring E 171 markers and 2,797 support and collision probes on eight existing route directions. Forced GLB 404 retained 611 exteriors and four base directions with 1,612 probes. Two exports, 38 retained meshes, five served hashes, 203 unit tests, 679 archive checks, viewer pins, Ruff, formatting and production build passed. Verified in the research worktree and included in this release. [Matched views](D:/github/opencampus-interior-research-20261116/exterior-l2/pioneer-griffin-ironwork-20261201/griffin-comparison.jpg) · [Verification](D:/github/opencampus-interior-research-20261116/exterior-l2/pioneer-griffin-ironwork-20261201/verification.json).
+
+## 2026-12-01 - Model the E 171 veterans plot at Pioneer Cemetery
+
+- Register eight upright stones and four low tablets using the 1930 numbered plat, burial register, ground photo and historic lidar. Seat the markers on the existing rendered grade and add eight upright collision footprints. Marker positions, profiles and dimensions are approximate. Exact grave assignments and inscriptions await field confirmation. [Site review](docs/pioneer-cemetery-inner-grid-2026-11-27.md#spanish-american-war-veterans-plot-e-171).
+- Cold-cache desktop and phone each loaded 611 exterior models, passed 12 marker probes and matched 2,797 support and collision probes on eight prior route directions. An inner-grid GLB 404 retained 611 models, four base directions and 1,612 route samples. The repeat exports, 37 retained meshes, 60 static rays, five served hashes, production build, 203 unit tests, 679 archive checks, viewer pins, formatting and Ruff passed. Verified in the research worktree and included in this release. [Matched views](D:/github/opencampus-interior-research-20261116/exterior-l2/pioneer-veterans-e171-20261201/e171-comparison.jpg) · [Verification](D:/github/opencampus-interior-research-20261116/exterior-l2/pioneer-veterans-e171-20261201/verification.json).
+- Correct the acquisition date for the E 171 and Walton west point source to 2013–2015. The shared tile header records file creation in 2017. The dated 2017 aerial remains a separate source. [NOAA acquisition record](https://www.fisheries.noaa.gov/inport/item/57407).
+
+## 2026-12-01 - Verify Spangler South Garden, Walton Avenue west and the GAR plot on Pages
+
+- GitHub Pages deployed `cf4e757`. Desktop Chrome and phone emulation each verified 611 exterior IDs, 110 scenery blocks, 159 detail jobs, 12 bench and eight planter probes, 55 Walton probes, 25 GAR probes, 15 Hayward surface hits and 1,720 route samples. All 128 served files matched the release build by SHA-256. The 12 targeted landscape browser cases, including forced asset failures, passed locally. [GitHub Pages](https://github.com/williamQ96/open-campus-uo/actions/runs/46638925706) · [Verification](D:/github/opencampus-interior-research-20261116/exterior-l2/spangler-walton-gar-pages-20261201/online/release-verification.json).
+
 ## 2026-12-01 - Release Spangler South Garden, Walton Avenue west and the GAR plot
 
 - The release includes the Spangler benches and planting beds, Walton west grass and plot stones, GAR foreground paving and tablet, and Hayward terrain diagnostics. Earlier checks for the cemetery details are linked from the [west plot stones](docs/pioneer-cemetery-inner-grid-2026-11-27.md#walton-avenue-west-plot-stones) and [GAR plot](docs/pioneer-cemetery-landscape-review-2026-11-26.md#gar-plot-paving-and-the-2007-rededication-tablet) reviews.

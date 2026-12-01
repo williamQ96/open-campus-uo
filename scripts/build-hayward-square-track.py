@@ -391,9 +391,11 @@ def southgate(parts, structures, vegetation, field, spec, junction, road, walks)
         site.landscape.top_surface(
             parts,
             shape.intersection(walks),
-            lambda e, n: site.ground_height(field, e, n)
-            + 0.095
-            + 0.042 * min(1.0, curb.distance(Point(e, n)) / 1.45),
+            lambda e, n: (
+                site.ground_height(field, e, n)
+                + 0.095
+                + 0.042 * min(1.0, curb.distance(Point(e, n)) / 1.45)
+            ),
             (175, 172, 156),
             cell=0.54,
         )
@@ -473,6 +475,79 @@ def fixtures(structures, vegetation, ground, field, spec, keep_clear):
     return practice.border_planting(vegetation, ground, field, infill, keep_clear)
 
 
+def barn_south_access(ground, objects, field, row, existing_walks, buildings):
+    west_e, east_e = row["stair_east_span_m"]
+    south, north = row["stair_north_span_m"]
+    low, high = row["lower_height_m"], row["upper_height_m"]
+    risers = row["risers"]
+    rises = np.linspace(south, north, risers + 1)
+    step = (high - low) / risers
+    stair = box(west_e, south, east_e, north)
+    apron = Polygon(row["lower_apron_enu_m"]).difference(stair)
+    assert apron.is_valid and apron.disjoint(buildings)
+    assert stair.disjoint(buildings)
+
+    # Blend the corrected lip down to the prior through sidewalk at its edges.
+    x0, y0, x1, y1 = row["upper_taper_bounds_enu_m"]
+    lip = box(west_e, south - 0.22, east_e, south)
+    upper = existing_walks.intersection(box(x0, y0, x1, y1)).union(lip)
+
+    def transition(e, n):
+        prior = site.ground_height(field, e, n) + 0.137
+        weight = np.clip(min((e - x0) / (west_e - x0), (x1 - e) / (x1 - east_e)), 0, 1)
+        cross = np.clip((n - y0) / (-598.70 - y0), 0, 1)
+        return prior + 0.007 + (high - prior - 0.007) * weight * cross
+
+    site.landscape.top_surface(ground, upper, transition, (177, 172, 157), cell=0.24)
+    site.landscape.top_surface(
+        ground,
+        apron,
+        lambda e, n: low + max(0, n - north) * row["apron_rise_at_north_m"],
+        (162, 159, 146),
+        cell=0.38,
+    )
+    for i, (a, b) in enumerate(zip(rises[:-1], rises[1:], strict=True)):
+        surface = high - (i + 1) * step
+        site.solid(
+            ground,
+            box(west_e, a, east_e, b),
+            min(
+                site.ground_height(field, e, n)
+                for e in (west_e, east_e)
+                for n in (a, b)
+            )
+            - 0.055,
+            surface,
+            (169, 166, 152),
+        )
+
+    barriers = []
+    rail = (69, 87, 72)
+    above = row["rail_top_above_tread_m"]
+    for east in row["rail_east_m"]:
+        start = (east, south - 0.14, high + above)
+        finish = (east, north + 0.06, low + above)
+        site.cylinder_between(objects, start, finish, 0.022, rail, sides=10)
+        for position, floor in ((0, high), (0.48, high - 3 * step), (1, low)):
+            n = start[1] + position * (finish[1] - start[1])
+            z = start[2] + position * (finish[2] - start[2])
+            site.cylinder_between(
+                objects, (east, n, floor - 0.018), (east, n, z), 0.023, rail, sides=9
+            )
+        barriers.append(box(east - 0.032, start[1], east + 0.032, finish[1]))
+    area = unary_union([upper, stair, apron])
+    return (
+        area,
+        barriers,
+        {
+            "barn_access_area_m2": round(area.area, 3),
+            "barn_lower_apron_m2": round(apron.area, 3),
+            "barn_stair_risers": risers,
+            "barn_stair_drop_m": round(high - low, 3),
+        },
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", type=Path, required=True)
@@ -498,7 +573,12 @@ def main():
     boxes.extend(southgate(land, objects, green, field, spec, junction, road, walks))
     for runs in spec["exterior_fence"]:
         boxes.extend(practice.fence_run(objects, field, runs["points"], runs["height"]))
-    assert len(boxes) <= 16
+    barn, handrail_boxes, barn_audit = barn_south_access(
+        land, objects, field, spec["barn_south_access"], walks, buildings
+    )
+    assert all(shape.distance(buildings) > 0.02 for shape in handrail_boxes)
+    boxes.extend(handrail_boxes)
+    assert len(boxes) <= 18
     for area, color in (
         (
             central.buffered_lines(spec["white_lines"][4:], 0.133).union(
@@ -525,6 +605,7 @@ def main():
         walks.union(new_crosswalk)
         .union(east.band(prior["south_walk"]))
         .union(east_seam)
+        .union(barn)
     )
     edges, lengths = west.check_routes(
         graph,
@@ -574,6 +655,7 @@ def main():
         compact=True,
     )
     audit = dict(
+        **barn_audit,
         track_m2=round(track.area, 2),
         track_outer_m2=round(outer.area, 2),
         sprint_lanes=8,

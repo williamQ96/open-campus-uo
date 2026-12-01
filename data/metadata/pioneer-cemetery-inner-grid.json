@@ -4912,7 +4912,7 @@
         0.78
       ],
       "height_m": 2.14,
-      "evidence": "Eight clustered returns above 1.75 m, a bright point in 2023 and 2025 imagery, and a wider footing below. Profile, finish and individual attribution are unresolved."
+      "evidence": "Eight clustered returns above 1.75 m and a shaft in the 2023 and 2025 aerials anchor the height and location. The 2016 ground view informs the stepped base, shaft and domed cap. Detailed relief and individual attribution require close inspection."
     },
     "curbs": [
       {
@@ -4974,7 +4974,67 @@
     ],
     "plat": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=36",
     "burials": "https://eugenepioneercemetery.org/burial-records/",
-    "point_cloud": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz"
+    "point_cloud": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+    "ironwork": {
+      "status": "East and north runs fitted from the 2016 ground view and independently registered curb traces. Remaining runs and gate location pending. Current thin metal sections are obscured in recent canopy views.",
+      "posts_height_m": 0.82,
+      "rail_levels_m": [
+        0.39,
+        0.76
+      ],
+      "rail_radius_m": 0.019,
+      "post_radius_m": 0.025,
+      "runs": [
+        {
+          "side": "east",
+          "ends_enu_m": [
+            [
+              -367.39,
+              -368.22
+            ],
+            [
+              -367.33,
+              -361.76
+            ]
+          ],
+          "post_stops": [
+            0,
+            0.15,
+            0.39,
+            0.63,
+            0.86,
+            1
+          ]
+        },
+        {
+          "side": "north",
+          "ends_enu_m": [
+            [
+              -367.33,
+              -361.76
+            ],
+            [
+              -373.02,
+              -361.72
+            ]
+          ],
+          "post_stops": [
+            0,
+            0.52,
+            1
+          ]
+        }
+      ],
+      "photo": {
+        "url": "https://dailyemerald.github.io/Eugene-Pioneer-Cemetery/img/map/16.jpg",
+        "published_year": 2016,
+        "sha256": "f1bddc6967535066abd430802a2f5660e3f176c9cd0ef608d5f669bc3b830c88",
+        "use": "Reference only. Two horizontal rails, post spacing, curb fit and monument proportions."
+      },
+      "historical_register": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=8",
+      "comparison_photo": "https://npgallery.nps.gov/GetAsset/eb8acd03-620e-4429-b502-cc7435728461#page=23",
+      "comparison_photo_note": "The domed cap, shouldered shaft, stepped base and pipe fence are consistent between photographs. The nomination photo caption does not name the lot."
+    }
   },
   "houston_f359": {
     "lot": "F 359",
@@ -5381,6 +5441,290 @@
           ]
         ],
         "height_m": 0.21
+      }
+    ]
+  },
+  "spanish_american_war_e171": {
+    "status": "Photo-fitted anonymous exterior marker forms. Field survey pending for exact centers, measured dimensions, inscriptions and grave-space identities.",
+    "lot": "E 171",
+    "plat_pixels": [
+      1697,
+      1066,
+      1752,
+      1150
+    ],
+    "plat_enu_m": [
+      [
+        -364.493,
+        -359.408
+      ],
+      [
+        -358.354,
+        -359.408
+      ],
+      [
+        -358.635,
+        -369.036
+      ],
+      [
+        -364.732,
+        -369.036
+      ]
+    ],
+    "sources": {
+      "plat": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=36",
+      "register": "https://eugenepioneercemetery.org/burial-records/",
+      "field_photo": {
+        "url": "https://dailyemerald.github.io/Eugene-Pioneer-Cemetery/img/map/16.jpg",
+        "sha256": "f1bddc6967535066abd430802a2f5660e3f176c9cd0ef608d5f669bc3b830c88",
+        "use": "Physical configuration and stone profiles; the image is reference-only."
+      },
+      "aerial_epochs": [
+        {
+          "year": 2013,
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493958.14928888186%2C4876556.282153052%2C493981.14928888186%2C4876572.282153052&bboxSR=3740&imageSR=3740&size=690%2C480&format=png32&layers=show%3A34",
+          "sha256": "6414e3920769843a9318c1960e61e1374b0158472c4fb994a183a297fda51f4c"
+        },
+        {
+          "year": 2017,
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493958.14928888186%2C4876556.282153052%2C493981.14928888186%2C4876572.282153052&bboxSR=3740&imageSR=3740&size=690%2C480&format=png32&layers=show%3A29",
+          "sha256": "467d7978c5dbff743875f5692ec5394f0925c72091e03fc85d94e3daaa524338"
+        },
+        {
+          "year": 2021,
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493958.14928888186%2C4876556.282153052%2C493981.14928888186%2C4876572.282153052&bboxSR=3740&imageSR=3740&size=690%2C480&format=png32&layers=show%3A26",
+          "sha256": "45817668afcdb6232f43c85e1f05c7e9699b600a9db0c8e1e2c79defb5d7b648"
+        },
+        {
+          "year": 2023,
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493958.14928888186%2C4876556.282153052%2C493981.14928888186%2C4876572.282153052&bboxSR=3740&imageSR=3740&size=690%2C480&format=png32&layers=show%3A2",
+          "sha256": "163ab497cb8c003dc87e00f5d2c93e265142e62fd8d6e07c00ac44729cea6d36"
+        },
+        {
+          "year": 2025,
+          "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493958.14928888186%2C4876556.282153052%2C493981.14928888186%2C4876572.282153052&bboxSR=3740&imageSR=3740&size=690%2C480&format=png32&layers=show%3A57",
+          "sha256": "47687a697dab06891b0168c7abb542a329a09a77c44a19ac22cc84787701c8b7"
+        }
+      ],
+      "lidar": {
+        "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+        "bounds_enu_m": [
+          -371,
+          -372,
+          -348,
+          -356
+        ],
+        "sha256": "2fb614e12ffc910cc8c5300e0c06e563f6db2881c7bb4de3e9d202fa9db242dd",
+        "points": 5101,
+        "file_creation": "2017-10-31",
+        "catalog": "https://www.fisheries.noaa.gov/inport/item/57407",
+        "collection_range": [
+          "2013-09-07",
+          "2015-06-08"
+        ]
+      }
+    },
+    "alignment": {
+      "field_view": "Approximate west-facing view with the rear row parallel to the lot side.",
+      "pin_note": "The interactive map is rotated east-down. Its approximate pin is northeast of the registered plot.",
+      "fit_constraints": "The 1930 numbered plat locates the lot. The photo gives relative marker spacing and appearance. The higher west-side returns support the approximate rear line, and canopy limits aerial confirmation.",
+      "point_groups_enu_m": [
+        [
+          [
+            -364.158,
+            -365.829,
+            0.425
+          ],
+          [
+            -364.028,
+            -365.919,
+            0.405
+          ]
+        ],
+        [
+          [
+            -364.108,
+            -363.259,
+            0.24
+          ],
+          [
+            -364.368,
+            -363.279,
+            0.15
+          ]
+        ],
+        [
+          [
+            -364.548,
+            -361.059,
+            0.375
+          ],
+          [
+            -364.498,
+            -360.869,
+            0.19
+          ]
+        ]
+      ],
+      "interactive_pin_enu_m": [
+        -347.05,
+        -355.6
+      ]
+    },
+    "uprights": [
+      {
+        "id": "upright-01",
+        "position_enu_m": [
+          -364.05,
+          -366.5
+        ],
+        "width_m": 0.25,
+        "thickness_m": 0.118,
+        "height_m": 0.36,
+        "profile": "round",
+        "tone": "weathered"
+      },
+      {
+        "id": "upright-02",
+        "position_enu_m": [
+          -364.09,
+          -365.83
+        ],
+        "width_m": 0.26,
+        "thickness_m": 0.122,
+        "height_m": 0.39,
+        "profile": "round",
+        "tone": "pale"
+      },
+      {
+        "id": "upright-03",
+        "position_enu_m": [
+          -364.1,
+          -363.99
+        ],
+        "width_m": 0.264,
+        "thickness_m": 0.131,
+        "height_m": 0.39,
+        "profile": "round",
+        "tone": "weathered"
+      },
+      {
+        "id": "upright-04",
+        "position_enu_m": [
+          -364.19,
+          -363.14
+        ],
+        "width_m": 0.3,
+        "thickness_m": 0.14,
+        "height_m": 0.49,
+        "profile": "round",
+        "tone": "pale"
+      },
+      {
+        "id": "upright-05",
+        "position_enu_m": [
+          -364.2,
+          -362.24
+        ],
+        "width_m": 0.27,
+        "thickness_m": 0.12,
+        "height_m": 0.39,
+        "profile": "square",
+        "tone": "weathered"
+      },
+      {
+        "id": "upright-06",
+        "position_enu_m": [
+          -364.3,
+          -361.55
+        ],
+        "width_m": 0.22,
+        "thickness_m": 0.109,
+        "height_m": 0.36,
+        "profile": "square",
+        "tone": "weathered"
+      },
+      {
+        "id": "upright-07",
+        "position_enu_m": [
+          -364.45,
+          -361.05
+        ],
+        "width_m": 0.23,
+        "thickness_m": 0.117,
+        "height_m": 0.35,
+        "profile": "square",
+        "tone": "pale"
+      },
+      {
+        "id": "upright-08",
+        "position_enu_m": [
+          -359.2,
+          -361.95
+        ],
+        "width_m": 0.34,
+        "thickness_m": 0.15,
+        "height_m": 0.51,
+        "profile": "round",
+        "tone": "weathered"
+      }
+    ],
+    "tablets": [
+      {
+        "id": "tablet-01",
+        "position_enu_m": [
+          -361.75,
+          -363.99
+        ],
+        "width_m": 0.54,
+        "depth_m": 0.27,
+        "edge_heights_m": [
+          0.064,
+          0.122
+        ],
+        "tone": "pale"
+      },
+      {
+        "id": "tablet-02",
+        "position_enu_m": [
+          -359.22,
+          -364.07
+        ],
+        "width_m": 0.52,
+        "depth_m": 0.32,
+        "edge_heights_m": [
+          0.044,
+          0.109
+        ],
+        "tone": "pale"
+      },
+      {
+        "id": "tablet-03",
+        "position_enu_m": [
+          -359.19,
+          -363.19
+        ],
+        "width_m": 0.46,
+        "depth_m": 0.33,
+        "edge_heights_m": [
+          0.038,
+          0.091
+        ],
+        "tone": "weathered"
+      },
+      {
+        "id": "tablet-04",
+        "position_enu_m": [
+          -359.27,
+          -362.61
+        ],
+        "width_m": 0.54,
+        "depth_m": 0.34,
+        "edge_heights_m": [
+          0.052,
+          0.147
+        ],
+        "tone": "weathered"
       }
     ]
   },

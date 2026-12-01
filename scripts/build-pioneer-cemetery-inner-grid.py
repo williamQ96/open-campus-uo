@@ -39,6 +39,7 @@ WISCARSON_MARKER = "pioneer-wiscarson-double-column"
 NORTH_INSCRIPTIONS = "pioneer-severson-wiscarson-inscriptions"
 GRIFFIN_SHAFT = "pioneer-griffin-plot-shaft"
 GRIFFIN_CURBS = "pioneer-griffin-plot-curbs"
+GRIFFIN_RAILS = "pioneer-griffin-ironwork"
 HOUSTON_CURB = "pioneer-houston-east-curb"
 BONNETT_MONUMENT = "pioneer-bonnett-zinc-monument"
 BONNETT_INSCRIPTIONS = "pioneer-bonnett-zinc-inscriptions"
@@ -53,6 +54,8 @@ JENNINGS_PILLOW_TEXT = "pioneer-jennings-pillow-inscriptions"
 GAR_STONES = "pioneer-gar-plot-stones"
 GAR_TABLET = "pioneer-gar-rededication-tablet"
 GAR_JOINTS = "pioneer-gar-paving-joints"
+VETERANS_E171_STONES = "pioneer-e171-veterans-stones"
+VETERANS_E171_TABLETS = "pioneer-e171-veterans-tablets"
 
 
 def footprint(row):
@@ -907,17 +910,22 @@ def griffin_shaft(record, grade):
     width, depth = record["footprint_size_m"]
     footing = box(e - width / 2, n - depth / 2, e + width / 2, n + depth / 2)
     parts = []
-    cemetery.flat_box(parts, e, n, width, depth, z - 0.065, z + 0.205, (145, 145, 131))
-    # Representative stepped pedestal and tapered shaft within the sampled envelope.
+    cemetery.flat_box(parts, e, n, width, depth, z - 0.065, z + 0.205, (108, 111, 103))
     profile = (
-        (0.203, 0.307, 0.325),
-        (0.346, 0.307, 0.325),
-        (0.418, 0.265, 0.277),
-        (0.521, 0.265, 0.277),
-        (0.573, 0.219, 0.228),
-        (1.958, 0.173, 0.181),
-        (2.049, 0.199, 0.208),
-        (record["height_m"], 0.158, 0.166),
+        (0.203, 0.311, 0.326),
+        (0.346, 0.311, 0.326),
+        (0.394, 0.257, 0.278),
+        (0.521, 0.248, 0.267),
+        (0.554, 0.215, 0.225),
+        (1.707, 0.179, 0.189),
+        (1.748, 0.194, 0.203),
+        (1.784, 0.229, 0.239),
+        (1.828, 0.229, 0.239),
+        (1.861, 0.201, 0.210),
+        (1.928, 0.172, 0.177),
+        (2.017, 0.133, 0.139),
+        (2.098, 0.087, 0.091),
+        (record["height_m"], 0.036, 0.038),
     )
     rings = []
     for h, x, y in profile:
@@ -933,9 +941,85 @@ def griffin_shaft(record, grade):
             (-x, -y + bevel),
         ]
         rings.append([(e + de, z + h, -n - dn) for de, dn in corners])
-    tones = [(170, 169, 153)] * 4 + [(183, 182, 168)] * 3
+    tones = (
+        [(126, 127, 118)] * 4
+        + [(174, 174, 163)] * 2
+        + [(139, 140, 132)] * 3
+        + [(125, 127, 120)] * 4
+    )
     parts.append(stone_rings(rings, tones))
+    for a, b in (
+        ((e - 0.216, n - 0.192), (e - 0.216, n + 0.192)),
+        ((e + 0.216, n + 0.192), (e + 0.216, n - 0.192)),
+        ((e - 0.182, n + 0.224), (e + 0.182, n + 0.224)),
+        ((e + 0.182, n - 0.224), (e - 0.182, n - 0.224)),
+    ):
+        _, _, _, _, _, slab = cemetery.fairmount.chapter.setup_face(parts, a, b)
+        span = hypot(b[0] - a[0], b[1] - a[1])
+        arch = Polygon(
+            [
+                (span * t, z + h)
+                for t, h in (
+                    (0, 1.786),
+                    (1, 1.786),
+                    (1, 1.830),
+                    (0.84, 1.897),
+                    (0.67, 1.941),
+                    (0.50, 1.963),
+                    (0.33, 1.941),
+                    (0.16, 1.897),
+                    (0, 1.830),
+                )
+            ]
+        )
+        slab(arch, -0.048, 0.012, (154, 155, 145))
     return parts, footing
+
+
+def griffin_ironwork(record, grade):
+    parts, footprints, installed_posts = [], [], set()
+    height = record["posts_height_m"]
+    rail_radius, post_radius = record["rail_radius_m"], record["post_radius_m"]
+    rail_tones = ((103, 79, 56), (112, 83, 61))
+    length = 0
+    for run in record["runs"]:
+        axis = LineString(run["ends_enu_m"])
+        posts = []
+        for stop in run["post_stops"]:
+            p = axis.interpolate(stop, normalized=True)
+            e, n = round(p.x, 6), round(p.y, 6)
+            z = grade(e, n)
+            posts.append((e, n, z))
+            if (e, n) in installed_posts:
+                continue
+            installed_posts.add((e, n))
+            cemetery.cylinder_between(
+                parts,
+                (e, n, z + 0.10),
+                (e, n, z + height),
+                post_radius,
+                (102, 76, 55),
+                sides=8,
+            )
+            cemetery.orb(
+                parts,
+                (e, n, z + height),
+                (post_radius * 1.18, post_radius * 1.18, 0.024),
+                (117, 87, 61),
+            )
+        for a, b in zip(posts[:-1], posts[1:], strict=True):
+            for level, tone in zip(record["rail_levels_m"], rail_tones, strict=True):
+                cemetery.cylinder_between(
+                    parts,
+                    (a[0], a[1], a[2] + level),
+                    (b[0], b[1], b[2] + level),
+                    rail_radius,
+                    tone,
+                    sides=8,
+                )
+        footprints.append(axis.buffer(post_radius * 1.18, cap_style="square"))
+        length += axis.length
+    return parts, footprints, length, len(installed_posts)
 
 
 def kincaid_markers(record, grade):
@@ -1650,7 +1734,7 @@ def jennings_zinc(parts, letters, record, grade):
     return box(e - a, n - b, e + a, n + b)
 
 
-def gar_headstone(parts, row, grade):
+def upright_headstone(parts, row, grade):
     e, n = row["position_enu_m"]
     width, thickness, height = (row[k] for k in ("width_m", "thickness_m", "height_m"))
     z = grade(e, n)
@@ -1695,6 +1779,24 @@ def gar_headstone(parts, row, grade):
         for a, b in zip(marks[:-1], marks[1:], strict=True):
             cemetery.beam(parts, a, b, 0.003, (151, 148, 133))
     return box(e - thickness / 2, n - width / 2, e + thickness / 2, n + width / 2)
+
+
+def low_grave_tablet(parts, row, grade):
+    e, n = row["position_enu_m"]
+    half_width, half_depth = row["width_m"] / 2, row["depth_m"] / 2
+    shape = box(e - half_depth, n - half_width, e + half_depth, n + half_width)
+    east_edge, west_edge = row["edge_heights_m"]
+    color = {"pale": (174, 174, 162), "weathered": (135, 137, 128)}[row["tone"]]
+
+    def top(x, y):
+        fraction = (e + half_depth - x) / (2 * half_depth)
+        return grade(x, y) + east_edge + (west_edge - east_edge) * fraction
+
+    foundation = min(grade(x, y) for x, y in shape.exterior.coords) - 0.045
+    parts.append(
+        cemetery.geometry.shell(shape, foundation, top, color, (126, 123, 113))
+    )
+    return shape
 
 
 def gar_tablet(parts, ground, row, grade):
@@ -1752,7 +1854,7 @@ def gar_plot(spec, ground, grade):
         )
 
     stones = draped_plot_curb(curb_axis, grade, 0.076, 0.082, (139, 137, 122))
-    footprints = [gar_headstone(stones, row, grade) for row in spec["headstones"]]
+    footprints = [upright_headstone(stones, row, grade) for row in spec["headstones"]]
     tablet = []
     pad, plaque = gar_tablet(tablet, ground, spec["plaque"], grade)
     for i, mark in enumerate(footprints):
@@ -1965,6 +2067,12 @@ def main():
     griffin_curbs, griffin_bounds, griffin_length = measured_plot_edges(
         griffin_spec, plot_grade
     )
+    griffin_rails, rail_bounds, rail_length, rail_posts = griffin_ironwork(
+        griffin_spec["ironwork"], plot_grade
+    )
+    rail_extent = unary_union(rail_bounds)
+    assert griffin_bounds.buffer(0.05).covers(rail_extent)
+    assert shaft_base.distance(rail_extent) > 0.8
     houston_curb, houston_bounds, houston_length = measured_plot_edges(
         houston_spec, plot_grade
     )
@@ -2162,6 +2270,31 @@ def main():
     assert all(gar_solid.distance(box(*bounds)) > 0.1 for bounds in obstacles)
     obstacles.extend(shape.bounds for shape in gar_boxes)
 
+    veterans = spec["spanish_american_war_e171"]
+    lot = Polygon(veterans["plat_enu_m"])
+    veteran_stones, veteran_tablets = [], []
+    upright_shapes = [
+        upright_headstone(veteran_stones, row, plot_grade)
+        for row in veterans["uprights"]
+    ]
+    tablet_shapes = [
+        low_grave_tablet(veteran_tablets, row, plot_grade)
+        for row in veterans["tablets"]
+    ]
+    veteran_shapes = upright_shapes + tablet_shapes
+    for shape in veteran_shapes:
+        assert lot.covers(shape) and protected.disjoint(shape)
+        assert all(
+            shape.distance(other) >= 0.05
+            for other in veteran_shapes
+            if other is not shape
+        )
+    veteran_extent = unary_union(veteran_shapes)
+    obstacles.extend(shape.bounds for shape in upright_shapes)
+
+    # The model adds thin collisions only along the two fitted iron runs.
+    obstacles.extend(shape.bounds for shape in rail_bounds)
+
     links = spec["gravel_way_links"]
     walkable = {**links, "bounds_enu_m": [*links["bounds_enu_m"], gar_paving.bounds]}
     original = cemetery.read(navigation)["nodes_enu_m"]
@@ -2209,6 +2342,7 @@ def main():
         (NORTH_INSCRIPTIONS, [*lamb_text, *column_text], "landscape-detail"),
         (GRIFFIN_SHAFT, shaft, "landscape-detail"),
         (GRIFFIN_CURBS, griffin_curbs, "landscape-detail"),
+        (GRIFFIN_RAILS, griffin_rails, "landscape-detail"),
         (HOUSTON_CURB, houston_curb, "landscape-detail"),
         (BONNETT_MONUMENT, zinc, "landscape-detail"),
         (BONNETT_INSCRIPTIONS, zinc_letters, "landscape-detail"),
@@ -2223,6 +2357,8 @@ def main():
         (GAR_STONES, gar_stones, "landscape-detail"),
         (GAR_TABLET, gar_plaque, "landscape-detail"),
         (GAR_JOINTS, gar_joints, "landscape-surface"),
+        (VETERANS_E171_STONES, veteran_stones, "landscape-detail"),
+        (VETERANS_E171_TABLETS, veteran_tablets, "landscape-detail"),
         surface_layer=GROUND,
     )
     asset_sha = cemetery.pin(asset)
@@ -2299,6 +2435,10 @@ def main():
         "wiscarson_footing": column_base.bounds,
         "griffin_shaft_footing": shaft_base.bounds,
         "griffin_curb_m": round(griffin_length, 3),
+        "griffin_rail_length_m": round(rail_length, 3),
+        "griffin_post_count": rail_posts,
+        "griffin_rail_path_clearance_m": round(main_paths.distance(rail_extent), 3),
+        "griffin_rail_stem_clearance_m": round(stems.distance(rail_extent), 3),
         "houston_curb_m": round(houston_length, 3),
         "fitted_plots_gravel_clearance_m": round(main_paths.distance(fitted_plots), 3),
         "fitted_plots_stem_clearance_m": round(stems.distance(fitted_plots), 3),
@@ -2327,6 +2467,10 @@ def main():
         ),
         "gar_plot_headstones": len(gar["headstones"]),
         "gar_plot_metadata_sha256": cemetery.pin(gar_source),
+        "e171_uprights": len(upright_shapes),
+        "e171_tablets": len(tablet_shapes),
+        "e171_clearance_to_paths_m": round(plot_paths.distance(veteran_extent), 3),
+        "e171_clearance_to_stems_m": round(stems.distance(veteran_extent), 3),
         "shrubs": len(spec["low_shrubs"]),
         "collisions": len(obstacles),
         "gravel_link_edges": sum(

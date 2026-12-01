@@ -6,6 +6,30 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-01 - 发布 E 171、E 170 墓区与 Barn 南梯
+
+- 本批次包含三个已验收的室外细化。发布工作树通过 206 项单元测试、663 项归档校验、两个场景包复建、路线覆盖重建、六项资源哈希检查、格式检查和生产构建。
+
+## 2026-12-01 - 重建 Outdoor Program Barn 南侧台阶
+
+- 按街景、县航片和 DOGAMI 地形重建南侧接驳，加入六级代表性踏步、双侧绿扶手和 18.627 平方米低位前场，并接入东 18 街人行道。高差 0.86 米，双向路线均为 6.264 米。踏步实数待现场核对。[场地复核](docs/hayward-square-track-review-2026-11-27.md#outdoor-program-barn-south-stair-and-apron)。
+- 桌面与手机冷缓存各载入 611 个外部模型，通过 18 处踏步、6 处扶手碰撞和新支路双向 56 次探测。既有六个方向的路线长度与原版一致，键盘实走可双向通过，强制模拟场地 GLB 404 仍载入全部外部模型。重复导出、三个下游包复建、203 项单元测试、679 项归档校验、查看器校验、格式检查和生产构建通过。已在研究工作树验证，纳入本次发布。[前后截图](D:/github/opencampus-interior-research-20261116/exterior-l2/uo-bike-repair-l2-20261201/barn-approach-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/uo-bike-repair-l2-20261201/verification.json)。
+
+## 2026-12-01 - 复原 Griffin E 170 铁栏与碑顶
+
+- 按 2016 年地面照片和现有边石配准东、北两侧共 12.150 米双横杆及八根立柱，加入两条窄碰撞带。细化阶梯基座与带四面小拱的圆顶，碑柱总高仍为 2.14 米。横杆和碑顶尺寸与表面颜色采用估算，门位和其余栏段待现场核对。[场地复核](docs/pioneer-cemetery-inner-grid-2026-11-27.md#griffin-e-170-ironwork-and-monument-cap)。
+- 桌面 Chrome 和手机模拟冷缓存各加载 611 个室外模型，命中 14 处横杆、八根柱顶和四处拱顶，匹配邻近 E 171 的 12 个碑形及八个路线方向的 2,797 个支撑与碰撞探点。模拟细节 GLB 返回 404 时保留 611 个模型、四个基础方向及 1,612 个探点。两次导出、38 组保留网格、五个服务文件哈希、203 项单测、679 个归档核对、查看器哈希、Ruff、格式检查及生产构建通过。改动在纳入本次发布。[同视角对照](D:/github/opencampus-interior-research-20261116/exterior-l2/pioneer-griffin-ironwork-20261201/griffin-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/pioneer-griffin-ironwork-20261201/verification.json)。
+
+## 2026-12-01 - 细化 Pioneer Cemetery 的 E 171 退伍军人墓区
+
+- 按 1930 年编号图、墓园名录、地面照片及历史点云配准八块立碑和四块低碑，沿现有可见地表贴地放置，为八块立碑加入碰撞。碑形、尺寸和位置为估算，逐碑身份及碑文待现场确认。[场地复核](docs/pioneer-cemetery-inner-grid-2026-11-27.md#spanish-american-war-veterans-plot-e-171)。
+- 桌面 Chrome 和手机模拟均以冷缓存加载 611 个室外模型，通过 12 个碑形探点，并与前版匹配八个路线方向共 2,797 个支撑及碰撞探点。细节 GLB 强制返回 404 时保留 611 个模型、四个基础路线方向和 1,612 个探点。重复导出、保留的 37 组网格、60 条静态射线、五个服务文件哈希、生产构建、203 项单测、679 个归档文件、查看器校验、格式检查和 Ruff 均通过。改动在纳入本次发布。[同视角对照](D:/github/opencampus-interior-research-20261116/exterior-l2/pioneer-veterans-e171-20261201/e171-comparison.jpg) · [验证记录](D:/github/opencampus-interior-research-20261116/exterior-l2/pioneer-veterans-e171-20261201/verification.json)。
+- 将 E 171 与 Walton 西段共用点云的采集时间更正为 2013–2015 年。点云文件头的 2017 年为文件创建时间。2017 年航片保留原日期。[NOAA 采集记录](https://www.fisheries.noaa.gov/inport/item/57407)。
+
+## 2026-12-01 - 线上验证 Spangler 庭院、Walton 西段和 GAR 墓区
+
+- GitHub Pages 已部署 `cf4e757`。桌面 Chrome 和手机模拟均以冷缓存核对 611 个室外模型 ID、110 个景观分块、159 项细化任务、12 个座椅和八个植床探点、55 个 Walton 探点、25 个 GAR 探点、15 个 Hayward 地表命中和 1,720 个路线探点。128 个线上文件的 SHA-256 与发布构建一致。包含资源缺失回退的 12 项定向浏览器检查在本地通过。 [GitHub Pages](https://github.com/williamQ96/open-campus-uo/actions/runs/46638925706) · [Verification](D:/github/opencampus-interior-research-20261116/exterior-l2/spangler-walton-gar-pages-20261201/online/release-verification.json).
+
 ## 2026-12-01 - 发布 Spangler 庭院、Walton 西段与 GAR 墓区
 
 - 本批次含 Spangler 庭院座椅与植床、西 Walton 草地与墓碑边石、GAR 墓区铺装与纪念牌，以及 Hayward 地形与铺装诊断。参见下方本地证据及墓园的[西段墓碑](docs/pioneer-cemetery-inner-grid-2026-11-27.md#walton-avenue-west-plot-stones)和 [GAR 墓区](docs/pioneer-cemetery-landscape-review-2026-11-26.md#gar-plot-paving-and-the-2007-rededication-tablet)复核。

@@ -873,6 +873,134 @@
       ]
     }
   ],
+  "barn_south_access": {
+    "status": "South stair and lower apron identified in July 2024 street views and dated orthophotos. Canopy and shadow obscure the exact riser count. The model uses six representative risers. Bike repair fixture location remains unverified.",
+    "stair_east_span_m": [
+      -260.39,
+      -258.47
+    ],
+    "stair_north_span_m": [
+      -597.55,
+      -594.62
+    ],
+    "upper_height_m": 11.68,
+    "lower_height_m": 10.82,
+    "risers": 6,
+    "upper_taper_bounds_enu_m": [
+      -266.05,
+      -599.8,
+      -252.55,
+      -597.55
+    ],
+    "lower_apron_enu_m": [
+      [
+        -260.39,
+        -594.65
+      ],
+      [
+        -261.2,
+        -593.47
+      ],
+      [
+        -264.18,
+        -593.47
+      ],
+      [
+        -261.72,
+        -590.52
+      ],
+      [
+        -259.88,
+        -589.73
+      ],
+      [
+        -258.17,
+        -590.63
+      ],
+      [
+        -257.9,
+        -592.22
+      ],
+      [
+        -258.47,
+        -594.65
+      ]
+    ],
+    "apron_rise_at_north_m": 0.006,
+    "rail_east_m": [
+      -260.38,
+      -258.49
+    ],
+    "rail_top_above_tread_m": 0.84,
+    "photo_sources": {
+      "barn-2024-west": {
+        "date": "2024-07",
+        "coord": [
+          -280.2505622677272,
+          -606.1452877121046
+        ],
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=BvkjhhMd4ZMEKu7v-1RFAQ&heading=56.75",
+        "sha256": "b79ee5c2cb409907ec4c8890a253d032c4cb482ea8628e0283785146e69483ec"
+      },
+      "barn-2024-front": {
+        "date": "2024-07",
+        "coord": [
+          -260.75473860051716,
+          -606.8518082275987
+        ],
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=z7V3ihODkHzlqBurJJRaEA&heading=7.51",
+        "sha256": "f7d7fe66655d00f9c9fe439d7c2942203aba091273824194bbadfc3ca693acb0"
+      },
+      "barn-2024-angle": {
+        "date": "2024-07",
+        "coord": [
+          -250.77300831134198,
+          -606.9140200112015
+        ],
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=59NnW_T6-wlCrsp9vu_Cgw&heading=327.28",
+        "sha256": "4cc9000134060b1a2e820fdf36df198bbfb949366b60f66c9cc225e2f11f41cc"
+      },
+      "barn-2022-west": {
+        "date": "2022-08",
+        "coord": [
+          -283.3619143633987,
+          -606.266499761492
+        ],
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=lvlAYUCdWoKUytFMUh-0Uw&heading=60.2",
+        "sha256": "1b4acadd2e129b2bc13e7e35459b861b3b88e9200c13d3d2194db0ad86394f7c"
+      }
+    },
+    "aerial_sources": [
+      {
+        "area": "barn",
+        "year": 2017,
+        "source": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=494039.14928888186%2C4876320.282153052%2C494083.14928888186%2C4876358.282153052&bboxSR=3740&imageSR=3740&size=836%2C722&format=png32&layers=show%3A29",
+        "sha256": "aad2683382d741df5a5cd8465211b964ab4b1e17d598c3e2450d56749f5de2fd"
+      },
+      {
+        "area": "barn",
+        "year": 2023,
+        "source": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=494039.14928888186%2C4876320.282153052%2C494083.14928888186%2C4876358.282153052&bboxSR=3740&imageSR=3740&size=836%2C722&format=png32&layers=show%3A2",
+        "sha256": "a88be1b74d5f6804d2cf0657ea1fb73cdfda3dbf0c8af3d95c373858843a1862"
+      },
+      {
+        "area": "barn",
+        "year": 2025,
+        "source": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=494039.14928888186%2C4876320.282153052%2C494083.14928888186%2C4876358.282153052&bboxSR=3740&imageSR=3740&size=836%2C722&format=png32&layers=show%3A57",
+        "sha256": "c8fc76529ad18454dbb426930aa0ba2db67869da140ff1750d8f408289bd4bcb"
+      }
+    ],
+    "grade_source": {
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer/exportImage?f=image&bbox=494040.14928888186%2C4876324.282153052%2C494082.14928888186%2C4876353.282153052&bboxSR=3740&imageSR=3740&size=168%2C116&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B179%5D%7D",
+      "sha256": "d90753869dd98560d9e6e94c57949cb23783b80bc2310f9dfb25cd9cb2249195",
+      "bounds_enu_m": [
+        -289,
+        -604,
+        -247,
+        -575
+      ]
+    }
+  },
   "routes": [
     {
       "anchor_enu_m": [
@@ -898,6 +1026,10 @@
         ],
         [
           -265.11,
+          -598.7
+        ],
+        [
+          -259.43,
           -598.7
         ],
         [
@@ -1031,6 +1163,54 @@
         [
           -297.03,
           -583.53
+        ]
+      ]
+    },
+    {
+      "anchor_enu_m": [
+        -259.43,
+        -598.7
+      ],
+      "points_enu_m": [
+        [
+          -259.43,
+          -597.78
+        ],
+        [
+          -259.43,
+          -597.3058
+        ],
+        [
+          -259.43,
+          -596.8175
+        ],
+        [
+          -259.43,
+          -596.3292
+        ],
+        [
+          -259.43,
+          -595.8408
+        ],
+        [
+          -259.43,
+          -595.3525
+        ],
+        [
+          -259.43,
+          -594.8642
+        ],
+        [
+          -259.43,
+          -594.37
+        ],
+        [
+          -259.7,
+          -593.78
+        ],
+        [
+          -260.53,
+          -592.7
         ]
       ]
     }
