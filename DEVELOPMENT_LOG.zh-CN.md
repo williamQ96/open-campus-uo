@@ -10,6 +10,7 @@
 
 - Overview 首帧以初始焦点为中心，保留半径 110 米的清晰区。清晰范围随建筑精模、地面和景观分块逐步扩大，最后恢复地理边缘雾。镜头移动和场景切换时，退雾焦点固定在校园坐标。
 - Pages 发布工作树通过 207 项单测、四项 Playwright 定向回归、格式检查、查看器哈希、677 项归档资产检查和生产构建。浏览器回归覆盖手机首帧、建筑和地面渐进加载、景观加载期间旋转镜头、单块景观失败和启动重试面板。查看器改动推送到 main 后触发 Pages 部署。[桌面同视角对比](D:/github/opencampus-interior-research-20261116/exterior-l2/startup-fog-20261201/tuned/desktop-loading-haze.jpg)。
+- GitHub Pages 已成功部署 `b8d6529`。线上总览数据和查看器脚本的 SHA-256 与发布构建一致。桌面 Chrome 冷缓存实测，清晰半径从 110 米扩大到建筑升级阶段约 364 米、景观加载前约 734 米，随后恢复最终地理边缘雾。611 个建筑外模、166 项精细任务和 110 个景观分块全部完成。场景切换时镜头和焦点保持稳定，最终雾效开关有效，测试未记录 HTTP 错误或浏览器错误。[Pages 部署记录](https://github.com/williamQ96/open-campus-uo/actions/runs/47063211567) · [线上浏览器记录](D:/github/opencampus-interior-research-20261116/exterior-l2/startup-fog-20261201/pages-b8d6529/desktop.json)。
 
 ## 2026-12-01 - 校园首屏从中心向外退雾
 
