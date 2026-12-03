@@ -116,3 +116,61 @@ test("haze rejects unsafe or incomplete configuration and remains optional", () 
   ])
     assert.throws(() => createContextFog({ ...config, ...extra }), /Invalid/);
 });
+
+test("loading haze opens around one world focus for both shader paths and reaches the original field", () => {
+  const fog = createContextFog({
+    ...config,
+    polygon_enu_m: config.polygon_enu_m.map((point) =>
+      point.map((value) => 20 * value),
+    ),
+  });
+  const dynamic = new THREE.MeshStandardMaterial();
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(),
+    new THREE.MeshStandardMaterial(),
+  );
+  fog.apply(dynamic);
+  fog.bakeMesh(mesh);
+  const compile = (material) => {
+    const shader = {
+      uniforms: {},
+      vertexShader: "#include <common>\n#include <project_vertex>",
+      fragmentShader: "#include <common>\n#include <tonemapping_fragment>",
+    };
+    material.onBeforeCompile(shader, {});
+    assert.match(shader.vertexShader, /smoothstep\(contextRevealRadius/);
+    assert.match(
+      shader.vertexShader,
+      /max\(vContextHaze,contextStrength\*revealHaze/,
+    );
+    return shader.uniforms;
+  };
+  const early = compile(dynamic);
+  const ready = compile(mesh.material);
+  assert.equal(early.contextRevealOpacity, ready.contextRevealOpacity);
+  assert.equal(early.contextRevealOpacity.value, 0);
+  fog.beginReveal(9, -10);
+  assert.deepEqual(fog.revealState(), {
+    focus: [9, -10],
+    radius: 110,
+    progress: 0,
+  });
+  assert.equal(ready.contextRevealOpacity.value, 1);
+
+  fog.updateReveal(0.64, 0);
+  fog.updateReveal(0.64, 16);
+  const partial = fog.revealState();
+  assert.ok(partial.progress > 0 && partial.progress < 0.64);
+  assert.ok(partial.radius > 110);
+  fog.updateReveal(0.01, 32);
+  assert.deepEqual(fog.revealState(), partial);
+  for (let now = 48; now < 1300; now += 16) fog.updateReveal(1, now);
+  assert.equal(fog.revealState().progress, 1);
+  assert.equal(early.contextRevealOpacity.value, 0);
+  assert.equal(early.contextStrength.value, config.strength);
+
+  fog.beginReveal(9, -10);
+  fog.updateReveal(0.2, 0, true);
+  assert.equal(fog.revealing, false);
+  assert.equal(ready.contextRevealOpacity.value, 0);
+});

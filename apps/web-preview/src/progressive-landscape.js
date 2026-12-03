@@ -58,7 +58,13 @@ function tileGeometry(source, field, tile) {
   return geometry;
 }
 
-export function createProgressiveTerrain(root, proxy, ranges, overview) {
+export function createProgressiveTerrain(
+  root,
+  proxy,
+  ranges,
+  overview,
+  contextFog,
+) {
   const attribute = new THREE.BufferAttribute(
     new Float32Array(proxy.geometry.attributes.position.count),
     1,
@@ -161,6 +167,7 @@ export function createProgressiveTerrain(root, proxy, ranges, overview) {
         side: THREE.DoubleSide,
       });
       const progress = { value: reduced ? 1 : 0 };
+      contextFog?.apply(material);
       configureMask(material, "in", progress);
       const mesh = new THREE.Mesh(geometry, material);
       mesh.onAfterRender = () => {

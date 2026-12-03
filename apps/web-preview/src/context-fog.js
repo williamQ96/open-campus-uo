@@ -32,6 +32,10 @@ export function createContextFog(config) {
     contextStrength: { value: config.strength },
     contextDesaturation: { value: config.desaturation },
     contextTint: { value: new THREE.Color(config.color) },
+    contextRevealFocus: { value: new THREE.Vector2() },
+    contextRevealRadius: { value: 0 },
+    contextRevealFeather: { value: 160 },
+    contextRevealOpacity: { value: 0 },
   };
   const applied = new WeakMap();
   const bakedGeometry = new WeakMap(),
@@ -39,8 +43,21 @@ export function createContextFog(config) {
   let cachedVertices = 0,
     cachedMeshes = 0;
   let enabled = true;
-  const field = `
+  let revealProgress = 1;
+  let revealLimit = 0;
+  let lastRevealFrame;
+  const initialRadius = 110;
+  const revealField = `
     varying float vContextHaze;
+    uniform vec2 contextRevealFocus;
+    uniform float contextRevealRadius, contextRevealFeather, contextRevealOpacity;
+    float revealHaze(vec2 p) {
+      return contextRevealOpacity *
+        smoothstep(contextRevealRadius, contextRevealRadius + contextRevealFeather,
+          distance(p, contextRevealFocus));
+    }
+  `;
+  const field = `
     uniform vec2 contextRing[${ring.length}];
     uniform float contextTransition, contextStrength, contextDesaturation;
     uniform vec3 contextTint;
@@ -94,6 +111,44 @@ export function createContextFog(config) {
       enabled = !!on;
       uniforms.contextStrength.value = enabled ? config.strength : 0;
     },
+    beginReveal(x, z) {
+      uniforms.contextRevealFocus.value.set(x, z);
+      revealLimit = Math.max(
+        initialRadius,
+        ...uniforms.contextRing.value.map((point) =>
+          point.distanceTo(uniforms.contextRevealFocus.value),
+        ),
+      );
+      revealProgress = 0;
+      lastRevealFrame = undefined;
+      uniforms.contextRevealRadius.value = initialRadius;
+      uniforms.contextRevealOpacity.value = 1;
+    },
+    get revealing() {
+      return revealProgress < 1;
+    },
+    updateReveal(target, now, reducedMotion = false) {
+      if (!api.revealing) return;
+      const elapsed = Math.min(64, Math.max(0, now - (lastRevealFrame ?? now)));
+      lastRevealFrame = now;
+      const requested = Math.max(revealProgress, Math.min(1, target));
+      revealProgress +=
+        (requested - revealProgress) * (1 - Math.exp(-elapsed / 135));
+      if (reducedMotion || (requested === 1 && revealProgress > 0.997))
+        revealProgress = 1;
+      uniforms.contextRevealRadius.value = THREE.MathUtils.lerp(
+        initialRadius,
+        revealLimit,
+        revealProgress,
+      );
+      uniforms.contextRevealOpacity.value =
+        1 - THREE.MathUtils.smoothstep(revealProgress, 0.72, 1);
+    },
+    revealState: () => ({
+      focus: uniforms.contextRevealFocus.value.toArray(),
+      radius: uniforms.contextRevealRadius.value,
+      progress: revealProgress,
+    }),
     apply(material, weight = 1) {
       if (applied.has(material)) return;
       const record = { baked: false };
@@ -109,8 +164,9 @@ export function createContextFog(config) {
           .replace(
             "#include <common>",
             "#include <common>\n" +
+              revealField +
               (record.baked
-                ? "attribute float contextHazeWeight; varying float vContextHaze; uniform float contextStrength;"
+                ? "attribute float contextHazeWeight; uniform float contextStrength;"
                 : field),
           )
           .replace(
@@ -118,7 +174,8 @@ export function createContextFog(config) {
             "#include <project_vertex>\nvContextHaze=" +
               (record.baked
                 ? "contextHazeWeight*contextStrength;"
-                : "contextWeight((modelMatrix*vec4(transformed,1.0)).xz);"),
+                : "contextWeight((modelMatrix*vec4(transformed,1.0)).xz);") +
+              "\nif(contextRevealOpacity>0.0) vContextHaze=max(vContextHaze,contextStrength*revealHaze((modelMatrix*vec4(transformed,1.0)).xz));",
           );
         shader.fragmentShader = shader.fragmentShader
           .replace(
@@ -137,7 +194,7 @@ export function createContextFog(config) {
       };
       material.customProgramCacheKey = () =>
         key +
-        "|spatial-context-haze-v3|" +
+        "|spatial-context-haze-v4|" +
         ring.length +
         (record.baked ? "|baked" : "|dynamic");
       material.needsUpdate = true;

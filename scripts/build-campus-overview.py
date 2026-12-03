@@ -67,6 +67,7 @@ def main():
     output = {
         "version": 2,
         "camera": config["overview"],
+        "context_fog": config.get("context_fog"),
         "terrain": [
             field["min_east_m"], field["min_north_m"], field["spacing_m"] * step,
             (field["nx"] - 1) // step + 1, (field["ny"] - 1) // step + 1, heights,

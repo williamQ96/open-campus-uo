@@ -25,6 +25,18 @@ test("the campus loading bar advances on a phone and clears when the viewer rend
   try {
     await expect(progress).toBeVisible();
     await expect(progress).toHaveAttribute("value", "6");
+    await expect(page.locator("#app")).toHaveAttribute(
+      "data-stage",
+      "overview",
+    );
+    const { loadingHaze, orbitTarget } = await page.evaluate(() =>
+      window.__campusPreview.getState(),
+    );
+    expect(loadingHaze).toEqual({
+      focus: [orbitTarget[0], orbitTarget[2]],
+      radius: 110,
+      progress: 0,
+    });
     releaseManifest();
     await expect(progress).toHaveAttribute("value", "85", { timeout: 45000 });
   } finally {

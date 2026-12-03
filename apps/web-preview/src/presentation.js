@@ -138,6 +138,7 @@ export async function loadPresentation(
     cascadeReview,
     buildingReview,
     buildingReviews = buildingReview ? [buildingReview] : [],
+    previewFog,
     sourceScene,
     manifest,
     onFoundation,
@@ -785,6 +786,9 @@ export async function loadPresentation(
       ),
       absorbedIds,
       installedReviews.flatMap((review) => review.addedIds),
+      JSON.stringify(previewFog?.config) === JSON.stringify(config.context_fog)
+        ? previewFog
+        : undefined,
     ),
     cascadeReview,
     buildingReviews: installedReviews,
@@ -817,11 +821,11 @@ export function createPresentation(
   collisionSupplements = [],
   absorbedIds = [],
   addedIds = [],
+  contextFog = createContextFog(config.context_fog),
 ) {
   const groups = new Map();
   const batchedIds = new Set();
   const registeredIds = new Set([...config.replaces_building_ids, ...addedIds]);
-  const contextFog = createContextFog(config.context_fog);
   const collisionMeshes = [];
   const materials = [];
   let hasFoundation = false;

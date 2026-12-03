@@ -19,13 +19,13 @@
     },
     "src/presentation.js": {
       "upstream_sha256": "d33c5d8f940ae532978e56db6f273154eb51fdd425109fc6bf65849d86eb450f",
-      "local_sha256": "419b857333bcbdf71f46cdcd75d208e1b388ba06ae39c754215098ad8cff446f",
-      "reason": "Source-pinned UO model replacements and delayed merging of fallback details. Provide the Price courtyard assembly with the pinned base terrain. Preserve the documented clear stair enclosure glazing in both styles. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Start the pinned UO foundation early and preserve final site cuts."
+      "local_sha256": "8d31a085da8213cfbddf67c13cf8dfc5cfb32da54a09a965a939138786cb75e8",
+      "reason": "Source-pinned UO model replacements and delayed merging of fallback details. Provide the Price courtyard assembly with the pinned base terrain. Preserve the documented clear stair enclosure glazing in both styles. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Start the pinned UO foundation early and preserve final site cuts. Carry the opening context haze through the campus model and scenery reveal."
     },
     "src/campus.js": {
       "upstream_sha256": "4bf2ff010dda83db26ce0907c5b3281edc08ee8bbb68d6848341646304532242",
-      "local_sha256": "6a48231aac8d4afe8144eb0e7d9bf7c352768d97d67d166a7a200ded0b2770aa",
-      "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load. Retain provisional ground during the view-ordered final landscape reveal. Register Glenn Starlin courtyard paving and fixture collisions. Register the Hayward Field 3 apron and University Hall Walk. Report distinct named terrain and walkable meshes in the viewer diagnostic. Allow the cemetery package to register the ninth GAR paving bounds box. Apply the Student Recreation Center fountain source-pinned terrain grid cut while retaining the East 15th walkable paving. Allow the SRC north approaches to register up to 16 authored paths. Register the East 15th north sidewalk and source-pinned Unthank terrain cut. Register the Bean south stairs, East 15th sidewalk and Moss approach. Register the Moss Street corridor, its campus cross-path and both street junctions."
+      "local_sha256": "6b349d290ed0ff5000ee54ba35d44e5a5e343e6e0efe78fdad1142ae0e030a9b",
+      "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load. Retain provisional ground during the view-ordered final landscape reveal. Register Glenn Starlin courtyard paving and fixture collisions. Register the Hayward Field 3 apron and University Hall Walk. Report distinct named terrain and walkable meshes in the viewer diagnostic. Allow the cemetery package to register the ninth GAR paving bounds box. Apply the Student Recreation Center fountain source-pinned terrain grid cut while retaining the East 15th walkable paving. Allow the SRC north approaches to register up to 16 authored paths. Register the East 15th north sidewalk and source-pinned Unthank terrain cut. Register the Bean south stairs, East 15th sidewalk and Moss approach. Register the Moss Street corridor, its campus cross-path and both street junctions. Carry the opening context haze through the campus model and scenery reveal."
     },
     "src/building-card.js": {
       "upstream_sha256": "d02bbfa215841405730fa2cc2dc35764b44840c03772e20e0395ebc9d4134104",
@@ -89,8 +89,8 @@
     },
     "src/context-fog.js": {
       "upstream_sha256": "7973c7adb8f9574f1e8a0a57c40a83ef1d15481bb3d7d610b1f3f19ff3436323",
-      "local_sha256": "e3f56d6a1c24401e6a6ce6b22c10417bf0044e4d6cdc42042a924030c4a2daaa",
-      "reason": "Keep the L2 terrain palette visible at the extent of the Eugene scene."
+      "local_sha256": "04f692c144b4ea490d3fe98d0b416eaf8a7ca42144b1475af38587bfe4afc9bf",
+      "reason": "Keep the L2 terrain palette visible at the extent of the Eugene scene. Carry the opening context haze through the campus model and scenery reveal."
     },
     "src/student.js": {
       "upstream_sha256": "faa5b62e02f00c81a39a3d8d221218b9f41cf8e38b70c4e20f24967c7a7db7e4",
@@ -574,11 +574,11 @@
     "public/scene/science-green-west-review/site.json": "e6dd4e7d9f294652e31052daf4019d3ae3da72f89a818de485ad6e302ab75d4a",
     "public/scene/old-campus-quad-landscape-review/site.glb": "58f9ead2a202a69319bbcf38921458029dc78fedd8f9313af064eac66fd49b2c",
     "public/scene/old-campus-quad-landscape-review/site.json": "e815a7d144e8fc33299a74b09fd61d3f3a2f2d2d50dc9065f882b5ac62e4023d",
-    "src/campus-overview.js": "c71d848da18112c1fbdfa7145e46ed6ce09ad5410a14160a8554efac0ecb5f75",
+    "src/campus-overview.js": "483677a5a97acfe86e4d57398cc052db8fa553f923c8999346630544f145a207",
     "src/foundation-lawn-corrections.js": "9e82b06d9b796d2daa621deb282d4d4130cf68f25ae31624f067947267a0f5b1",
     "data/building-scope.json": "d47d3d422610d556e3c7e5e959fd3fb3a7e1eb3435df448be00197181b5e3d38",
     "data/foundation-lawn-corrections.json": "5ece2584520a2fa80b409fadeb161f03a7e257a8c6b3fc962bff0b13c697d582",
-    "public/scene/campus-overview.json": "148142ed0c6f5a178c63c4ff3844543b10de6ef5778ec248b7bb3bb62534678e",
+    "public/scene/campus-overview.json": "16947109364e83b98bae6cb626ae1926cf38b65c242cc26c04fa1f64eabd143c",
     "public/scene/knight-library-terrace-review/site.json": "1343e63806038659ae743249bc5661451c0485af37c7a9d3aa26c3495fe80ef4",
     "public/scene/knight-library-terrace-review/site.glb": "98b73be35332374cd1f46a9ed45e6e00290f0aa2dc98e11bc2d382b38a246cbd",
     "public/scene/knight-museum-stair-review/site.json": "e51dbbe67a0287eeb7c2aedc65c2aa81e072ef967ed45e85c227881de3f7418c",
@@ -587,7 +587,7 @@
     "public/scene/gerlinger-south-connection-review/site.glb": "3204d288cf6a289d30b0282c8261c87bc9860ba2096d3c00a94a8e658faea8cc",
     "src/site-terrain-grid.js": "6c5adcf3d65b94b7e368106bbfaf8c06513ffce07d546bfd90d32f8bf2a90094",
     "src/progressive-buildings.js": "03d2f1f9565a118e60bd533cf0c69a60f9b2258d37378cf5d001f8dc557bc86b",
-    "src/progressive-landscape.js": "2aeb15281d94abe32447cb6b018c0fbfaeaadee3f3482f9b325b04f8d3812535",
+    "src/progressive-landscape.js": "f7be99237206dc6b713e7f00f43bda6d4e75eb47c74e1d15f0f7b3770f0c9e70",
     "public/scene/scenery-blocks/blocks.json": "77fd7f9404e7904c5bd1847f726611569b84d1ff1ab124b79f28bf3f79e31173",
     "src/scenery-blocks.js": "769f6427d438cc6a6f54fc0681a08ff2d5f70adfd6f0b21c31c7675dca55a881",
     "public/scene/pioneer-cemetery-west-entry-review/site.json": "a8d7e6cb06339c34b62be25739e2f8bebd6c01cae9a373184bf4a83c343022ef",

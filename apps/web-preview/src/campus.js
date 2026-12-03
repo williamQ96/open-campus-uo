@@ -61,6 +61,7 @@ import buildingScope from "../data/building-scope.json";
 import { createPavedRouteAccess } from "./paved-route-access.js";
 import { createNavigation } from "./navigation.js";
 import { createEugeneSky } from "./eugene-sky.js";
+import { createContextFog } from "./context-fog.js";
 import {
   createOverviewDepth,
   freezeStaticTransforms,
@@ -149,6 +150,7 @@ let buildings = [],
   selectedMapTarget = null;
 let campusReady = false,
   overviewData,
+  overviewFog,
   overviewRoot,
   progressiveBuildings,
   progressiveTerrain,
@@ -988,6 +990,7 @@ async function loadJson(url) {
 
 const loading = $("#loading");
 const loadingProgress = $("#loading-progress");
+const ASSEMBLED_FOG_PROGRESS = 0.6;
 const walkViews = [
   ...document.querySelectorAll("[data-view=first], [data-view=third]"),
 ];
@@ -995,8 +998,9 @@ for (const button of walkViews) button.disabled = true;
 
 async function showInitialOverview(base) {
   try {
-    overviewData = await loadJson(base + "campus-overview.json?v=2");
-    const overview = createCampusOverview(overviewData);
+    overviewData = await loadJson(base + "campus-overview.json?v=3");
+    overviewFog = createContextFog(overviewData.context_fog);
+    const overview = createCampusOverview(overviewData, overviewFog);
     overviewRoot = overview.root;
     progressiveBuildings = overview.buildings;
     progressiveTerrain = overview.terrain;
@@ -1014,6 +1018,7 @@ async function showInitialOverview(base) {
     sunlight,
   );
   setView("aerial");
+  overviewFog?.beginReveal(orbit.target.x, orbit.target.z);
   const depth = createOverviewDepth(camera, overviewRoot);
   let firstFrame = true;
   await new Promise((resolve) => {
@@ -1022,6 +1027,11 @@ async function showInitialOverview(base) {
       depth.update("aerial");
       progressiveBuildings.update(now, reducedMotion.matches);
       progressiveTerrain.update(now, camera, reducedMotion.matches);
+      overviewFog?.updateReveal(
+        (ASSEMBLED_FOG_PROGRESS * (loadingProgress.value - 6)) / 90,
+        now,
+        reducedMotion.matches,
+      );
       renderer.render(preview, camera);
       updateCameraReadout();
       if (!firstFrame) return;
@@ -1041,6 +1051,7 @@ async function showInitialOverview(base) {
           detailQueue: { ...detailQueue },
           progressiveBuildings: progressiveBuildings.state(),
           progressiveTerrain: progressiveTerrain.state(),
+          loadingHaze: overviewFog?.revealState(),
         }),
       };
       // Let the overview paint before starting the detailed resource queue.
@@ -4864,8 +4875,11 @@ async function loadCampusScene(base, manifest, settings) {
             candidate,
           );
           if (progressiveBuildings) {
-            for (const [id, mesh] of review.previewBuildings)
+            for (const [id, mesh] of review.previewBuildings) {
+              for (const material of [mesh.material].flat())
+                overviewFog?.apply(material, mesh.userData.context_haze_weight);
               progressiveBuildings.promote(id, mesh, reducedMotion.matches);
+            }
           }
           return review;
         } catch (error) {
@@ -4903,6 +4917,7 @@ async function loadCampusScene(base, manifest, settings) {
           sourceScene,
           manifest,
           onFoundation: (land) => progressiveTerrain?.prepare(land),
+          previewFog: overviewFog,
           skipFoundationL2: reviewMode === "landcover-baseline",
           skipContextRoofs: reviewMode === "roof-baseline",
           skipPilotClearance: reviewMode === "tree-baseline",
@@ -5669,6 +5684,20 @@ try {
     depth.update(view);
     sceneryReveal?.update(now);
     sceneryStream?.update(now, reducedMotion.matches);
+    if (overviewFog?.revealing) {
+      const reveal = sceneryReveal?.state();
+      const stream = sceneryStream?.state();
+      const ground = reveal?.total ? reveal.shown / reveal.total : 1;
+      const scenery = stream?.total
+        ? (stream.shown + stream.failed.length) / stream.total
+        : 1;
+      const target =
+        stream && !stream.completed && scenery >= 1
+          ? 0.99
+          : ASSEMBLED_FOG_PROGRESS +
+            (1 - ASSEMBLED_FOG_PROGRESS) * (0.35 * ground + 0.65 * scenery);
+      overviewFog.updateReveal(target, now, reducedMotion.matches);
+    }
     if (
       !initialShadow &&
       !sceneryReveal?.shadowsPending &&
@@ -5777,6 +5806,7 @@ try {
       progressiveBuildings: progressiveBuildings?.state(),
       progressiveTerrain: progressiveTerrain?.state(),
       progressiveScenery: sceneryReveal?.state(),
+      loadingHaze: overviewFog?.revealState(),
       sceneryBlocks: sceneryStream?.state(),
       entranceCount: entrances.catalog.length,
       nearbyEntrance: entrances.nearby,

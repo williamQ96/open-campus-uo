@@ -40,7 +40,7 @@ function appendBuilding(ring, base, top, height, roofs, walls) {
   }
 }
 
-export function createCampusOverview(data) {
+export function createCampusOverview(data, contextFog) {
   if (data?.version !== 2) throw new Error("Unsupported campus overview.");
   const [east, north, spacing, width, rows, heights] = data.terrain;
   const land = [],
@@ -128,6 +128,9 @@ export function createCampusOverview(data) {
   const buildings = createProgressiveBuildings(proxies, [roof, wall], ranges);
   const groundMesh = mesh(land, 0xa4ae87);
   root.add(groundMesh, mesh(roads, 0x7c817c), buildings.root);
+  root.traverse((object) => {
+    if (object.isMesh) contextFog?.apply(object.material);
+  });
   const groundRanges = new Map(),
     cells = BLOCK_METRES / spacing;
   if (Number.isInteger(cells)) {
@@ -147,7 +150,13 @@ export function createCampusOverview(data) {
   return {
     root,
     buildings,
-    terrain: createProgressiveTerrain(root, groundMesh, groundRanges, data),
+    terrain: createProgressiveTerrain(
+      root,
+      groundMesh,
+      groundRanges,
+      data,
+      contextFog,
+    ),
   };
 }
 

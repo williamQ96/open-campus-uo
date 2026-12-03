@@ -224,6 +224,8 @@ test("buildings and ground upgrade while another review is still downloading", a
       })
       .toBeGreaterThan(0);
     const streaming = await state(page);
+    expect(streaming.loadingHaze.progress).toBeGreaterThan(0);
+    expect(streaming.loadingHaze.progress).toBeLessThan(1);
     expect(streaming.progressiveTerrain.total).toBe(100);
     expect(streaming.progressiveTerrain.added).toBeGreaterThan(0);
     expect(streaming.progressiveBuildings.firstDetailId).toBeTruthy();
@@ -266,6 +268,7 @@ test("scenery requests finish after a camera move and an isolated tile failure",
   let release;
   const hold = new Promise((resolve) => (release = resolve));
   let bad;
+  let hazeAtSceneryStart;
   await page.route("**/scenery-blocks/*.glb", async (route) => {
     const url = route.request().url();
     requests.push(url);
@@ -278,6 +281,8 @@ test("scenery requests finish after a camera move and an isolated tile failure",
     await page.goto("/", { waitUntil: "commit" });
     await expect.poll(() => requests.length, { timeout: 90_000 }).toBe(1);
     const start = await state(page);
+    hazeAtSceneryStart = start.loadingHaze;
+    expect(hazeAtSceneryStart.progress).toBeLessThan(1);
     await expect(page.locator("[data-view=first]")).toBeEnabled();
     expect(start.sceneryBlocks.shown).toBe(0);
     expect(start.sceneryBlocks.active).toBeTruthy();
@@ -288,6 +293,9 @@ test("scenery requests finish after a camera move and an isolated tile failure",
       )
       .toBeGreaterThan(0.15);
     expect(requests).toHaveLength(1);
+    expect((await state(page)).loadingHaze.focus).toEqual(
+      hazeAtSceneryStart.focus,
+    );
   } finally {
     release();
   }
@@ -296,7 +304,13 @@ test("scenery requests finish after a camera move and an isolated tile failure",
       timeout: 150_000,
     })
     .toBe(true);
-  const { sceneryBlocks, fallbackBuildingIds, buildings } = await state(page);
+  await expect
+    .poll(async () => (await state(page)).loadingHaze.progress)
+    .toBe(1);
+  const { sceneryBlocks, fallbackBuildingIds, buildings, loadingHaze } =
+    await state(page);
+  expect(loadingHaze.focus).toEqual(hazeAtSceneryStart.focus);
+  expect(loadingHaze.radius).toBeGreaterThan(hazeAtSceneryStart.radius);
   expect(buildings).toBe(611);
   expect(fallbackBuildingIds).toEqual([]);
   expect(sceneryBlocks.failed).toEqual([

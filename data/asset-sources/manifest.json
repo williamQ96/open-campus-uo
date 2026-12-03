@@ -3474,8 +3474,8 @@
       "origin": "Original pavement and class memorial geometry. See docs/old-campus-quad-landscape-2026-11-27.md. The Class of 1897 plaque and Condon Oak use the campus inventory, Villard assessment and dated lidar."
     },
     "apps/web-preview/public/scene/campus-overview.json": {
-      "bytes": 190646,
-      "sha256": "148142ed0c6f5a178c63c4ff3844543b10de6ef5778ec248b7bb3bb62534678e",
+      "bytes": 190827,
+      "sha256": "16947109364e83b98bae6cb626ae1926cf38b65c242cc26c04fa1f64eabd143c",
       "license": "CC-BY-4.0",
       "origin": "Lightweight geometry generated from the registered scene with scripts/build-campus-overview.py."
     },

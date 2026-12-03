@@ -6,6 +6,19 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-03 - 发布首屏退雾
+
+- Overview 首帧以初始焦点为中心，保留半径 110 米的清晰区。清晰范围随建筑精模、地面和景观分块逐步扩大，最后恢复地理边缘雾。镜头移动和场景切换时，退雾焦点固定在校园坐标。
+- Pages 发布工作树通过 207 项单测、四项 Playwright 定向回归、格式检查、查看器哈希、677 项归档资产检查和生产构建。浏览器回归覆盖手机首帧、建筑和地面渐进加载、景观加载期间旋转镜头、单块景观失败和启动重试面板。查看器改动推送到 main 后触发 Pages 部署。[桌面同视角对比](D:/github/opencampus-interior-research-20261116/exterior-l2/startup-fog-20261201/tuned/desktop-loading-haze.jpg)。
+
+## 2026-12-01 - 校园首屏从中心向外退雾
+
+- 首屏沿用既有雾色，以 Overview 初始焦点为清晰区中心。清晰范围随建筑精模、地面和景观分块进度平滑向外扩张。焦点固定在校园坐标，精模切换沿用同一退雾状态，完成后回到既有地理边缘雾。启用减少动态效果时，首帧直接采用最终雾效。
+
+- 冷缓存桌面和手机视口 Chrome 均验证清晰半径从 110 米开始，随两阶段加载增长，镜头和雾效焦点在切换时保持稳定。两种视口均完成 611 个建筑外模、166 项精细加载和 110 个景观块。最终雾效开关、减少动态效果、207 项单测、格式、归档资产、查看器哈希和生产构建均通过。总览和精细场景共用雾效配置，总览仍包含全部 611 个建筑轮廓。退雾改动保留在 Pages 发布工作树，待提交。[浏览器记录](D:/github/opencampus-interior-research-20261116/exterior-l2/startup-fog-20261201/tuned/verification.json)。
+- 三项 Playwright 回归在本地通过，覆盖手机首帧清晰焦点、建筑精模加载期间向外退雾，以及旋转 Overview 视角、景观块两次返回 404 后仍能完成退雾。[桌面同视角对比](D:/github/opencampus-interior-research-20261116/exterior-l2/startup-fog-20261201/tuned/desktop-loading-haze.jpg)。
+- 12 月 2 日复跑上述三项回归和启动重试用例，全部通过。精细场景清单返回 503 时，总览仍可交互，并显示重试面板。生产构建在桌面冷缓存下加载了 611 个建筑外模和 110 个景观块，退雾正常完成，网络请求和浏览器均无错误。启用减少动态效果时，首帧直接采用最终雾效。[桌面浏览器记录](D:/github/opencampus-interior-research-20261116/exterior-l2/startup-fog-20261201/recheck-20261202/desktop.json) · [减少动态效果的浏览器记录](D:/github/opencampus-interior-research-20261116/exterior-l2/startup-fog-20261201/recheck-20261202/reduced.json)。
+
 ## 2026-12-01 - 接通 Moss Street 至实际东 17 街路口
 
 - 完成东 15 街路口、Moss 双侧步道、校园横向步道、南侧停车场过街、Kalapuya Ilihi 东步道和东 17 街路口，四个场地包共新增 263 条室外步行边。东 17 街路口复建市府编号 435、3144 的两处标线过街、八处坡口、两条无标线接驳、路侧停车与植床。2025 年 TIGER 道路中心线表明，实际车行路口在校园横向步道以南约 118 米。更正前两段的场地标题和台账地名，保留原证据锚点。模型按注明日期的航片和街景重建。[场地复核](docs/glenn-starlin-courtyard-2026-11-28.md#moss-street-and-the-verified-east-17th-avenue-junction)。
