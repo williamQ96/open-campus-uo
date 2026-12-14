@@ -26,25 +26,31 @@ async function readScene(page, url = "/") {
   });
 }
 
-test("the rebuilt planting follows the existing masks and leaves the new beds clear of solid collision", async ({
+test("the rebuilt planting preserves the Knight terrace and Johnson walk collision masks", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  const beds = plants.filter((plant) => plant.site);
+  const centers = beds.map(({ anchor_gltf_m: [x, , z] }) => [x, z]);
+  const bedCollisions = () =>
+    page.evaluate(
+      (points) => points.map(([x, z]) => window.__campus.collisionCheck(x, z)),
+      centers,
+    );
   const previous = await readScene(page, baseline);
+  const before = await bedCollisions();
+  // The north plaza already protects the eight Knight terrace beds.
+  // Changing the shrub mesh must not add or remove any collision.
+  expect(centers).toHaveLength(13);
+  expect(before).toEqual(
+    beds.map(({ site }) => site === "Knight north planted strips"),
+  );
   expect(previous.understory).toBeNull();
   expect(await readScene(page)).toEqual({
     ...previous,
-    understory: { shrubs: 59, fronds: 5, retainedFernClusters: 3 },
+    understory: { shrubs: 57, fronds: 5, retainedFernClusters: 3 },
   });
-  const centers = plants
-    .filter((plant) => plant.site)
-    .map(({ anchor_gltf_m: [x, , z] }) => [x, z]);
-  const blocked = await page.evaluate(
-    (centers) => centers.map(([x, z]) => window.__campus.collisionCheck(x, z)),
-    centers,
-  );
-  expect(centers).toHaveLength(13);
-  expect(blocked).toEqual(Array(13).fill(false));
+  expect(await bedCollisions()).toEqual(before);
 });
 
 test("damaged understory bytes keep the older shrub and fern layout", async ({
@@ -67,7 +73,7 @@ test("a rejected source removal restores its paired shrubs in the new batch", as
     route.fulfill({ body: "{}" }),
   );
   expect(await readScene(page)).toMatchObject({
-    understory: { shrubs: 62, fronds: 5, retainedFernClusters: 3 },
+    understory: { shrubs: 60, fronds: 5, retainedFernClusters: 3 },
     pilotTrees: 0,
   });
 });

@@ -1,0 +1,172 @@
+{
+  "name": "Campus memorial tree plaques",
+  "pins": {
+    "presentation": "29f22c38eb5737fba2c8b3ab9618e049443c052e169e175f19428e66174ae896",
+    "model": "d126d021e75458a1bbda4b368dedc4744ff017b7d500126eff7abc811100892f",
+    "heightfield": "24630b1b112705400ff1c7063739af77c52194a6f53cad0fefff340c833ed78f",
+    "foundation": "0fe58d252bc692bc962d5e70336b6ba27b54089f1aeb95af0e6809d9338d30ee",
+    "sites": {
+      "central-campus-greens-review": "02c4665edcb1254614fa2815945258b5c983017994664f576a2dae3ec96d4c85"
+    }
+  },
+  "sources": {
+    "tree_inventory": {
+      "url": "https://fass-ig-web1.uoregon.edu/arcgis/rest/services/DistributedEdit/CampusTrees/FeatureServer/0/query?f=json&where=Species+%3D+%27garryana%27+OR+DonatedName+LIKE+%27%25Scholz%25%27+OR+TreeNumber+IN+%284035%2C3377%2C4366%2C4475%29&outSR=3740&outFields=TreeNumber%2CSpecies%2CCommonName%2CPlantedYear%2CHeight%2CSpread%2CCaliper%2CPlaque%2CPlaqueText%2CDonatedName%2COpenSpace%2CRemoved%2CRemovedYear%2CLocation%2CComments%2CPhoto1%2CPhoto2%2CPhoto3&returnGeometry=true",
+      "sha256": "2ee485b0fb793cb3669c6ccb45683d0a5fc807af9eaafe7ab1b1477917e1a3ed"
+    },
+    "representative_form": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tree_Plaque_on_University_of_Oregon_Campus_(38082475465).jpg",
+      "sha256": "fddca010c0efee864ac29c736e66ac1dc6082506cac4d4480c21a8a699d3eb00",
+      "note": "Rick Obst, 2017. Photo of the Porter memorial plaque is used only as a campus mounting and material precedent."
+    },
+    "landscape_assessment": {
+      "url": "https://cpfm.uoregon.edu/sites/default/files/2026-02/susan-campbell-hall_preliminary-hp-assessment_2026_sm.pdf#page=8",
+      "note": "Paperbark maple and Shiro-Fugen cherry are marked on the 2026 landscape map."
+    },
+    "aerials_2025": [
+      {
+        "tree_id": 4035,
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493915.40728888183%2C4876750.495153053%2C493943.40728888183%2C4876778.495153053&bboxSR=3740&imageSR=3740&size=280%2C280&layers=show%3A57&format=png32",
+        "sha256": "4db923a9a97689434f18710d492ad2de86900b2b448b69fa15a0486ba0819485"
+      },
+      {
+        "tree_id": 3377,
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493872.13928888185%2C4876736.185153052%2C493900.13928888185%2C4876764.185153052&bboxSR=3740&imageSR=3740&size=280%2C280&layers=show%3A57&format=png32",
+        "sha256": "8003ef2a4ccfee16bb5734191f09f3e3d30e9967c5a60c303647ded201890f87"
+      },
+      {
+        "tree_id": 4366,
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493819.0772888819%2C4876718.701153052%2C493847.0772888819%2C4876746.701153052&bboxSR=3740&imageSR=3740&size=280%2C280&layers=show%3A57&format=png32",
+        "sha256": "dd83dc28ccc5d120ded48bbb82eaf0c0d49b1c42dece88f28ec32cfe4ec3d14b"
+      },
+      {
+        "tree_id": 4475,
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493832.18328888185%2C4876728.061153052%2C493860.18328888185%2C4876756.061153052&bboxSR=3740&imageSR=3740&size=280%2C280&layers=show%3A57&format=png32",
+        "sha256": "8cc98b87a5bd0fbb6b43b62b0e31de494b018be31104e95982905fc043aca487"
+      },
+      {
+        "tree_id": 6008,
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493936.29528888187%2C4876822.406153052%2C493964.29528888187%2C4876850.406153052&bboxSR=3740&imageSR=3740&size=280%2C280&layers=show%3A57&format=png32",
+        "sha256": "5450aa0f85b28e627f360d8253ca4b282c6cb8d6a0e9a8a3b324121a5eed3660"
+      }
+    ]
+  },
+  "plaques": [
+    {
+      "tree_id": 4035,
+      "tree_position_enu_m": [
+        -399.742,
+        -163.787
+      ],
+      "position_enu_m": [
+        -399.742,
+        -164.787
+      ],
+      "axis_degrees": 90,
+      "size_m": [
+        0.35,
+        0.23
+      ],
+      "support": "quad",
+      "lines": [
+        "TESS CATALANO",
+        "PAPERBARK MAPLE",
+        "ACER GRISEUM",
+        "PLANTED 1999"
+      ]
+    },
+    {
+      "tree_id": 3377,
+      "tree_position_enu_m": [
+        -443.01,
+        -178.097
+      ],
+      "position_enu_m": [
+        -443.01,
+        -179.6
+      ],
+      "axis_degrees": 90,
+      "size_m": [
+        0.39,
+        0.25
+      ],
+      "support": "lawn",
+      "lines": [
+        "KAREN MCCUMSEY NIELSEN",
+        "SHIRO-FUGEN CHERRY",
+        "PRUNUS SERRULATA",
+        "PLANTED 1996"
+      ]
+    },
+    {
+      "tree_id": 4366,
+      "tree_position_enu_m": [
+        -496.072,
+        -195.581
+      ],
+      "position_enu_m": [
+        -497.072,
+        -195.581
+      ],
+      "axis_degrees": 0,
+      "size_m": [
+        0.35,
+        0.23
+      ],
+      "support": "lawn",
+      "lines": [
+        "PROFESSOR ALBERT LEONG",
+        "CHINESE FRINGETREE",
+        "CHIONANTHUS RETUSUS",
+        "PLANTED 2007"
+      ]
+    },
+    {
+      "tree_id": 4475,
+      "tree_position_enu_m": [
+        -482.966,
+        -186.221
+      ],
+      "position_enu_m": [
+        -482.966,
+        -187.221
+      ],
+      "axis_degrees": 90,
+      "size_m": [
+        0.41,
+        0.25
+      ],
+      "support": "foundation",
+      "lines": [
+        "ALLAN PRICE",
+        "WHITE OAK",
+        "QUERCUS ALBA",
+        "UNIVERSITY ADVANCEMENT",
+        "2001-2008"
+      ]
+    },
+    {
+      "tree_id": 6008,
+      "tree_position_enu_m": [
+        -378.854,
+        -91.876
+      ],
+      "position_enu_m": [
+        -379.854,
+        -91.876
+      ],
+      "axis_degrees": 0,
+      "size_m": [
+        0.4,
+        0.24
+      ],
+      "support": "quad",
+      "lines": [
+        "MICHAEL R. GOTTFREDSON",
+        "OREGON WHITE OAK",
+        "QUERCUS GARRYANA",
+        "MAY 30, 2013"
+      ]
+    }
+  ]
+}

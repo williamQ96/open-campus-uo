@@ -366,13 +366,11 @@ async function landscapeState(page) {
         [-435, -600.52],
         [-400, -600.57],
         [-346, -600.75],
-        [-424, -589.7],
-      ].map(([x, north]) => {
+        // Kelley Drive now reaches Rankin on the refitted visible gravel.
+        [-424, -589.7, "pioneer-cemetery-east-stairs"],
+      ].map(([x, north, surface = "pioneer-cemetery-paving"]) => {
         const terrain = campus.terrainCheck(x, -north);
-        return [
-          terrain["pioneer-cemetery-paving"] > terrain.sampled + 0.04,
-          blocked(x, north),
-        ];
+        return [terrain[surface] > terrain.sampled + 0.04, blocked(x, north)];
       }),
       rankinWalls: [
         [-459, -598.9],

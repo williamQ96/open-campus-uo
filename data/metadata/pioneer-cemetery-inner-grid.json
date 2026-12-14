@@ -481,7 +481,7 @@
     "heightfield": "24630b1b112705400ff1c7063739af77c52194a6f53cad0fefff340c833ed78f",
     "navigation": "bdaf21f03f7d658f772a253e326668e2052da6fd408f71f01c4668bcbe7e7803"
   },
-  "cemetery_descriptor_sha256": "92dd5a1d6d0f2dfbb15592d6f570f9c519bb56621d7ec7d3be2b42d5750a96d6",
+  "cemetery_descriptor_sha256": "47b9f312cc680443ebfe158d078041da64b985f7b7e8a31cafdcb3289e981b74",
   "references": {
     "orthophotos": {
       "extent_enu_m": [
@@ -4174,7 +4174,7 @@
     "basis": "The source orthophotos show vegetated ground continuous across the legacy lawn limit at north -345 m. This cover is clipped inside Dorris Avenue, Kelley Drive, Shelley Lane and Risdon Lane. The sparse spots are visual estimates from open parts of the 2017, 2021, 2023 and 2025 photos. Existing turf and woodland shadows are compared across dates; the navigation and base relief remain authoritative."
   },
   "walton_east": {
-    "source_sha256": "e9a94c812601ec5d0ef3ac8d770a1fa6c9709769fad8f766d518f0c662b2eabc",
+    "source_sha256": "214cc1f7d44b1e6c0e0a10460b96e16b98d7c0a0e07787da0cc00f6a19f022fb",
     "grass_centerline_enu_m": [
       [
         -423.0290194460813,
@@ -4300,7 +4300,7 @@
     "basis": "The open eastern reach repeatedly shows a grassy lane between grave rows. Kelley Drive and Risdon Lane each remain gravel. The modeled tread follows the existing lane footprint. Western canopy openings are insufficient to register a continuous through route."
   },
   "walton_west_openings": {
-    "status": "Two grass reaches on the modeled Walton alignment, with the central join and east opening margin refined against dated imagery and 2017 classified ground returns. Current through access and covered intervals require field review. This record supplies surface cover.",
+    "status": "Two grass reaches on the modeled Walton alignment, with the central join, east opening margins refined against dated imagery and 2017 classified ground returns, and the east opening extended to the Kelley Drive junction on the same evidence standard. The western and central covered intervals remain unmodeled and the through route remains the existing detour. This record supplies surface cover.",
     "reaches": [
       {
         "east_range_m": [
@@ -4319,7 +4319,7 @@
       {
         "east_range_m": [
           -454.4,
-          -434.4
+          -425.53
         ],
         "visible_years": [
           2017,
@@ -4374,6 +4374,29 @@
         ],
         "ground_return_count_in_1m_each_side": 14,
         "low_return_count_in_1m_each_side": 0
+      },
+      "east_opening_to_kelley": {
+        "east_range_m": [
+          -434.4,
+          -423.04
+        ],
+        "visible_years": [
+          2017,
+          2023
+        ],
+        "ground_return_count_in_1m_each_side": 21,
+        "low_return_count_in_1m_each_side": 0
+      },
+      "remaining_covered_intervals": {
+        "west_of_first_reach": [
+          -517.4,
+          -504.2
+        ],
+        "between_reaches": [
+          -467.3,
+          -454.4
+        ],
+        "note": "All four dated aerials show canopy or shadow over these intervals at the reference line and the 2017 point cloud has no-data or low-obstructed bins there. No cover is modeled; the through route remains the existing detour."
       }
     }
   },
@@ -5444,6 +5467,369 @@
       }
     ]
   },
+  "renninger_g370": {
+    "basis": "The cemetery register and self-guided stop 21 identify G 370. Craig Strobeck photographed the dual inscription, bronze tablet and setting on May 22, 2025. The main photograph's rounded camera GPS corroborates the numbered lot, and 2017–2025 county orthophotos and 2013–2015 lidar constrain the two broad stones. Relative offsets, bearing, widths, heights and the unnamed adjacent column are estimates from the photographs. The rose is a representative plant based on the documented pink blooms.",
+    "lot": "G 370",
+    "plat_enu_m": [
+      [
+        -398.621,
+        -488.228
+      ],
+      [
+        -394.918,
+        -488.228
+      ],
+      [
+        -394.93,
+        -493.847
+      ],
+      [
+        -398.632,
+        -493.847
+      ]
+    ],
+    "model_front": "east-facing, estimated from the photographed view and rounded camera location relative to the registered stone row",
+    "visible_curb_enu_m": [
+      [
+        -397.64,
+        -493.52
+      ],
+      [
+        -397.64,
+        -488.66
+      ]
+    ],
+    "monuments": [
+      {
+        "id": "renninger",
+        "position_enu_m": [
+          -398.22,
+          -491.92
+        ],
+        "body_size_m": [
+          0.72,
+          0.3
+        ],
+        "footing_size_m": [
+          0.59,
+          0.91
+        ],
+        "height_m": 1.08,
+        "pedestal_height_m": 0.265,
+        "crown_profile": [
+          [
+            1,
+            0.91
+          ],
+          [
+            0.91,
+            0.95
+          ],
+          [
+            0.81,
+            0.985
+          ],
+          [
+            0.68,
+            1
+          ],
+          [
+            0.59,
+            0.98
+          ],
+          [
+            0.5,
+            0.955
+          ],
+          [
+            0.41,
+            0.98
+          ],
+          [
+            0.32,
+            1
+          ],
+          [
+            0.19,
+            0.985
+          ],
+          [
+            0.09,
+            0.95
+          ],
+          [
+            0,
+            0.91
+          ]
+        ],
+        "inscriptions": [
+          {
+            "center_fraction": 0.25,
+            "baseline_fraction": 0.71,
+            "size_m": 0.044,
+            "span_fraction": 0.44,
+            "lines": [
+              "ELIZ MANN",
+              "RENNINGER",
+              "SEP 1843",
+              "DEC 1935"
+            ]
+          },
+          {
+            "center_fraction": 0.75,
+            "baseline_fraction": 0.71,
+            "size_m": 0.044,
+            "span_fraction": 0.44,
+            "lines": [
+              "LOUIS",
+              "RENNINGER",
+              "AUG 25 1841",
+              "NOV 17 1908"
+            ]
+          },
+          {
+            "center_fraction": 0.5,
+            "baseline_fraction": 0.117,
+            "size_m": 0.083,
+            "span_fraction": 0.9,
+            "lines": [
+              "RENNINGER"
+            ]
+          }
+        ],
+        "north_side_lines": [
+          "CORP LOUIS",
+          "RENNINGER",
+          "CO H 37 OHIO",
+          "VICKSBURG",
+          "MAY 22 1863"
+        ]
+      },
+      {
+        "id": "gossett",
+        "position_enu_m": [
+          -398.2,
+          -489.19
+        ],
+        "body_size_m": [
+          0.76,
+          0.27
+        ],
+        "footing_size_m": [
+          0.62,
+          0.95
+        ],
+        "height_m": 1.03,
+        "pedestal_height_m": 0.302,
+        "crown_profile": [
+          [
+            1,
+            0.83
+          ],
+          [
+            0.87,
+            0.87
+          ],
+          [
+            0.75,
+            0.965
+          ],
+          [
+            0.63,
+            1
+          ],
+          [
+            0.37,
+            1
+          ],
+          [
+            0.25,
+            0.965
+          ],
+          [
+            0.13,
+            0.87
+          ],
+          [
+            0,
+            0.83
+          ]
+        ],
+        "inscriptions": [
+          {
+            "center_fraction": 0.25,
+            "baseline_fraction": 0.49,
+            "size_m": 0.043,
+            "span_fraction": 0.44,
+            "lines": [
+              "THIRSA C",
+              "GOSSETT",
+              "JUN 6 1842",
+              "MAY 7 1913"
+            ]
+          },
+          {
+            "center_fraction": 0.75,
+            "baseline_fraction": 0.49,
+            "size_m": 0.043,
+            "span_fraction": 0.44,
+            "lines": [
+              "WARDEN W",
+              "GOSSETT",
+              "NOV 5 1842",
+              "MAY 26 1909"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "adjacent-column",
+        "position_enu_m": [
+          -398.21,
+          -493.11
+        ],
+        "body_size_m": [
+          0.3,
+          0.28
+        ],
+        "footing_size_m": [
+          0.55,
+          0.58
+        ],
+        "height_m": 1.34,
+        "pedestal_height_m": 0.344,
+        "crown_profile": [
+          [
+            1,
+            0.92
+          ],
+          [
+            0.55,
+            1
+          ],
+          [
+            0.45,
+            1
+          ],
+          [
+            0,
+            0.92
+          ]
+        ],
+        "inscriptions": []
+      }
+    ],
+    "bronze_tablet": {
+      "position_enu_m": [
+        -398.12,
+        -490.6
+      ],
+      "size_east_north_m": [
+        0.3048,
+        0.6096
+      ],
+      "footing_margin_m": 0.032,
+      "footing_exposure_m": 0.068,
+      "bronze_thickness_m": 0.01905,
+      "inscriptions": [
+        [
+          "LOUIS RENNINGER",
+          0.042,
+          0.033
+        ],
+        [
+          "MEDAL OF HONOR",
+          0.008,
+          0.031
+        ],
+        [
+          "CORP CO H 37 OHIO INFANTRY",
+          -0.028,
+          0.026
+        ],
+        [
+          "CIVIL WAR",
+          -0.061,
+          0.027
+        ],
+        [
+          "AUG 25 1841   NOV 17 1908",
+          -0.105,
+          0.027
+        ]
+      ]
+    },
+    "guide": {
+      "position_enu_m": [
+        -397.91,
+        -491.08
+      ]
+    },
+    "rose": {
+      "position_enu_m": [
+        -398.89,
+        -490.91
+      ],
+      "radius_m": 0.235,
+      "height_m": 0.58,
+      "tour_stop": 21,
+      "canes": 8,
+      "cane_tip_height_ratio": 0.78,
+      "flowers_per_cluster": 1,
+      "flower_profile": "cupped",
+      "flower_color": [
+        192,
+        71,
+        125
+      ],
+      "light_flower_color": [
+        217,
+        102,
+        158
+      ]
+    },
+    "sources": {
+      "plat": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=36",
+      "register": "https://eugenepioneercemetery.org/burial-records/",
+      "visit": "https://lookouteugene-springfield.com/story/columnists/2025/05/26/memorial-day-tracking-down-a-living-relative-of-the-old-soldier/",
+      "bronze_dimensions": "https://www.cem.va.gov/hmm/types.asp",
+      "aerials": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer",
+      "lidar": {
+        "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+        "bounds_enu_m": [
+          -423,
+          -514,
+          -380,
+          -468
+        ],
+        "sha256": "f2af8e0f6d7f37966f9a0b5091515a19bb0f65c677167d70a08956746676b0e9",
+        "points": 26817,
+        "file_creation": "2017-10-31"
+      },
+      "photographs": {
+        "front-2025.jpg": {
+          "url": "https://lookouteugene-springfield.com/wp-content/uploads/2025/05/cs-20250522-7492.jpg",
+          "sha256": "65119811465faf3c5d9a110e37ae4fb7d85f812b215d776c9833917362b4839c"
+        },
+        "detail-2025.jpg": {
+          "url": "https://lookouteugene-springfield.com/wp-content/uploads/2025/05/cs-20250522-8664.jpg",
+          "sha256": "78453a3196bab62b18f2035f24da0d10dfac32e9e6d00ad8b71f8b62755ea848"
+        },
+        "context-2025.jpg": {
+          "url": "https://lookouteugene-springfield.com/wp-content/uploads/2025/05/cs-20250522-8668-scaled.jpg",
+          "sha256": "b406af1e02be7c39a482eb2165af4b72fb630be33cdcd7a58124c1ba4a3d8f29"
+        },
+        "visit-distance.jpg": {
+          "url": "https://lookouteugene-springfield.com/wp-content/uploads/2025/05/cs-20250522-8662.jpg",
+          "sha256": "f4deadbc350a1c1c8f3d9ba1e324cff96325557efdc6690570452fdff4dd7244"
+        },
+        "marker-history.jpg": {
+          "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/louisRenniger.jpeg",
+          "sha256": "bc9b84f2336c13fb47d847e2eb8d82e4921190be28f47b85faa0428e9b02e3e2"
+        }
+      }
+    }
+  },
   "spanish_american_war_e171": {
     "status": "Photo-fitted anonymous exterior marker forms. Field survey pending for exact centers, measured dimensions, inscriptions and grave-space identities.",
     "lot": "E 171",
@@ -6154,5 +6540,2040 @@
         }
       ]
     }
+  },
+  "restored_plot_markers": [
+    {
+      "id": "pioneer-kilpatrick-restored-marker",
+      "kind": "upright",
+      "lot": "E 169",
+      "burial_space": 14,
+      "position_enu_m": [
+        -379.47,
+        -366.76
+      ],
+      "plat_enu_m": [
+        [
+          -381.572,
+          -359.408
+        ],
+        [
+          -375.767,
+          -359.408
+        ],
+        [
+          -375.928,
+          -369.036
+        ],
+        [
+          -381.692,
+          -369.036
+        ]
+      ],
+      "faces": "east",
+      "width_and_depth_m": [
+        0.35,
+        0.27
+      ],
+      "base_tiers": [
+        [
+          0.53,
+          0.56,
+          0.43
+        ]
+      ],
+      "crown_profile_m": [
+        [
+          1,
+          1.469
+        ],
+        [
+          0.96,
+          1.486
+        ],
+        [
+          0.87,
+          1.498
+        ],
+        [
+          0.13,
+          1.498
+        ],
+        [
+          0.04,
+          1.486
+        ],
+        [
+          0,
+          1.469
+        ]
+      ],
+      "stone_rgb": [
+        149,
+        152,
+        136
+      ],
+      "lettering_rgb": [
+        89,
+        89,
+        78
+      ],
+      "inscriptions": [],
+      "face_relief_m": [],
+      "sources": {
+        "repair_photo_pdf": "https://eugenepioneercemetery.org/wp-content/uploads/2026/11/EPC-e-Newsletter-FALL-2026_High-res.pdf#page=2",
+        "photo_date": "2026-08-20",
+        "photo_sha256": "d0eb84ea9dd011ddb5cc054e6b63b7c7b4e53732e8ed95aa07910104d0d4644b",
+        "burial_register": "https://eugenepioneercemetery.org/burial-records/",
+        "plat": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=36",
+        "lidar_screen": {
+          "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+          "bounds_enu_m": [
+            -387,
+            -375,
+            -367,
+            -352
+          ],
+          "sha256": "9a66f554023f052b5e8253c62b753c2050007cf0193bb019448d27866f855e7a",
+          "points": 6776,
+          "file_creation": "2017-10-31"
+        },
+        "county_aerials": [
+          2017,
+          2021,
+          2023,
+          2025
+        ]
+      },
+      "observations": "EPCA identifies the Kilpatrick family monument in the repair photograph and the registry gives E 169 space 14. The photo supports the tall slab, shallow cap and taller square footing. The placement within the lot and the dimensions are provisional. Canopy and shadow limit the aerials, and the lidar screen found no isolated monument-height returns within the plot. Inscription and face orientation need direct field evidence."
+    },
+    {
+      "id": "pioneer-nancy-tabor-marker",
+      "kind": "upright",
+      "lot": "F 251",
+      "burial_space": 5,
+      "position_enu_m": [
+        -379.63,
+        -432.2
+      ],
+      "plat_enu_m": [
+        [
+          -382.43,
+          -426.747
+        ],
+        [
+          -376.607,
+          -426.747
+        ],
+        [
+          -376.685,
+          -433.042
+        ],
+        [
+          -382.529,
+          -433.042
+        ]
+      ],
+      "faces": "east",
+      "width_and_depth_m": [
+        0.422,
+        0.138
+      ],
+      "base_tiers": [
+        [
+          0.138,
+          0.422,
+          0
+        ]
+      ],
+      "crown_profile_m": [
+        [
+          1,
+          0.677
+        ],
+        [
+          0.961,
+          0.693
+        ],
+        [
+          0.043,
+          0.693
+        ],
+        [
+          0,
+          0.677
+        ]
+      ],
+      "stone_rgb": [
+        170,
+        161,
+        137
+      ],
+      "lettering_rgb": [
+        97,
+        90,
+        71
+      ],
+      "letter_arc": [
+        "NANCY E TABOR",
+        0.34,
+        0.197,
+        117,
+        0.035
+      ],
+      "inscriptions": [
+        [
+          "DIED",
+          0.393,
+          0.029
+        ],
+        [
+          "DEC 6 1897",
+          0.322,
+          0.031
+        ],
+        [
+          "AGED",
+          0.251,
+          0.03
+        ],
+        [
+          "57 YEARS",
+          0.18,
+          0.032
+        ]
+      ],
+      "face_relief_m": [
+        [
+          [
+            -0.067,
+            0.136
+          ],
+          [
+            0.067,
+            0.136
+          ]
+        ]
+      ],
+      "sources": {
+        "repair_summary": "https://eugenepioneercemetery.org/markers-repair-2025-2026/",
+        "repair_photo": "https://eugenepioneercemetery.org/wp-content/uploads/2026/11/Tabor-marker-repair-2026.jpg",
+        "photo_sha256": "1b083644de33de7aeae957c594c5f0441dd76f7d735c5783a1e53d15f4ffe31b",
+        "burial_register": "https://eugenepioneercemetery.org/burial-records/",
+        "plat": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=36",
+        "county_aerials": [
+          2017,
+          2021,
+          2023,
+          2025
+        ],
+        "lidar_screen": {
+          "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+          "bounds_enu_m": [
+            -388,
+            -439,
+            -371,
+            -421
+          ],
+          "sha256": "18ed2f813acacde65cba73cb830f4b80c1e64cab0cc8ca5c5edba7f1e0b8c373",
+          "points": 3787,
+          "file_creation": "2017-10-31"
+        }
+      },
+      "observations": "The restored face reads Nancy E. Tabor, December 6, 1897, aged 57. F 251 space 5 matches the cemetery register. The repair summary names Thomas Tabor of adjacent space 4. A recurring south-edge aerial trace is a provisional upright candidate, with two nearby low lidar returns. The visible face proportions and pale weathered color guide the model. Its exact placement, bearing, original top, depth and exposed height remain estimates."
+    },
+    {
+      "id": "pioneer-andrew-mcclure-marker",
+      "kind": "upright",
+      "lot": "C 220",
+      "plat_enu_m": [
+        [
+          -458.36,
+          -406.032
+        ],
+        [
+          -452.292,
+          -406.032
+        ],
+        [
+          -452.416,
+          -415.645
+        ],
+        [
+          -458.437,
+          -415.645
+        ]
+      ],
+      "faces": "west",
+      "burial_register": "https://eugenepioneercemetery.org/burial-records/",
+      "plat_reference": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=36",
+      "photograph_reference": "https://giving.uoregon.edu/article/donor-stories/2026/duck-parents-are-rooted-history-and-giving-future",
+      "burial_space": 4,
+      "position_enu_m": [
+        -457.98,
+        -413.55
+      ],
+      "width_and_depth_m": [
+        0.362,
+        0.318
+      ],
+      "base_tiers": [
+        [
+          0.57,
+          0.57,
+          0.19
+        ]
+      ],
+      "crown_neck_m": [
+        1.172,
+        1.192,
+        0.011
+      ],
+      "crown_profile_m": [
+        [
+          1,
+          1.254
+        ],
+        [
+          0.974,
+          1.313
+        ],
+        [
+          0.879,
+          1.388
+        ],
+        [
+          0.738,
+          1.447
+        ],
+        [
+          0.55,
+          1.487
+        ],
+        [
+          0.505,
+          1.492
+        ],
+        [
+          0.446,
+          1.484
+        ],
+        [
+          0.261,
+          1.437
+        ],
+        [
+          0.114,
+          1.372
+        ],
+        [
+          0.025,
+          1.298
+        ],
+        [
+          0,
+          1.25
+        ]
+      ],
+      "stone_rgb": [
+        130,
+        129,
+        117
+      ],
+      "lettering_rgb": [
+        91,
+        88,
+        80
+      ],
+      "inscriptions": [
+        [
+          "ANDREW",
+          0.974,
+          0.051
+        ],
+        [
+          "S",
+          0.928,
+          0.035
+        ],
+        [
+          "MCCLURE",
+          0.872,
+          0.047
+        ],
+        [
+          "BORN",
+          0.808,
+          0.028
+        ],
+        [
+          "MAY 3 1829",
+          0.729,
+          0.033
+        ],
+        [
+          "DIED",
+          0.658,
+          0.028
+        ],
+        [
+          "MAR 21 1898",
+          0.583,
+          0.032
+        ]
+      ],
+      "face_relief_m": [
+        [
+          [
+            -0.149,
+            1.281
+          ],
+          [
+            -0.099,
+            1.316
+          ],
+          [
+            -0.041,
+            1.336
+          ],
+          [
+            0.015,
+            1.341
+          ],
+          [
+            0.078,
+            1.325
+          ],
+          [
+            0.145,
+            1.287
+          ]
+        ],
+        [
+          [
+            -0.136,
+            0.29
+          ],
+          [
+            0.133,
+            0.29
+          ]
+        ]
+      ],
+      "position_basis": "The 2017, 2021 and 2025 aerials show the shaft-and-shadow candidate near the southwest edge of the registered block. The modeled base fits immediately inside the approximate west boundary. The independent survey-history compilation gives a coarse point about 12 m farther south. Crown, collar, face arrangement and plinth follow the university photograph. Exact site, west-facing orientation, depth and scale are estimates."
+    },
+    {
+      "id": "pioneer-edgar-mcclure-marker",
+      "kind": "upright",
+      "lot": "C 220",
+      "plat_enu_m": [
+        [
+          -458.36,
+          -406.032
+        ],
+        [
+          -452.292,
+          -406.032
+        ],
+        [
+          -452.416,
+          -415.645
+        ],
+        [
+          -458.437,
+          -415.645
+        ]
+      ],
+      "faces": "west",
+      "burial_register": "https://eugenepioneercemetery.org/burial-records/",
+      "plat_reference": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=36",
+      "photograph_reference": "https://giving.uoregon.edu/article/donor-stories/2026/duck-parents-are-rooted-history-and-giving-future",
+      "burial_space": 2,
+      "position_enu_m": [
+        -457.73,
+        -411.77
+      ],
+      "width_and_depth_m": [
+        0.408,
+        0.367
+      ],
+      "base_tiers": [
+        [
+          0.515,
+          0.533,
+          0.127
+        ],
+        [
+          0.576,
+          0.588,
+          0.073
+        ]
+      ],
+      "crown_profile_m": [
+        [
+          1,
+          0.554
+        ],
+        [
+          0.966,
+          0.572
+        ],
+        [
+          0.034,
+          0.572
+        ],
+        [
+          0,
+          0.554
+        ]
+      ],
+      "stone_rgb": [
+        123,
+        127,
+        123
+      ],
+      "lettering_rgb": [
+        86,
+        92,
+        85
+      ],
+      "inscriptions": [
+        [
+          "EDGAR MCCLURE",
+          0.47,
+          0.038
+        ],
+        [
+          "BORN IN EUGENE",
+          0.416,
+          0.025
+        ],
+        [
+          "DEC 30 1861",
+          0.365,
+          0.034
+        ],
+        [
+          "DIED ON MT RAINIER",
+          0.306,
+          0.023
+        ],
+        [
+          "JULY 27 1897",
+          0.253,
+          0.035
+        ],
+        [
+          "HE DIED AS HE HAD LIVED",
+          0.195,
+          0.017
+        ],
+        [
+          "ON THE MOUNTAIN TOP",
+          0.165,
+          0.018
+        ]
+      ],
+      "face_relief_m": [],
+      "position_basis": "The burial register and the university place Edgar beside Andrew. A low feature on the 2021 aerial and a nearby shallow return constrain this tentative position. Model the photographed inscribed pedestal and lower base. The image crops the upper extent, so the simple closure above the panel is provisional. Exact site, west-facing orientation, depth and scale are estimates."
+    }
+  ],
+  "supplementary_tour_markers": {
+    "tour": "https://eugenepioneercemetery.org/self-guided-tour/",
+    "register": "https://eugenepioneercemetery.org/burial-records/",
+    "historical_plat": "https://npgallery.nps.gov/GetAsset/8377666e-d980-4494-bce2-3993f6f19669#page=36",
+    "orthophotos": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer",
+    "orthophoto_years": [
+      2017,
+      2021,
+      2023,
+      2025
+    ],
+    "position_method": "Register the 1930 numbered plat to nearby gravel lanes and updated parcel controls, then screen four orthophoto vintages and point returns. Dimensions and headings are review estimates.",
+    "markers": [
+      {
+        "id": "pioneer-tour-8-keeney-plaque",
+        "stop": 8,
+        "name": "Benjamin F. Keeney",
+        "plot": "D 67 grave 10",
+        "kind": "flat",
+        "position_enu_m": [
+          -510.49,
+          -326.05
+        ],
+        "read_from": "west",
+        "size_east_north_m": [
+          0.32,
+          0.61
+        ],
+        "inscriptions": [
+          [
+            "IN MEMORY OF",
+            0.066,
+            0.021
+          ],
+          [
+            "BEN F KEENEY",
+            -0.004,
+            0.043
+          ],
+          [
+            "1865 - 1935",
+            -0.084,
+            0.032
+          ]
+        ],
+        "position_basis": "Registered lot and a partial canopy opening near low returns. Plaque, orientation and scale are inferred within the lot.",
+        "association_record": "https://eugenepioneercemetery.org/benjamin-f-keeney/",
+        "plat_enu_m": [
+          [
+            -514.419,
+            -323.99
+          ],
+          [
+            -507.908,
+            -323.99
+          ],
+          [
+            -507.988,
+            -329.377
+          ],
+          [
+            -514.511,
+            -329.377
+          ]
+        ],
+        "association_photo": {
+          "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/benKeeney.jpeg",
+          "sha256": "65f2155df376e30f65295ac1bfbf0b4d94060d7b8e94324626322f0afa81dbff"
+        },
+        "lidar_receipt": {
+          "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+          "bounds_enu_m": [
+            -523,
+            -334,
+            -501,
+            -316
+          ],
+          "sha256": "70da04d8b278d635a52db7716b442503b1196a373b02849465e0dfb328c9f8ff",
+          "points": 3488,
+          "file_creation": "2017-10-31"
+        }
+      },
+      {
+        "id": "pioneer-tour-9-tooze-granite",
+        "stop": 9,
+        "name": "Leslie O. Tooze",
+        "plot": "D 711 grave 5",
+        "kind": "upright",
+        "position_enu_m": [
+          -518.04,
+          -378.035
+        ],
+        "faces": "west",
+        "width_and_depth_m": [
+          0.337,
+          0.106
+        ],
+        "base_tiers": [
+          [
+            0.106,
+            0.337,
+            0
+          ]
+        ],
+        "stone_rgb": [
+          174,
+          179,
+          175
+        ],
+        "lettering_rgb": [
+          80,
+          86,
+          85
+        ],
+        "crown_profile_m": [
+          [
+            1,
+            0.505
+          ],
+          [
+            0.96,
+            0.526
+          ],
+          [
+            0.83,
+            0.546
+          ],
+          [
+            0.66,
+            0.557
+          ],
+          [
+            0.5,
+            0.562
+          ],
+          [
+            0.34,
+            0.557
+          ],
+          [
+            0.17,
+            0.546
+          ],
+          [
+            0.04,
+            0.526
+          ],
+          [
+            0,
+            0.505
+          ]
+        ],
+        "inscriptions": [
+          [
+            "LESLIE O",
+            0.35,
+            0.032
+          ],
+          [
+            "TOOZE",
+            0.309,
+            0.031
+          ],
+          [
+            "1ST LT",
+            0.276,
+            0.021
+          ],
+          [
+            "US ARMY",
+            0.247,
+            0.022
+          ],
+          [
+            "WORLD WAR I",
+            0.216,
+            0.021
+          ],
+          [
+            "FEB 4 1895",
+            0.184,
+            0.021
+          ],
+          [
+            "1918",
+            0.154,
+            0.021
+          ],
+          [
+            "SILVER STAR",
+            0.115,
+            0.025
+          ],
+          [
+            "KILLED IN ACTION",
+            0.083,
+            0.021
+          ]
+        ],
+        "face_relief_m": [
+          [
+            [
+              -0.009,
+              0.504
+            ],
+            [
+              0.009,
+              0.504
+            ],
+            [
+              0.009,
+              0.482
+            ],
+            [
+              0.026,
+              0.482
+            ],
+            [
+              0.026,
+              0.465
+            ],
+            [
+              0.009,
+              0.465
+            ],
+            [
+              0.009,
+              0.429
+            ],
+            [
+              -0.009,
+              0.429
+            ],
+            [
+              -0.009,
+              0.465
+            ],
+            [
+              -0.026,
+              0.465
+            ],
+            [
+              -0.026,
+              0.482
+            ],
+            [
+              -0.009,
+              0.482
+            ],
+            [
+              -0.009,
+              0.504
+            ]
+          ]
+        ],
+        "position_basis": "Registered lot, Conger Lane and the 2012 installation account. Canopy obscures the exact spot. Above-ground size and orientation estimated from the photographs.",
+        "model_limits": "The burial register marks this entry Removed. The model represents the memorial. The death line uses the confirmed year because contemporary reporting and the later program give different dates.",
+        "association_record": "https://eugenepioneercemetery.org/lt-leslie-g-tooze/",
+        "installation_record": "https://news.uoregon.edu/oq/remembering-yesterday-s-war",
+        "installation_photo": {
+          "url": "https://news.uoregon.edu/sites/default/files/field/image/remembering_yesterdays_war.png",
+          "sha256": "3558fb2b67dc88cbf82db505062e465837b8650aa29186d14eafd7b239864e08"
+        },
+        "date_references": [
+          "https://oregonnews.uoregon.edu/lccn/sn96088107/1921-08-25/ed-1/seq-3/",
+          "https://memorialdayoregon.com/index.php/eugene/"
+        ],
+        "plat_enu_m": [
+          [
+            -520.618,
+            -371.444
+          ],
+          [
+            -517.31,
+            -371.444
+          ],
+          [
+            -517.484,
+            -381.301
+          ],
+          [
+            -520.804,
+            -381.301
+          ]
+        ],
+        "association_photo": {
+          "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/leslieTooze.jpeg",
+          "sha256": "0d3b72719359342fe04d3f7e5757a774c4ac1009bd53b8497425d59330e6ab70"
+        },
+        "lidar_receipt": {
+          "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+          "bounds_enu_m": [
+            -526,
+            -388,
+            -510,
+            -368
+          ],
+          "sha256": "d4cb54dc73a65e971df883de5a46ff7e6495931569a78c15513d063652f162c1",
+          "points": 3242,
+          "file_creation": "2017-10-31"
+        }
+      },
+      {
+        "id": "pioneer-tour-22-rehm-marble",
+        "stop": 22,
+        "name": "L. Elizabeth McNett Rehm",
+        "plot": "G 400 grave 4",
+        "kind": "upright",
+        "position_enu_m": [
+          -404.64,
+          -498.05
+        ],
+        "faces": "east",
+        "width_and_depth_m": [
+          0.47,
+          0.27
+        ],
+        "base_tiers": [
+          [
+            0.53,
+            0.61,
+            0.66
+          ],
+          [
+            0.665,
+            0.72,
+            0.36
+          ]
+        ],
+        "stone_rgb": [
+          164,
+          164,
+          145
+        ],
+        "lettering_rgb": [
+          107,
+          110,
+          99
+        ],
+        "crown_profile_m": [
+          [
+            0.963,
+            1.895
+          ],
+          [
+            0.912,
+            1.981
+          ],
+          [
+            0.81,
+            2.067
+          ],
+          [
+            0.665,
+            2.128
+          ],
+          [
+            0.51,
+            2.15
+          ],
+          [
+            0.355,
+            2.128
+          ],
+          [
+            0.207,
+            2.072
+          ],
+          [
+            0.079,
+            1.98
+          ],
+          [
+            0.03,
+            1.896
+          ]
+        ],
+        "inscriptions": [
+          [
+            "ELIZABETH",
+            1.54,
+            0.049
+          ],
+          [
+            "MCNETT REHM",
+            1.453,
+            0.049
+          ],
+          [
+            "BORN",
+            1.37,
+            0.043
+          ],
+          [
+            "MAR 5 1832",
+            1.285,
+            0.044
+          ],
+          [
+            "DIED",
+            1.19,
+            0.047
+          ],
+          [
+            "OCT 2 1915",
+            1.102,
+            0.046
+          ],
+          [
+            "CIVIL WAR",
+            0.974,
+            0.045
+          ],
+          [
+            "NURSE",
+            0.889,
+            0.045
+          ]
+        ],
+        "plinth_inscription": [
+          "REHM",
+          0.475,
+          0.092
+        ],
+        "face_relief_m": [
+          [
+            [
+              -0.146,
+              1.814
+            ],
+            [
+              -0.118,
+              1.858
+            ],
+            [
+              -0.071,
+              1.896
+            ],
+            [
+              -0.015,
+              1.91
+            ],
+            [
+              0.049,
+              1.893
+            ],
+            [
+              0.108,
+              1.857
+            ],
+            [
+              0.142,
+              1.812
+            ]
+          ],
+          [
+            [
+              -0.105,
+              1.722
+            ],
+            [
+              -0.069,
+              1.752
+            ],
+            [
+              -0.013,
+              1.769
+            ],
+            [
+              0.048,
+              1.754
+            ],
+            [
+              0.105,
+              1.72
+            ]
+          ]
+        ],
+        "position_basis": "Repeated aerial returns inside the registered lot and a nearby 2.135 m above-grade lidar return support the estimated location and height. The exact base, depth and orientation remain inferred.",
+        "association_record": "https://eugenepioneercemetery.org/elizabeth-mcnett-rehm1832-1915/",
+        "plat_enu_m": [
+          [
+            -404.998,
+            -496.657
+          ],
+          [
+            -400.834,
+            -496.657
+          ],
+          [
+            -400.844,
+            -502.164
+          ],
+          [
+            -405.005,
+            -502.164
+          ]
+        ],
+        "association_photo": {
+          "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/eliazbethMcNett.jpeg",
+          "sha256": "60351bb09174565982a2470bcb038d4e5bdcd0edc42c8568820d8523b404386b"
+        },
+        "lidar_receipt": {
+          "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+          "bounds_enu_m": [
+            -409,
+            -510,
+            -395,
+            -492
+          ],
+          "sha256": "7a813964411a91005dfc509209a48307713983f741f701d9d847bb02436b0f5f",
+          "points": 3889,
+          "file_creation": "2017-10-31"
+        }
+      },
+      {
+        "id": "pioneer-tour-6-montgomery-tablet",
+        "kind": "upright",
+        "lot": "D 58 plot 2",
+        "position_enu_m": [
+          -442.3,
+          -320.9
+        ],
+        "faces": "west",
+        "width_and_depth_m": [
+          0.36,
+          0.115
+        ],
+        "base_tiers": [
+          [
+            0.15,
+            0.4,
+            0.07
+          ]
+        ],
+        "stone_rgb": [
+          127,
+          144,
+          140
+        ],
+        "lettering_rgb": [
+          77,
+          91,
+          87
+        ],
+        "crown_profile_m": [
+          [
+            1,
+            0.927
+          ],
+          [
+            0.75,
+            0.954
+          ],
+          [
+            0.5,
+            0.97
+          ],
+          [
+            0.25,
+            0.954
+          ],
+          [
+            0,
+            0.927
+          ]
+        ],
+        "letter_arc": [
+          "JOHN G MONTGOMERY",
+          0.49,
+          0.139,
+          166,
+          0.028
+        ],
+        "inscriptions": [
+          [
+            "PVT",
+            0.713,
+            0.033
+          ],
+          [
+            "CO H",
+            0.445,
+            0.03
+          ],
+          [
+            "5 TENN CAV",
+            0.392,
+            0.029
+          ],
+          [
+            "CSA",
+            0.343,
+            0.028
+          ],
+          [
+            "DEC 18 1840",
+            0.292,
+            0.028
+          ],
+          [
+            "JAN 6 1931",
+            0.243,
+            0.029
+          ]
+        ],
+        "face_relief_m": [
+          [
+            [
+              -0.022,
+              0.887
+            ],
+            [
+              -0.022,
+              0.902
+            ],
+            [
+              0.022,
+              0.902
+            ],
+            [
+              0.022,
+              0.887
+            ],
+            [
+              0.038,
+              0.883
+            ],
+            [
+              0.038,
+              0.854
+            ],
+            [
+              0.024,
+              0.85
+            ],
+            [
+              0.024,
+              0.835
+            ],
+            [
+              -0.024,
+              0.835
+            ],
+            [
+              -0.024,
+              0.85
+            ],
+            [
+              -0.038,
+              0.854
+            ],
+            [
+              -0.038,
+              0.883
+            ],
+            [
+              -0.022,
+              0.887
+            ]
+          ],
+          [
+            [
+              -0.013,
+              0.888
+            ],
+            [
+              -0.015,
+              0.863
+            ],
+            [
+              0,
+              0.855
+            ],
+            [
+              0.015,
+              0.863
+            ],
+            [
+              0.013,
+              0.888
+            ]
+          ]
+        ],
+        "plat_enu_m": [
+          [
+            -442.747,
+            -315.393
+          ],
+          [
+            -439.14,
+            -315.393
+          ],
+          [
+            -439.089,
+            -321.124
+          ],
+          [
+            -442.703,
+            -321.124
+          ]
+        ],
+        "association_record": "https://eugenepioneercemetery.org/john-montgomery/",
+        "association_photo": {
+          "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/johnMontgomery.jpeg",
+          "sha256": "27568bc6a10cc5b13012db115a4950778c74ae66fcb4d4b0ac6e60348a280382"
+        },
+        "lidar_receipt": {
+          "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+          "bounds_enu_m": [
+            -448,
+            -328,
+            -433,
+            -309
+          ],
+          "sha256": "1c8602571318288041b310c9d8ee74eabd7e57b13eb5666f424747b7b6e7de93",
+          "points": 2452,
+          "file_creation": "2017-10-31"
+        },
+        "position_basis": "The single 0.96 m near-ground return within the registered lot supports an estimated position and pointed tablet height. West-facing orientation is inferred. The marker reads December 18, 1840, one of two birth dates in the burial ledger.",
+        "context_photo": {
+          "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/johnMontgomery2.jpeg",
+          "sha256": "5ee694a81b16c4ebd4b7f20924aa008bf5abb94072839d1189d83f82b50b0dbb"
+        }
+      },
+      {
+        "id": "pioneer-tour-7-zumwalt-plot",
+        "kind": "plot",
+        "lot": "D 16",
+        "curb_enu_m": [
+          [
+            -457.94,
+            -301.28
+          ],
+          [
+            -458.04,
+            -302.69
+          ],
+          [
+            -453.12,
+            -302.85
+          ]
+        ],
+        "stones": [
+          {
+            "position_enu_m": [
+              -457.1,
+              -301.0
+            ],
+            "tiers": [
+              [
+                0.73,
+                0.68,
+                0.125
+              ],
+              [
+                0.51,
+                0.47,
+                0.3
+              ],
+              [
+                0.325,
+                0.3,
+                0.47
+              ]
+            ],
+            "stone_rgb": [
+              143,
+              147,
+              140
+            ],
+            "tapered_cap": [
+              0.26,
+              0.235,
+              1.02,
+              0.102,
+              0.098
+            ],
+            "collision": true
+          },
+          {
+            "position_enu_m": [
+              -456.0,
+              -301.95
+            ],
+            "tiers": [
+              [
+                0.7,
+                0.47,
+                0.1
+              ],
+              [
+                0.61,
+                0.4,
+                0.157
+              ]
+            ],
+            "stone_rgb": [
+              151,
+              153,
+              145
+            ]
+          },
+          {
+            "position_enu_m": [
+              -456.95,
+              -301.89
+            ],
+            "tiers": [
+              [
+                0.4,
+                0.22,
+                0.09
+              ],
+              [
+                0.3,
+                0.13,
+                0.23
+              ]
+            ],
+            "stone_rgb": [
+              170,
+              173,
+              163
+            ]
+          },
+          {
+            "position_enu_m": [
+              -453.73,
+              -301.75
+            ],
+            "tiers": [
+              [
+                0.52,
+                0.82,
+                0.145
+              ],
+              [
+                0.32,
+                0.6,
+                0.245
+              ],
+              [
+                0.18,
+                0.49,
+                0.77
+              ]
+            ],
+            "stone_rgb": [
+              138,
+              146,
+              143
+            ],
+            "collision": true
+          },
+          {
+            "position_enu_m": [
+              -453.93,
+              -299.65
+            ],
+            "tiers": [
+              [
+                0.27,
+                0.36,
+                0.13
+              ],
+              [
+                0.12,
+                0.24,
+                0.365
+              ]
+            ],
+            "stone_rgb": [
+              128,
+              136,
+              128
+            ]
+          },
+          {
+            "position_enu_m": [
+              -453.44,
+              -299.46
+            ],
+            "tiers": [
+              [
+                0.24,
+                0.32,
+                0.1
+              ],
+              [
+                0.13,
+                0.21,
+                0.293
+              ]
+            ],
+            "stone_rgb": [
+              139,
+              145,
+              135
+            ]
+          }
+        ],
+        "plat_enu_m": [
+          [
+            -458.415,
+            -297.283
+          ],
+          [
+            -452.442,
+            -297.283
+          ],
+          [
+            -452.415,
+            -303.587
+          ],
+          [
+            -458.401,
+            -303.587
+          ]
+        ],
+        "association_record": "https://eugenepioneercemetery.org/andrew-jackson-zumwalt/",
+        "association_photo": {
+          "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/andrewJacksonZumwalt.jpeg",
+          "sha256": "38d68d2ebfbcba5c90479df18ee9da7f34920ed852269c0f573a2a193a096009"
+        },
+        "lidar_receipt": {
+          "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+          "bounds_enu_m": [
+            -463,
+            -311,
+            -446,
+            -294
+          ],
+          "sha256": "09d6a955c174fa69a6217480c1bb59d7dfa96f56e774ff73a7966f64bf2087fc",
+          "points": 3259,
+          "file_creation": "2017-10-31"
+        },
+        "position_basis": "The association photograph shows a low curb and a group of stones with the library behind. The registered lot and shallow returns constrain the approximate site. Individual stones are anonymous, and alignments, profiles and dimensions are inferred under canopy."
+      },
+      {
+        "id": "pioneer-tour-14-brattain-shaft",
+        "kind": "upright",
+        "lot": "C 221",
+        "position_enu_m": [
+          -464.55,
+          -410.27
+        ],
+        "faces": "west",
+        "width_and_depth_m": [
+          0.56,
+          0.54
+        ],
+        "base_tiers": [
+          [
+            0.72,
+            0.76,
+            0.17
+          ],
+          [
+            0.91,
+            0.91,
+            0.095
+          ]
+        ],
+        "stone_rgb": [
+          143,
+          148,
+          141
+        ],
+        "lettering_rgb": [
+          83,
+          87,
+          81
+        ],
+        "crown_profile_m": [
+          [
+            1,
+            1.397
+          ],
+          [
+            0.958,
+            1.412
+          ],
+          [
+            0.042,
+            1.412
+          ],
+          [
+            0,
+            1.397
+          ]
+        ],
+        "letter_panel": {
+          "stone_rgb": [
+            153,
+            156,
+            150
+          ],
+          "outline": [
+            [
+              0.11,
+              0.31
+            ],
+            [
+              0.24,
+              0.34
+            ],
+            [
+              0.5,
+              0.36
+            ],
+            [
+              0.76,
+              0.34
+            ],
+            [
+              0.89,
+              0.31
+            ],
+            [
+              0.89,
+              1.18
+            ],
+            [
+              0.78,
+              1.204
+            ],
+            [
+              0.68,
+              1.26
+            ],
+            [
+              0.5,
+              1.3
+            ],
+            [
+              0.32,
+              1.26
+            ],
+            [
+              0.22,
+              1.204
+            ],
+            [
+              0.11,
+              1.18
+            ]
+          ]
+        },
+        "letter_arc": [
+          "IN MEMORY OF",
+          0.69,
+          0.422,
+          51,
+          0.031
+        ],
+        "inscriptions": [
+          [
+            "PAUL",
+            0.988,
+            0.048
+          ],
+          [
+            "BRATTAIN",
+            0.91,
+            0.043
+          ],
+          [
+            "BORN",
+            0.826,
+            0.038
+          ],
+          [
+            "DEC 28 1801",
+            0.754,
+            0.033
+          ],
+          [
+            "DIED",
+            0.675,
+            0.036
+          ],
+          [
+            "AUG 20 1883",
+            0.609,
+            0.036
+          ],
+          [
+            "THE WELL BELOVED",
+            0.447,
+            0.028
+          ]
+        ],
+        "face_relief_m": [
+          [
+            [
+              -0.096,
+              0.582
+            ],
+            [
+              0.096,
+              0.582
+            ]
+          ]
+        ],
+        "plat_enu_m": [
+          [
+            -467.464,
+            -406.032
+          ],
+          [
+            -461.395,
+            -406.032
+          ],
+          [
+            -461.447,
+            -415.645
+          ],
+          [
+            -467.468,
+            -415.645
+          ]
+        ],
+        "association_record": "https://eugenepioneercemetery.org/paul-f-brattain/",
+        "association_photo": {
+          "url": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/paulBrattain.jpeg",
+          "sha256": "7e38cbb25bcb4d37615babbffd2d4ce43a1f68ffa0e8d826d62ab7bf8b5c4243"
+        },
+        "lidar_receipt": {
+          "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+          "bounds_enu_m": [
+            -474,
+            -420,
+            -457,
+            -399
+          ],
+          "sha256": "db0d0c1e02f56462ec99555ef0705ccc17c1a3f3774068690048216333b9ef5f",
+          "points": 3181,
+          "file_creation": "2017-10-31"
+        },
+        "position_basis": "The burial list and National Register place Paul in C 221. The association photograph establishes the dressed face and panel outline. A tall object visible across four aerial dates and an adjacent 1.37 m lidar return constrain the provisional shaft placement. The footing, upper cap, depth and face bearing are inferred."
+      },
+      {
+        "id": "pioneer-tour-4-kuykendall-granite",
+        "stop": 4,
+        "kind": "upright",
+        "position_enu_m": [
+          -343.47,
+          -377.62
+        ],
+        "faces": "west",
+        "width_and_depth_m": [
+          1.17,
+          0.46
+        ],
+        "source_page": "https://eugenepioneercemetery.org/dr-william-kuykendall/",
+        "source_photo": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/kuykendall.jpeg",
+        "source_basis": "Nine non-ground returns 0.48 to 1.11 m above the local ground cluster inside E 178. Foliage and shadows limit the aerial plan. The stone height follows the cluster and the massing follows the association photograph. West-facing orientation is estimated from the visible building backdrop.",
+        "base_tiers": [
+          [
+            0.65,
+            1.41,
+            0.114
+          ]
+        ],
+        "crown_profile_m": [
+          [
+            1,
+            1.04
+          ],
+          [
+            0.55,
+            1.095
+          ],
+          [
+            0,
+            1.04
+          ]
+        ],
+        "stone_rgb": [
+          149,
+          156,
+          157
+        ],
+        "lettering_rgb": [
+          83,
+          84,
+          80
+        ],
+        "inscriptions": [
+          [
+            "KUYKENDALL",
+            0.554,
+            0.13
+          ]
+        ],
+        "face_relief_m": [],
+        "registered_lot": "E 178",
+        "plat_enu_m": [
+          [
+            -347.546,
+            -371.902
+          ],
+          [
+            -341.462,
+            -371.902
+          ],
+          [
+            -341.859,
+            -381.416
+          ],
+          [
+            -347.901,
+            -381.416
+          ]
+        ],
+        "reviewed_image_sha256": "03a41502a84ba25b5cd6464fcc5c94f6d505afd33a977390554569b0c34e82d6"
+      },
+      {
+        "id": "pioneer-tour-15-linton-tablet",
+        "stop": 15,
+        "kind": "granite-tablet",
+        "position_enu_m": [
+          -449.33,
+          -421.05
+        ],
+        "faces": "east",
+        "size_east_north_m": [
+          0.34,
+          0.525
+        ],
+        "source_page": "https://eugenepioneercemetery.org/edith-belshaw-brown-litton/",
+        "source_photo": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/edithLInton.jpeg",
+        "source_basis": "C 234 grave 3 in the burial register under Linton. A small light mark in the 2017 orthophoto and nearby low returns guide the provisional placement. The pictured tablet reads LINTON. Hidden thickness and heading are estimated. The association reports that both historical laurels were removed after storm damage.",
+        "footing_m": [
+          0.34,
+          0.525,
+          0
+        ],
+        "edge_heights_m": [
+          0.065,
+          0.071
+        ],
+        "crown_m": 0,
+        "stone_rgb": [
+          129,
+          144,
+          147
+        ],
+        "lettering_rgb": [
+          78,
+          83,
+          80
+        ],
+        "inscriptions": [
+          [
+            "EDITH B LINTON",
+            0.011,
+            0.064
+          ],
+          [
+            "1856 - 1929",
+            -0.107,
+            0.056
+          ]
+        ],
+        "registered_lot": "C 234",
+        "plat_enu_m": [
+          [
+            -450.167,
+            -418.278
+          ],
+          [
+            -446.443,
+            -418.278
+          ],
+          [
+            -446.553,
+            -424.458
+          ],
+          [
+            -450.259,
+            -424.458
+          ]
+        ],
+        "reviewed_image_sha256": "a1468e46ec33c7b760992a6a25e916bce001d92528326c3ec76a1249eb422efc"
+      },
+      {
+        "id": "pioneer-tour-17-lake-pillow",
+        "stop": 17,
+        "kind": "granite-tablet",
+        "position_enu_m": [
+          -380.68,
+          -449.15
+        ],
+        "faces": "east",
+        "size_east_north_m": [
+          0.42,
+          0.655
+        ],
+        "source_page": "https://eugenepioneercemetery.org/adelaide-v-lake/",
+        "source_photo": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/adelaide.jpeg",
+        "source_basis": "F 290 grave 5. Four aerial dates show a repeated narrow candidate east of the western stone row. Assign the photographed pillow to that provisional position, superseding the nearby anonymous candidate. Faces east is a review estimate.",
+        "replaces": {
+          "id": "wd-marker-19",
+          "position_enu_m": [
+            -380.0,
+            -449.538
+          ]
+        },
+        "footing_m": [
+          0.6,
+          0.815,
+          0.069
+        ],
+        "edge_heights_m": [
+          0.153,
+          0.27
+        ],
+        "crown_m": 0.034,
+        "stone_rgb": [
+          145,
+          151,
+          148
+        ],
+        "lettering_rgb": [
+          81,
+          84,
+          78
+        ],
+        "inscriptions": [
+          [
+            "ADELAIDE V",
+            0.063,
+            0.071
+          ],
+          [
+            "1897 - 1970",
+            -0.081,
+            0.055
+          ]
+        ],
+        "front_inscription": "DAUGHTER",
+        "registered_lot": "F 290",
+        "plat_enu_m": [
+          [
+            -383.511,
+            -444.944
+          ],
+          [
+            -377.624,
+            -444.944
+          ],
+          [
+            -377.703,
+            -451.01
+          ],
+          [
+            -383.61,
+            -451.01
+          ]
+        ],
+        "reviewed_image_sha256": "4ad5aece08cffa3c4db1681fa927fb8c75de2fa318cc487b3a16c4278a3106f4"
+      },
+      {
+        "id": "pioneer-tour-20-slavik-tablet",
+        "stop": 20,
+        "kind": "upright",
+        "position_enu_m": [
+          -373.55,
+          -476.85
+        ],
+        "faces": "west",
+        "width_and_depth_m": [
+          0.365,
+          0.108
+        ],
+        "source_page": "https://eugenepioneercemetery.org/harold-j-slavik-jr/",
+        "source_photo": "https://eugenepioneercemetery.org/wp-content/uploads/2023/05/haroldSlavik.jpeg",
+        "source_basis": "F 361 grave 3. The visible southern candidate in the three-stone row is consistent with the later burial and a nearby 0.47 m point return. The west-facing bearing follows the older Hayward setting in the association photograph and the dimensions are estimated.",
+        "replaces": {
+          "id": "wd-marker-30",
+          "position_enu_m": [
+            -373.923,
+            -476.077
+          ]
+        },
+        "base_tiers": [
+          [
+            0.108,
+            0.365,
+            0
+          ]
+        ],
+        "crown_profile_m": [
+          [
+            1,
+            0.766
+          ],
+          [
+            0.84,
+            0.799
+          ],
+          [
+            0.67,
+            0.819
+          ],
+          [
+            0.5,
+            0.825
+          ],
+          [
+            0.33,
+            0.819
+          ],
+          [
+            0.16,
+            0.799
+          ],
+          [
+            0,
+            0.766
+          ]
+        ],
+        "stone_rgb": [
+          158,
+          161,
+          147
+        ],
+        "lettering_rgb": [
+          101,
+          105,
+          91
+        ],
+        "inscriptions": [
+          [
+            "HAROLD J",
+            0.692,
+            0.059
+          ],
+          [
+            "SLAVIK JR",
+            0.617,
+            0.058
+          ],
+          [
+            "SEPT 9 1946",
+            0.316,
+            0.033
+          ],
+          [
+            "DEC 11 2011",
+            0.253,
+            0.033
+          ],
+          [
+            "AGE",
+            0.189,
+            0.026
+          ],
+          [
+            "65 YEARS",
+            0.155,
+            0.027
+          ],
+          [
+            "3 MONTHS 2 DAYS",
+            0.119,
+            0.023
+          ]
+        ],
+        "face_relief_m": [],
+        "oval_emblem_m": [
+          0.463,
+          0.072
+        ],
+        "registered_lot": "F 361",
+        "plat_enu_m": [
+          [
+            -374.291,
+            -471.725
+          ],
+          [
+            -368.195,
+            -471.725
+          ],
+          [
+            -368.239,
+            -477.676
+          ],
+          [
+            -374.355,
+            -477.676
+          ]
+        ],
+        "reviewed_image_sha256": "b0a41b48d2172e25f754b4658342d135ee20909cf1fa59c74cccc6a9ea81771b"
+      }
+    ]
   }
 }

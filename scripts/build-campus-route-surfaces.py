@@ -10,6 +10,7 @@ from shapely import get_parts
 from shapely.geometry import box
 from shapely.ops import unary_union
 
+science_walk_agate = import_module("build-science-walk-agate")
 cemetery = import_module("build-pioneer-cemetery-landscape-review")
 cemetery_west = import_module("build-pioneer-cemetery-west-entry")
 green = import_module("build-southwest-campus-green")
@@ -62,7 +63,27 @@ def cemetery_coverage(spec):
         stair["bottom_east_m"] + 0.75,
         stair["north_m"] + half,
     )
-    return unary_union([roads, approach, frontage, landing])
+    window, square, concrete = cemetery.memorial_square_surfaces(spec)
+    reaches = [
+        cemetery.kelley_drive_footprint(spec[key])
+        for key in (
+            "kelley_drive_gar_reach",
+            "kelley_drive_south_reach",
+            "kelley_drive_north_reach",
+            "risdon_lane_north_reach",
+        )
+    ]
+    return unary_union(
+        [
+            roads.difference(window.union(unary_union([w for w, _ in reaches]))),
+            approach,
+            frontage,
+            landing,
+            square,
+            concrete,
+            *[p for _, p in reaches],
+        ]
+    )
 
 
 def green_coverage(spec):
@@ -427,6 +448,14 @@ def main():
     )
     profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
     rows.append(profile)
+    rows.append(
+        encode_coverage(
+            science_walk_agate.PACKAGE,
+            science_walk_agate.route_coverage(
+                green.site.read(science_walk_agate.METADATA)
+            ),
+        )
+    )
     args.output.write_bytes((json.dumps(rows, separators=(",", ":")) + "\n").encode())
 
 

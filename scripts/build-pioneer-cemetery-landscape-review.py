@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from shapely import constrained_delaunay_triangles
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 import trimesh
@@ -23,12 +24,14 @@ root, scene = fairmount.ROOT, fairmount.SCENE
 PACKAGE = "pioneer-cemetery-landscape-review"
 GROUND = "pioneer-cemetery-paving"
 STAIR = "pioneer-cemetery-east-stairs"
+WALK_SUPPORT = "pioneer-cemetery-walkable-support"
 DETAILS = "pioneer-cemetery-monuments"
 CANOPY = "pioneer-cemetery-canopy"
 GAR_MONUMENT = "pioneer-gar-monument"
 GAR_INSCRIPTIONS = "pioneer-gar-inscriptions"
 GARRETT_ROSE = "pioneer-garrett-heritage-rose"
 GARRETT_PLOT = "pioneer-garrett-plot-stonework"
+SQUARE_LAWN = "pioneer-memorial-square-lawn-remnant"
 
 GRAVEL = (166, 152, 119)
 SHOULDER = (137, 135, 104)
@@ -193,6 +196,31 @@ def drape(parts, field, shape, color, lift, cell):
     )
 
 
+def terrain_height_function(mesh):
+    cache = {}
+
+    def top(e, n):
+        key = (round(e / 0.28), round(n / 0.28))
+        if key not in cache:
+            se, sn = key[0] * 0.28, key[1] * 0.28
+            loc, _, _ = mesh.ray.intersects_location(
+                [(se, 100, -sn)], [(0, -1, 0)], multiple_hits=False
+            )
+            cache[key] = float(loc[0][1]) if len(loc) else None
+        return cache[key]
+
+    return top
+
+
+def drape_above_terrain(parts, field, shape, color, terrain_top):
+    def height(e, n):
+        terrain = terrain_top(e, n)
+        base = ground_height(field, e, n) + 0.082
+        return max(base, terrain + 0.03) if terrain is not None else base
+
+    landscape.top_surface(parts, shape, height, color, cell=0.56)
+
+
 def named_path_footprints(spec):
     centerlines = [
         (LineString(row["centerline_enu_m"]), row["width_m"]) for row in spec["roads"]
@@ -203,15 +231,75 @@ def named_path_footprints(spec):
     return roads, approach
 
 
-def named_paths(parts, field, spec):
+def memorial_square_surfaces(spec):
+    info = spec["memorial_square_surfaces"]
+    window = box(*info["survey_window_enu_m"])
+    gravel = Polygon(info["gravel_enu_m"])
+    assert gravel.is_valid
+    concrete = LineString(info["maintenance_walk_centerline_enu_m"]).buffer(
+        info["maintenance_walk_width_m"] / 2, cap_style="flat", join_style="mitre"
+    )
+    return window, gravel, concrete
+
+
+def kelley_drive_footprint(info):
+    w, e = info["survey_west_east_m"]
+    controls = info["width_controls_north_west_east_m"]
+    bounds = box(w, controls[-1][0], e, controls[0][0])
+    road = Polygon(
+        [(west, north) for north, west, _ in controls]
+        + [(east, north) for north, _, east in reversed(controls)]
+    )
+    assert road.is_valid and bounds.covers(road)
+    return bounds, road
+
+
+def named_paths(parts, walkable, field, spec, terrain_top=None):
     roads, approach = named_path_footprints(spec)
-    paving = roads.union(approach)
-    areas = Polygon(spec["parcel"]["outline_enu_m"])
-    shoulders = paving.buffer(0.43).difference(paving).intersection(areas)
-    drape(parts, field, roads.difference(approach), GRAVEL, 0.082, 2.0)
+    window, gravel, concrete = memorial_square_surfaces(spec)
+    gar_window, gar_kelley = kelley_drive_footprint(spec["kelley_drive_gar_reach"])
+    south_window, south_kelley = kelley_drive_footprint(spec["kelley_drive_south_reach"])
+    north_window, north_kelley = kelley_drive_footprint(spec["kelley_drive_north_reach"])
+    risdon_window, risdon_kelley = kelley_drive_footprint(spec["risdon_lane_north_reach"])
+    ordinary = roads.difference(
+        unary_union([window, gravel, gar_window, south_window, north_window, risdon_window])
+    )
+    square = gravel.union(concrete)
+    local_roads = gravel.union(gar_kelley).union(south_kelley).union(north_kelley).union(risdon_kelley)
+    paving = unary_union([ordinary, local_roads, concrete, approach])
+    area = Polygon(spec["parcel"]["outline_enu_m"])
+    shoulders = paving.buffer(0.43).difference(paving).intersection(area)
+    drape(parts, field, ordinary.difference(approach), GRAVEL, 0.082, 2.0)
     drape(parts, field, approach, (146, 143, 132), 0.096, 1.10)
     drape(parts, field, shoulders, SHOULDER, 0.058, 2.0)
-    return paving
+    drape(walkable, field, gravel.difference(concrete), GRAVEL, 0.082, 1.12)
+    drape(walkable, field, gar_kelley, GRAVEL, 0.082, 1.12)
+    drape(walkable, field, south_kelley, GRAVEL, 0.082, 1.12)
+    if terrain_top is None:
+        drape(walkable, field, north_kelley, GRAVEL, 0.082, 1.12)
+        drape(walkable, field, risdon_kelley, GRAVEL, 0.082, 1.12)
+    else:
+        drape_above_terrain(walkable, field, north_kelley, GRAVEL, terrain_top)
+        drape_above_terrain(walkable, field, risdon_kelley, GRAVEL, terrain_top)
+    drape(walkable, field, concrete, (183, 177, 153), 0.087, 0.47)
+    return paving, square, gar_kelley, south_kelley, north_kelley, risdon_kelley
+
+
+def square_footing(parts, field, surface, terrain_top=None):
+    west, south, east, north = surface.bounds
+
+    def height(e, n):
+        # Blend to the original standing datum at the four road tie-ins.
+        distance = min(e - west, east - e, n - south, north - n)
+        fraction = np.clip(distance / 1.6, 0, 1)
+        base = ground_height(field, e, n) + 0.082 * fraction
+        if terrain_top is not None:
+            terrain = terrain_top(e, n)
+            if terrain is not None:
+                base = max(base, terrain + 0.03 * fraction)
+        return base
+
+    landscape.top_surface(parts, surface, height, GRAVEL, cell=0.46)
 
 
 def rankin_frontage_footprint(spec):
@@ -441,72 +529,330 @@ def perimeter_landscape(ground, details, field, spec, paving, alleys):
     }
 
 
-def support_structures(paved, details, field, spec, paths):
+def support_structures(details, shelter_parts, field, spec):
     info = spec["support_structures"]
     maintenance = box(*info["maintenance_roof_bounds_enu_m"])
     shelter = box(*info["shelter_roof_bounds_enu_m"])
-    apron = Polygon(info["apron_enu_m"]).difference(
-        unary_union([maintenance, shelter, paths]).buffer(0.06)
+    wall = maintenance_building(details, field, maintenance, info)
+    posts = caretaker_shelter(
+        shelter_parts, field, shelter, info["shelter_roof_profile"]
     )
-    drape(paved, field, apron, (136, 130, 112), 0.074, 1.35)
-    wx, sy, ex, ny = maintenance.bounds
-    e, n = maintenance.centroid.coords[0]
-    base = ground_height(field, e, n)
-    eave = base + 2.66
-    wall = maintenance.buffer(-0.44, join_style="mitre")
-    solid(details, wall, base - 0.48, eave - 0.04, (149, 145, 125))
-    solid(details, maintenance, eave - 0.11, eave, (110, 112, 107))
-    a, b = (wx + 2.5, n), (ex - 2.5, n)
-    roof_regions = (
-        (Polygon([(wx, sy), (ex, sy), b, a]), lambda x, y: (y - sy) / (n - sy)),
-        (Polygon([(ex, sy), (ex, ny), b]), lambda x, y: (ex - x) / (ex - b[0])),
-        (Polygon([(ex, ny), (wx, ny), a, b]), lambda x, y: (ny - y) / (ny - n)),
-        (Polygon([(wx, ny), (wx, sy), a]), lambda x, y: (x - wx) / (a[0] - wx)),
+    return [list(shape.bounds) for shape in [wall, *posts]]
+
+
+def maintenance_building(parts, field, outline, info):
+    profile = info["maintenance_roof_profile"]
+    tilt = profile["east_rise_per_m"]
+    ridge = profile["ridge_z"] + 436 * tilt
+    n = profile["ridge_north"]
+    w, e = profile["ridge_west"], profile["ridge_east"]
+    south, north, west, east = (
+        profile[f"{side}_pitch"] for side in ("south", "north", "west", "east")
     )
-    for i, (face, rise) in enumerate(roof_regions):
-        shade = (124 + i * 2, 126 + i * 2, 118 + i * 2)
-        landscape.top_surface(
-            details, face, lambda x, y, r=rise: eave + 1.22 * r(x, y), shade, cell=1.4
-        )
-    for x in (e - 2.68, e - 1.07):
-        flat_box(
-            details, x, ny - 0.445, 0.84, 0.06, base + 0.13, base + 2.13, (78, 83, 76)
-        )
-    for x in (e + 1.26, e + 2.52):
-        flat_box(
-            details, x, ny - 0.439, 0.46, 0.068, base + 1.08, base + 1.86, (91, 101, 97)
-        )
-    wx, sy, ex, ny = shelter.bounds
-    e, n = shelter.centroid.coords[0]
-    base = ground_height(field, e, n)
-    eave = base + 3.2
-    posts = [
-        box(x - 0.07, y - 0.07, x + 0.07, y + 0.07)
-        for x in (wx + 0.38, e, ex - 0.38)
-        for y in (sy + 0.31, ny - 0.31)
-    ]
-    for post in posts:
-        solid(details, post, base - 0.27, eave, (101, 88, 69))
-    for a, b in ((sy, n), (n, ny)):
+    planes = np.array(
+        [
+            [tilt, south, ridge - south * n],
+            [tilt, -north, ridge + north * n],
+            [tilt + west, 0, ridge - west * w],
+            [tilt - east, 0, ridge + east * e],
+        ]
+    )
 
-        def top(x, y):
-            return eave + 1.06 * (1 - abs(y - n) / (n - sy))
+    def roof(east_m, north_m):
+        return float(np.min(planes @ [east_m, north_m, 1]))
 
-        landscape.top_surface(
-            details, box(wx, a, ex, b), top, (112, 119, 111), cell=1.15
-        )
-        for x in np.linspace(wx + 0.3, ex - 0.28, 16):
+    roof_cells = import_module("build-graduate-village-site-review").roof_cells
+    roof_layer = import_module("build-longhouse-site-review").roof_layer
+    for region, height in roof_cells(outline, planes):
+        roof_layer(parts, region, height, 0.144, 0, (122, 118, 103), (146, 146, 130))
+
+    # Broad eaves and a short ridge are visible in the nomination photographs.
+    fascia = (125, 125, 111)
+    for a, b in zip(outline.exterior.coords, list(outline.exterior.coords)[1:]):
+        for i in range(16):
+            p = np.array(a) + i / 16 * (np.array(b) - a)
+            q = np.array(a) + (i + 1) / 16 * (np.array(b) - a)
+            beam(parts, (*p, roof(*p) - 0.092), (*q, roof(*q) - 0.092), 0.092, fascia)
+    for a, b in (
+        ((w, n), (e, n)),
+        ((outline.bounds[0], outline.bounds[1]), (w, n)),
+        ((outline.bounds[0], outline.bounds[3]), (w, n)),
+        ((outline.bounds[2], outline.bounds[1]), (e, n)),
+        ((outline.bounds[2], outline.bounds[3]), (e, n)),
+    ):
+        line = np.linspace(a, b, 14)
+        for x, y in zip(line, line[1:]):
             beam(
-                details,
-                (x, a, top(x, a) + 0.013),
-                (x, b, top(x, b) + 0.013),
-                0.019,
-                (100, 109, 102),
+                parts,
+                (*x, roof(*x) + 0.019),
+                (*y, roof(*y) + 0.019),
+                0.041,
+                (155, 153, 136),
             )
-    beam(details, (wx, n, eave + 1.06), (ex, n, eave + 1.06), 0.044, (137, 144, 130))
-    for y in (sy + 0.31, ny - 0.31):
-        beam(details, (wx, y, eave - 0.14), (ex, y, eave - 0.14), 0.082, (102, 89, 72))
-    return [list(shape.bounds) for shape in [wall, *posts]], apron.area
+
+    wall = outline.buffer(-info["maintenance_eave_inset_m"], join_style="mitre")
+    west, south, east, north = wall.bounds
+    edges = list(wall.exterior.coords)[:4]
+    plinth = wall.buffer(0.029, join_style="mitre")
+    grades = [ground_height(field, *pt) for pt in edges]
+    base = min(grades) - 0.24
+    top = min(roof(*pt) for pt in edges) - 0.021
+    mortar = (143, 141, 127)
+    solid(parts, wall, base, top, mortar)
+    solid(parts, plinth, -0.29, 0.126, (151, 149, 135))
+    vertices = parts[-1].vertices
+    vertices[:, 1] += [ground_height(field, x, -z) for x, _, z in vertices]
+    parts[-1].vertices = vertices
+
+    # A running bond and closed exterior fittings preserve the masonry reading.
+    walls = {
+        "north": ((west, north), (east, north), (0, 1)),
+        "south": ((west, south), (east, south), (0, -1)),
+        "west": ((west, south), (west, north), (-1, 0)),
+        "east": ((east, south), (east, north), (1, 0)),
+    }
+    palette = ((180, 176, 158), (176, 172, 154), (171, 169, 151), (182, 179, 160))
+    for wall_index, (name, (a, b, normal)) in enumerate(walls.items()):
+        anchor = np.array(a)
+        direction = np.array(b) - anchor
+        span = np.linalg.norm(direction)
+        direction /= span
+        normal = np.array(normal)
+        openings = []
+        for row in info["maintenance_openings"].get(name, []):
+            x, width, h0, height, kind = row
+            foot = ground_height(field, *(anchor + direction * x))
+            openings.append(
+                (x - width / 2, x + width / 2, foot + h0, foot + h0 + height, kind)
+            )
+
+        def xy(u, v):
+            return anchor + direction * u + normal * v
+
+        def add(left, right, inner, outer, low, high, color):
+            solid(
+                parts,
+                Polygon(
+                    [
+                        xy(left, inner),
+                        xy(right, inner),
+                        xy(right, outer),
+                        xy(left, outer),
+                    ]
+                ),
+                low,
+                high,
+                color,
+            )
+
+        for row, z in enumerate(np.arange(base + 0.091, top - 0.012, 0.196)):
+            height = min(top - 0.009, z + 0.183)
+            for col, x in enumerate(np.arange(-0.197 * (row % 2), span, 0.396)):
+                left, right = max(0.003, x + 0.004), min(span - 0.003, x + 0.391)
+                if right - left < 0.025:
+                    continue
+                segment = [(left, right)]
+                for u, v, lo, hi, _ in openings:
+                    if lo < height and hi > z:
+                        segment = [
+                            piece
+                            for x, y in segment
+                            for piece in (
+                                (x, min(y, u - 0.018)),
+                                (max(x, v + 0.018), y),
+                            )
+                            if piece[1] - piece[0] > 0.028
+                        ]
+                for a0, a1 in segment:
+                    grade = ground_height(field, *xy((a0 + a1) / 2, 0)) + 0.09
+                    if height > grade:
+                        add(
+                            a0,
+                            a1,
+                            -0.003,
+                            0.031,
+                            max(z, grade),
+                            height,
+                            palette[(col + row * 7 + wall_index) % len(palette)],
+                        )
+
+        for left, right, low, high, kind in openings:
+            surround = (119, 119, 105)
+            infill = (74, 79, 71) if kind == "door" else (73, 91, 85)
+            add(
+                left - 0.038,
+                right + 0.038,
+                0.001,
+                0.047,
+                low - 0.030,
+                high + 0.036,
+                surround,
+            )
+            add(
+                left + 0.022,
+                right - 0.022,
+                0.045,
+                0.053,
+                low + 0.022,
+                high - 0.022,
+                infill,
+            )
+            if kind == "door":
+                add(
+                    left - 0.035,
+                    right + 0.035,
+                    0.037,
+                    0.076,
+                    low - 0.031,
+                    low + 0.020,
+                    (158, 154, 136),
+                )
+                at = right - 0.13
+                add(
+                    at - 0.034,
+                    at + 0.034,
+                    0.054,
+                    0.094,
+                    low + 0.92,
+                    low + 0.947,
+                    (157, 146, 120),
+                )
+            else:
+                mid = (left + right) / 2
+                add(
+                    mid - 0.019,
+                    mid + 0.019,
+                    0.051,
+                    0.069,
+                    low + 0.025,
+                    high - 0.025,
+                    surround,
+                )
+                add(
+                    left - 0.071,
+                    right + 0.071,
+                    0.035,
+                    0.097,
+                    low - 0.05,
+                    low - 0.018,
+                    (178, 172, 148),
+                )
+    return wall
+
+
+def caretaker_shelter(parts, field, outline, profile):
+    west, south, east, north = outline.bounds
+    ridge_n = profile["ridge_north_m"]
+    ridge_z = profile["ridge_height_m"]
+    datum_east = profile["ridge_height_east_m"]
+    south_pitch, north_pitch = profile["pitches"]
+    rise_east = profile["east_rise_per_m"]
+    finish = (129, 131, 120)
+    fascia = (174, 154, 120)
+    frame = (97, 79, 55)
+    brace = (81, 76, 60)
+
+    def roof(e, n):
+        pitch = north_pitch if n >= ridge_n else south_pitch
+        return ridge_z + rise_east * (e - datum_east) - pitch * abs(n - ridge_n)
+
+    def sheet(region, floor, thickness, color):
+        solid(parts, region, floor, floor + thickness, color)
+        mesh = parts[-1]
+        vertices = mesh.vertices
+        vertices[:, 1] += [roof(e, -z) for e, _, z in vertices]
+        mesh.vertices = vertices
+
+    # Narrow closed sheet strips preserve the corrugated edges from underneath.
+    stops = np.linspace(west, east, round((east - west) / 0.217) + 1)
+    for x0, x1 in zip(stops, stops[1:]):
+        x = [x0 + (x1 - x0) * v for v in (0, 0.22, 0.32, 0.57, 0.70, 1)]
+        offset = (0, 0, 0.021, 0.021, 0, 0)
+        for part, (a, b) in enumerate(zip(x, x[1:])):
+            for c, d in ((south, ridge_n), (ridge_n, north)):
+                sheet(box(a, c, b, d), -0.012, 0.012, finish)
+                vertices = parts[-1].vertices
+                vertices[:, 1] += np.interp(
+                    vertices[:, 0], (a, b), offset[part : part + 2]
+                )
+                parts[-1].vertices = vertices
+    for a, b in ((ridge_n - 0.093, ridge_n), (ridge_n, ridge_n + 0.093)):
+        sheet(box(west - 0.019, a, east + 0.019, b), 0.022, 0.025, (151, 152, 138))
+
+    for y in (south, north):
+        a, b = (west, y), (east, y)
+        beam(parts, (*a, roof(*a) - 0.070), (*b, roof(*b) - 0.070), 0.138, fascia)
+
+    # Short corrugated gable boards enclose the roof triangle above the open bay.
+    for x in (west + 0.047, east - 0.047):
+        y_sections = tuple(np.linspace(south, ridge_n, 15)) + tuple(
+            np.linspace(ridge_n, north, 15)[1:]
+        )
+        z0 = min(roof(x, south), roof(x, north)) - 0.031
+        for i, (a, b) in enumerate(zip(y_sections, y_sections[1:])):
+            poly = Polygon(
+                [(a, -z0), (b, -z0), (b, -roof(x, b) + 0.022), (a, -roof(x, a) + 0.022)]
+            )
+            if poly.area < 0.001:
+                continue
+            depth = 0.097 + (0.014 if i % 2 else 0)
+            panel = landscape.cap(poly, x - depth / 2, x + depth / 2, fascia)
+            panel.vertices = panel.vertices[:, [1, 2, 0]] * [1, 1, -1]
+            panel.fix_normals()
+            parts.append(panel)
+    # The photographic long-side band leaves the working opening below.
+    north_wall = north - 0.30
+    x_posts = np.linspace(west + 0.23, east - 0.24, 3)
+    for start, end in zip(x_posts, x_posts[1:]):
+        sections = np.linspace(start, end, round((end - start) / 0.164) + 1)
+        for i, (a, b) in enumerate(zip(sections, sections[1:])):
+            depth = 0.063 + (0.010 if i % 2 else 0)
+            sheet(
+                box(a, north_wall - depth, b, north_wall + depth), -0.67, 0.58, fascia
+            )
+    for x in x_posts:
+        for y in (south + 0.30, north - 0.30):
+            foot = ground_height(field, x, y)
+            post = box(x - 0.084, y - 0.084, x + 0.084, y + 0.084)
+            solid(parts, post, foot - 0.19, roof(x, y) - 0.074, frame)
+            for inward in (-1, 1):
+                dx = inward * 0.62
+                if west + 0.16 < x + dx < east - 0.16:
+                    beam(
+                        parts,
+                        (x, y, roof(x, y) - 0.76),
+                        (x + dx, y, roof(x + dx, y) - 0.19),
+                        0.085,
+                        brace,
+                    )
+        # Across each bent, the raised tie and diagonal supports mark the open bay.
+        a, b = south + 0.30, north - 0.30
+        z0 = min(roof(x, a), roof(x, b)) - 0.237
+        beam(parts, (x, a, z0), (x, b, z0), 0.138, brace)
+        beam(
+            parts,
+            (x, ridge_n, z0),
+            (x, ridge_n, roof(x, ridge_n) - 0.078),
+            0.098,
+            frame,
+        )
+        for y in (a, b):
+            tip = y + 0.59 * (ridge_n - y)
+            beam(parts, (x, y, roof(x, y) - 0.75), (x, tip, z0), 0.085, brace)
+    for y in (south + 0.30, ridge_n, north - 0.30):
+        beam(
+            parts,
+            (west, y, roof(west, y) - 0.156),
+            (east, y, roof(east, y) - 0.156),
+            0.113,
+            brace,
+        )
+
+    return [
+        box(x - 0.084, y - 0.084, x + 0.084, y + 0.084)
+        for x in x_posts
+        for y in (south + 0.30, north - 0.30)
+    ]
 
 
 def stairs(paved, parts, field, spec):
@@ -596,138 +942,316 @@ def text_strokes(parts, title, point, glyph_width, height, color):
                 beam(parts, a, b, height * 0.065, color)
 
 
+def square_frame(center, bearing):
+    angle = np.deg2rad(bearing)
+    axis = np.array([np.sin(angle), np.cos(angle)])
+    normal = np.array([-axis[1], axis[0]])
+
+    def xy(e, n):
+        return np.array(center) + e * axis + n * normal
+
+    def plan(west, south, east, north):
+        return Polygon(
+            [xy(west, south), xy(east, south), xy(east, north), xy(west, north)]
+        )
+
+    return xy, plan, normal
+
+
 def square_kiosk(parts, ground, field, info, ways):
-    def frame(enu, bearing):
-        center = np.array(enu)
-        angle = np.deg2rad(bearing)
-        axis = np.array([np.sin(angle), np.cos(angle)])
-        normal = np.array([-axis[1], axis[0]])
-
-        def xy(e, n):
-            return center + e * axis + n * normal
-
-        def plan(west, south, east, north):
-            return Polygon(
-                [xy(west, south), xy(east, south), xy(east, north), xy(west, north)]
-            )
-
-        return xy, plan, normal
-
     center = info["position_enu_m"]
-    xy, plan, normal = frame(center, info["bearing_degrees"])
+    xy, plan, normal = square_frame(center, info["bearing_degrees"])
     base = ground_height(field, *center)
     width, depth = info["roof_width_m"] / 2, info["roof_depth_m"] / 2
     panel = info["board_width_m"] / 2
-    wood = (147, 99, 54)
-    endgrain = (101, 67, 42)
-    roof = (138, 136, 118)
+    eave = info["eave_m"]
+    wood = (139, 86, 42)
+    endgrain = (99, 62, 36)
+    metal = (121, 112, 96)
     for side in (-1, 1):
         e = side * panel
         solid(
             parts,
-            plan(e - 0.075, -0.07, e + 0.075, 0.07),
-            base - 0.12,
-            base + info["eave_m"],
+            plan(e - 0.082, -0.074, e + 0.082, 0.074),
+            base - 0.10,
+            base + 2.49,
             wood,
         )
-        for point in (e - side * 0.32, e + side * 0.23):
+        for d in (-1, 1):
             beam(
                 parts,
-                (*xy(e, 0), base + 2.03),
-                (*xy(point, -0.01), base + 2.35),
-                0.085,
+                (*xy(e, 0), base + 2.00),
+                (*xy(e, d * depth * 0.71), base + eave - 0.018),
+                0.087,
                 endgrain,
             )
-    solid(parts, plan(-panel, -0.065, panel, 0.047), base + 0.86, base + 1.96, endgrain)
-    for i in range(6):
-        z = base + 0.885 + i * 0.174
-        solid(parts, plan(-panel, 0.04, panel, 0.077), z, z + 0.162, wood)
-    solid(
-        parts,
-        plan(-width, -depth, width, depth),
-        base + info["eave_m"] - 0.049,
-        base + info["eave_m"],
-        wood,
-    )
-    ridge = info["ridge_m"] - info["eave_m"]
+        for height in (0.99, 1.40, 1.90):
+            cylinder_between(
+                parts,
+                (*xy(e, 0.069), base + height),
+                (*xy(e, 0.091), base + height),
+                0.021,
+                (93, 97, 86),
+                sides=8,
+            )
+    solid(parts, plan(-panel, -0.062, panel, 0.045), base + 0.89, base + 1.98, endgrain)
+    for i in range(7):
+        z = base + 0.90 + i * 0.154
+        courses = ((145, 94, 49), (133, 82, 39), (121, 75, 38))
+        solid(parts, plan(-panel, 0.042, panel, 0.073), z, z + 0.149, courses[i % 3])
+    ridge = info["ridge_m"] - eave
 
     def roof_height(e, n):
         offset = float((np.asarray([e, n]) - center) @ normal)
-        return base + info["eave_m"] + ridge * (1 - abs(offset) / depth)
+        return base + eave + ridge * (1 - abs(offset) / depth)
 
-    for south, north in ((-depth, 0), (0, depth)):
-        surface = plan(-width, south, width, north)
-        landscape.top_surface(parts, surface, roof_height, roof, cell=0.58)
-        for e in np.linspace(-width + 0.07, width - 0.07, 15):
-            a, b = xy(e, south), xy(e, north)
+    for offset in (-depth + 0.11, -0.05, depth - 0.11):
+        a, b = xy(-width + 0.09, offset), xy(width - 0.09, offset)
+        beam(
+            parts,
+            (*a, roof_height(*a) - 0.075),
+            (*b, roof_height(*b) - 0.075),
+            0.10,
+            endgrain,
+        )
+    for e in (-width + 0.055, -panel, 0, panel, width - 0.055):
+        ridge_pt = xy(e, 0)
+        for off in (-depth, depth):
+            pt = xy(e, off)
             beam(
                 parts,
-                (*a, roof_height(*a) + 0.008),
-                (*b, roof_height(*b) + 0.008),
-                0.015,
-                (112, 113, 101),
+                (*ridge_pt, roof_height(*ridge_pt) - 0.041),
+                (*pt, roof_height(*pt) - 0.041),
+                0.096,
+                wood,
             )
+
+    # The metal sheets have trapezoidal ribs and open eaves over the timber frame.
+    intervals = int(round(2 * width / 0.119))
+    direction = xy(1, 0) - xy(0, 0)
+    edges = np.linspace(-width, width, intervals + 1)
+    for left, right in zip(edges, edges[1:]):
+        steps = [left + (right - left) * f for f in (0, 0.22, 0.32, 0.60, 0.72, 1)]
+        heights = (0, 0, 0.027, 0.027, 0, 0)
+        for i, (a, b) in enumerate(zip(steps, steps[1:])):
+            for south, north in ((-depth, 0), (0, depth)):
+                solid(parts, plan(a, south, b, north), 0, 0.006, metal)
+                vertices = parts[-1].vertices
+                enu = vertices[:, [0, 2]] * [1, -1]
+                along = (enu - center) @ direction
+                vertices[:, 1] += [roof_height(e, n) for e, n in enu] + np.interp(
+                    along, [a, b], heights[i : i + 2]
+                )
+                parts[-1].vertices = vertices
+    for offset in (-0.054, 0.054):
+        a, b = xy(-width, offset), xy(width, offset)
+        beam(
+            parts,
+            (*a, roof_height(*a) + 0.037),
+            (*b, roof_height(*b) + 0.037),
+            0.036,
+            (137, 123, 104),
+        )
+
+    # Rebuild the photographed layout with original, abstract notice content.
     for i, (e, z, w, h) in enumerate(
         [
-            (-0.76, 1.66, 0.22, 0.22),
-            (-0.78, 1.13, 0.24, 0.45),
-            (-0.46, 1.41, 0.25, 0.36),
-            (-0.19, 1.24, 0.17, 0.35),
-            (0.30, 1.20, 0.23, 0.23),
-            (0.61, 1.20, 0.23, 0.23),
+            (0.64, 1.70, 0.26, 0.24),
+            (0.63, 1.45, 0.28, 0.20),
+            (0.60, 0.98, 0.33, 0.45),
+            (0.24, 1.60, 0.28, 0.18),
+            (0.25, 1.26, 0.28, 0.30),
+            (0.25, 0.98, 0.28, 0.25),
+            (-0.08, 1.54, 0.29, 0.30),
+            (-0.09, 1.12, 0.34, 0.37),
+            (-0.54, 1.28, 0.28, 0.29),
+            (-0.88, 1.28, 0.28, 0.29),
         ]
     ):
         solid(
-            parts,
-            plan(e, 0.079, e + w, 0.096),
-            base + z,
-            base + z + h,
-            (204 - 5 * (i % 3), 196 - 5 * (i % 3), 163 - 5 * (i % 3)),
+            parts, plan(e, 0.075, e + w, 0.088), base + z, base + z + h, (212, 210, 181)
         )
-        for line in range(3):
-            a = xy(e + 0.04, 0.097)
-            b = xy(e + w - 0.04, 0.097)
-            z0 = base + z + h * (0.34 + 0.17 * line)
-            beam(parts, (*a, z0), (*b, z0), 0.005, (129, 130, 101))
-    kiosk = plan(-panel - 0.08, -0.115, panel + 0.08, 0.122)
+        if i >= 8:
+            solid(
+                parts,
+                plan(e + 0.019, 0.088, e + w - 0.019, 0.091),
+                base + z + 0.022,
+                base + z + h - 0.022,
+                (50, 72, 39),
+            )
+            for x, y, color in (
+                (0.062, 0.097, (180, 102, 107)),
+                (0.124, 0.17, (153, 84, 93)),
+                (0.175, 0.21, (215, 142, 149)),
+            ):
+                pt = xy(e + x, 0.093)
+                orb(parts, (*pt, base + z + y), (0.024, 0.006, 0.021), color, 0)
+        else:
+            for j in range(3 if h < 0.22 else 5):
+                a, b = xy(e + 0.026, 0.094), xy(e + w - 0.026 - 0.011 * (j % 3), 0.094)
+                hline = base + z + h * (0.72 - 0.105 * j)
+                beam(parts, (*a, hline), (*b, hline), 0.005, (112, 116, 92))
+    kiosk = plan(-panel - 0.083, -0.12, panel + 0.083, 0.12)
     assert kiosk.distance(ways) > 0.75
-    drape(ground, field, plan(-1.44, -0.8, 1.44, 1.42), (151, 150, 106), 0.065, 0.79)
+    drape(ground, field, plan(-1.44, -0.70, 1.44, 1.41), (154, 146, 120), 0.065, 0.77)
+    return list(kiosk.bounds)
 
-    sign = info["sign_position_enu_m"]
-    xy, plan, _ = frame(sign, info["sign_bearing_degrees"])
-    base = ground_height(field, *sign)
-    for e in (-0.62, 0.62):
+
+def square_information_sign(parts, field, info, ways):
+    center = info["sign_position_enu_m"]
+    xy, plan, _ = square_frame(center, info["sign_bearing_degrees"])
+    base = ground_height(field, *center)
+    wood = (124, 77, 45)
+    for e in (-0.71, 0.71):
         solid(
             parts,
-            plan(e - 0.045, -0.043, e + 0.045, 0.043),
+            plan(e - 0.049, -0.047, e + 0.049, 0.047),
             base - 0.10,
-            base + 1.67,
+            base + 1.75,
             wood,
         )
-    solid(parts, plan(-0.69, -0.051, 0.69, 0.068), base + 0.70, base + 1.62, wood)
+        for h in (1.72, 1.75, 1.78):
+            inset = (h - 1.72) * 0.62
+            solid(
+                parts,
+                plan(
+                    e - 0.049 + inset, -0.047 + inset, e + 0.049 - inset, 0.047 - inset
+                ),
+                base + h,
+                base + h + 0.034,
+                (150, 108, 72),
+            )
+    crest = [
+        (-0.68, 1.63),
+        (-0.49, 1.63),
+        (-0.30, 1.71),
+        (-0.13, 1.77),
+        (0, 1.78),
+        (0.13, 1.77),
+        (0.30, 1.71),
+        (0.49, 1.63),
+        (0.68, 1.63),
+        (0.68, 0.71),
+        (-0.68, 0.71),
+    ]
+    # Build in a local width/height plane before standing the panel upright.
+    panel = landscape.cap(Polygon([(e, -h) for e, h in crest]), -0.061, 0.069, wood)
+    coordinates = np.asarray([(*xy(e, d), base + h) for e, d, h in panel.vertices])
+    panel.vertices = coordinates[:, [0, 2, 1]] * [1, 1, -1]
+    panel.fix_normals()
+    parts.append(panel)
     solid(
-        parts,
-        plan(-0.639, 0.066, 0.639, 0.077),
-        base + 0.75,
-        base + 1.575,
-        (49, 88, 63),
+        parts, plan(-0.65, 0.065, 0.65, 0.079), base + 0.756, base + 1.603, (35, 66, 46)
     )
-    for name, z in (
-        ("EUGENE PIONEER", 1.414),
-        ("CEMETERY", 1.278),
-        ("MEMORIAL SQUARE", 1.001),
-    ):
+    ink = (220, 218, 188)
+    for title, z, w, h in [
+        ("1872", 1.683, 0.028, 0.035),
+        ("EUGENE PIONEER CEMETERY", 1.506, 0.042, 0.058),
+        ("CIVIL WAR VETERANS PLOT", 0.961, 0.030, 0.041),
+        ("MEMORIAL DAY CEREMONY", 0.899, 0.033, 0.044),
+        ("PUBLIC INVITED", 0.797, 0.025, 0.033),
+    ]:
         text_strokes(
-            parts,
-            name,
-            lambda e, h: (*xy(e, 0.084), base + z + h),
-            0.049,
-            0.075,
-            (219, 214, 188),
+            parts, title, lambda e, h: (*xy(-e, 0.084), base + z + h), w, h, ink
         )
-    banner = plan(-0.70, -0.082, 0.70, 0.081)
+    for i, w in enumerate((0.54, 0.51, 0.56, 0.48, 0.47, 0.53, 0.40, 0.54)):
+        z = base + 1.411 - i * 0.053
+        beam(parts, (*xy(-w, 0.083), z), (*xy(w, 0.083), z), 0.008, (153, 158, 124))
+    banner = plan(-0.767, -0.077, 0.767, 0.084)
     assert banner.distance(ways) > 0.75
-    return [list(kiosk.bounds), list(banner.bounds)]
+    return list(banner.bounds)
+
+
+def square_benches(parts, ground, field, row, ways):
+    center, bearing = row["position_enu_m"], row["bearing_degrees"]
+    xy, plan, _ = square_frame(center, bearing)
+    width, length = row["platform_size_m"]
+    footprint = plan(-width / 2, -length / 2, width / 2, length / 2)
+    assert footprint.distance(ways) > 0.75
+    lift = row["platform_lift_m"]
+    platform = (191, 187, 169)
+    drape(ground, field, footprint, platform, lift, 0.44)
+    # Drop each visible edge into the surrounding lawn while the top follows grade.
+    for a, b in zip(footprint.exterior.coords, list(footprint.exterior.coords)[1:]):
+        edge = np.asarray(a) + np.linspace(0, 1, 9)[:, None] * (np.asarray(b) - a)
+        for c, d in zip(edge, edge[1:]):
+            strip = landscape.rect_on(c, d, 0.002)
+            solid(ground, strip, -0.074, lift - 0.002, (171, 166, 149))
+            vertices = ground[-1].vertices
+            vertices[:, 1] += [ground_height(field, e, -z) for e, _, z in vertices]
+            ground[-1].vertices = vertices
+    boxes = []
+    green = (25, 75, 52)
+    front = 0.285
+    back = -0.295
+    profile = [
+        (front, 0.464),
+        (0.254, 0.430),
+        (0.153, 0.424),
+        (-0.019, 0.431),
+        (-0.163, 0.439),
+        (-0.205, 0.483),
+        (-0.224, 0.63),
+        (-0.270, 0.802),
+        (back, 0.857),
+    ]
+    frame_profile = [
+        (-0.266, 0.012),
+        (-0.236, 0.165),
+        (-0.143, 0.321),
+        (0.020, 0.385),
+        (0.186, 0.247),
+        (0.225, 0.108),
+        (0.233, 0.012),
+    ]
+    arm_loop = [
+        (-0.239, 0.457),
+        (-0.274, 0.575),
+        (-0.232, 0.659),
+        (-0.11, 0.667),
+        (0.145, 0.649),
+        (0.209, 0.588),
+        (0.172, 0.493),
+        (0.067, 0.456),
+        (-0.239, 0.457),
+    ]
+    for side in (-1, 1):
+        n0 = side * row["bench_offset_m"]
+        z0 = ground_height(field, *xy(0, n0)) + lift
+
+        def point(e, n, h):
+            return (*xy(e, n0 + side * n), z0 + h)
+
+        def tubing(e, trace, thickness):
+            for (a, ah), (b, bh) in zip(trace, trace[1:]):
+                beam(parts, point(e, a, ah), point(e, b, bh), thickness, green)
+
+        for e in (-0.91, 0.91):
+            tubing(e, frame_profile, 0.041)
+            tubing(e, arm_loop, 0.026)
+            tubing(e, profile, 0.038)
+            for foot in (frame_profile[0][0], frame_profile[-1][0]):
+                er, nr = xy(e, n0 + side * foot)
+                oz = ground_height(field, er, nr) + lift
+                cylinder_between(
+                    parts,
+                    (er, nr, oz - 0.012),
+                    point(e, foot, 0.035),
+                    0.055,
+                    green,
+                    sides=10,
+                )
+        for e in np.linspace(-0.86, 0.86, 29):
+            tubing(e, profile, 0.029)
+        for n, h in ((0.194, 0.41), (-0.166, 0.415), (-0.284, 0.828), (-0.087, 0.323)):
+            beam(parts, point(-0.94, n, h), point(0.94, n, h), 0.035, green)
+        # Dividing the rotated bench keeps collision clear at the pad edges.
+        segments = (-0.98, -0.32, 0.32, 0.98)
+        boxes.extend(
+            list(plan(a, n0 - 0.32, b, n0 + 0.32).bounds)
+            for a, b in zip(segments, segments[1:])
+        )
+    return boxes, footprint
 
 
 def smith_vault(parts, field, info, ways):
@@ -758,68 +1282,81 @@ def smith_vault(parts, field, info, ways):
             color,
             cell=0.95,
         )
-    plaque_bottom = grade + 0.43
+    plaque = info["west_plaque"]
+    plaque_bottom = grade + plaque["bottom_above_grade_m"]
+    plaque_north = center_n + plaque["north_offset_from_center_m"]
     flat_box(
         parts,
-        east + 0.009,
-        center_n,
-        0.039,
-        0.46,
+        west - 0.009,
+        plaque_north,
+        0.024,
+        plaque["width_m"],
         plaque_bottom,
-        plaque_bottom + 0.39,
+        plaque_bottom + plaque["height_m"],
         (184, 176, 153),
     )
-    text_strokes(
-        parts,
-        "SMITH",
-        lambda x, y: (east + 0.029, center_n + x, plaque_bottom + 0.245 + y),
-        0.050,
-        0.061,
-        (83, 81, 71),
-    )
+    for line in plaque["name_lines"]:
+        baseline = plaque_bottom + line["baseline_above_plaque_bottom_m"]
+        text_strokes(
+            parts,
+            line["text"],
+            lambda x, y: (west - 0.023, plaque_north - x, baseline + y),
+            line["glyph_width_m"],
+            line["height_m"],
+            (83, 81, 71),
+        )
     return footprint.bounds
 
 
-def identification_sign(parts, paving, field, info):
+def identification_sign(parts, field, info):
     e, n = info["position_enu_m"]
-    w, d, h = (info[k] for k in ("width_m", "depth_m", "height_m"))
-    z = ground_height(field, e, n)
-    bed = Point(e, n).buffer(1.37, quad_segs=10)
-    drape(paving, field, bed, SOIL, 0.069, 0.65)
-    flat_box(parts, e, n, w + 0.11, d + 0.16, z - 0.12, z + 0.13, STONE_DARK)
-    flat_box(parts, e, n, w, d, z + 0.12, z + h - 0.105, STONE)
-    flat_box(parts, e, n, w + 0.13, d + 0.18, z + h - 0.105, z + h, CONCRETE)
-    face_n = n - d / 2 - 0.027
-    flat_box(
-        parts, e, face_n, w * 0.705, 0.054, z + 0.205, z + h - 0.218, (196, 189, 168)
+    width, depth, height = (info[k] for k in ("width_m", "depth_m", "height_m"))
+    z = ground_height(field, e, n) + info["footing_lift_m"]
+    lo, hi = info["body_bottom_m"], info["body_top_m"]
+    base_width, base_depth = width + 0.13, depth + 0.17
+    flat_box(parts, e, n, base_width, base_depth, z - 0.107, z + lo, (140, 145, 141))
+    flat_box(parts, e, n, width, depth, z + lo, z + hi, (101, 109, 107))
+
+    def front_layer(shape, front, back, color):
+        for piece in geometry.sections(shape):
+            mesh = landscape.cap(piece, back, front, color)
+            mesh.vertices = [(e + x, z - y, -n + d) for x, d, y in mesh.vertices]
+            parts.append(mesh)
+
+    front = depth / 2
+    for i, row in enumerate(info["front_relief"]):
+        block = Polygon(row["outline"])
+        rim = 0.009 + 0.0012 * (i % 3)
+        face = front + 0.031 + 0.004 * (i % 3)
+        front_layer(block, face - 0.010, front - 0.001, row["rgb"])
+        center = block.buffer(-rim, join_style="mitre")
+        front_layer(center, face, face - 0.010, tuple(v + 5 for v in row["rgb"]))
+
+    plaque = Polygon(info["plaque"])
+    letters = unary_union(
+        [Polygon(row["outline"], row["holes"]) for row in info["letter_cuts"]]
     )
-    for y in (0.24, 0.48, 0.71):
-        for a, b in (
-            (e - w / 2 + 0.018, e - w * 0.36),
-            (e + w * 0.36, e + w / 2 - 0.018),
-        ):
-            beam(
-                parts,
-                (a, n - d / 2 - 0.005, z + y),
-                (b, n - d / 2 - 0.005, z + y),
-                0.009,
-                STONE_DARK,
-            )
-    for title, base, width, height in (
-        ("I.O.O.F.", 0.665, 0.047, 0.059),
-        ("EUGENE PIONEER", 0.511, 0.063, 0.093),
-        ("CEMETERY", 0.37, 0.076, 0.098),
-        ("1872", 0.262, 0.059, 0.065),
+    assert plaque.covers(letters)
+    front_layer(
+        plaque.difference(letters), front + 0.024, front + 0.013, (177, 183, 180)
+    )
+    front_layer(letters, front + 0.021, front + 0.013, (46, 51, 51))
+
+    cap_width, cap_depth = width + 0.14, depth + 0.17
+    rings = []
+    for w, d, elevation in (
+        (cap_width, cap_depth, hi),
+        (cap_width, cap_depth, hi + 0.037),
+        (cap_width - 0.122, cap_depth - 0.12, height),
     ):
-        text_strokes(
-            parts,
-            title,
-            lambda x, y: (e + x, face_n - 0.030, z + base + y),
-            width,
-            height,
-            (58, 62, 56),
+        outline = box(e - w / 2, n - d / 2, e + w / 2, n + d / 2)
+        rings.append(
+            [(u, z + elevation, -v) for u, v in list(outline.exterior.coords)[:-1]]
         )
-    return bed
+    marble_loft(parts, rings, (153, 160, 156))
+    return box(
+        e - base_width / 2, n - base_depth / 2, e + base_width / 2, n + base_depth / 2
+    )
 
 
 def cylinder_between(parts, a, b, radius, color, *, sides=11):
@@ -1545,7 +2082,12 @@ def canopy(parts, field, tree, index):
 
 
 def export(
-    path, *items, surface_layer=GROUND, translucent_nodes=(), context_haze_weight=None
+    path,
+    *items,
+    surface_layer=GROUND,
+    translucent_nodes=(),
+    context_haze_weight=None,
+    lawn_remainder=None,
 ):
     model = trimesh.Scene()
     for name, parts, kind in items:
@@ -1563,6 +2105,8 @@ def export(
         if name == surface_layer:
             mesh.metadata["surface_layer"] = surface_layer
         model.add_geometry(mesh, node_name=name, geom_name=name)
+    if lawn_remainder is not None:
+        model.add_geometry(lawn_remainder, node_name=SQUARE_LAWN, geom_name=SQUARE_LAWN)
 
     def style(tree):
         tree["asset"]["copyright"] = (
@@ -1591,6 +2135,57 @@ def export(
         )
     )
     return {name: len(obj.faces) for name, obj in model.geometry.items()}
+
+
+def clip_expansion_lawn(expansion, wet, *, name, prior_faces=()):
+    transform, key = expansion.graph["campus-lawn-extension"]
+    assert np.array_equal(transform, np.eye(4))
+    source = expansion.geometry[key]
+    plan = source.triangles[:, :, [0, 2]] * (1, -1)
+    west, south, east, north = wet.bounds
+    low, high = plan.min(axis=1), plan.max(axis=1)
+    candidates = np.flatnonzero(
+        (low[:, 0] < east)
+        & (high[:, 0] > west)
+        & (low[:, 1] < north)
+        & (high[:, 1] > south)
+    )
+    removed, vertices, colors, normals = [], [], [], []
+    prior = {tuple(face) for face in prior_faces}
+    removed_area = retained_area = 0.0
+    for index in candidates:
+        face = source.faces[index]
+        if tuple(face) in prior:
+            continue
+        polygon = Polygon(plan[index])
+        dry = polygon.difference(wet)
+        if polygon.area - dry.area < 1e-7:
+            continue
+        removed.append(face.tolist())
+        removed_area += polygon.area - dry.area
+        retained_area += dry.area
+        if dry.is_empty:
+            continue
+        basis = np.vstack((plan[index].T, np.ones(3)))
+        for triangle in constrained_delaunay_triangles(dry).geoms:
+            coords = np.array(triangle.exterior.coords[:3])
+            weights = np.linalg.solve(basis, np.column_stack((coords, np.ones(3))).T).T
+            if np.linalg.det(weights) < 0:
+                weights = weights[[0, 2, 1]]
+            vertices.extend(weights @ source.vertices[face])
+            colors.extend(weights @ source.visual.vertex_attributes["color"][face])
+            normals.extend(weights @ source.vertex_normals[face])
+    if not removed:
+        return None, removed, removed_area, retained_area
+    mesh = trimesh.Trimesh(
+        vertices=vertices,
+        faces=np.arange(len(vertices)).reshape(-1, 3),
+        vertex_normals=trimesh.unitize(normals),
+        process=False,
+    )
+    mesh.visual.vertex_colors = np.rint(np.clip(colors, 0, 1) * 255).astype(np.uint8)
+    mesh.metadata.update(asset_id=name, asset_kind="landscape-surface")
+    return mesh, removed, removed_area, retained_area
 
 
 def main():
@@ -1623,16 +2218,46 @@ def main():
     )
     ground, details, treads, trees, support, kiosk = [], [], [], [], [], []
     gar, gar_letters = [], []
-    site = named_paths(ground, field, spec)
+    square_walk = []
+    terrain_scene = trimesh.load_scene(scene / "landcover-l2/ground.glb", process=False)
+    terrain_mesh = terrain_scene.geometry.get("Open inferred ground cover") or max(
+        terrain_scene.geometry.values(), key=lambda geometry: len(geometry.faces)
+    )
+    terrain_top = terrain_height_function(terrain_mesh)
+    site, square_surface, gar_kelley, south_kelley, north_kelley, risdon_kelley = named_paths(
+        ground, square_walk, field, spec, terrain_top
+    )
     frontage_area, wall_boxes = rankin_frontage(ground, field, spec)
     alleys, curb_area = internal_landscape(ground, details, field, spec, site)
-    support_boxes, apron_area = support_structures(ground, support, field, spec, site)
-    kiosk_boxes = square_kiosk(
-        kiosk, ground, field, spec["memorial_square_kiosk"], site
+    shelter_parts = []
+    support_boxes = support_structures(support, shelter_parts, field, spec)
+    square = spec["memorial_square_kiosk"]
+    square_sign, benches = [], []
+    kiosk_box = square_kiosk(kiosk, ground, field, square, site)
+    banner_box = square_information_sign(square_sign, field, square, site)
+    bench_boxes, bench_platform = square_benches(
+        benches, ground, field, square["bench_platform"], site
     )
+    expansion_path = scene / config["asset_url"]
+    assert pin(expansion_path) == pinned["presentation"]
+    expansion = trimesh.load_scene(expansion_path, process=False)
+    lawn_remnant, removed_lawn, clipped_area, _ = clip_expansion_lawn(
+        expansion,
+        unary_union([bench_platform, square_surface, gar_kelley, south_kelley, north_kelley, risdon_kelley]),
+        name=SQUARE_LAWN,
+    )
+    assert lawn_remnant is not None and clipped_area >= bench_platform.area - 0.01
+    kiosk_boxes = [kiosk_box, banner_box, *bench_boxes]
     rise = stairs(treads, details, field, spec["east_stair"])
+    local_footing = []
+    square_footing(local_footing, field, square_surface)
+    square_footing(local_footing, field, gar_kelley)
+    square_footing(local_footing, field, south_kelley)
+    square_footing(local_footing, field, north_kelley, terrain_top)
+    square_footing(local_footing, field, risdon_kelley, terrain_top)
     walls(details, field, spec["southern_walls"])
-    bed = identification_sign(details, ground, field, spec["southeast_sign"])
+    southeast_sign = []
+    sign_footing = identification_sign(southeast_sign, field, spec["southeast_sign"])
     memorial(gar, gar_letters, field, spec["gar_monument"])
     vault_box = smith_vault(details, field, spec["smith_vault"], site)
     rankin_paths = spec["rankin_fringe"]["paths"]
@@ -1642,6 +2267,10 @@ def main():
     rankin_lengths = branch_lengths(
         route["points_enu_m"], rankin_paths, site, obstacles
     )
+    local_path = spec["memorial_square_surfaces"]["maintenance_approach_route"]
+    local_length = branch_lengths(
+        route["points_enu_m"], [local_path], square_surface, obstacles
+    )[0]
     northwest = spec["northwest_refinement"]
     northwest_lengths = branch_lengths(
         [
@@ -1708,7 +2337,7 @@ def main():
             continue
         canopy(trees, field, row, i)
         assert site.distance(Point(row["position_enu_m"])) >= 1.1
-    assert not site.intersects(bed)
+    assert not site.intersects(sign_footing)
     for row in spec["heritage_rose_positions"]:
         assert not site.contains(Point(row["position_enu_m"]))
     perimeter_audit = perimeter_landscape(ground, details, field, spec, site, alleys)
@@ -1718,8 +2347,10 @@ def main():
     faces = export(
         asset,
         (GROUND, ground, "landscape-surface"),
-        (STAIR, treads, "landscape-surface"),
+        (STAIR, [*treads, *square_walk], "landscape-surface"),
+        (WALK_SUPPORT, [*treads, *local_footing], "landscape-surface"),
         (DETAILS, details, "landscape-detail"),
+        ("pioneer-southeast-identification-sign", southeast_sign, "landscape-detail"),
         (GAR_MONUMENT, gar, "landscape-detail"),
         (GAR_INSCRIPTIONS, gar_letters, "landscape-detail"),
         (GARRETT_ROSE, garrett_plant, "landscape-vegetation"),
@@ -1727,7 +2358,11 @@ def main():
         (GARRETT_PLOT, garrett_stones, "landscape-detail"),
         (CANOPY, trees, "landscape-vegetation"),
         ("pioneer-cemetery-support", support, "landscape-detail"),
+        ("pioneer-caretaker-shelter", shelter_parts, "landscape-detail"),
         ("pioneer-cemetery-kiosk", kiosk, "landscape-detail"),
+        ("pioneer-memorial-square-sign", square_sign, "landscape-detail"),
+        ("pioneer-memorial-square-benches", benches, "landscape-detail"),
+        lawn_remainder=lawn_remnant,
     )
     stair = spec["east_stair"]
     rail_boxes = []
@@ -1741,12 +2376,10 @@ def main():
                 n + 0.037,
             ]
         )
+    e, n = spec["gar_monument"]["position_enu_m"]
     landmarks = [
-        box(e - r, n - r, e + r, n + r).bounds
-        for e, n, r in (
-            (*spec["gar_monument"]["position_enu_m"], 1.30),
-            (*spec["southeast_sign"]["position_enu_m"], 0.43),
-        )
+        box(e - 1.30, n - 1.30, e + 1.30, n + 1.30).bounds,
+        sign_footing.bounds,
     ]
     payload = {
         "source_presentation_sha256": pinned["presentation"],
@@ -1758,14 +2391,25 @@ def main():
         "sha256": pin(asset),
         "buildings": [],
         "walkable_ground": {
-            "bounds_enu_m": route["bounds_enu_m"],
+            "bounds_enu_m": [
+                *route["bounds_enu_m"],
+                list(square_surface.bounds),
+                list(gar_kelley.bounds),
+                list(south_kelley.intersection(box(-1000, -538, 1000, 1000)).bounds),
+                list(south_kelley.intersection(box(-1000, -1000, 1000, -538)).bounds),
+                list(north_kelley.bounds),
+                list(risdon_kelley.intersection(box(-1000, -341, 1000, 1000)).bounds),
+                list(risdon_kelley.intersection(box(-1000, -1000, 1000, -341)).bounds),
+            ],
             "paths": [
                 {key: route[key] for key in ("anchor_enu_m", "points_enu_m")},
                 *rankin_paths,
                 *northwest["paths"],
+                local_path,
             ],
         },
         "context_trees": spec["procedural_context_trees_to_remove"],
+        "expansion_lawn_cut": {"faces": removed_lawn, "remainder_node": SQUARE_LAWN},
         "closed_site_boxes_enu_m": [
             *rail_boxes,
             *landmarks,
@@ -1783,6 +2427,15 @@ def main():
         "path_area_m2": round(site.area, 2),
         "path_centerline_m": round(
             sum(LineString(x["centerline_enu_m"]).length for x in spec["roads"]), 2
+        ),
+        "southeast_sign_footprint_m2": round(sign_footing.area, 3),
+        "southeast_sign_path_clearance_m": round(site.distance(sign_footing), 3),
+        "southeast_sign_incised_area_m2": round(
+            sum(
+                Polygon(x["outline"], x["holes"]).area
+                for x in spec["southeast_sign"]["letter_cuts"]
+            ),
+            6,
         ),
         "stair_treads": stair["treads"],
         "nominal_rise_m": round(rise, 4),
@@ -1813,11 +2466,34 @@ def main():
         + len(northwest["grave_plot_edges"]),
         "grave_plot_curb_area_m2": round(curb_area, 2),
         "support_structures": 2,
+        "caretaker_shelter_posts": len(support_boxes) - 1,
         "memorial_square_kiosk_and_sign": 2,
+        "memorial_square_benches": 2,
+        "memorial_square_bench_platform_m2": round(bench_platform.area, 3),
+        "memorial_square_lawn_faces_cut": len(removed_lawn),
         "smith_vault_bounds_enu_m": vault_box,
         "smith_vault_height_m": spec["smith_vault"]["wall_height_m"]
         + spec["smith_vault"]["roof_rise_m"],
-        "support_apron_area_m2": round(apron_area, 2),
+        "memorial_square_surface_m2": round(square_surface.area, 3),
+        "kelley_gar_reach_m2": round(gar_kelley.area, 3),
+        "kelley_gar_reach_span_m": round(gar_kelley.bounds[3] - gar_kelley.bounds[1], 3),
+        "kelley_south_reach_m2": round(south_kelley.area, 3),
+        "kelley_south_reach_span_m": round(south_kelley.bounds[3] - south_kelley.bounds[1], 3),
+        "kelley_north_reach_m2": round(north_kelley.area, 3),
+        "kelley_north_reach_span_m": round(north_kelley.bounds[3] - north_kelley.bounds[1], 3),
+        "risdon_north_reach_m2": round(risdon_kelley.area, 3),
+        "risdon_north_reach_span_m": round(risdon_kelley.bounds[3] - risdon_kelley.bounds[1], 3),
+        "memorial_square_old_lawn_cut_m2": round(
+            clipped_area
+            - bench_platform.area
+            - gar_kelley.area
+            - south_kelley.area
+            - north_kelley.area
+            - risdon_kelley.area,
+            3,
+        ),
+        "memorial_square_approach_length_m": local_length,
+        "memorial_square_approach_edges": len(local_path["points_enu_m"]),
         "removed_procedural_tree_indices": [
             x["index"] for x in payload["context_trees"]
         ],

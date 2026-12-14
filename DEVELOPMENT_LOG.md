@@ -6,6 +6,13 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-13 - Register Memorial Square, Science Walk and the campus tree memorials
+
+- Refit Pioneer Cemetery's Memorial Square, GAR plot, markers, Kelley Drive and Risdon Lane. Cut only the matching expansion lawn faces and keep the visible paving and hidden walking support separate. Update the inner grid and Rankin predecessor pins. Add Science Walk at Agate Green, Deschutes Bridge, five tree plaques and the memorial planting. Preserve the progressive loading and startup haze in the Pages checkout.
+- [Release notes and frontage screen](docs/campus-landscape-2026-12-13.md) cover the 495-segment research snapshot. Its 611 identities and every 25 m neighbor set were cross-checked. No change to the 91 tracked and 520 background buildings. Defer the unverified yard link, East 17th infill, Glenwood extension and proposed Millrace work. No research candidate list controls the live routes.
+- Rebuilt seven models and descriptors byte for byte. The 38 coverage records matched the independent rebuild, and all 110 scenery block files were unchanged. Verified 685 archived assets, viewer pins, campus scope, semantic activity and land cover. The viewer passed formatting, 207 unit tests and a production build. Browser checks cover scene loading, movement during upgrades, isolated asset failures, and the visible and supported paths. The previous shrub expectation was two too high for the archived scenery. Dorris now checks the new visible mesh and its independent support at the original location.
+- Prepared locally for Pages from the downstream release checkout. The upstream template pin stays unchanged. Deployment and public verification are recorded separately.
+
 ## 2026-12-03 - Release the startup fog reveal
 
 - Start the Overview with a clear 110 m radius around its initial target. Expand the clear area as building detail, ground and scenery arrive, then settle into the geographic haze. The focus stays in campus coordinates through camera movement and the scene handoff.

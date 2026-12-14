@@ -4,12 +4,13 @@
 import argparse
 from hashlib import sha256
 from importlib import import_module
-from math import hypot
+from math import cos, hypot, radians, sin
 from pathlib import Path
 
 import numpy as np
 import trimesh
 from shapely import constrained_delaunay_triangles, distance, points
+from shapely.affinity import scale as scale_plan
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
@@ -56,6 +57,13 @@ GAR_TABLET = "pioneer-gar-rededication-tablet"
 GAR_JOINTS = "pioneer-gar-paving-joints"
 VETERANS_E171_STONES = "pioneer-e171-veterans-stones"
 VETERANS_E171_TABLETS = "pioneer-e171-veterans-tablets"
+G370_MONUMENTS = "pioneer-g370-monuments"
+G370_INSCRIPTIONS = "pioneer-g370-inscriptions"
+G370_PLAQUE = "pioneer-g370-bronze-plaque"
+G370_EDGING = "pioneer-g370-edging"
+G370_GUIDE = "pioneer-g370-guide-sign"
+G370_ROSE = "pioneer-g370-rose"
+G370_MULCH = "pioneer-g370-rose-mulch"
 
 
 def footprint(row):
@@ -1865,6 +1873,440 @@ def gar_plot(spec, ground, grade):
     return stones, tablet, joints, extent, [plaque, *footprints], pavement
 
 
+def g370_monument(stones, text, row, grade):
+    e, n = row["position_enu_m"]
+    width, depth = row["body_size_m"]
+    footing_e, footing_n = row["footing_size_m"]
+    z = grade(e, n)
+    footing = box(
+        e - footing_e / 2, n - footing_n / 2, e + footing_e / 2, n + footing_n / 2
+    )
+    low = min(grade(*p) for p in footing.exterior.coords) - 0.07
+    shaft_base = z + row["pedestal_height_m"]
+    cemetery.flat_box(
+        stones, e, n, footing_e, footing_n, low, shaft_base, (126, 121, 104)
+    )
+    _, add, _, _, point, slab = cemetery.fairmount.chapter.setup_face(
+        stones, (e, n - width / 2), (e, n + width / 2)
+    )
+    height = z + row["height_m"] - shaft_base
+    crest = row["crown_profile"]
+    crown = [(width * u, shaft_base + height * h) for u, h in crest]
+    assert crest[0][0] == 1 and crest[-1][0] == 0
+    body = (123, 127, 123)
+    slab(
+        Polygon([(0, shaft_base), (width, shaft_base), *crown]),
+        -depth / 2,
+        depth / 2,
+        body,
+    )
+    add(
+        -0.018,
+        width + 0.018,
+        -depth / 2 - 0.018,
+        depth / 2 + 0.017,
+        shaft_base,
+        shaft_base + 0.04,
+        (108, 112, 107),
+    )
+    for panel in row["inscriptions"]:
+        center = width * panel["center_fraction"]
+        line_z = shaft_base + height * panel["baseline_fraction"]
+        for word in panel["lines"]:
+            cap = panel["size_m"]
+            glyph = min(cap * 0.56, width * panel["span_fraction"] / (1.23 * len(word)))
+            cemetery.text_strokes(
+                text,
+                word,
+                lambda u, v: point(center + u, depth / 2 + 0.0018, line_z + v),
+                glyph,
+                cap,
+                (80, 87, 86),
+            )
+            line_z -= cap * 1.39
+
+    if row["id"] == "renninger":
+        for off in (0.18, 0.82):
+            u = width * off
+            root = [
+                (u + dx * width, shaft_base + height * rise)
+                for dx, rise in (
+                    (-0.13, 0.83),
+                    (-0.065, 0.91),
+                    (0.005, 0.91),
+                    (0.06, 0.87),
+                )
+            ]
+            for a, b in zip(root[:-1], root[1:], strict=True):
+                cemetery.beam(
+                    text,
+                    point(a[0], depth / 2 + 0.002, a[1]),
+                    point(b[0], depth / 2 + 0.002, b[1]),
+                    0.0042,
+                    (102, 107, 100),
+                )
+        for h in (0.061, 0.192):
+            cemetery.beam(
+                text,
+                point(0.025, depth / 2 + 0.002, shaft_base + h),
+                point(width - 0.025, depth / 2 + 0.002, shaft_base + h),
+                0.0038,
+                (92, 99, 94),
+            )
+        # The seamed north edge carries the older engraved military citation.
+        side_x = e + depth / 2
+        side_n = n + width / 2 + 0.0019
+        for index, line in enumerate(row["north_side_lines"]):
+            baseline = shaft_base + 0.38 - 0.038 * index
+            cemetery.text_strokes(
+                text,
+                line,
+                lambda u, v: (e - u, side_n, baseline + v),
+                min(0.015, (depth - 0.034) / (len(line) * 1.23)),
+                0.026,
+                (78, 87, 85),
+            )
+        star_center = (side_x - depth / 2, side_n, shaft_base + 0.56)
+        medal_outline(
+            text,
+            lambda u, v: (star_center[0] + u, star_center[1], star_center[2] + v),
+            0.053,
+            (85, 92, 87),
+        )
+    if row["id"] == "gossett":
+        # The inscription photograph shows an urn and sprays between the two panels.
+        for line in (
+            [
+                (-0.053, 0.23),
+                (0.053, 0.23),
+                (0.042, 0.28),
+                (-0.042, 0.28),
+                (-0.053, 0.23),
+            ],
+            [(-0.042, 0.28), (-0.049, 0.36), (0.049, 0.36), (0.042, 0.28)],
+            [(0, 0.36), (-0.008, 0.53), (-0.057, 0.65), (-0.063, 0.80)],
+            [(0, 0.43), (0.026, 0.54), (0.058, 0.60), (0.076, 0.72)],
+        ):
+            path = [
+                point(width / 2 + x, depth / 2 + 0.002, shaft_base + h * height)
+                for x, h in line
+            ]
+            for a, b in zip(path[:-1], path[1:], strict=True):
+                cemetery.beam(text, a, b, 0.004, (90, 96, 92))
+    return footing
+
+
+def medal_outline(parts, point, radius, color):
+    for edges, scale, step in ((10, 1.0, 0.46), (14, 0.46, 1.0)):
+        positions = []
+        for i in range(edges):
+            theta = -np.pi / 2 + i * 2 * np.pi / edges
+            ring = radius * scale * (1 if i % 2 == 0 else step)
+            positions.append(point(ring * np.cos(theta), ring * np.sin(theta)))
+        for a, b in zip(positions, [*positions[1:], positions[0]], strict=True):
+            cemetery.beam(parts, a, b, radius * 0.09, color)
+
+
+def g370_bronze(parts, letters, row, grade):
+    e, n = row["position_enu_m"]
+    depth, width = row["size_east_north_m"]
+    z = grade(e, n)
+    panel = box(e - depth / 2, n - width / 2, e + depth / 2, n + width / 2)
+    pad = panel.buffer(row["footing_margin_m"], join_style="mitre")
+    pad_top = z + row["footing_exposure_m"]
+    foundation = min(grade(*p) for p in pad.exterior.coords) - 0.045
+    parts.append(cemetery.landscape.cap(pad, foundation, pad_top, (129, 124, 109)))
+    top = pad_top + row["bronze_thickness_m"]
+    parts.append(cemetery.landscape.cap(panel, pad_top, top, (79, 77, 64)))
+    gold = (181, 152, 93)
+    border = panel.buffer(-0.009, join_style="mitre").boundary
+    for a, b in zip(border.coords[:-1], border.coords[1:], strict=True):
+        cemetery.beam(letters, (*a, top + 0.0021), (*b, top + 0.0021), 0.004, gold)
+    # The plaque is read from the east, with the top of the inscription toward the west.
+    for line, offset, cap in row["inscriptions"]:
+        cemetery.text_strokes(
+            letters,
+            line,
+            lambda u, v: (e - offset - v, n + u, top + 0.002),
+            min(cap * 0.61, (width - 0.066) / (len(line) * 1.23)),
+            cap,
+            gold,
+        )
+    medal_outline(
+        letters, lambda u, v: (e - 0.113 - v, n + u, top + 0.0027), 0.024, gold
+    )
+    return pad
+
+
+def g370_guide(parts, row, grade):
+    e, n = row["position_enu_m"]
+    z = grade(e, n)
+    cemetery.cylinder_between(
+        parts,
+        (e, n, z - 0.075),
+        (e - 0.034, n, z + 0.21),
+        0.012,
+        (106, 110, 104),
+        sides=6,
+    )
+    shape = box(e - 0.096, n - 0.102, e + 0.060, n + 0.102)
+
+    def top(x, _):
+        return z + 0.215 - (x - e) * 0.59
+
+    parts.append(
+        cemetery.geometry.shell(shape, z + 0.165, top, (150, 172, 184), (92, 109, 112))
+    )
+    white = shape.buffer(-0.011, join_style="mitre")
+    parts.append(
+        cemetery.geometry.shell(
+            white,
+            z + 0.166,
+            lambda x, y: top(x, y) + 0.004,
+            (210, 217, 209),
+            (194, 208, 213),
+        )
+    )
+    for i, w in enumerate((0.135, 0.10, 0.118, 0.122, 0.087)):
+        edge_x = e - 0.061 + i * 0.024
+        cemetery.beam(
+            parts,
+            (edge_x, n - w / 2, top(edge_x, n) + 0.005),
+            (edge_x, n + w / 2, top(edge_x, n) + 0.005),
+            0.0023,
+            (78, 100, 123),
+        )
+    return shape
+
+
+def keeney_tour_plaque(parts, row, grade):
+    e, n = row["position_enu_m"]
+    depth, width = row["size_east_north_m"]
+    plate = box(e - depth / 2, n - width / 2, e + depth / 2, n + width / 2)
+    base = plate.buffer(0.012, join_style="mitre")
+    seat = grade(e, n) + 0.064
+    bottom = min(grade(*p) for p in base.exterior.coords) - 0.03
+    top = seat + 0.018
+    parts.append(cemetery.landscape.cap(base, bottom, seat, (108, 104, 89)))
+    parts.append(cemetery.landscape.cap(plate, seat, top, (87, 123, 119)))
+    for margin, thickness, color in (
+        (0.009, 0.009, (74, 104, 99)),
+        (0.022, 0.004, (129, 151, 137)),
+    ):
+        rim = plate.buffer(-margin, join_style="mitre").exterior
+        for a, b in zip(rim.coords[:-1], rim.coords[1:], strict=True):
+            cemetery.beam(parts, (*a, top + 0.002), (*b, top + 0.002), thickness, color)
+    for line, offset, cap in row["inscriptions"]:
+        cemetery.text_strokes(
+            parts,
+            line,
+            lambda u, v: (e + offset + v, n - u, top + 0.002),
+            min(cap * 0.57, (width - 0.07) / (len(line) * 1.23)),
+            cap,
+            (157, 174, 156),
+        )
+    return base
+
+
+def granite_tour_tablet(parts, row, grade):
+    e, n = row["position_enu_m"]
+    depth, width = row["size_east_north_m"]
+    side = 1 if row["faces"] == "east" else -1
+    z = grade(e, n)
+    lowered, raised = row["edge_heights_m"]
+    crown = row["crown_m"]
+    base_depth, base_width, ledge = row["footing_m"]
+    footing = box(
+        e - base_depth / 2, n - base_width / 2, e + base_depth / 2, n + base_width / 2
+    )
+    bottom = min(grade(*p) for p in footing.exterior.coords) - 0.042
+    if ledge:
+        parts.append(cemetery.landscape.cap(footing, bottom, z + ledge, (107, 107, 96)))
+        bottom = z + ledge
+
+    def top(x, y):
+        rise = (raised - lowered) * (0.5 - side * (x - e) / depth)
+        return z + lowered + rise + crown * (1 - ((y - n) / (width / 2)) ** 2)
+
+    rings = []
+    front, back = e + side * depth / 2, e - side * depth / 2
+    for north in np.linspace(n - width / 2, n + width / 2, 7):
+        rings.append(
+            [
+                (front, bottom, -north),
+                (back, bottom, -north),
+                (back, top(back, north), -north),
+                (front, top(front, north), -north),
+            ]
+        )
+    cemetery.marble_loft(parts, rings, tuple(row["stone_rgb"]))
+
+    def face(u, h, offset):
+        x, y = e - side * (offset + h), n + side * u
+        return x, y, top(x, y) + 0.003
+
+    ink = tuple(row["lettering_rgb"])
+    for text, offset, cap in row["inscriptions"]:
+        cemetery.text_strokes(
+            parts,
+            text,
+            lambda u, h: face(u, h, offset),
+            min(cap * 0.59, (width - 0.04) / (1.23 * len(text))),
+            cap,
+            ink,
+        )
+    if text := row.get("front_inscription"):
+        cemetery.text_strokes(
+            parts,
+            text,
+            lambda u, h: (front + 0.002 * side, n + u * side, z + ledge + 0.024 + h),
+            0.024,
+            0.043,
+            ink,
+        )
+    return footing
+
+
+def upright_tour_marker(parts, row, grade):
+    e, n = row["position_enu_m"]
+    width, depth = row["width_and_depth_m"]
+    direction = 1 if row["faces"] == "east" else -1
+    _, _, _, _, point, slab = cemetery.fairmount.chapter.setup_face(
+        parts, (e, n - direction * width / 2), (e, n + direction * width / 2)
+    )
+    base_e, base_n, _ = row["base_tiers"][-1]
+    footing = box(e - base_e / 2, n - base_n / 2, e + base_e / 2, n + base_n / 2)
+    z = grade(e, n)
+    low = min(grade(*p) for p in footing.exterior.coords) - 0.065
+    tiers = row["base_tiers"]
+    for tier_e, tier_n, height in reversed(tiers):
+        top = z + height
+        if height > 0:
+            cemetery.flat_box(parts, e, n, tier_e, tier_n, low, top, (144, 146, 133))
+        low = top
+    color = tuple(row["stone_rgb"])
+    crown = [(u * width, z + h) for u, h in row["crown_profile_m"]]
+    bottom = z + tiers[0][2] if tiers[0][2] > 0 else z - 0.065
+    if neck := row.get("crown_neck_m"):
+        low, high, inset = neck
+        assert bottom < z + low < z + high < min(h for _, h in crown)
+        assert 0 < inset < min(width, depth) / 2
+        slab(box(0, bottom, width, z + low), -depth / 2, depth / 2, color)
+        slab(
+            box(inset, z + low, width - inset, z + high),
+            -depth / 2 + inset,
+            depth / 2 - inset,
+            color,
+        )
+        bottom = z + high
+    slab(Polygon([(0, bottom), (width, bottom), *crown]), -depth / 2, depth / 2, color)
+    face = depth / 2
+    if panel := row.get("letter_panel"):
+        outline = Polygon([(u * width, z + h) for u, h in panel["outline"]])
+        slab(outline, face, face + 0.003, tuple(panel["stone_rgb"]))
+        face += 0.003
+    ink = tuple(row["lettering_rgb"])
+    for line, height, cap in row["inscriptions"]:
+        cemetery.text_strokes(
+            parts,
+            line,
+            lambda u, v: point(width / 2 + u, face + 0.002, z + height + v),
+            min(cap * 0.58, (width - 0.034) / (len(line) * 1.23)),
+            cap,
+            ink,
+        )
+    if arc := row.get("letter_arc"):
+        title, elevation, radius, span, cap = arc
+        for letter, angle in zip(
+            title, np.linspace(-span / 2, span / 2, len(title)), strict=True
+        ):
+            c, s = cos(radians(angle)), sin(radians(angle))
+            cemetery.text_strokes(
+                parts,
+                letter,
+                lambda u, v: point(
+                    width / 2 + u * c + (radius + v) * s,
+                    face + 0.002,
+                    z + elevation - u * s + (radius + v) * c,
+                ),
+                cap * 0.56,
+                cap,
+                ink,
+            )
+    relief = row["face_relief_m"]
+    for line in relief:
+        coords = [point(width / 2 + u, face + 0.0018, z + h) for u, h in line]
+        for a, b in zip(coords[:-1], coords[1:], strict=True):
+            cemetery.beam(parts, a, b, 0.004, ink)
+    if emblem := row.get("oval_emblem_m"):
+        height, radius = emblem
+        oval = scale_plan(
+            Point(width / 2, z + height).buffer(radius, quad_segs=12), yfact=1.16
+        )
+        slab(oval, face, face + 0.003, (101, 99, 66))
+        slab(
+            oval.difference(oval.buffer(-0.007)),
+            face + 0.003,
+            face + 0.005,
+            (147, 135, 77),
+        )
+        medal_outline(
+            parts,
+            lambda u, h: point(width / 2 + u, face + 0.005, z + height + h),
+            radius * 0.75,
+            (132, 121, 71),
+        )
+    if plinth := row.get("plinth_inscription"):
+        line, height, cap = plinth
+        cemetery.text_strokes(
+            parts,
+            line,
+            lambda u, v: point(width / 2 + u, tiers[0][0] / 2 + 0.002, z + height + v),
+            cap * 0.64,
+            cap,
+            ink,
+        )
+    return footing
+
+
+def zumwalt_tour_plot(parts, row, grade, field):
+    curb = LineString(row["curb_enu_m"])
+    cemetery.plot_curb(parts, field, curb, (145, 140, 125), elevation=grade)
+    shapes = [curb.buffer(0.105, cap_style="flat")]
+    tall_footings = []
+    for stone in row["stones"]:
+        e, n = stone["position_enu_m"]
+        color = tuple(stone["stone_rgb"])
+        width, depth, _ = stone["tiers"][0]
+        footing = box(e - width / 2, n - depth / 2, e + width / 2, n + depth / 2)
+        z = grade(e, n)
+        bottom = min(grade(*p) for p in footing.exterior.coords) - 0.055
+        for width, depth, height in stone["tiers"]:
+            cemetery.flat_box(parts, e, n, width, depth, bottom, z + height, color)
+            bottom = z + height
+        if cap := stone.get("tapered_cap"):
+            width, depth, height, top_width, top_depth = cap
+            lower = box(e - width / 2, n - depth / 2, e + width / 2, n + depth / 2)
+            upper = box(
+                e - top_width / 2,
+                n - top_depth / 2,
+                e + top_width / 2,
+                n + top_depth / 2,
+            )
+            cemetery.marble_loft(
+                parts,
+                [
+                    [(x, level, -y) for x, y in footprint.exterior.coords[:-1]]
+                    for footprint, level in ((lower, bottom), (upper, z + height))
+                ],
+                color,
+            )
+        shapes.append(footing)
+        if stone.get("collision"):
+            tall_footings.append(footing)
+    return unary_union(shapes), tall_footings
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", type=Path, required=True)
@@ -1883,6 +2325,14 @@ def main():
     replacements = {
         row["id"]: row["position_enu_m"] for row in tour["kincaid"]["replaces"]
     }
+    tour_markers = spec["supplementary_tour_markers"]["markers"]
+    restored_markers = spec.get("restored_plot_markers", [])
+    additional_markers = [*tour_markers, *restored_markers]
+    replacements.update(
+        (row["replaces"]["id"], row["replaces"]["position_enu_m"])
+        for row in additional_markers
+        if "replaces" in row
+    )
     assert {
         row["id"]: row["position_enu_m"]
         for row in spec["markers"]
@@ -2292,8 +2742,89 @@ def main():
     veteran_extent = unary_union(veteran_shapes)
     obstacles.extend(shape.bounds for shape in upright_shapes)
 
+    g370 = spec["renninger_g370"]
+    g370_lot = Polygon(g370["plat_enu_m"])
+    g370_stone, g370_text, g370_plaque, g370_letters, g370_sign, g370_plants = (
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+    )
+    g370_feet = [
+        g370_monument(g370_stone, g370_text, row, plot_grade)
+        for row in g370["monuments"]
+    ]
+    g370_pad = g370_bronze(g370_plaque, g370_letters, g370["bronze_tablet"], plot_grade)
+    g370_guide_pad = g370_guide(g370_sign, g370["guide"], plot_grade)
+    g370_curb_axis = LineString(g370["visible_curb_enu_m"])
+    g370_curb = draped_plot_curb(
+        g370_curb_axis, plot_grade, 0.058, 0.076, (145, 135, 109)
+    )
+    g370_curb_shape = g370_curb_axis.buffer(0.058, cap_style="flat")
+    rose = g370["rose"]
+    rose_shape = Point(*rose["position_enu_m"]).buffer(rose["radius_m"] + 0.28)
+    cemetery.ruffled_heritage_rose(g370_plants, rose, plot_grade)
+    mulch = []
+    soil = scale_plan(
+        Point(*rose["position_enu_m"]).buffer(0.46, quad_segs=8), xfact=0.8
+    )
+    # The rendered campus lawn sits above the foundation used for plot grades.
+    cemetery.landscape.top_surface(
+        mulch, soil, lambda x, y: plot_grade(x, y) + 0.034, (137, 112, 87), cell=0.21
+    )
+    new_solids = [*g370_feet, g370_pad, g370_guide_pad, g370_curb_shape]
+    g370_extent = unary_union([*new_solids, rose_shape])
+    assert g370_lot.buffer(0.15).covers(unary_union(new_solids))
+    assert g370_lot.buffer(0.84).covers(rose_shape) and parcel.covers(g370_extent)
+    assert plot_paths.distance(g370_extent) > 1.0 and stems.distance(g370_extent) > 0.08
+    assert (
+        old_edges.distance(g370_extent) > 0.06
+        and all_edges.distance(g370_extent) > 0.06
+    )
+    assert all(g370_extent.distance(center) > 0.25 for center in centers)
+    assert all(g370_extent.distance(box(*bounds)) > 0.1 for bounds in obstacles)
+    for i, shape in enumerate(new_solids):
+        assert all(shape.distance(other) > 0.04 for other in new_solids[:i])
+    assert all(
+        rose_shape.distance(other) > 0.03
+        for other in [*g370_feet, g370_pad, g370_guide_pad]
+    )
     # The model adds thin collisions only along the two fitted iron runs.
     obstacles.extend(shape.bounds for shape in rail_bounds)
+    obstacles.extend(shape.bounds for shape in g370_feet)
+
+    reviewed_meshes, reviewed_checks = [], {}
+    for row in additional_markers:
+        parts = []
+        if row["kind"] == "flat":
+            shape = keeney_tour_plaque(parts, row, plot_grade)
+            collisions = []
+        elif row["kind"] == "plot":
+            shape, collisions = zumwalt_tour_plot(parts, row, plot_grade, field)
+        elif row["kind"] == "granite-tablet":
+            shape = granite_tour_tablet(parts, row, plot_grade)
+            collisions = []
+        else:
+            assert row["kind"] == "upright", row["id"]
+            shape = upright_tour_marker(parts, row, plot_grade)
+            collisions = [shape]
+        path_gap, tree_gap = plot_paths.distance(shape), stems.distance(shape)
+        assert Polygon(row["plat_enu_m"]).covers(shape) and parcel.covers(shape), row[
+            "id"
+        ]
+        assert path_gap > 0.36 and tree_gap > 0.08, (row["id"], path_gap, tree_gap)
+        assert min(shape.distance(box(*bounds)) for bounds in obstacles) > 0.08, row[
+            "id"
+        ]
+        obstacles.extend(footing.bounds for footing in collisions)
+        reviewed_meshes.append((row["id"], parts, "landscape-detail"))
+        reviewed_checks[row["id"]] = {
+            "footprint_enu_m": shape.bounds,
+            "nearest_path_m": round(path_gap, 3),
+            "nearest_stem_m": round(tree_gap, 3),
+        }
 
     links = spec["gravel_way_links"]
     walkable = {**links, "bounds_enu_m": [*links["bounds_enu_m"], gar_paving.bounds]}
@@ -2359,6 +2890,14 @@ def main():
         (GAR_JOINTS, gar_joints, "landscape-surface"),
         (VETERANS_E171_STONES, veteran_stones, "landscape-detail"),
         (VETERANS_E171_TABLETS, veteran_tablets, "landscape-detail"),
+        (G370_MONUMENTS, g370_stone, "landscape-detail"),
+        (G370_INSCRIPTIONS, g370_text, "landscape-detail"),
+        (G370_PLAQUE, [*g370_plaque, *g370_letters], "landscape-detail"),
+        (G370_EDGING, g370_curb, "landscape-detail"),
+        (G370_GUIDE, g370_sign, "landscape-detail"),
+        (G370_ROSE, g370_plants, "landscape-vegetation"),
+        (G370_MULCH, mulch, "landscape-surface"),
+        *reviewed_meshes,
         surface_layer=GROUND,
     )
     asset_sha = cemetery.pin(asset)
@@ -2471,6 +3010,17 @@ def main():
         "e171_tablets": len(tablet_shapes),
         "e171_clearance_to_paths_m": round(plot_paths.distance(veteran_extent), 3),
         "e171_clearance_to_stems_m": round(stems.distance(veteran_extent), 3),
+        "g370_visible_curb_m": round(g370_curb_axis.length, 3),
+        "g370_rose_mulch_m2": round(soil.area, 3),
+        "g370_clearance_to_path_m": round(plot_paths.distance(g370_extent), 3),
+        "g370_footings": [shape.bounds for shape in g370_feet],
+        "g370_bronze_footing": g370_pad.bounds,
+        "supplementary_tour_markers": {
+            row["id"]: reviewed_checks[row["id"]] for row in tour_markers
+        },
+        "restored_plot_markers": {
+            row["id"]: reviewed_checks[row["id"]] for row in restored_markers
+        },
         "shrubs": len(spec["low_shrubs"]),
         "collisions": len(obstacles),
         "gravel_link_edges": sum(

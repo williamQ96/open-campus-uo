@@ -1,0 +1,323 @@
+{
+  "name": "Nielsen cherry and Allan Price oak lawns",
+  "pins": {
+    "presentation": "29f22c38eb5737fba2c8b3ab9618e049443c052e169e175f19428e66174ae896",
+    "model": "d126d021e75458a1bbda4b368dedc4744ff017b7d500126eff7abc811100892f",
+    "heightfield": "24630b1b112705400ff1c7063739af77c52194a6f53cad0fefff340c833ed78f",
+    "plaques": "92a4e43db2001f0feae5cb83064217b78ed8cbceb1b210e9dcd19f95b3e88ef0"
+  },
+  "sources": {
+    "campus_tree_inventory": {
+      "url": "https://fass-ig-web1.uoregon.edu/arcgis/rest/services/DistributedEdit/CampusTrees/FeatureServer/0/query?f=json&where=Species+%3D+%27garryana%27+OR+DonatedName+LIKE+%27%25Scholz%25%27+OR+TreeNumber+IN+%284035%2C3377%2C4366%2C4475%29&outSR=3740&outFields=TreeNumber%2CSpecies%2CCommonName%2CPlantedYear%2CHeight%2CSpread%2CCaliper%2CPlaque%2CPlaqueText%2CDonatedName%2COpenSpace%2CRemoved%2CRemovedYear%2CLocation%2CComments%2CPhoto1%2CPhoto2%2CPhoto3&returnGeometry=true",
+      "sha256": "2ee485b0fb793cb3669c6ccb45683d0a5fc807af9eaafe7ab1b1477917e1a3ed"
+    },
+    "aerials_2017_2025": [
+      {
+        "id": "3377",
+        "year": 2017,
+        "bounds_enu_m": [
+          -459,
+          -193,
+          -428,
+          -164
+        ],
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493870.14928888186%2C4876735.282153052%2C493901.14928888186%2C4876764.282153052&bboxSR=3740&imageSR=3740&size=496%2C464&layers=show%3A29&format=png32",
+        "sha256": "26e2a1ea54e2e33bd1fc9e290bbc806a9584603c8a01f8c8d2272072250d04f2"
+      },
+      {
+        "id": "3377",
+        "year": 2021,
+        "bounds_enu_m": [
+          -459,
+          -193,
+          -428,
+          -164
+        ],
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493870.14928888186%2C4876735.282153052%2C493901.14928888186%2C4876764.282153052&bboxSR=3740&imageSR=3740&size=496%2C464&layers=show%3A26&format=png32",
+        "sha256": "1ed8d361abbb7339a76bca2511e546db3d2feb715ab95505adaa071f1780bad4"
+      },
+      {
+        "id": "3377",
+        "year": 2023,
+        "bounds_enu_m": [
+          -459,
+          -193,
+          -428,
+          -164
+        ],
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493870.14928888186%2C4876735.282153052%2C493901.14928888186%2C4876764.282153052&bboxSR=3740&imageSR=3740&size=496%2C464&layers=show%3A2&format=png32",
+        "sha256": "94838702aaad07636a790c94e2be10d624803783e1afaf4339f0613e74c0b83a"
+      },
+      {
+        "id": "3377",
+        "year": 2025,
+        "bounds_enu_m": [
+          -459,
+          -193,
+          -428,
+          -164
+        ],
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493870.14928888186%2C4876735.282153052%2C493901.14928888186%2C4876764.282153052&bboxSR=3740&imageSR=3740&size=496%2C464&layers=show%3A57&format=png32",
+        "sha256": "8cf27219ce15e95f0aea3a3a9ee8cb40c7af26c69eb9a49f794d1ced0064f516"
+      },
+      {
+        "id": "4475",
+        "year": 2017,
+        "bounds_enu_m": [
+          -499,
+          -201,
+          -466,
+          -168
+        ],
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493830.14928888186%2C4876727.282153052%2C493863.14928888186%2C4876760.282153052&bboxSR=3740&imageSR=3740&size=528%2C528&layers=show%3A29&format=png32",
+        "sha256": "cd26c0fa3a6f1e2324296324c5380ef262b2372bf79e16e56fb1b605806d5e8c"
+      },
+      {
+        "id": "4475",
+        "year": 2021,
+        "bounds_enu_m": [
+          -499,
+          -201,
+          -466,
+          -168
+        ],
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493830.14928888186%2C4876727.282153052%2C493863.14928888186%2C4876760.282153052&bboxSR=3740&imageSR=3740&size=528%2C528&layers=show%3A26&format=png32",
+        "sha256": "4c1106fc34baaab416d9b5219b9e992e0200202e352cd3405e8635d007c85ca8"
+      },
+      {
+        "id": "4475",
+        "year": 2023,
+        "bounds_enu_m": [
+          -499,
+          -201,
+          -466,
+          -168
+        ],
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493830.14928888186%2C4876727.282153052%2C493863.14928888186%2C4876760.282153052&bboxSR=3740&imageSR=3740&size=528%2C528&layers=show%3A2&format=png32",
+        "sha256": "a85b4897278cb0d55b96c0d4737846a6bb065c59886d0a6f55e179620d6b750a"
+      },
+      {
+        "id": "4475",
+        "year": 2025,
+        "bounds_enu_m": [
+          -499,
+          -201,
+          -466,
+          -168
+        ],
+        "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/AirPhotos/AirPhotos/MapServer/export?f=image&bbox=493830.14928888186%2C4876727.282153052%2C493863.14928888186%2C4876760.282153052&bboxSR=3740&imageSR=3740&size=528%2C528&layers=show%3A57&format=png32",
+        "sha256": "2b6b66dd53b44069291a76ef68c6279e796524b1d143a22ba1ad153aaf711278"
+      }
+    ],
+    "historic_lidar": [
+      {
+        "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+        "bounds_enu_m": [
+          -454,
+          -188,
+          -432,
+          -168
+        ],
+        "sha256": "2de350d77b4b340fcb2ad6cfc0699133290c2ac6f835c357f699dc42141e6cab",
+        "points": 6915,
+        "file_creation": "2017-10-31"
+      },
+      {
+        "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44123A1309.copc.laz",
+        "bounds_enu_m": [
+          -494,
+          -196,
+          -471,
+          -175
+        ],
+        "sha256": "95c502b2dc08fc4f8e95fa8ff14af8b7d3172df57fc390d865dd4df7fdc49a95",
+        "points": 8090,
+        "file_creation": "2017-10-31"
+      }
+    ],
+    "cherry_reference": "https://landscapeplants.oregonstate.edu/plants/prunus-serrulata-shiro-fugen",
+    "oak_reference": "https://www.rhs.org.uk/plants/14240/quercus-alba/details"
+  },
+  "surfaces": [
+    {
+      "url": "central-campus-greens-review/site.glb",
+      "node": "central-campus-greens-surface",
+      "sha256": "29725a8e0bc68d63c33679dffc8861ae366d1b284b11c25dcf10e26d9e985afb"
+    },
+    {
+      "url": "campus-expanded.glb",
+      "node": "landscape-paving",
+      "sha256": "29f22c38eb5737fba2c8b3ab9618e049443c052e169e175f19428e66174ae896"
+    },
+    {
+      "url": "campus-expanded.glb",
+      "node": "landscape-lawn",
+      "sha256": "29f22c38eb5737fba2c8b3ab9618e049443c052e169e175f19428e66174ae896"
+    },
+    {
+      "url": "landcover-l2/ground.glb",
+      "node": "Eugene terrain and land cover L2",
+      "sha256": "0fe58d252bc692bc962d5e70336b6ba27b54089f1aeb95af0e6809d9338d30ee"
+    }
+  ],
+  "trees": [
+    {
+      "tree_id": 3377,
+      "position_enu_m": [
+        -443.01,
+        -178.097
+      ],
+      "lawn_ring_enu_m": [
+        [
+          -448.8,
+          -171.55
+        ],
+        [
+          -434.25,
+          -171.55
+        ],
+        [
+          -434.25,
+          -175.2
+        ],
+        [
+          -438.25,
+          -177.64
+        ],
+        [
+          -439.2,
+          -180.04
+        ],
+        [
+          -443.9,
+          -182.8
+        ],
+        [
+          -448.8,
+          -181.5
+        ]
+      ],
+      "species": "Prunus serrulata 'Shiro-fugen'",
+      "crown_dimensions_m": [
+        6.8,
+        8.6,
+        7.2
+      ],
+      "stem_radius_m": 0.112,
+      "fork_height_m": 2.03,
+      "canopy_ring_ratio": 0.7,
+      "canopy_rgb": [
+        [
+          102,
+          126,
+          69
+        ],
+        [
+          111,
+          138,
+          74
+        ],
+        [
+          92,
+          118,
+          61
+        ]
+      ],
+      "bark_rgb": [
+        111,
+        91,
+        77
+      ],
+      "lawn_rgb": [
+        119,
+        138,
+        86
+      ]
+    },
+    {
+      "tree_id": 4475,
+      "position_enu_m": [
+        -482.966,
+        -186.221
+      ],
+      "lawn_ring_enu_m": [
+        [
+          -488.9,
+          -188.47
+        ],
+        [
+          -487.82,
+          -185.57
+        ],
+        [
+          -484.16,
+          -183.1
+        ],
+        [
+          -480.33,
+          -180.38
+        ],
+        [
+          -475.7,
+          -176.95
+        ],
+        [
+          -471.85,
+          -174.59
+        ],
+        [
+          -469.65,
+          -176
+        ],
+        [
+          -469.35,
+          -186.4
+        ],
+        [
+          -469.8,
+          -189.2
+        ],
+        [
+          -483.2,
+          -189.08
+        ]
+      ],
+      "species": "Quercus alba",
+      "crown_dimensions_m": [
+        3.32,
+        2.12,
+        1.88
+      ],
+      "stem_radius_m": 0.047,
+      "fork_height_m": 0.98,
+      "canopy_ring_ratio": 0.62,
+      "canopy_rgb": [
+        [
+          116,
+          143,
+          77
+        ],
+        [
+          107,
+          133,
+          72
+        ],
+        [
+          124,
+          149,
+          83
+        ]
+      ],
+      "bark_rgb": [
+        99,
+        91,
+        76
+      ],
+      "lawn_rgb": [
+        122,
+        140,
+        89
+      ]
+    }
+  ]
+}

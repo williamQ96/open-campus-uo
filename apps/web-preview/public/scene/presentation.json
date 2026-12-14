@@ -2174,7 +2174,7 @@
   },
   "pioneer_cemetery_landscape_site": {
     "url": "pioneer-cemetery-landscape-review/site.json",
-    "sha256": "92dd5a1d6d0f2dfbb15592d6f570f9c519bb56621d7ec7d3be2b42d5750a96d6"
+    "sha256": "47b9f312cc680443ebfe158d078041da64b985f7b7e8a31cafdcb3289e981b74"
   },
   "gerlinger_field_green_site": {
     "url": "gerlinger-field-green-review/site.json",
@@ -2182,7 +2182,7 @@
   },
   "central_campus_greens_site": {
     "url": "central-campus-greens-review/site.json",
-    "sha256": "f01d3046cc693a896bac8838475a529b4a875a56398ee470a4cfd31ef66dcb69"
+    "sha256": "02c4665edcb1254614fa2815945258b5c983017994664f576a2dae3ec96d4c85"
   },
   "howe_field_gates_site": {
     "url": "howe-field-gates-review/site.json",
@@ -2266,7 +2266,7 @@
   },
   "pioneer_cemetery_inner_grid_site": {
     "url": "pioneer-cemetery-inner-grid-review/site.json",
-    "sha256": "850f4e0e2d4c901777204b1dfefcd8966809a0fc2660c5d157a7f4b696fa7079"
+    "sha256": "bb9ac56b900d0f4e9122b5a9ebf12a7c863b4eefe545e2e8e0d8b7e74fc731eb"
   },
   "east_18th_west_approach_site": {
     "url": "east-eighteenth-west-approach-review/site.json",
@@ -2274,7 +2274,7 @@
   },
   "rankin_frontage_site": {
     "url": "rankin-frontage-review/site.json",
-    "sha256": "e83ff0cca9d5ac1c01febecaba7be21f4b41c37b285d5054e933f9de7e016bb3"
+    "sha256": "a8b2c6f19b4dc373d0a41832949f8a99a6cb39f6447a6d95961e68c55d9603fd"
   },
   "northeast_campus_wayfinding_site": {
     "url": "northeast-campus-wayfinding-review/site.json",
@@ -2358,7 +2358,7 @@
   },
   "scenery_blocks": {
     "url": "scenery-blocks/blocks.json",
-    "sha256": "77fd7f9404e7904c5bd1847f726611569b84d1ff1ab124b79f28bf3f79e31173"
+    "sha256": "d6efba517513dbaa90f12b5ace498826bf75db6c1623f45fe84a445319f315e7"
   },
   "mckenzie_campus_approach_site": {
     "url": "mckenzie-campus-approach-review/site.json",
@@ -2391,5 +2391,21 @@
   "moss_east_seventeenth_site": {
     "url": "moss-east-seventeenth-review/site.json",
     "sha256": "f7bcac79ebc2ddf58ebb3f4b1bfee18e923a6a8cf285fb625793f51e4ddf9d38"
+  },
+  "campus_tree_plaques_site": {
+    "url": "campus-tree-plaques-review/site.json",
+    "sha256": "92a4e43db2001f0feae5cb83064217b78ed8cbceb1b210e9dcd19f95b3e88ef0"
+  },
+  "memorial_tree_lawns_site": {
+    "url": "memorial-tree-lawns-review/site.json",
+    "sha256": "3d27d4f032512732c239d40c7b363000f65486c0aebfaa9712edb5188f1cb3c6"
+  },
+  "deschutes_bridge_site": {
+    "url": "deschutes-bridge-review/site.json",
+    "sha256": "9b6793c3b898748b5f480a9c6e6db3397cc9e682775f264ab61f22cfc4033e25"
+  },
+  "science_walk_agate_site": {
+    "url": "science-walk-agate-review/site.json",
+    "sha256": "1a286bca2455d8e7863612ae4518b68ade191b72a68d7e5ece0dd7dfd7ef2a31"
   }
 }

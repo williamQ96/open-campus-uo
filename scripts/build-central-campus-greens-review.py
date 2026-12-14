@@ -85,6 +85,12 @@ def paved_zone(ground, planting, field, key, zone, footprint):
     drape(ground, field, beds, (111, 101, 79), LAWN_LIFT + 0.004)
     for i, tree in enumerate(zone["trees"]):
         site.canopy(planting, field, tree, i)
+    clear_ground = (
+        Polygon(zone["low_planting_clearance_enu_m"])
+        if "low_planting_clearance_enu_m" in zone
+        else Polygon()
+    )
+    removed_shrubs = 0
     for i, bed in enumerate(site.geometry.sections(beds)):
         west, south, east, north = bed.bounds
         rng = np.random.default_rng(214 + i)
@@ -95,6 +101,12 @@ def paved_zone(ground, planting, field, key, zone, footprint):
             base = site.ground_height(field, x, n) + LAWN_LIFT
             width = rng.uniform(0.15, 0.41)
             tone = int(rng.integers(-8, 13))
+            if (
+                not clear_ground.is_empty
+                and clear_ground.distance(Point(x, n)) <= width
+            ):
+                removed_shrubs += 1
+                continue
             site.orb(
                 planting,
                 (x, n, base + width * 0.4),
@@ -102,7 +114,7 @@ def paved_zone(ground, planting, field, key, zone, footprint):
                 (86 + tone, 107 + tone, 67 + tone),
                 subdivisions=0,
             )
-    return walks.union(drives), lawn_zone.area, beds.area
+    return walks.union(drives), lawn_zone.area, beds.area, removed_shrubs
 
 
 def bench(parts, field, row):
@@ -334,7 +346,9 @@ def main():
     all_paths, meters = {}, {}
     zones = spec["zones"]
     for key, zone in zones.items():
-        paved, lawn, beds = paved_zone(ground, plants, field, key, zone, footprint)
+        paved, lawn, beds, removed_shrubs = paved_zone(
+            ground, plants, field, key, zone, footprint
+        )
         all_paths[key] = paved
         meters[key] = {
             "walks": len(zone["walks"]),
@@ -342,6 +356,7 @@ def main():
             "lawn_area_m2": round(lawn, 2),
             "planting_area_m2": round(beds, 2),
             "registered_trees": len(zone["trees"]),
+            "removed_shrubs_at_walk": removed_shrubs,
         }
     womens = zones["womens"]
     collisions = memorial_wall(details, field, womens["wall_chains_enu_m"])

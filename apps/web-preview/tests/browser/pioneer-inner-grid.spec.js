@@ -7,6 +7,7 @@ async function readPlots(page) {
   return page.evaluate(() => {
     const campus = window.__campus;
     const track = campus.terrainCheck(-478.1, 331.82);
+    const dorris = campus.terrainCheck(-419.65, 387.72);
     return {
       buildings: campus.getState().buildings,
       grass: track["pioneer-inner-grid-grass"] ?? null,
@@ -19,8 +20,9 @@ async function readPlots(page) {
       cherry: Number.isFinite(
         campus.terrainCheck(-480, 542.3)["pioneer-cemetery-paving"],
       ),
-      dorris: Number.isFinite(
-        campus.terrainCheck(-419.65, 387.72)["pioneer-cemetery-paving"],
+      dorris: Number.isFinite(dorris["pioneer-cemetery-east-stairs"]),
+      dorrisSupport: Number.isFinite(
+        dorris["pioneer-cemetery-walkable-support"],
       ),
     };
   });
@@ -36,6 +38,7 @@ test("inner plot details install and fall back independently of the named roads"
     southMarkers: [true, true, true],
     cherry: true,
     dorris: true,
+    dorrisSupport: true,
   });
 
   await page.route("**/pioneer-cemetery-inner-grid-review/site.glb", (route) =>
@@ -49,6 +52,7 @@ test("inner plot details install and fall back independently of the named roads"
     southMarkers: [false, false, false],
     cherry: true,
     dorris: true,
+    dorrisSupport: true,
   });
 });
 
@@ -65,5 +69,6 @@ test("a damaged base cemetery also rolls back its inner plot details", async ({
     southMarkers: [false, false, false],
     cherry: false,
     dorris: false,
+    dorrisSupport: false,
   });
 });

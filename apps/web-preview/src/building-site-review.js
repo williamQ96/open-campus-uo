@@ -71,6 +71,48 @@ function stagePilotLawnCut(root, cut, remainder) {
   };
 }
 
+function stageExpansionLawnCut(mesh, faces) {
+  const geometry = mesh?.geometry;
+  const position = geometry?.getAttribute("position");
+  const index = geometry?.getIndex()?.array;
+  if (
+    !mesh?.isMesh ||
+    !position ||
+    !index ||
+    geometry.groups.length ||
+    !Array.isArray(faces) ||
+    !faces.length ||
+    faces.length > 1e3 ||
+    faces.some(
+      (face) =>
+        !Array.isArray(face) ||
+        face.length !== 3 ||
+        face.some(
+          (value) =>
+            !Number.isInteger(value) || value < 0 || value >= position.count,
+        ),
+    )
+  )
+    throw new Error("Invalid exterior expansion lawn cut.");
+  const removed = new Set(faces.map((face) => face.join(",")));
+  const matched = new Set();
+  for (let slot = 0; slot < index.length; slot += 3) {
+    const key = `${index[slot]},${index[slot + 1]},${index[slot + 2]}`;
+    if (removed.has(key)) matched.add(slot / 3);
+  }
+  if (removed.size !== faces.length || matched.size !== faces.length)
+    throw new Error(
+      "Exterior expansion lawn cut does not match the source faces.",
+    );
+  return {
+    geometry,
+    index: new BufferAttribute(
+      index.filter((_, i) => !matched.has(Math.floor(i / 3))),
+      1,
+    ),
+  };
+}
+
 function validBuilding(building) {
   const supports = building?.support_collision_enu_m ?? [];
   const holes = building?.footprint_holes_enu_m ?? [];
@@ -454,6 +496,7 @@ export async function loadBuildingSiteReview(
     priceCourtyardCut,
     terrainGridCutEnabled = false,
     pilotLawnRemainderNode,
+    expansionLawnRemainderNode,
     corridorId,
     navigationUrl,
     navigationPredecessors = [],
@@ -495,6 +538,7 @@ export async function loadBuildingSiteReview(
   const walkableGround = site.walkable_ground;
   const terrainGridCut = site.terrain_grid_cut;
   const lawnCut = site.pilot_lawn_cut;
+  const expansionLawnCut = site.expansion_lawn_cut;
   const corridor = site.corridor_patch;
   const prerequisiteSiteSha = site.prerequisite_site_sha256;
   const quadSha = site.source_quad_sha256;
@@ -527,6 +571,9 @@ export async function loadBuildingSiteReview(
         site.terrain_cut_enu_m.some(
           (value, i) => value !== priceCourtyardCut[i],
         ))) ||
+    Boolean(expansionLawnRemainderNode) !== Boolean(expansionLawnCut) ||
+    (expansionLawnCut &&
+      expansionLawnCut.remainder_node !== expansionLawnRemainderNode) ||
     site.ground_node !== groundNode ||
     Boolean(walkableGroundNode) !== (walkableGround !== undefined) ||
     (walkableGroundNode &&
@@ -701,6 +748,9 @@ export async function loadBuildingSiteReview(
   const roadRemainder = corridor && scene.getObjectByName("corridor-remainder");
   const lawnRemainder =
     pilotLawnRemainderNode && scene.getObjectByName(pilotLawnRemainderNode);
+  const expansionLawnRemainder =
+    expansionLawnRemainderNode &&
+    scene.getObjectByName(expansionLawnRemainderNode);
   const matches = (object, id) =>
     object?.isMesh && object.userData.asset_id === id;
   if (
@@ -714,6 +764,8 @@ export async function loadBuildingSiteReview(
     (lawnCut &&
       (!lawnRemainder?.isMesh ||
         lawnRemainder.userData.asset_id !== pilotLawnRemainderNode)) ||
+    (expansionLawnCut &&
+      !matches(expansionLawnRemainder, expansionLawnRemainderNode)) ||
     (corridor && !roadRemainder?.isMesh)
   )
     throw new Error("Missing exterior review building or ground.");
@@ -891,6 +943,15 @@ export async function loadBuildingSiteReview(
         : priceCourtyardCut
           ? stagePriceCourtyardCut(root, baseRoot, priceCourtyardCut)
           : [];
+      if (expansionLawnCut) {
+        const lawn = root.getObjectByName("campus-lawn-extension");
+        terrainCuts.push(stageExpansionLawnCut(lawn, expansionLawnCut.faces));
+        expansionLawnRemainder.material = lawn.material;
+        expansionLawnRemainder.userData = {
+          ...lawn.userData,
+          ...expansionLawnRemainder.userData,
+        };
+      }
       if (treeRemoval) treeRemoval.geometry.setIndex(treeRemoval.index);
       for (const { mesh, ids, index, triangles, omitted } of stagedBatches) {
         if (ids.length) {

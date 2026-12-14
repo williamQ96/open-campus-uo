@@ -1191,12 +1191,46 @@ async function loadCampusScene(base, manifest, settings) {
     "roof-04683fef": ["Aldersgate Apartments", "1436 Alder St"],
     "roof-5e7ce49c": ["The 1840", "1840 Agate St"],
   };
+  const cemeteryDescriptor = config?.pioneer_cemetery_landscape_site && {
+    ...config.pioneer_cemetery_landscape_site,
+    maxWalkablePaths: 9,
+  };
   const starlinPathLimit = 10;
   const starlinPathPredecessor = config?.glenn_starlin_courtyard_site && {
     ...config.glenn_starlin_courtyard_site,
     maxWalkablePaths: starlinPathLimit,
   };
   const reviewOptions = {
+    "science-walk-agate": {
+      descriptor: config?.science_walk_agate_site,
+      directory: "science-walk-agate-review",
+      groundNode: "science-walk-agate-paving",
+      walkableGroundNode: "science-walk-agate-paving",
+      navigationUrl: settings.navigation_url,
+      navigationPredecessors: [
+        config?.east_thirteenth_east_site,
+        config?.science_green_sundial_site,
+        config?.northeast_campus_wayfinding_site,
+      ].filter(Boolean),
+      ids: [],
+    },
+    "deschutes-bridge": {
+      descriptor: config?.deschutes_bridge_site,
+      directory: "deschutes-bridge-review",
+      ids: [],
+    },
+    "memorial-tree-lawns": {
+      descriptor: config?.memorial_tree_lawns_site,
+      directory: "memorial-tree-lawns-review",
+      groundNode: "memorial-tree-lawns",
+      ids: [],
+    },
+    "campus-tree-plaques": {
+      descriptor: config?.campus_tree_plaques_site,
+      directory: "campus-tree-plaques-review",
+      groundNode: "campus-tree-plaques",
+      ids: [],
+    },
     "knight-terrace": {
       descriptor: config?.knight_terrace_site,
       directory: "knight-library-terrace-review",
@@ -2034,10 +2068,13 @@ async function loadCampusScene(base, manifest, settings) {
       },
     },
     "pioneer-cemetery-landscape": {
-      descriptor: config?.pioneer_cemetery_landscape_site,
+      descriptor: cemeteryDescriptor,
       directory: "pioneer-cemetery-landscape-review",
       groundNode: "pioneer-cemetery-paving",
-      walkableGroundNode: "pioneer-cemetery-east-stairs",
+      walkableGroundNode: "pioneer-cemetery-walkable-support",
+      walkableGroundOnly: true,
+      maxWalkablePaths: 9,
+      expansionLawnRemainderNode: "pioneer-memorial-square-lawn-remnant",
       navigationUrl: settings.navigation_url,
       ids: [],
     },
@@ -2048,9 +2085,7 @@ async function loadCampusScene(base, manifest, settings) {
       walkableGroundNode: "pioneer-inner-grid-grass",
       maxWalkableBounds: 9,
       navigationUrl: settings.navigation_url,
-      navigationPredecessors: [config?.pioneer_cemetery_landscape_site].filter(
-        Boolean,
-      ),
+      navigationPredecessors: [cemeteryDescriptor].filter(Boolean),
       ids: [],
     },
     "east-18th-west-approach": {
@@ -2069,7 +2104,7 @@ async function loadCampusScene(base, manifest, settings) {
       walkableGroundNode: "frohnmayer-east-drive-walks",
       navigationUrl: settings.navigation_url,
       navigationPredecessors: [
-        config?.pioneer_cemetery_landscape_site,
+        cemeteryDescriptor,
         config?.southwest_campus_green_site,
         config?.east_18th_west_approach_site,
       ].filter(Boolean),
@@ -2081,9 +2116,7 @@ async function loadCampusScene(base, manifest, settings) {
       groundNode: "southwest-campus-green-paving",
       walkableGroundNode: "southwest-campus-green-paving",
       navigationUrl: settings.navigation_url,
-      navigationPredecessors: [config?.pioneer_cemetery_landscape_site].filter(
-        Boolean,
-      ),
+      navigationPredecessors: [cemeteryDescriptor].filter(Boolean),
       ids: [],
       prerequisiteIds: ["roof-6684e091", "roof-74ecc113"],
     },
@@ -2101,7 +2134,7 @@ async function loadCampusScene(base, manifest, settings) {
       walkableGroundOnly: true,
       navigationUrl: settings.navigation_url,
       navigationPredecessors: [
-        config?.pioneer_cemetery_landscape_site,
+        cemeteryDescriptor,
         config?.southwest_campus_green_site,
         config?.east_18th_west_approach_site,
         config?.frohnmayer_east_drive_site,
@@ -2115,7 +2148,7 @@ async function loadCampusScene(base, manifest, settings) {
       walkableGroundNode: "kincaid-education-paving",
       navigationUrl: settings.navigation_url,
       navigationPredecessors: [
-        config?.pioneer_cemetery_landscape_site,
+        cemeteryDescriptor,
         config?.southwest_campus_green_site,
       ].filter(Boolean),
       ids: [],
@@ -2128,7 +2161,7 @@ async function loadCampusScene(base, manifest, settings) {
       walkableGroundNode: "kendall-plaza-paving",
       navigationUrl: settings.navigation_url,
       navigationPredecessors: [
-        config?.pioneer_cemetery_landscape_site,
+        cemeteryDescriptor,
         config?.southwest_campus_green_site,
         config?.kincaid_education_landscape_site,
       ].filter(Boolean),
@@ -2142,7 +2175,7 @@ async function loadCampusScene(base, manifest, settings) {
       walkableGroundNode: "clinical-dropoff-paving",
       navigationUrl: settings.navigation_url,
       navigationPredecessors: [
-        config?.pioneer_cemetery_landscape_site,
+        cemeteryDescriptor,
         config?.southwest_campus_green_site,
         config?.kincaid_education_landscape_site,
         config?.kendall_plaza_landscape_site,
@@ -2157,7 +2190,7 @@ async function loadCampusScene(base, manifest, settings) {
       walkableGroundNode: "education-annex-approach",
       navigationUrl: settings.navigation_url,
       navigationPredecessors: [
-        config?.pioneer_cemetery_landscape_site,
+        cemeteryDescriptor,
         config?.southwest_campus_green_site,
         config?.kincaid_education_landscape_site,
         config?.kendall_plaza_landscape_site,
@@ -4673,6 +4706,8 @@ async function loadCampusScene(base, manifest, settings) {
     "science",
     "straub",
     "central-campus-greens",
+    "campus-tree-plaques",
+    "memorial-tree-lawns",
     "kalapuya",
     "longhouse",
     "scholars",
@@ -4689,6 +4724,7 @@ async function loadCampusScene(base, manifest, settings) {
     "plc-lokey-tykeson",
     "plc-east-court",
     "northeast-science",
+    "deschutes-bridge",
     "knight-campus",
     "northsite-millrace",
     "public-building-exterior",
@@ -4767,6 +4803,7 @@ async function loadCampusScene(base, manifest, settings) {
     "university-south-axis",
     "rankin-frontage",
     "northeast-campus-wayfinding",
+    "science-walk-agate",
     "onyx-bridge-underpass",
     "hayward-midblock",
     "east-fifteenth-hayward",
@@ -5799,6 +5836,13 @@ try {
     if (walkableMesh && walkableMesh !== ground)
       reviewTerrainSurfaces.set(walkableMesh.name, walkableMesh);
   }
+  // Memorial Square's visible paving shares the east stair mesh. Its
+  // invisible walking support is already registered independently above.
+  const squarePaving = presentation?.root.getObjectByName(
+    "pioneer-cemetery-east-stairs",
+  );
+  if (squarePaving?.isMesh && squarePaving.visible)
+    reviewTerrainSurfaces.set(squarePaving.name, squarePaving);
   window.__campus = {
     getState: () => ({
       ready: true,
