@@ -4,10 +4,12 @@
 import argparse
 import json
 from importlib import import_module
+from itertools import product
+from math import ceil, dist, floor
 from pathlib import Path
 
-from shapely import get_parts
-from shapely.geometry import box
+from shapely import make_valid
+from shapely.geometry import MultiPolygon, Polygon, box
 from shapely.ops import unary_union
 
 science_walk_agate = import_module("build-science-walk-agate")
@@ -168,19 +170,92 @@ def northeast_wayfinding_coverage(spec):
     return paths.union(crossing)
 
 
+def polygon_parts(shape):
+    if shape.geom_type == "Polygon":
+        if not shape.is_empty and shape.area > 0:
+            yield shape
+    elif shape.geom_type in ("MultiPolygon", "GeometryCollection"):
+        for child in shape.geoms:
+            yield from polygon_parts(child)
+
+
+def millimetre_polygons(shape):
+    return [
+        [
+            [[round(e, 3), round(n, 3)] for e, n in ring.coords[:-1]]
+            for ring in [part.exterior, *part.interiors]
+        ]
+        for part in polygon_parts(shape.normalize())
+    ]
+
+
+def collapsed_triangle(shape):
+    # An isolated thin triangle can round onto a line. Look only at the
+    # adjacent lattice corners, minimizing worst displacement, then area error.
+    vertices = list(shape.exterior.coords)[:-1]
+    choices = [
+        product(*(sorted({floor(x * 1000) / 1000, ceil(x * 1000) / 1000}) for x in v))
+        for v in vertices
+    ]
+    candidates = []
+    for points in product(*choices):
+        area = Polygon(points).area
+        shift = max(dist(a, b) for a, b in zip(vertices, points))
+        if area > 0 and shift <= 0.001:
+            candidates.append((shift, abs(area - shape.area), points))
+    if candidates:
+        return Polygon(min(candidates)[2])
+    raise ValueError("Triangle not representable on the millimetre grid")
+
+
+def repair_part(part):
+    # A hole that rounds onto an exterior edge becomes a notch. GEOS
+    # linework repair alone may fill it by treating the shared edge as a line.
+    if any(part.exterior.intersection(h).length > 0 for h in part.interiors):
+        holes = unary_union([make_valid(Polygon(h)) for h in part.interiors])
+        return make_valid(Polygon(part.exterior)).difference(holes)
+    return make_valid(part)
+
+
+def encode_polygons(shape):
+    # Check the exported coordinates, not just the shape before rounding.
+    # Noding may introduce new fractional vertices. Repair individual rings
+    # before dissolving overlaps, so valid narrow holes survive the union.
+    rings = millimetre_polygons(shape)
+    for _ in range(4):
+        parts = [Polygon(p[0], p[1:]) for p in rings]
+        if not parts:
+            break
+        if all(p.is_valid for p in parts):
+            if MultiPolygon(parts).is_valid:
+                return rings
+            rings = millimetre_polygons(unary_union(parts))
+        else:
+            rings = [
+                polygon
+                for part in parts
+                for polygon in millimetre_polygons(repair_part(part))
+            ]
+            if (
+                not rings
+                and shape.geom_type == "Polygon"
+                and len(shape.exterior.coords) == 4
+                and not shape.interiors
+                and shape.area >= 0.0000005
+            ):
+                rings = millimetre_polygons(collapsed_triangle(shape))
+    raise ValueError("Invalid or empty coverage after millimetre rounding")
+
+
 def encode_coverage(package, footprint, registration_tolerance=0.13):
     descriptor = green.site.read(scene / package / "site.json")
     assert green.site.pin(scene / package / "site.glb") == descriptor["sha256"]
     # The 13 cm registration tolerance matches the route export checks. The
     # simplified shape keeps sub-centimetre rounding out of shipped coordinates.
-    shape = footprint.buffer(registration_tolerance, quad_segs=2).simplify(0.015)
-    polygons = [
-        [
-            [[round(e, 3), round(n, 3)] for e, n in ring.coords[:-1]]
-            for ring in [part.exterior, *part.interiors]
-        ]
-        for part in get_parts(shape.normalize())
-    ]
+    shape = make_valid(
+        footprint.buffer(registration_tolerance, quad_segs=2).simplify(0.015)
+    )
+    polygons = encode_polygons(shape)
     return {
         "package": package,
         "sha256": descriptor["sha256"],
@@ -382,6 +457,14 @@ def main():
         )
         profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
         rows.append(profile)
+    src = green.site.read(metadata / "east-fifteenth-hayward.json")
+    profile = encode_coverage(
+        east_fifteenth.PACKAGE,
+        east_fifteenth.porch_route_coverage(src),
+        registration_tolerance=0.0,
+    )
+    profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
+    rows.append(profile)
     if (scene / bean_stair.PACKAGE / "site.json").exists():
         profile = encode_coverage(
             bean_stair.PACKAGE,
@@ -440,14 +523,6 @@ def main():
         )
         profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
         rows.append(profile)
-    src = green.site.read(metadata / "east-fifteenth-hayward.json")
-    profile = encode_coverage(
-        east_fifteenth.PACKAGE,
-        east_fifteenth.porch_route_coverage(src),
-        registration_tolerance=0.0,
-    )
-    profile["strict_attachment_polygons_enu_m"] = profile["polygons_enu_m"]
-    rows.append(profile)
     rows.append(
         encode_coverage(
             science_walk_agate.PACKAGE,

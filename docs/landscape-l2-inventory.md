@@ -4,6 +4,7 @@
 
 | 地点或构件 | 现状 | 证据与待核对内容 |
 | --- | --- | --- |
+| Kalapuya 北侧院落连接带 G2 及批次 6 缺口 | 暂缓纳入 | [五处取舍与回退验证](yard-link-decision-2026-12-14.md)。保留模型供开发核对，不计为开放步道。 |
 | Pioneer Cemetery 八条主路与东入口 | 已纳入 L2 发布 | 地籍、三期航片和 2024 街景核对砂石道、石墙与 11 级台阶。University Street 至 Memorial Square 的模型路线通过。 |
 | Pioneer Cemetery 的 E 171 美西战争退伍军人墓区 | 纳入本次 L2 发布 | 用 1930 年编号图、墓园名录、地面照片及点云配准八块立碑和四块低碑。尺寸和位置为估算，逐碑身份及碑文待现场确认。桌面、手机与资源缺失回退已验证。[场地复核](pioneer-cemetery-inner-grid-2026-11-27.md#spanish-american-war-veterans-plot-e-171)。 |
 | Pioneer Cemetery 的 Griffin E 170 铁栏及碑顶 | 纳入本次 L2 发布 | 按地面照片与既有边石重建东、北两侧共 12.150 米双横杆、八根立柱及拱形圆顶。双侧碰撞、旁侧墓碑与路线已验证。门位和其余栏段待现场核对。[场地复核](pioneer-cemetery-inner-grid-2026-11-27.md#griffin-e-170-ironwork-and-monument-cap)。 |

@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-14 - Repair rounded pedestrian coverage
+
+- Correct invalid rings in Friendly–Collier–McKenzie and Bean–Moss, including strict attachment on Bean–Moss. Preserve all 38 release rows and their order. Reject coverage that cannot be represented safely after rounding.
+- Before and after browser builds loaded 611 models. All 20 route results and 196 directed attachment checks matched. The [north yard connection remains deferred](docs/yard-link-decision-2026-12-14.md). The 216 frontage candidates await review.
+- Local verification before publication. Viewer and pipeline revisions unchanged.
+
 ## 2026-12-13 - Verify the landscape release on GitHub Pages
 
 - [Pages deployed c67bf7c](https://github.com/williamQ96/open-campus-uo/actions/runs/49237432832). The public index, presentation, overview, scenery catalog and nine site descriptors matched the local production build by SHA-256. The 22 distinct targeted browser cases passed after updating the mesh probes and checking the eight protected Knight beds and five open Johnson beds before and after shrub replacement.

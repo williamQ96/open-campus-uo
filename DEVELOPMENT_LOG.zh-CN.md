@@ -6,6 +6,12 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-14 - 修复步行覆盖舍入后的非法环
+
+- 修复 Friendly–Collier–McKenzie 和 Bean–Moss 的非法环，包括 Bean–Moss 严格吸附范围。保留发布版 38 条记录及顺序。舍入后无法可靠表示的覆盖将报错。
+- 前后两版浏览器构建均加载 611 个模型，20 条路线与 196 次有向吸附结果完全一致。[北侧院落连接带继续暂缓](docs/yard-link-decision-2026-12-14.md)。216 个临街候选段仍待逐项裁决。
+- 发布前本地验证，未改查看器与管线锁定版本。
+
 ## 2026-12-13 - 复验 GitHub Pages 景观版本
 
 - [Pages 已部署 c67bf7c](https://github.com/williamQ96/open-campus-uo/actions/runs/49237432832)。线上首页、场景配置、首屏概览、景观分块目录和九个场景描述文件与本地生产构建的 SHA-256 一致。更新网格探针，复核灌木替换前后 Knight 的八处保护带和 Johnson 的五处开放区域，22 个不同的定向浏览器用例全部通过。
