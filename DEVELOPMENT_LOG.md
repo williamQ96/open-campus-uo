@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-14 - Verify the pedestrian coverage release
+
+- [Pages deployed 8ef33b2](https://github.com/williamQ96/open-campus-uo/actions/runs/49359489101). All 11 sampled files, including the active campus JavaScript bundle, matched the local production build by SHA-256.
+- Live Chrome loaded 611 buildings (91 tracked and 520 background), settled all 170 detail tasks and displayed all 110 scenery blocks. No fallback buildings, failed requests or page errors. Local desktop and phone checks also confirmed that the deferred north yard link stayed out of the scene.
+- The release preserves the existing 38-package coverage scope. The 107-package research table and local dispatch tools are outside the public build.
+
 ## 2026-12-14 - Repair rounded pedestrian coverage
 
 - Correct invalid rings in Friendly–Collier–McKenzie and Bean–Moss, including strict attachment on Bean–Moss. Preserve all 38 release rows and their order. Reject coverage that cannot be represented safely after rounding.

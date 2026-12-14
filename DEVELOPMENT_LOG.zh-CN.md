@@ -6,6 +6,12 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-14 - 验证步行覆盖修复上线
+
+- [Pages 已部署 8ef33b2](https://github.com/williamQ96/open-campus-uo/actions/runs/49359489101)。线上抽查的 11 个文件（含实际校园主脚本）与本地正式构建的 SHA-256 全部一致。
+- 线上 Chrome 加载 611 栋建筑（91 追踪、520 背景），170 项精细任务全部结束，110 个景观块全部显示。无建筑回退、请求失败或页面错误。本地桌面与手机测试确认暂缓的北侧院落连接带未纳入场景。
+- 发布版沿用 38 个覆盖包。107 包研究表和本地派发工具未纳入公开构建。
+
 ## 2026-12-14 - 修复步行覆盖舍入后的非法环
 
 - 修复 Friendly–Collier–McKenzie 和 Bean–Moss 的非法环，包括 Bean–Moss 严格吸附范围。保留发布版 38 条记录及顺序。舍入后无法可靠表示的覆盖将报错。
