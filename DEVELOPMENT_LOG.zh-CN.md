@@ -6,6 +6,11 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-13 - 复验 GitHub Pages 景观版本
+
+- [Pages 已部署 c67bf7c](https://github.com/williamQ96/open-campus-uo/actions/runs/49237432832)。线上首页、场景配置、首屏概览、景观分块目录和九个场景描述文件与本地生产构建的 SHA-256 一致。更新网格探针，复核灌木替换前后 Knight 的八处保护带和 Johnson 的五处开放区域，22 个不同的定向浏览器用例全部通过。
+- 全新 Chrome 会话加载 611 个外模（91 栋追踪、520 栋背景），170 个精细任务全部结束，110 个景观分块全部显示。请求失败、页面异常和低模回退均为零。Dorris 和 Kelley 的可见碎石路面与行走支撑高差低于 1 毫米，Science Walk 的铺面采样与站立高度相符。此处记录的是本次发布验证，独立的全仓浏览器检查当时仍在运行。
+
 ## 2026-12-13 - 更新纪念广场、Science Walk 与校园纪念树
 
 - 调整先驱公墓纪念广场、GAR 区域、墓碑、Kelley Drive 和 Risdon Lane。只裁切核对一致的草地三角面，分开处理可见铺面和隐藏的行走支撑。更新内部网格及 Rankin 的前置哈希。加入 Agate Green 旁的 Science Walk、Deschutes 连廊、五块树牌及纪念树种植区。保留发布版渐进加载与首屏雾效。

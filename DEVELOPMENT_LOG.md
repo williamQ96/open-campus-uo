@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-13 - Verify the landscape release on GitHub Pages
+
+- [Pages deployed c67bf7c](https://github.com/williamQ96/open-campus-uo/actions/runs/49237432832). The public index, presentation, overview, scenery catalog and nine site descriptors matched the local production build by SHA-256. The 22 distinct targeted browser cases passed after updating the mesh probes and checking the eight protected Knight beds and five open Johnson beds before and after shrub replacement.
+- A fresh Chrome context loaded 611 exteriors (91 tracked and 520 background), settled all 170 detail jobs and displayed all 110 scenery blocks with no failed requests, page errors or fallback models. At Dorris and Kelley, the visible gravel and the walking support agreed within 1 mm. The Science Walk paving probe also matched the standing height. These checks concern this release only. The separate repository-wide browser workflow was still in progress at verification time.
+
 ## 2026-12-13 - Register Memorial Square, Science Walk and the campus tree memorials
 
 - Refit Pioneer Cemetery's Memorial Square, GAR plot, markers, Kelley Drive and Risdon Lane. Cut only the matching expansion lawn faces and keep the visible paving and hidden walking support separate. Update the inner grid and Rankin predecessor pins. Add Science Walk at Agate Green, Deschutes Bridge, five tree plaques and the memorial planting. Preserve the progressive loading and startup haze in the Pages checkout.
