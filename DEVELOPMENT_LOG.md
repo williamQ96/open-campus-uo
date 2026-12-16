@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-16 - Verify the score and paced reveal on Pages
+
+- [Pages deployed 389c9a1](https://github.com/williamQ96/open-campus-uo/actions/runs/49867954377). Cold-cache desktop Chrome on the same RTX 5090 reached overview at 565 ms, first detail at 1.17 s and full reveal at 20.30 s. The longest unchanged intermediate progress reading fell from 6.74 s to 433 ms. After second three, the longest frame interval was 39.4 ms and none exceeded 100 ms. These are observed network runs, not a fixed duration.
+- The live viewer loaded all 611 buildings without fallback, settled 170/170 jobs and displayed 110/110 blocks. One FLAC request, a 96-second stereo loop, mute and resume passed. Re-rendering the score reproduced the published SHA-256. The independent full browser suite was still running at verification.
+
 ## 2026-12-16 - Overlap facade and scenery downloads on Pages
 
 - [Pages deployed 8d7a4a0](https://github.com/williamQ96/open-campus-uo/actions/runs/49866263776). Live Chrome confirmed the 96-second loop, one music request, mute and resume, the expected FLAC checksum, 611 buildings, 170 detail jobs and 110 blocks. Two cold starts took 33.95 and 33.97 seconds. Frames remained responsive, but the second trace held 47.8% for 6.74 seconds during serial facade downloads.
