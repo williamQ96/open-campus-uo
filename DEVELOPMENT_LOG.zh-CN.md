@@ -6,6 +6,11 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-16 - 线上验收七栋建筑停追
+
+- [Pages 已部署 c13fcbc](https://github.com/williamQ96/open-campus-uo/actions/runs/49756208615)。线上 Chrome 与发布前对照，611 栋建筑的 ID 和名称保持一致。84 个标签与可选 ID 完全一致，527 栋仅作背景。170 项精细任务与 110 个景观块全部加载，未出现模型回退。
+- 七项逐一搜索并回车均未打开建筑卡片，Straub Hall 对照仍能选中。抽测的旧室内链接返回校园，模型研究页的旧片段链接没有请求已停追的模型，页面显示 314 项。公开资产文件无改动。
+
 ## 2026-12-16 - 七栋建筑停止追踪
 
 - 将下方七个稳定 ID 加入[背景名单](apps/web-preview/data/building-scope.json)，停止后续细化与室内工作。保留外观模型和碰撞，移除标签、搜索、选择、建筑卡片和室内入口。611 栋建筑中 84 栋可选，527 栋作为背景。

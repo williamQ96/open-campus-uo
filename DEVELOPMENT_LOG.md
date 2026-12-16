@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-16 - Verify the seven background-only buildings on Pages
+
+- [Pages deployed c13fcbc](https://github.com/williamQ96/open-campus-uo/actions/runs/49756208615). Live Chrome matched all 611 exterior IDs and names against the previous release. The 84 labels matched the selectable set exactly, with 527 background buildings. All 170 detail tasks and 110 scenery blocks completed without model fallback.
+- Searching each of the seven names and pressing Enter opened no building card. Straub Hall remained selectable. A sampled interior URL returned to campus, and an old study fragment requested no excluded GLB. The studies page showed 314 entries. Public asset files were unchanged.
+
 ## 2026-12-16 - Retain seven exteriors as background only
 
 - Add the seven IDs below to the [scope registry](apps/web-preview/data/building-scope.json). Keep their geometry and collision while excluding them from refinement, interiors, labels, search, selection and cards. The campus retains 611 buildings, with 84 selectable and 527 in the background.
