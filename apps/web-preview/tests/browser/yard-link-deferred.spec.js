@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { expect, test } from "@playwright/test";
+import scope from "../../data/building-scope.json" with { type: "json" };
 
 for (const device of ["desktop", "phone"]) {
   test(`deferred north yard link stays out of the default ${device} scene`, async ({
@@ -47,7 +48,7 @@ for (const device of ["desktop", "phone"]) {
     expect(warnings).toEqual([]);
     expect(snapshot).toEqual({
       count: 611,
-      background: 520,
+      background: Object.keys(scope.backgroundOnly).length,
       surfaces: Array(3).fill([true, false, false]),
     });
   });

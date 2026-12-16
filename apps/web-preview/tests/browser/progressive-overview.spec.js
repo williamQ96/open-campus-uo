@@ -356,13 +356,32 @@ test("an excluded building keeps its physical model while the directory is filte
       "roof-b36ba733",
     ]),
   );
-  expect(names).toHaveLength(91);
+  expect(names).toHaveLength((await state(page)).buildings - ids.length);
+  const retiredIds = [
+    "alder-gopuran",
+    "roof-2cbfcd06",
+    "roof-5f1a5ce2",
+    "roof-e3c224a3",
+    "garden-detached-170532",
+    "roof-f0cd697a",
+    "roof-8826f960",
+  ];
+  const exteriors = new Map(
+    await page.evaluate(() =>
+      __campus.namedBuildings().map(({ id, name }) => [id, name]),
+    ),
+  );
+  for (const id of retiredIds) {
+    expect(buildingScope.backgroundOnly[id]).toBeTruthy();
+    expect(exteriors.get(id)).toBe(buildingScope.backgroundOnly[id]);
+  }
   expect(
     await page.evaluate(() =>
       __campus.entranceInfo().some(({ id }) => id === "roof-5c1f7c13"),
     ),
   ).toBe(false);
   for (const name of [
+    ...retiredIds.map((id) => buildingScope.backgroundOnly[id]),
     "The Maverick Hotel",
     "Rainier Building",
     "The Rive Eugene",

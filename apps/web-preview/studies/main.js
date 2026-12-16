@@ -1,6 +1,7 @@
 import "@fontsource-variable/dm-sans";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./style.css";
+import { visibleStudies } from "./scope.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -211,7 +212,7 @@ function step(delta) {
 async function start() {
   const response = await fetch("../studies/catalog.json");
   if (!response.ok) throw new Error("Catalog unavailable");
-  catalog = await response.json();
+  catalog = visibleStudies(await response.json());
   for (const type of new Set(catalog.map((r) => r.type)))
     filter.add(new Option(type, type));
   list.onclick = (event) => {

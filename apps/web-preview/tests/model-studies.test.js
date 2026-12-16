@@ -2,12 +2,14 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
+import { visibleStudies } from "../studies/scope.js";
 
 const file = (name) => readFileSync(new URL("../" + name, import.meta.url));
 const json = (name) => JSON.parse(file(name));
 test("UO study catalog references verified local GLBs and excludes background buildings", () => {
   const entries = json("public/studies/catalog.json");
   const { backgroundOnly } = json("data/building-scope.json");
+  const visible = new Set(visibleStudies(entries));
   const ids = new Set();
   for (const entry of entries) {
     assert.match(entry.id, /^[a-z0-9-]+$/);
@@ -15,11 +17,12 @@ test("UO study catalog references verified local GLBs and excludes background bu
     ids.add(entry.id);
     if (entry.buildingId == null)
       assert.equal(entry.building, "Campus grounds");
-    else
-      assert.ok(
+    assert.equal(
+      visible.has(entry),
+      entry.buildingId == null ||
         !Object.hasOwn(backgroundOnly, entry.buildingId),
-        entry.buildingId,
-      );
+      entry.id,
+    );
     const bytes = file("public/studies/models/" + entry.id + ".glb");
     assert.equal(bytes.length, entry.bytes);
     assert.equal(

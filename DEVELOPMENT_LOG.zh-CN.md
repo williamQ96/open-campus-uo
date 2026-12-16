@@ -6,6 +6,22 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-16 - 七栋建筑停止追踪
+
+- 将下方七个稳定 ID 加入[背景名单](apps/web-preview/data/building-scope.json)，停止后续细化与室内工作。保留外观模型和碰撞，移除标签、搜索、选择、建筑卡片和室内入口。611 栋建筑中 84 栋可选，527 栋作为背景。
+- 模型研究页复用同一名单。相关 19 个条目从浏览、搜索和链接定位中隐藏，原有 333 份 GLB 均保留，展示 314 项。
+- 发布前完成格式、208 项单测、生产构建及桌面浏览器复核。逐项对照发布前后的外观名称和 ID，七项搜索并回车均未触发选择，标签与可选名单准确减少七项。用实际名单另测独立与合批网格的命中判定，Straub Hall 仍可选。
+
+| 建筑 ID | 名称 |
+| --- | --- |
+| `alder-gopuran` | Gopuran Building · Webfoot Bar & Grill |
+| `roof-2cbfcd06` | Pi Kappa Alpha House |
+| `roof-5f1a5ce2` | The Lewis |
+| `roof-e3c224a3` | Millrace Gardens North Building |
+| `garden-detached-170532` | Unnumbered building west of 1805 Garden |
+| `roof-f0cd697a` | Zebrafish International Resource Center |
+| `roof-8826f960` | Millrace 3 |
+
 ## 2026-12-15 - 线上验收模型研究页
 
 - [Pages 已部署 bff17e0](https://github.com/williamQ96/open-campus-uo/actions/runs/49747896385)。线上 Chrome 验证了 [333 个模型](https://williamq96.github.io/open-campus-uo/studies/) 的清单摘要和每个 GLB 的字节数及 SHA-256。桌面和 390 像素宽手机布局、筛选、切换视角与下载均通过。

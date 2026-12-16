@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { exteriorCounts } from "./exterior-counts.js";
+import { expectDirectorySelection, exteriorCounts } from "./exterior-counts.js";
 
 const id = "roof-f0cd697a";
 const name = "Zebrafish International Resource Center";
@@ -57,13 +57,7 @@ test("ZIRC retains its source ID while registering the completed addition", asyn
   expect(after.otherGates).toEqual(before.otherGates);
 
   const search = page.getByRole("combobox", { name: "Search buildings" });
-  await search.fill("Zebrafish International Resource Center");
-  await search.press("Enter");
-  await expect
-    .poll(() =>
-      page.evaluate(() => window.__campus.getState().selectedBuilding),
-    )
-    .toBe(id);
+  await expectDirectorySelection(page, search, id, name);
 });
 
 test("a damaged source anchor restores the original ZIRC batch member", async ({

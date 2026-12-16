@@ -6,6 +6,22 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-16 - Retain seven exteriors as background only
+
+- Add the seven IDs below to the [scope registry](apps/web-preview/data/building-scope.json). Keep their geometry and collision while excluding them from refinement, interiors, labels, search, selection and cards. The campus retains 611 buildings, with 84 selectable and 527 in the background.
+- The model studies page uses the same registry for browsing, search and fragment selection. All 333 GLBs are preserved. Hiding 19 matching entries leaves 314 visible.
+- Prepublication verification covered formatting, 208 unit tests, a production build and Chrome. All exterior IDs and names matched the previous release. The directory and labels lost exactly seven IDs. Enter selected none of the seven searches. Separate hit tests covered individual and batched geometry using the recorded directory. Straub Hall remained selectable.
+
+| Building ID | Name |
+| --- | --- |
+| `alder-gopuran` | Gopuran Building · Webfoot Bar & Grill |
+| `roof-2cbfcd06` | Pi Kappa Alpha House |
+| `roof-5f1a5ce2` | The Lewis |
+| `roof-e3c224a3` | Millrace Gardens North Building |
+| `garden-detached-170532` | Unnumbered building west of 1805 Garden |
+| `roof-f0cd697a` | Zebrafish International Resource Center |
+| `roof-8826f960` | Millrace 3 |
+
 ## 2026-12-15 - Verify the model studies release
 
 - [Pages deployed bff17e0](https://github.com/williamQ96/open-campus-uo/actions/runs/49747896385). Live Chrome verified the [study catalog](https://williamq96.github.io/open-campus-uo/studies/) hash and all 333 GLB byte lengths and SHA-256 digests. Desktop and 390 px phone layouts, filtering, view controls and download passed.
