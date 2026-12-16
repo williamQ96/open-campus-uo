@@ -2,6 +2,11 @@
   "version": 1,
   "meaning": "Downstream overrides; upstream lock remains the template baseline. Verify before upgrades.",
   "overrides": {
+    "vite.config.js": {
+      "upstream_sha256": "22d257df5a675b66b7ea883d469a526f33a0f8af3309b089ac1ed6149d2beae0",
+      "local_sha256": "423caff75e860161667bbb0b99ec6f72819934fd444f66974817e58738d43b37",
+      "reason": "Build the UO model studies as a separate page with no additional scene requests on the campus route."
+    },
     "src/minimap.js": {
       "upstream_sha256": "8541e4f7556e1205d93857ef6276b7350073790bc4713e11ac381829738942cc",
       "local_sha256": "36a149115d9f7f68b87376a44dd968c09f39bf6fced1d43ebe028a3139156dd6",
@@ -153,7 +158,7 @@
     "public/scene/barn-solar-detail.json": "acc557fc53fbfba400f806bfa0268895a7764ab6777c79c9a1484089690ad6d7",
     "src/building-identities.js": "9177986f2bcfd6a0c64b0f22ececaf5eff6c0c577a6980b3b8aeb33fb5c3a7b5",
     "public/scene/building-identities.json": "2cfdd6aee5fa86516953036fe8b78f13d74e6ef589e7f757ad12d143ad71c686",
-    "public/viewer-profile.json": "46c6840c68f62162213f9e8d43eed75648896509e4be33042b78359ef40da93b",
+    "public/viewer-profile.json": "03a2596883805f8028e012cfad4f556d338b9aab2f9d7cef2de326f2907ede3b",
     "public/scene/volcanology-south-detail.json": "2dc0273f48a70571ac13a56b7e08c0f807d8e3a60c883da5ef485e28a4f37d37",
     "public/scene/anstett-lamps-detail.json": "69757f743fcf030acfb6cf9dce56bc9743e36faf17acaf00a7f964eea50b9760",
     "scripts/export-campus-props.mjs": "d0097f5f43eeae8a11f4701fc0d278061c3cd2dff10b07df2ee157bd0202c460",

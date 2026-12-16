@@ -2,6 +2,8 @@
 
 # Open Campus: UO
 
+**[浏览 3D 构件试装](https://williamq96.github.io/open-campus-uo/studies/)** — 按建筑和类型查看 333 个入口、窗格与校园细部模型。尺寸和外观含推断，尚未与现场配准。
+
 **0.13.0 — 迭代 15–16：**手机拖拽走跑、534 栋入口及可导出通用教室、独立室内加载、Overview 建筑卡片／无 hero 观察进入与轻微悬停。[操作、限制和资源边界](docs/zh-CN/interiors-mobile.md)。
 
 

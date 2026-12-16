@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Model studies · OpenCampus UO</title>
+    <link rel="icon" href="../brand/favicon.png" />
+  </head>
+  <body>
+    <header>
+      <a href="../" class="brand"
+        ><img src="../brand/opencampus-mark.png" alt="" />OpenCampus</a
+      >
+      <span class="pilot">UO / MODEL STUDIES</span>
+      <a class="back" href="../">← <span>Back to </span>campus</a>
+    </header>
+    <main>
+      <aside>
+        <div class="tools">
+          <h1>Model studies</h1>
+          <p>
+            Explore campus details in 3D. Dimensions and finishes are inferred
+            from existing models.
+          </p>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search buildings or models"
+            aria-label="Search buildings or models"
+          />
+          <div class="filters">
+            <select id="filter" aria-label="Model type">
+              <option value="">All types</option></select
+            ><output id="count"></output>
+          </div>
+        </div>
+        <div id="list" aria-label="Models"></div>
+      </aside>
+      <section aria-label="3D preview">
+        <canvas
+          aria-label="Drag to rotate and scroll or pinch to zoom"
+          tabindex="0"
+        ></canvas>
+        <div id="notice" role="status">Loading model studies…</div>
+        <div class="caption">
+          <div class="eyebrow" id="label"></div>
+          <h2 id="building"></h2>
+          <div id="dimensions"></div>
+        </div>
+        <a id="download" hidden download>↓ GLB</a>
+        <div class="actions">
+          <button id="prev" aria-label="Previous model">←</button>
+          <div class="views" role="group" aria-label="Camera presets">
+            <button data-view="home" aria-label="Reset view">3D</button>
+            <button data-view="front">Front</button
+            ><button data-view="back">Back</button
+            ><button data-view="side">Side</button>
+          </div>
+          <button id="next" aria-label="Next model">→</button>
+        </div>
+        <div class="hint">Drag to rotate · Scroll or pinch to zoom</div>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

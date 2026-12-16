@@ -2,6 +2,8 @@
 
 # Open Campus: UO
 
+**[Browse 3D model studies](https://williamq96.github.io/open-campus-uo/studies/)** — Explore 333 entrance, window and campus detail studies by building and type. Dimensions and finishes are approximate.
+
 **0.13.0 — iterations 15–16:** analog phone walk/run, 534 building entrances and an exportable shared classroom, isolated indoor loading, Overview building cards/hero-free room inspection, and subtle building hover. [Controls, limitations and resource boundaries](docs/interiors-mobile.md).
 
 

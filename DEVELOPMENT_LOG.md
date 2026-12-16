@@ -6,6 +6,13 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-15 - Add the UO model studies gallery
+
+- Open the [model studies](https://williamq96.github.io/open-campus-uo/studies/) from Settings / About → About. Search by building or type, orbit the models, switch views and download individual GLBs. The campus route loads no gallery models.
+- The catalog covers 76 tracked buildings and site furnishings. Its 333 entries comprise 95 entrance assemblies, 75 paired windows, 103 single windows, 32 details and furnishings, and 28 standalone door inserts and frames. Reviewed assemblies take precedence over their individual parts. Unresolved assemblies, unfinished batches and rejected output are excluded.
+- These AI-assisted geometry studies passed local geometry checks and visual review. Dimensions, profiles and finishes include inference. Site placement remains unverified. The campus scene, collision, navigation and building scope are unchanged. Record the downstream build entry and profile overrides against the existing upstream baseline.
+- Prepublication checks passed for formatting, 208 unit tests, production build, desktop and phone layouts, filtering, download and the byte lengths and SHA-256 hashes of all 333 GLBs. Live verification will be recorded separately.
+
 ## 2026-12-14 - Verify the pedestrian coverage release
 
 - [Pages deployed 8ef33b2](https://github.com/williamQ96/open-campus-uo/actions/runs/49359489101). All 11 sampled files, including the active campus JavaScript bundle, matched the local production build by SHA-256.

@@ -1,0 +1,391 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --pine: #174e40;
+  --paper: #fafbf6;
+  --line: #cad6cd;
+  --soft: #4d6b61;
+  --mono: "IBM Plex Mono", monospace;
+  color: var(--pine);
+  background: var(--paper);
+  font:
+    15px "DM Sans Variable",
+    sans-serif;
+}
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+button,
+a,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+a {
+  text-decoration: none;
+}
+button,
+select {
+  cursor: pointer;
+}
+button,
+input,
+select,
+#download {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 3px;
+  padding: 10px 13px;
+}
+button:hover,
+a:hover,
+select:hover {
+  background: #e2ece4;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #9a6724;
+  outline-offset: -3px;
+}
+header,
+.brand,
+.filters,
+.actions,
+.views {
+  display: flex;
+  align-items: center;
+}
+header {
+  gap: 24px;
+  min-height: 68px;
+  padding: 0 26px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 21px;
+  letter-spacing: -0.04em;
+  font-weight: 750;
+  gap: 9px;
+}
+.brand img {
+  width: 29px;
+  height: 29px;
+}
+.pilot,
+.eyebrow,
+output,
+#dimensions,
+.row small {
+  font: 11px var(--mono);
+  letter-spacing: 0.04em;
+}
+.pilot {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+.back {
+  margin-left: auto;
+  padding: 8px;
+}
+main {
+  display: grid;
+  grid-template-columns: clamp(300px, 26vw, 392px) minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+aside {
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.tools {
+  padding: 26px 22px 15px;
+}
+h1,
+h2 {
+  margin: 0;
+  font-weight: 580;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+h1 {
+  font-size: 29px;
+}
+p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--soft);
+  margin: 10px 0 20px;
+}
+input {
+  width: 100%;
+  background: white;
+}
+.filters {
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+select {
+  font-size: 14px;
+  flex: 1;
+  min-width: 0;
+}
+output {
+  white-space: nowrap;
+}
+#list {
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  overscroll-behavior: contain;
+  scrollbar-color: #9fb6aa transparent;
+}
+.row {
+  width: 100%;
+  text-align: left;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  padding: 14px 22px;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.row small {
+  display: block;
+  margin-top: 5px;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+.row[aria-current="true"],
+.views button[aria-pressed="true"] {
+  background: var(--pine);
+  color: white;
+}
+#list p {
+  margin: 20px;
+}
+section {
+  position: relative;
+  min-height: 0;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 48% 48%, #fcfdf8aa, transparent 75%),
+    radial-gradient(#c7d7d2 0.75px, transparent 1px) 50% 50%/20px 20px,
+    #e7efed;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+#notice {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  padding: 10px 16px;
+  font-size: 14px;
+  text-align: center;
+}
+.caption {
+  position: absolute;
+  left: 4%;
+  right: 118px;
+  top: 5%;
+  pointer-events: none;
+}
+.eyebrow {
+  color: var(--soft);
+  text-transform: uppercase;
+}
+h2 {
+  font-size: clamp(22px, 2.2vw, 38px);
+  margin: 7px 0;
+}
+#dimensions {
+  color: var(--soft);
+}
+#download {
+  position: absolute;
+  right: 4%;
+  top: 5%;
+  font-size: 14px;
+}
+.actions {
+  position: absolute;
+  bottom: 49px;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 12px;
+  white-space: nowrap;
+}
+.actions button {
+  font-size: 14px;
+  min-height: 40px;
+}
+.views button {
+  border-radius: 0;
+  margin-left: -1px;
+}
+.hint {
+  position: absolute;
+  bottom: 18px;
+  text-align: center;
+  color: var(--soft);
+  width: 100%;
+  font-size: 12px;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  header {
+    min-height: 50px;
+    padding: 0 12px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand img {
+    width: 24px;
+    height: 24px;
+  }
+  .pilot,
+  .tools p,
+  .back span,
+  .hint {
+    display: none;
+  }
+  main {
+    grid-template-columns: 100%;
+    grid-template-rows: 55% 45%;
+  }
+  section {
+    grid-row: 1;
+    border-bottom: 1px solid var(--line);
+  }
+  aside {
+    border: 0;
+  }
+  .caption {
+    left: 14px;
+    right: 76px;
+    top: 13px;
+  }
+  h2 {
+    font-size: 19px;
+    margin: 4px 0;
+  }
+  .eyebrow,
+  #dimensions {
+    font-size: 10px;
+  }
+  #download {
+    top: 14px;
+    right: 10px;
+    padding: 7px;
+  }
+  .tools {
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px 10px;
+    align-items: center;
+  }
+  h1 {
+    font-size: 19px;
+    grid-column: 1;
+  }
+  input {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 9px;
+    font-size: 16px;
+  }
+  .filters {
+    display: contents;
+  }
+  select {
+    grid-row: 2;
+    grid-column: 2;
+    width: 121px;
+    padding: 10px 3px;
+  }
+  output {
+    grid-row: 1;
+    grid-column: 2;
+    text-align: right;
+  }
+  .row {
+    padding: 11px 14px;
+  }
+  .actions {
+    bottom: 10px;
+    gap: 5px;
+  }
+  .actions button {
+    padding: 7px 10px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  main {
+    grid-template-columns: 40% 60%;
+    grid-template-rows: 100%;
+  }
+  section {
+    grid-column: 2;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+  .tools p,
+  .hint,
+  .tools h1 {
+    display: none;
+  }
+  input {
+    width: 100%;
+  }
+  select {
+    padding: 6px;
+  }
+  .filters {
+    display: contents;
+  }
+  .actions {
+    bottom: 8px;
+    gap: 4px;
+  }
+  .actions button {
+    padding: 7px;
+  }
+  .caption {
+    top: 8px;
+    right: 79px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  #download {
+    top: 8px;
+    right: 8px;
+  }
+}
