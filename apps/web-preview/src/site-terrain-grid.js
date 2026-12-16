@@ -126,12 +126,19 @@ export function stageTerrainGridCut(
           Array.from(counts.values()).some((count) => count !== 2)
     )
       throw new Error("Exterior terrain cut does not match the source grid.");
-    return {
-      geometry,
-      index: new BufferAttribute(
-        source.filter((_, i) => !remove[Math.floor(i / 3)]),
-        1,
-      ),
-    };
+    // The validated face count gives the exact output size. Copy contiguous
+    // runs once instead of filtering every index into a temporary JS array.
+    const removed = irregularFaceCount ?? selected.size * 2;
+    const kept = new source.constructor(source.length - removed * 3);
+    let start = 0,
+      offset = 0;
+    for (let face = 0; face < remove.length; face++) {
+      if (!remove[face]) continue;
+      kept.set(source.subarray(start, face * 3), offset);
+      offset += face * 3 - start;
+      start = face * 3 + 3;
+    }
+    kept.set(source.subarray(start), offset);
+    return { geometry, index: new BufferAttribute(kept, 1) };
   });
 }

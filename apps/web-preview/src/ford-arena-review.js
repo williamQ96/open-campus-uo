@@ -239,22 +239,28 @@ export async function loadFordArenaReview(base, manifest, descriptor) {
       geometry.computeBoundingSphere();
       return removed.size;
     },
-    fitGrade(root) {
+    async fitGrade(root, yieldFrame) {
       const point = new Vector3();
       const inverse = new Matrix4();
       root.updateMatrixWorld(true);
-      root.traverse((mesh) => {
+      const meshes = root.getObjectsByProperty("isMesh", true);
+      let deadline = performance.now() + 5;
+      for (const mesh of meshes) {
         if (
           !mesh.isMesh ||
           !["terrain", "corridor", "landscape-surface"].includes(
             mesh.userData.asset_kind,
           )
         )
-          return;
+          continue;
         const positions = mesh.geometry.getAttribute("position");
         inverse.copy(mesh.matrixWorld).invert();
         let changed = false;
         for (let i = 0; i < positions.count; i++) {
+          if (yieldFrame && i % 8192 === 0 && performance.now() >= deadline) {
+            await yieldFrame();
+            deadline = performance.now() + 5;
+          }
           point
             .fromBufferAttribute(positions, i)
             .applyMatrix4(mesh.matrixWorld);
@@ -265,12 +271,14 @@ export async function loadFordArenaReview(base, manifest, descriptor) {
           positions.setXYZ(i, point.x, point.y, point.z);
           changed = true;
         }
-        if (!changed) return;
+        if (!changed) continue;
         positions.needsUpdate = true;
+        if (yieldFrame && positions.count > 50000) await yieldFrame();
         mesh.geometry.computeVertexNormals();
+        if (yieldFrame && positions.count > 50000) await yieldFrame();
         mesh.geometry.computeBoundingBox();
         mesh.geometry.computeBoundingSphere();
-      });
+      }
     },
   };
 }

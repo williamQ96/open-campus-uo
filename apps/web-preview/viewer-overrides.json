@@ -24,13 +24,13 @@
     },
     "src/presentation.js": {
       "upstream_sha256": "d33c5d8f940ae532978e56db6f273154eb51fdd425109fc6bf65849d86eb450f",
-      "local_sha256": "8d31a085da8213cfbddf67c13cf8dfc5cfb32da54a09a965a939138786cb75e8",
-      "reason": "Source-pinned UO model replacements and delayed merging of fallback details. Provide the Price courtyard assembly with the pinned base terrain. Preserve the documented clear stair enclosure glazing in both styles. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Start the pinned UO foundation early and preserve final site cuts. Carry the opening context haze through the campus model and scenery reveal."
+      "local_sha256": "7ca0ccd83dc1d19b948ce172a8657420d0ba41feeabf7cd7f95a62bc62843397",
+      "reason": "Source-pinned UO model replacements and delayed merging of fallback details. Provide the Price courtyard assembly with the pinned base terrain. Preserve the documented clear stair enclosure glazing in both styles. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Start the pinned UO foundation early and preserve final site cuts. Carry the opening context haze through the campus model and scenery reveal. Yield during site installation and report completed work to the UO overview."
     },
     "src/campus.js": {
       "upstream_sha256": "4bf2ff010dda83db26ce0907c5b3281edc08ee8bbb68d6848341646304532242",
-      "local_sha256": "aba3b7cc322f95f1d56a9f5255194a7f40ee96fbd15670309d717f57c9444895",
-      "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load. Retain provisional ground during the view-ordered final landscape reveal. Register Glenn Starlin courtyard paving and fixture collisions. Register the Hayward Field 3 apron and University Hall Walk. Report distinct named terrain and walkable meshes in the viewer diagnostic. Allow the cemetery package to register the ninth GAR paving bounds box. Apply the Student Recreation Center fountain source-pinned terrain grid cut while retaining the East 15th walkable paving. Allow the SRC north approaches to register up to 16 authored paths. Register the East 15th north sidewalk and source-pinned Unthank terrain cut. Register the Bean south stairs, East 15th sidewalk and Moss approach. Register the Moss Street corridor, its campus cross-path and both street junctions. Carry the opening context haze through the campus model and scenery reveal. Register the Memorial Square paving and support, Science Walk and Deschutes Bridge, and campus tree memorials."
+      "local_sha256": "28627412129264730975abe4923cb1af30171ed3ef784f75e9f32bf73003e7c0",
+      "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load. Retain provisional ground during the view-ordered final landscape reveal. Register Glenn Starlin courtyard paving and fixture collisions. Register the Hayward Field 3 apron and University Hall Walk. Report distinct named terrain and walkable meshes in the viewer diagnostic. Allow the cemetery package to register the ninth GAR paving bounds box. Apply the Student Recreation Center fountain source-pinned terrain grid cut while retaining the East 15th walkable paving. Allow the SRC north approaches to register up to 16 authored paths. Register the East 15th north sidewalk and source-pinned Unthank terrain cut. Register the Bean south stairs, East 15th sidewalk and Moss approach. Register the Moss Street corridor, its campus cross-path and both street junctions. Carry the opening context haze through the campus model and scenery reveal. Register the Memorial Square paving and support, Science Walk and Deschutes Bridge, and campus tree memorials. Pace UO loading, warm the real scene in frame slices and preserve the orbit during handoff."
     },
     "src/building-card.js": {
       "upstream_sha256": "d02bbfa215841405730fa2cc2dc35764b44840c03772e20e0395ebc9d4134104",
@@ -49,13 +49,13 @@
     },
     "src/routing.js": {
       "upstream_sha256": "3ee2a6fd385aeda8e9ade1cd0ee10950d1889c6fc31c626b59636adab9431308",
-      "local_sha256": "19d71208f951967937de3ff28f7aa8fb35dbf9a7e8c111bbad6caf4506ab9e54",
-      "reason": "Source-pinned exterior collision supplements for UO runtime Scope retired inferred road edges to the registered route-surface package."
+      "local_sha256": "fa78198633335d086eaf1fe9d30805210ed259d460d968721cd022bfdedc0583",
+      "reason": "Source-pinned exterior collision supplements for UO runtime Scope retired inferred road edges to the registered route-surface package. Allow incremental connection of UO route edges before exposing the graph."
     },
     "src/entrances.js": {
       "upstream_sha256": "71bf6fc3bf0d8685d778e571f5aace5d341234f02f02f1d97acedb8769a2b9f5",
-      "local_sha256": "247123c582427aca0fe0401712030fb36934ef93071c5c5eb3d98db3ad1ca117",
-      "reason": "Detailed shared storefront geometry for generic approaches, with authored entrance hit surfaces and grouped interactions. Explicit empty frontages keep utility exteriors out of the campus entrance list. Restrict interactive entrance controls to the UO directory while retaining modeled entrance records."
+      "local_sha256": "f6b3d7739787528ebab53f8e5ac10b39e38354abb1f95c1868693089c32a4998",
+      "reason": "Detailed shared storefront geometry for generic approaches, with authored entrance hit surfaces and grouped interactions. Explicit empty frontages keep utility exteriors out of the campus entrance list. Restrict interactive entrance controls to the UO directory while retaining modeled entrance records. Time-slice facade rays before enabling the campus controls."
     },
     "src/interior-app.js": {
       "upstream_sha256": "827c310db77b4c26f28a66940e103c66013ca996c2e63b93a8956c7e1632485a",
@@ -84,8 +84,8 @@
     },
     "src/life.js": {
       "upstream_sha256": "8806111f8d99de78e67fb3fafe001892c66c57766715626b820ad2f2ae20e5cf",
-      "local_sha256": "9b104a213de157f1512bf61b092ca2fa216af3fe3818ad5ab36f2095075ccef9",
-      "reason": "Use dimensions of the road and cycle props for the corresponding activity capsules. Distance-driven student and squirrel motion."
+      "local_sha256": "485705fc4ae1791d804e2bdaecc9a0e09cf4c46b1da89efcfe41c32e4c65ca8d",
+      "reason": "Use dimensions of the road and cycle props for the corresponding activity capsules. Distance-driven student and squirrel motion. Defer initial campus activity spawns into ordered frame slices."
     },
     "src/navigation.js": {
       "upstream_sha256": "423bc7b56f5d8c072b1a76f91b44a85eda27f001fab2279016fb0631fbe1407d",
@@ -111,6 +111,11 @@
       "upstream_sha256": "49b2cd9addf11105f0dd7a12db7d14864ad00e0b4277d4b097aed58997af595e",
       "local_sha256": "ec6ffcea3b23f1bdbf3e6a1cb4db1a8c983121e78625c9792e394b2354f6b532",
       "reason": "Redirect excluded building IDs from direct interior URLs to the outdoor viewer."
+    },
+    "src/sound.js": {
+      "upstream_sha256": "92e3b57e44cc73c16011ccb7cc18af431b5a80665b62272331ce8875ffe13939",
+      "local_sha256": "ed6ec995cdfdf84e56b6914f052163a12d985b72feaafe688a0a2921332d0900",
+      "reason": "Loop the original 96-second UO score on the audio clock and suspend music and footsteps together."
     }
   },
   "outputs": {
@@ -120,7 +125,7 @@
     "public/scene/hedco-exterior-review/site.glb": "c332c90ac78ab5880399f067039b6301be3ef986e3d4cb018083b9890ae3c66e",
     "public/scene/cascade-volcanology-review/site.json": "6a6e9da1803d1f85f9edfbd2a56322a70c64425ba699ffcc5d3214067b4fe90b",
     "public/scene/cascade-volcanology-review/site.glb": "15ec2b4d59b149779c51b0ced4d504419cd110652c481948af075608db3c554f",
-    "src/ford-arena-review.js": "47226e727e73a8444d2709a14da533824e4177869dfa20d862531f65acd571f9",
+    "src/ford-arena-review.js": "ecd7ea817d0a3f191fdc0dc703bb3314609dbc1b03aec5ca0ac4b6de3c53c307",
     "public/scene/ford-arena-review/site.json": "f42f09b4096435fb800cfa64085babd4bd98d4af4c8a6f379c760c013477d056",
     "public/scene/ford-arena-review/frontage-ground.glb": "76652306e93b46e11e5dd6f8d994d00614479eee5290c29fa60aae27df1bb2c8",
     "public/scene/ford-arena-review/ford-alumni-site.glb": "46cee749f2b489793fd5763eb88e52fb29a225697349d5fad37ec16a90cb30be",
@@ -154,11 +159,11 @@
     "public/scene/oregon-south-detail.json": "de430768ce0a530ddc173e1ccda1a53aeca434a29e4e310c44a5123ea9e44cfa",
     "public/scene/oregon-planter-detail.json": "569ddbdf51a70f3ded2e5bbeca249a3f679295a3cb5b01bcb4083384c6605a61",
     "public/scene/collier-house-detail.json": "ed690d87a7f1a3e980e7eb41262c52b32f491d106037eee643c11c842b176d77",
-    "src/collision-supplement.js": "0835e48c9bb4650b005a1ebd0e326538c6e56008f29249be22a70dced4acd3ab",
+    "src/collision-supplement.js": "6679cfd52284db3156e3231607d665fe56ae478d2f8b53f411341a9d4a5bffaf",
     "public/scene/barn-solar-detail.json": "acc557fc53fbfba400f806bfa0268895a7764ab6777c79c9a1484089690ad6d7",
     "src/building-identities.js": "9177986f2bcfd6a0c64b0f22ececaf5eff6c0c577a6980b3b8aeb33fb5c3a7b5",
     "public/scene/building-identities.json": "2cfdd6aee5fa86516953036fe8b78f13d74e6ef589e7f757ad12d143ad71c686",
-    "public/viewer-profile.json": "03a2596883805f8028e012cfad4f556d338b9aab2f9d7cef2de326f2907ede3b",
+    "public/viewer-profile.json": "21100e6ac0302c7747befa7bd413867c306db209441c1d1d853716e5590a8eaa",
     "public/scene/volcanology-south-detail.json": "2dc0273f48a70571ac13a56b7e08c0f807d8e3a60c883da5ef485e28a4f37d37",
     "public/scene/anstett-lamps-detail.json": "69757f743fcf030acfb6cf9dce56bc9743e36faf17acaf00a7f964eea50b9760",
     "scripts/export-campus-props.mjs": "d0097f5f43eeae8a11f4701fc0d278061c3cd2dff10b07df2ee157bd0202c460",
@@ -241,7 +246,7 @@
     "scripts/export-friendly-round-shafts.mjs": "0096a2d5755ce92ad01b0d9114debe99948581830afedb2d611d23e447bad19a",
     "scripts/export-annex-exterior.mjs": "13ccbc58dad2803ca6e75358d082a999a384bb7bfc1dd1f3c22651bcd5f049b4",
     "scripts/export-chapman-exterior.mjs": "4f69378cb24a4d71e2562723048f2466da5a781b74ce026f4b3fcf8fce9abf4e",
-    "src/building-site-review.js": "0a53fcf9e91d1f889af52e24e49ff8d1e10c0656a3a7a91fcc5bd48121370693",
+    "src/building-site-review.js": "3e19f03c8753c150718e2f6f93230d15d9ffcb24e979cc6bb5545c30ff87cdfc",
     "public/scene/athletic-exterior-review/site.glb": "96d66bbde7a44bbcb2e0aa7551cb20ffee9ef8ef56612bc021acdf5d9356db2c",
     "public/scene/athletic-exterior-review/site.json": "4f629bfdae8049a21ccd81a18900f56c186e9cd58fe7a69a01d99485f2dc3680",
     "src/context-roof-refinements.js": "a5c7b14decedd27d43aa9af199a6a0f29277cd8dae7aec3aa05a9093b0c4c57b",
@@ -406,7 +411,7 @@
     "public/scene/understory-l2/plants.glb": "8ddf5c1d85ee5ab56ad616e27c88e722cf5f5dc9fc86c476f26603fdba24cbde",
     "src/foundation-l2.js": "cfe75e08d9c5de98e02a776086df3bac6d2212030f0e29a50574794de4a93074",
     "public/scene/landcover-l2/ground.glb": "0fe58d252bc692bc962d5e70336b6ba27b54089f1aeb95af0e6809d9338d30ee",
-    "src/paving-corridors-l2.js": "6ac70ebf774e5ca971c347e269f9eff0aaefa6e30846000a838872f98aa572ee",
+    "src/paving-corridors-l2.js": "1cca6227ca1206c27e4715d298fe59d6c1e83d044d38da1e6d3a0ebec5841f45",
     "public/scene/paving-corridors-l2/surfaces.glb": "44f65846576c9b29f3e645fe8bcf0a81611646d401bda7cc5fe4492758bb4e7a",
     "public/scene/paving-corridors-l2/surfaces.json": "fd138b96a36bad1982d8a6bddcb09eb89f44aae00503347a31ff1e5dbdc16d22",
     "src/student-walk.js": "af33f46fedd68f501ff9d1fb6d3864f569e55c29f66d09990ddd1f5f1af8e780",
@@ -590,9 +595,9 @@
     "public/scene/knight-museum-stair-review/site.glb": "401351329224ff7a241afa0489bedcb0ff1853af8d5587139c6f9846bdc7b4b9",
     "public/scene/gerlinger-south-connection-review/site.json": "f4ff9381a1e80538c5b33a220377703ce7f258bd486ffca4d5ca8f3e1eb630a6",
     "public/scene/gerlinger-south-connection-review/site.glb": "3204d288cf6a289d30b0282c8261c87bc9860ba2096d3c00a94a8e658faea8cc",
-    "src/site-terrain-grid.js": "6c5adcf3d65b94b7e368106bbfaf8c06513ffce07d546bfd90d32f8bf2a90094",
+    "src/site-terrain-grid.js": "da1d71c3d020b2428d180af4f3fb2777ca0707e320ab718160768bbe4507a7a4",
     "src/progressive-buildings.js": "03d2f1f9565a118e60bd533cf0c69a60f9b2258d37378cf5d001f8dc557bc86b",
-    "src/progressive-landscape.js": "f7be99237206dc6b713e7f00f43bda6d4e75eb47c74e1d15f0f7b3770f0c9e70",
+    "src/progressive-landscape.js": "b9370834e02459ca518ab42d9f4c4427453ff6a916eb33104ec069db8c394970",
     "public/scene/scenery-blocks/blocks.json": "d6efba517513dbaa90f12b5ace498826bf75db6c1623f45fe84a445319f315e7",
     "src/scenery-blocks.js": "769f6427d438cc6a6f54fc0681a08ff2d5f70adfd6f0b21c31c7675dca55a881",
     "public/scene/pioneer-cemetery-west-entry-review/site.json": "a8d7e6cb06339c34b62be25739e2f8bebd6c01cae9a373184bf4a83c343022ef",
@@ -627,6 +632,8 @@
     "public/scene/deschutes-bridge-review/site.json": "9b6793c3b898748b5f480a9c6e6db3397cc9e682775f264ab61f22cfc4033e25",
     "public/scene/deschutes-bridge-review/site.glb": "3c22bae7f1098c04dff5dce34dba09c9631c24c774f827d8320356416986701b",
     "public/scene/science-walk-agate-review/site.json": "1a286bca2455d8e7863612ae4518b68ade191b72a68d7e5ece0dd7dfd7ef2a31",
-    "public/scene/science-walk-agate-review/site.glb": "cad7283afa7835f6e951fb7192e1cd3a7c63d6739526612ddaf2fd162a19c23f"
+    "public/scene/science-walk-agate-review/site.glb": "cad7283afa7835f6e951fb7192e1cd3a7c63d6739526612ddaf2fd162a19c23f",
+    "src/startup-slices.js": "525cc7ad3c24bbdcd3b232f6a6dd57badecb886f56af010edc5645a9c064229c",
+    "public/audio/a-walk-down-13th.flac": "9980306d48b888512b1782b41ad6e70236ea617fb3524310265cfba55a784f5d"
   }
 }

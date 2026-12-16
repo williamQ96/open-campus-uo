@@ -5,6 +5,12 @@ import {
   segmentHitsBoxes,
 } from "./collision-supplement.js";
 import * as THREE from "three";
+import {
+  captureOverview,
+  createLoadPace,
+  prepareDetailFrame,
+  runInSlices,
+} from "./startup-slices.js";
 import { installWorldLifecycle } from "./world-lifecycle.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -55,7 +61,7 @@ import { createAnalytics } from "./analytics.js";
 import { loadStudentFactory } from "./student.js";
 import { createFixedNpc } from "./fixed-npc.js";
 import { danCarrereAppearance, styleDanCarrere } from "./dan-carrere-style.js";
-import { createRouter, distance } from "./routing.js";
+import { prepareRouter, distance } from "./routing.js";
 import routeSurfaces from "../data/campus-route-surfaces.json";
 import buildingScope from "../data/building-scope.json";
 import { createPavedRouteAccess } from "./paved-route-access.js";
@@ -990,7 +996,38 @@ async function loadJson(url) {
 
 const loading = $("#loading");
 const loadingProgress = $("#loading-progress");
-const ASSEMBLED_FOG_PROGRESS = 0.6;
+const ASSEMBLED_FOG_PROGRESS = 0.68;
+const advanceLoad = createLoadPace();
+let available = 0;
+function showProgress(target, now) {
+  const progress = advanceLoad(target, now, reducedMotion.matches);
+  overviewFog?.updateReveal(progress, now, reducedMotion.matches);
+  const percent = 6 + Math.floor(930 * progress) / 10;
+  if (loadingProgress.value !== percent) loadingProgress.value = percent;
+  return progress;
+}
+let preparePass, releasePrograms, previousPreview;
+let previewInterval = 16;
+function previewPass(render) {
+  return new Promise((resolve, reject) => {
+    preparePass = () => {
+      preparePass = null;
+      try {
+        render();
+        resolve();
+      } catch (error) {
+        reject(error);
+      }
+    };
+  });
+}
+function yieldFrame() {
+  return new Promise((resolve) => {
+    if (!overviewRoot || document.hidden || previewInterval > 60)
+      setTimeout(resolve, 0);
+    else requestAnimationFrame(resolve);
+  });
+}
 const walkViews = [
   ...document.querySelectorAll("[data-view=first], [data-view=third]"),
 ];
@@ -1027,11 +1064,12 @@ async function showInitialOverview(base) {
       depth.update("aerial");
       progressiveBuildings.update(now, reducedMotion.matches);
       progressiveTerrain.update(now, camera, reducedMotion.matches);
-      overviewFog?.updateReveal(
-        (ASSEMBLED_FOG_PROGRESS * (loadingProgress.value - 6)) / 90,
-        now,
-        reducedMotion.matches,
-      );
+      if (previousPreview !== undefined)
+        previewInterval +=
+          0.2 * (Math.min(250, now - previousPreview) - previewInterval);
+      previousPreview = now;
+      showProgress(available, now);
+      preparePass?.();
       renderer.render(preview, camera);
       updateCameraReadout();
       if (!firstFrame) return;
@@ -4934,9 +4972,11 @@ async function loadCampusScene(base, manifest, settings) {
     },
     () => {
       detailQueue.settled++;
-      loadingProgress.value =
-        16 + (46 * detailQueue.settled) / detailQueue.total;
+      const ratio = detailQueue.settled / detailQueue.total;
+      available = Math.max(available, 0.06 + 0.39 * ratio);
+      if (!overviewRoot) loadingProgress.value = 16 + 46 * ratio;
     },
+    overviewRoot ? 4 : 8,
   ).then((reviews) => reviews.filter(Boolean));
   async function compose(exteriorReview) {
     const sourceScene = exteriorReview
@@ -4954,6 +4994,10 @@ async function loadCampusScene(base, manifest, settings) {
           sourceScene,
           manifest,
           onFoundation: (land) => progressiveTerrain?.prepare(land),
+          yieldFrame: overviewRoot ? yieldFrame : null,
+          onInstalled: (ratio) => {
+            available = Math.max(available, 0.45 + 0.06 * ratio);
+          },
           previewFog: overviewFog,
           skipFoundationL2: reviewMode === "landcover-baseline",
           skipContextRoofs: reviewMode === "roof-baseline",
@@ -4972,7 +5016,11 @@ async function loadCampusScene(base, manifest, settings) {
     for (const result of results)
       if (result.status === "rejected") throw result.reason;
     const [heightfield, art, gltf] = results.map(({ value }) => value);
-    exteriorReview?.fitGrade(gltf.scene);
+    await exteriorReview?.fitGrade(
+      gltf.scene,
+      overviewRoot ? yieldFrame : null,
+    );
+    if (overviewRoot) await yieldFrame();
     const field = applyFoundationGrade(
       gltf.scene,
       heightfield,
@@ -5044,9 +5092,11 @@ try {
       console.warn("Building identity annotations unavailable:", error);
     }
   }
-  loadingProgress.value = 16;
+  available = 0.06;
+  if (!overviewRoot) loadingProgress.value = 16;
   const campusScene = await loadCampusScene(base, manifest, viewerSettings);
-  loadingProgress.value = 76;
+  available = 0.53;
+  if (!overviewRoot) loadingProgress.value = 76;
   const { exteriorReview } = campusScene;
   field = campusScene.heightfield;
   if (field.heights_m.length !== field.nx * field.ny)
@@ -5309,7 +5359,8 @@ try {
       presentation.contextFog.setEnabled(e.target.checked),
     );
   }
-  loadingProgress.value = 85;
+  available = 0.56;
+  if (!overviewRoot) loadingProgress.value = 85;
   if (profile.character?.asset_url) {
     studentFactory = await loadStudentFactory(
       sceneAssetUrl(import.meta.env.BASE_URL, profile.character.asset_url),
@@ -5356,6 +5407,7 @@ try {
       buildingReviews.find(({ navigation }) => navigation)?.navigation ??
       (await loadJson(sceneAssetUrl(base, viewerSettings.navigation_url)));
     let pathGraph = graph;
+    if (overviewRoot) await yieldFrame();
     const registeredRouteAssets = new Set();
     for (const {
       appendNavigation,
@@ -5440,13 +5492,15 @@ try {
           strict_attachment_polygons_enu_m,
       ),
     );
-    const router = createRouter(
+    if (overviewRoot) await yieldFrame();
+    const { router, connect } = prepareRouter(
       pathGraph,
       (a, b) => pavedRouteAccess(a, b) && clearSegment(a, b),
       (a, b, kind) =>
         (kind !== "road" || !retiredRoadSegments.has(`${a}:${b}`)) &&
         !segmentHitsBoxes(a, b, extraCollisionBoxes, 0.5),
     );
+    await runInSlices(pathGraph.edges, connect, yieldFrame, 128);
     outdoorRouter = router;
     const siteApproachIds = new Set(
       buildingReviews.flatMap((review) => review.routeApproachIds),
@@ -5491,7 +5545,10 @@ try {
       const activity = await loadJson(
         sceneAssetUrl(base, viewerSettings.activity_url),
       );
+      if (overviewRoot) await yieldFrame();
+      const initialSpawns = [];
       life = createCampusLife({
+        initialSpawns,
         scene,
         router,
         activity: updateQuadActivity(
@@ -5504,6 +5561,7 @@ try {
         ground,
         clearSegment,
       });
+      await runInSlices(initialSpawns, (spawn) => spawn(), yieldFrame);
       $("#immersion-settings").hidden = false;
       $("#activity-density").addEventListener("input", (e) => {
         life.setDensity(e.target.value);
@@ -5513,6 +5571,7 @@ try {
       });
     }
   }
+  if (overviewRoot) await yieldFrame();
   zombies = createZombieSchool({
     scene,
     field,
@@ -5571,7 +5630,8 @@ try {
       $("#beta-badge").hidden = true;
     },
   });
-  entrances = createEntrances({
+  entrances = await createEntrances({
+    yieldFrame: overviewRoot ? yieldFrame : null,
     scene,
     buildings: detailedBuildings,
     half,
@@ -5590,6 +5650,39 @@ try {
     },
     onEnter: enterBuilding,
   });
+  const skirt = new THREE.Mesh(
+    new THREE.BoxGeometry(half * 2, 6, half * 2),
+    new THREE.MeshStandardMaterial({ color: 0x9da3a5, roughness: 1 }),
+  );
+  skirt.position.y = manifest.quality.terrain_range_local_m[0] - 3.2;
+  skirt.receiveShadow = true;
+  scene.add(skirt);
+  if (overviewRoot) {
+    await yieldFrame();
+    performance.mark("campus:compile-start");
+    available = 0.58;
+    try {
+      if (previewInterval > 60) renderer.compile(scene, camera);
+      else
+        releasePrograms = await prepareDetailFrame(
+          renderer,
+          scene,
+          camera,
+          overviewRoot,
+          previewPass,
+          (ratio) => {
+            available = 0.58 + ratio * 0.09;
+          },
+          previewInterval,
+        );
+    } catch (error) {
+      console.warn(
+        "GPU preparation skipped; using direct scene rendering.",
+        error,
+      );
+    }
+    performance.mark("campus:compile-end");
+  }
   labels.populate(selectableBuildings);
   buildingSearch.populate(selectableBuildings);
   resetPlayer();
@@ -5657,14 +5750,8 @@ try {
     history.replaceState(null, "", url.href);
   }
   drawMap = createMinimap($("#minimap"), buildings, half, activeCorridors);
-  const skirt = new THREE.Mesh(
-    new THREE.BoxGeometry(half * 2, 6, half * 2),
-    new THREE.MeshStandardMaterial({ color: 0x9da3a5, roughness: 1 }),
-  );
-  skirt.position.y = manifest.quality.terrain_range_local_m[0] - 3.2;
-  skirt.receiveShadow = true;
-  scene.add(skirt);
-  loadingProgress.value = 96;
+  available = ASSEMBLED_FOG_PROGRESS;
+  if (!overviewRoot) loadingProgress.value = 96;
   const depth = createOverviewDepth(camera, model);
   const frozenStaticNodes = freezeStaticTransforms(model);
   if (overviewRoot && presentation)
@@ -5673,6 +5760,7 @@ try {
       camera,
       reducedMotion.matches,
       presentation.foundationGrade && progressiveTerrain,
+      yieldFrame,
     );
   if (presentation?.scenery) {
     sceneryStream = createSceneryStream({
@@ -5695,7 +5783,21 @@ try {
   let initialShadow = !sceneryReveal?.shadowsPending && !sceneryStream;
   if (initialShadow) renderer.shadowMap.needsUpdate = true;
   renderer.setAnimationLoop((now) => {
+    let fadeOverview;
     if (overviewRoot) {
+      if (
+        view === "aerial" &&
+        !reducedMotion.matches &&
+        !drag &&
+        previewInterval <= 60
+      ) {
+        fadeOverview = captureOverview(
+          renderer,
+          overviewRoot.parent,
+          camera,
+          orbit,
+        );
+      }
       progressiveBuildings.adopt(scene, model, reducedMotion.matches);
       if (sceneryReveal?.keepTerrain) progressiveTerrain.handoff(scene);
       else progressiveTerrain.dispose();
@@ -5707,6 +5809,7 @@ try {
       });
       overviewRoot = null;
       delete window.__campusPreview;
+      performance.mark("campus:handoff");
       $("#app").dataset.stage = "detail";
     }
     progressiveBuildings?.update(now, reducedMotion.matches);
@@ -5721,7 +5824,7 @@ try {
     depth.update(view);
     sceneryReveal?.update(now);
     sceneryStream?.update(now, reducedMotion.matches);
-    if (overviewFog?.revealing) {
+    if (!loading.hidden && progressiveBuildings) {
       const reveal = sceneryReveal?.state();
       const stream = sceneryStream?.state();
       const ground = reveal?.total ? reveal.shown / reveal.total : 1;
@@ -5733,7 +5836,7 @@ try {
           ? 0.99
           : ASSEMBLED_FOG_PROGRESS +
             (1 - ASSEMBLED_FOG_PROGRESS) * (0.35 * ground + 0.65 * scenery);
-      overviewFog.updateReveal(target, now, reducedMotion.matches);
+      available = showProgress(target, now);
     }
     if (
       !initialShadow &&
@@ -5761,7 +5864,16 @@ try {
     }
     renderer.render(scene, camera);
     updateCameraReadout();
-    if (!loading.hidden) {
+    fadeOverview?.();
+    if (releasePrograms) {
+      releasePrograms();
+      releasePrograms = null;
+    }
+    if (
+      !loading.hidden &&
+      (!progressiveBuildings || (available === 1 && !overviewFog?.revealing))
+    ) {
+      performance.mark("campus:complete");
       loadingProgress.value = 100;
       loading.hidden = true;
     }

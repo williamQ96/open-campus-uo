@@ -1,12 +1,16 @@
 import { test, expect } from "@playwright/test";
 
-test("the campus loading bar advances on a phone and clears when the viewer renders", async ({
+test("the campus loading bar advances on a phone and clears after the scenery reveal", async ({
   page,
 }) => {
+  test.setTimeout(180000);
   await page.setViewportSize({ width: 390, height: 844 });
   let releaseManifest;
   const manifestReady = new Promise((resolve) => {
     releaseManifest = resolve;
+  });
+  const activityRequested = page.waitForRequest("**/scene/activity.json", {
+    timeout: 90000,
   });
   let releaseActivity;
   const activityReady = new Promise((resolve) => {
@@ -38,12 +42,22 @@ test("the campus loading bar advances on a phone and clears when the viewer rend
       progress: 0,
     });
     releaseManifest();
-    await expect(progress).toHaveAttribute("value", "85", { timeout: 45000 });
+    await activityRequested;
+    await expect
+      .poll(() => progress.evaluate((node) => node.value), { timeout: 45000 })
+      .toBeGreaterThan(6);
+    expect(await progress.evaluate((node) => node.value)).toBeLessThan(100);
+    await expect(page.locator("[data-view=first]")).toBeDisabled();
+    await expect(page.locator("#directions-open")).toBeHidden();
   } finally {
     releaseManifest();
     releaseActivity();
   }
-  await expect(progress).toBeHidden();
+  await expect(progress).toBeHidden({ timeout: 120000 });
+  const final = await page.evaluate(() => window.__campus.getState());
+  expect(final.sceneryBlocks.completed).toBe(true);
+  expect(final.sceneryBlocks.shown).toBe(final.sceneryBlocks.total);
+  expect(final.loadingHaze.progress).toBe(1);
   await expect(page.locator("#loading-progress")).toHaveAttribute(
     "value",
     "100",

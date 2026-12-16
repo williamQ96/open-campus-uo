@@ -6,6 +6,19 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-16 - A Walk Down 13th and paced map startup
+
+- Replace the default Overworld music with [an original 40-bar score](scripts/generate-campus-score.py). Bells, reeds and a small brass section trade the theme over a light marching rhythm. The 96-second 16-bit stereo FLAC includes the tail from the preceding cycle. Web Audio loops the decoded track on its own clock. A low-priority download does not block the scene. Muting and leaving the tab suspend both music and footsteps.
+- Included the startup work recorded below. With the final score, a cold local production run on desktop Chrome (RTX 5090, 1920 × 990) reached overview at 397 ms, first detail at 572 ms and full reveal at 10.63 s. The longest frame interval after 3 s was 48.4 ms. All 611 buildings, 170 detail jobs and 110 scenery blocks completed with no model fallback.
+- Build, formatting, 213 unit tests, 686 asset checksums, viewer hashes and five targeted Chrome scenarios passed. Rechecked mute during a delayed audio response and walking after resume. Listened across the loop boundary. Local release candidate for Pages. The prior draw-call test limitation below remains.
+
+## 2026-12-16 - Pace campus startup and scene handoff (local)
+
+- Profiled the stalls after the third second of the supplied recording. Reduced repeated graph and terrain index copies, split terrain grading, routing, activity setup and entrance raycasts across frames, and warmed shader variants and vertex buffers while the overview remains interactive. A short handoff fade clears immediately on input or camera motion.
+- The loader and haze advance together against completed work, targeting about ten seconds under normal conditions. Slow frames and reduced motion have separate handling. No scene assets, camera or navigation scope changes. Upstream pins remain unchanged.
+- Production build, desktop Chrome on an RTX 5090 at 1920 × 990, cache disabled, three runs per version. From second three to scenery and haze completion, the median of each run's longest animation-frame interval fell from 955 ms to 36 ms. Intervals over 100 ms fell from 14 combined to zero. Median first overview was 395 → 401 ms and full load was 8.42 → 10.63 seconds. All 611 buildings, 170 detail jobs and 110 scenery blocks loaded. The 390 × 800 viewport passed. Forced software rendering remained slow at about 37.5 seconds.
+- Build, formatting and 213 unit tests passed. Eleven of twelve browser scenarios passed. The activity-off draw-call check measured 863 on both the prior and modified builds against an unchanged limit of less than 180. Local only, no commit, push or deployment.
+
 ## 2026-12-16 - Verify the seven background-only buildings on Pages
 
 - [Pages deployed c13fcbc](https://github.com/williamQ96/open-campus-uo/actions/runs/49756208615). Live Chrome matched all 611 exterior IDs and names against the previous release. The 84 labels matched the selectable set exactly, with 527 background buildings. All 170 detail tasks and 110 scenery blocks completed without model fallback.

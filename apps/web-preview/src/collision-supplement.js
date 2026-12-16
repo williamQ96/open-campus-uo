@@ -102,7 +102,19 @@ export function attachCollisionBoxes(buildings, supplements) {
 }
 // Exact segment vs expanded axis-aligned rectangle, ENU coordinates.
 export function segmentHitsBoxes(a, b, boxes, margin = 0) {
-  return boxes.some(([x0, n0, x1, n1]) => {
+  const west = Math.min(a[0], b[0]),
+    east = Math.max(a[0], b[0]);
+  const south = Math.min(a[1], b[1]),
+    north = Math.max(a[1], b[1]);
+  nextBox: for (const box of boxes) {
+    if (
+      east < box[0] - margin ||
+      west > box[2] + margin ||
+      north < box[1] - margin ||
+      south > box[3] + margin
+    )
+      continue;
+    const [x0, n0, x1, n1] = box;
     let lo = 0,
       hi = 1;
     for (const [p, q, min, max] of [
@@ -111,7 +123,7 @@ export function segmentHitsBoxes(a, b, boxes, margin = 0) {
     ]) {
       const d = q - p;
       if (Math.abs(d) < 1e-12) {
-        if (p < min || p > max) return false;
+        if (p < min || p > max) continue nextBox;
         continue;
       }
       let t0 = (min - p) / d,
@@ -119,8 +131,9 @@ export function segmentHitsBoxes(a, b, boxes, margin = 0) {
       if (t0 > t1) [t0, t1] = [t1, t0];
       lo = Math.max(lo, t0);
       hi = Math.min(hi, t1);
-      if (lo > hi) return false;
+      if (lo > hi) continue nextBox;
     }
     return true;
-  });
+  }
+  return false;
 }

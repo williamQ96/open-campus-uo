@@ -168,7 +168,8 @@ export function createEntrancePortalParts() {
   };
 }
 
-export function createEntrances({
+export async function createEntrances({
+  yieldFrame,
   scene,
   buildings,
   half,
@@ -208,7 +209,12 @@ export function createEntrances({
     ray = new THREE.Raycaster();
   let genericIndex = 0,
     activeIndex = 0;
+  let deadline = performance.now() + 5;
   for (const entry of catalog) {
+    if (yieldFrame && performance.now() >= deadline) {
+      await yieldFrame();
+      deadline = performance.now() + 5;
+    }
     let [x, z] = entry.position;
     const [nx, nz] = entry.outward;
     let y = sampleGround(field, x, z);

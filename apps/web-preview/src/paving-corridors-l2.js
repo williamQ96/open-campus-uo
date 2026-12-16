@@ -214,7 +214,7 @@ export async function installPavingCorridors(
         ))
     )
       throw new Error("Invalid Bailey memorial oak geometry.");
-    exteriorReview.fitGrade(scene);
+    await exteriorReview.fitGrade(scene);
     if (oaks) {
       const clipped = art.scenery
         ? oaks.pilot_tree_clip.tree_indices.length

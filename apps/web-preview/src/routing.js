@@ -36,7 +36,14 @@ class Heap {
   }
 }
 
-export function createRouter(
+// Keep the synchronous API for route queries and small graphs.
+export function createRouter(data, clearSegment, edgeAllowed) {
+  const { router, connect } = prepareRouter(data, clearSegment, edgeAllowed);
+  for (const edge of data.edges) connect(edge);
+  return router;
+}
+
+export function prepareRouter(
   data,
   clearSegment = () => true,
   edgeAllowed = () => true,
@@ -45,10 +52,10 @@ export function createRouter(
     throw Error("Unsupported route graph");
   const nodes = data.nodes_enu_m,
     adj = nodes.map(() => []);
-  for (const [a, b, length, kind] of data.edges) {
+  function connect([a, b, length, kind]) {
     if (!nodes[a] || !nodes[b] || !Number.isFinite(length) || length <= 0)
       throw Error("Invalid route edge");
-    if (!edgeAllowed(nodes[a], nodes[b], kind)) continue;
+    if (!edgeAllowed(nodes[a], nodes[b], kind)) return;
     const cost =
       length * (kind === "road" ? 1.12 : kind === "connector" ? 1.3 : 1);
     adj[a].push([b, cost]);
@@ -69,7 +76,7 @@ export function createRouter(
       )
       .slice(0, 18);
   }
-  return {
+  const router = {
     nodes,
     route(start, end, { startBuilding = false, endBuilding = false } = {}) {
       if (!start || !end) return null;
@@ -118,6 +125,7 @@ export function createRouter(
       };
     },
   };
+  return { router, connect };
 }
 
 export function routeSample(points, metres) {

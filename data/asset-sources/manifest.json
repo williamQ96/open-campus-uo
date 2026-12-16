@@ -143,6 +143,12 @@
       "license": "CC-BY-4.0",
       "origin": "See data/asset-sources/campus-life/sources.json; separate from the Kenney character pack."
     },
+    "apps/web-preview/public/audio/a-walk-down-13th.flac": {
+      "bytes": 4342339,
+      "sha256": "9980306d48b888512b1782b41ad6e70236ea617fb3524310265cfba55a784f5d",
+      "license": "CC-BY-4.0",
+      "origin": "Original Open Campus score rendered by scripts/generate-campus-score.py."
+    },
     "apps/web-preview/public/audio/overworld.mp3": {
       "bytes": 275424,
       "sha256": "d32949f8467ac463a52ca88ed250e505545bc98a46e4e472c1f994bf447a1beb",

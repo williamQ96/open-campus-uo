@@ -142,6 +142,8 @@ export async function loadPresentation(
     sourceScene,
     manifest,
     onFoundation,
+    yieldFrame,
+    onInstalled,
     skipFoundationL2,
     skipContextRoofs,
     skipPilotClearance,
@@ -563,7 +565,7 @@ export async function loadPresentation(
   let siteTreeRemovals = 0;
   if (exteriorReview) {
     exteriorReview.replaceBuildings(gltf.scene, config);
-    exteriorReview.fitGrade(gltf.scene);
+    await exteriorReview.fitGrade(gltf.scene, yieldFrame);
     siteTreeRemovals += exteriorReview.fitContextTrees(gltf.scene);
     gltf.scene.add(exteriorReview.frontage);
   }
@@ -582,13 +584,20 @@ export async function loadPresentation(
   const supersededReviews = new Set();
   const replacedIds = new Set();
   const absorbedIds = [];
-  for (const review of buildingReviews) {
+  let sliceStart = performance.now();
+  for (const [slot, review] of buildingReviews.entries()) {
+    onInstalled?.(slot / buildingReviews.length);
     if (supersededReviews.has(review.descriptorSha)) continue;
     try {
       // A whole-grid cut is expensive. Let the visible overview render
       // between cuts while retaining the authored installation order.
-      if (onFoundation && review.requiresBaseTerrain)
-        await new Promise((resolve) => setTimeout(resolve, 0));
+      if (
+        yieldFrame &&
+        (review.requiresBaseTerrain || performance.now() - sliceStart > 5)
+      ) {
+        await yieldFrame();
+        sliceStart = performance.now();
+      }
       const baseRoot =
         review.retiredCorridor || review.requiresBaseTerrain
           ? (await sourceScene)?.scene
@@ -777,6 +786,7 @@ export async function loadPresentation(
       : await installUnderstory(gltf.scene, base, config);
   }
   siteTreeRemovals += pilotTrees?.omitted ?? 0;
+  if (yieldFrame) await yieldFrame();
   return {
     ...createPresentation(
       gltf.scene,

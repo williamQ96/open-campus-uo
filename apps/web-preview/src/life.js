@@ -26,6 +26,7 @@ export function createCampusLife({
   scene,
   activity,
   studentFactory,
+  initialSpawns,
   squirrelFactory,
   ground = null,
   clearSegment = () => true,
@@ -159,7 +160,7 @@ export function createCampusLife({
     totalCreated++;
     instances++;
   }
-  function setDensity(value) {
+  function setDensity(value, pending) {
     level = densityIndex(value);
     const counts = DENSITY_COUNTS[level];
     for (const [id, e] of entities)
@@ -182,7 +183,10 @@ export function createCampusLife({
       "squirrel",
     ])
       for (let i = 0; i < (kind === "prop" ? counts.props : counts[kind]); i++)
-        if (!entities.has(kind + "-" + i)) spawn(kind, i);
+        if (!entities.has(kind + "-" + i)) {
+          if (pending) pending.push(() => spawn(kind, i));
+          else spawn(kind, i);
+        }
   }
   function update(dt) {
     if (!entities.size) return;
@@ -336,7 +340,7 @@ export function createCampusLife({
         }
       : null;
   }
-  setDensity(2);
+  setDensity(2, initialSpawns);
   return {
     update,
     setDensity,

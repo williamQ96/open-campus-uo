@@ -216,7 +216,13 @@ export function createProgressiveTerrain(
   };
 }
 
-export async function revealLandscape(root, camera, reduced, terrain) {
+export async function revealLandscape(
+  root,
+  camera,
+  reduced,
+  terrain,
+  yieldFrame,
+) {
   if (reduced) return null;
   const foundation =
     terrain && root.getObjectByName("Eugene_terrain_and_land_cover_L2");
@@ -243,8 +249,17 @@ export async function revealLandscape(root, camera, reduced, terrain) {
       positions = geometry.attributes.position,
       index = geometry.index;
     const byTile = new Map();
+    let deadline = performance.now() + 5;
     const { start, count } = geometry.drawRange;
     for (let i = start; i < Math.min(index.count, start + count); i += 3) {
+      if (
+        yieldFrame &&
+        (i - start) % 24576 === 0 &&
+        performance.now() >= deadline
+      ) {
+        await yieldFrame();
+        deadline = performance.now() + 5;
+      }
       const id = index.array[i];
       const a = index.array[i + 1],
         b = index.array[i + 2];
@@ -267,6 +282,10 @@ export async function revealLandscape(root, camera, reduced, terrain) {
     assembling.add(owner);
     const point = new THREE.Vector3();
     for (const [key, indices] of byTile) {
+      if (yieldFrame && performance.now() >= deadline) {
+        await yieldFrame();
+        deadline = performance.now() + 5;
+      }
       const part = new THREE.BufferGeometry();
       for (const [attributeName, attribute] of Object.entries(
         geometry.attributes,

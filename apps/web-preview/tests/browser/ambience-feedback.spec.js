@@ -8,6 +8,18 @@ async function ready(page) {
 test("sound defaults on, master mute works, and real walking drives footsteps and optional first-person sway", async ({
   page,
 }) => {
+  // Hold the large track until after mute. Neither scene readiness nor the
+  // master switch should depend on the timing of the FLAC response.
+  let release;
+  const gate = new Promise((resolve) => {
+    release = resolve;
+  });
+  let requests = 0;
+  await page.route("**/audio/a-walk-down-13th.flac", async (route) => {
+    requests++;
+    await gate;
+    await route.continue();
+  });
   await ready(page);
   expect((await state(page)).audio.enabled).toBe(true);
   await page.getByRole("button", { name: "Mute sound", exact: true }).click();
@@ -15,10 +27,19 @@ test("sound defaults on, master mute works, and real walking drives footsteps an
     enabled: false,
     musicPlaying: false,
   });
+  release();
+  await expect
+    .poll(async () => (await state(page)).audio.loopSeconds)
+    .toBeCloseTo(96, 3);
+  expect((await state(page)).audio).toMatchObject({
+    context: "suspended",
+    musicPlaying: false,
+  });
   await page.getByRole("button", { name: "Enable sound", exact: true }).click();
   await expect
     .poll(async () => (await state(page)).audio.musicPlaying)
     .toBe(true);
+  expect(requests).toBe(1);
   await page.evaluate(() => __campus.setView("first"));
   await page.locator("#viewport").focus();
   await page.keyboard.down("KeyW");

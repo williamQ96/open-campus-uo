@@ -269,6 +269,10 @@ function stageBatchRemoval(root, items) {
   };
 }
 
+// readPinnedScene reuses verified descriptor buffers across site reviews.
+// Graph patches copy the arrays they change, so the decoded base stays immutable.
+const navigationGraphs = new WeakMap();
+
 function patchedNavigation(graph, { removed_edges, paths }) {
   const nodes = graph.nodes_enu_m.slice();
   const omit = new Set(removed_edges);
@@ -279,7 +283,9 @@ function patchedNavigation(graph, { removed_edges, paths }) {
     )
   )
     throw new Error("Exterior review road edges changed.");
-  const edges = graph.edges.filter((_, i) => !omit.has(i));
+  const edges = omit.size
+    ? graph.edges.filter((_, i) => !omit.has(i))
+    : graph.edges.slice();
   for (const { anchor, points, end } of paths) {
     if (
       !Number.isInteger(anchor) ||
@@ -305,10 +311,14 @@ function patchedNavigation(graph, { removed_edges, paths }) {
     }
     if (end !== undefined) connect(end);
   }
-  const used = new Set(edges.flatMap(([a, b]) => [a, b]));
+  // Most site paths only append edges. Reindex only when a patch actually
+  // leaves an orphan. Keep both the original order and the input graph intact.
+  const used = new Uint8Array(nodes.length);
+  for (const edge of edges) used[edge[0]] = used[edge[1]] = 1;
+  if (!used.includes(0)) return { ...graph, nodes_enu_m: nodes, edges };
   const remap = new Map();
   const retained = nodes.filter((_, i) => {
-    if (!used.has(i)) return false;
+    if (!used[i]) return false;
     remap.set(i, remap.size);
     return true;
   });
@@ -396,10 +406,18 @@ function validWalkableGround(ground, maxBounds = 8, maxPaths = 8) {
 function appendWalkablePath(graph, ground) {
   return (ground.paths ?? [ground]).reduce(
     (current, path) => {
-      const locate = ([east, north]) =>
-        current.nodes_enu_m.findIndex(
-          ([e, n]) => Math.hypot(e - east, n - north) < 0.025,
-        );
+      const locate = ([east, north]) => {
+        const nodes = current.nodes_enu_m;
+        for (let i = 0; i < nodes.length; i++) {
+          const dx = nodes[i][0] - east;
+          if (
+            Math.abs(dx) < 0.025 &&
+            Math.hypot(dx, nodes[i][1] - north) < 0.025
+          )
+            return i;
+        }
+        return -1;
+      };
       const existingAnchor = locate(path.anchor_enu_m);
       if (path.independent && existingAnchor >= 0)
         throw new Error(
@@ -701,7 +719,11 @@ export async function loadBuildingSiteReview(
         base + navigationUrl,
         corridor?.source_navigation_sha256 ?? site.source_navigation_sha256,
       ).then(async (data) => {
-        const original = JSON.parse(new TextDecoder().decode(data));
+        let original = navigationGraphs.get(data);
+        if (!original) {
+          original = JSON.parse(new TextDecoder().decode(data));
+          navigationGraphs.set(data, original);
+        }
         if (walkableGroundNode) {
           let baseGraph = original;
           for (const predecessorPin of navigationPredecessors) {

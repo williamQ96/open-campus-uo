@@ -4,25 +4,17 @@ import { sceneAssetUrl } from "./presentation.js";
 export function createSound(config, base, button) {
   if (!config?.music_url)
     return { step() {}, state: () => ({ enabled: false, configured: false }) };
-  const music = new Audio(sceneAssetUrl(base, config.music_url));
-  music.loop = true;
-  music.volume = 0.18;
-  music.preload = "auto";
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  const url = sceneAssetUrl(base, config.music_url);
   let enabled = true,
-    waiting = false,
     unavailable = false,
     context,
+    music,
     buffer,
-    steps = 0,
-    generation = 0;
-  const sample = config.footstep_url
-    ? fetch(sceneAssetUrl(base, config.footstep_url))
-        .then((r) => {
-          if (!r.ok) throw new Error("Footstep audio unavailable");
-          return r.arrayBuffer();
-        })
-        .catch(() => null)
-    : Promise.resolve(null);
+    steps = 0;
+  const audible = () => enabled && !document.hidden;
+  const playing = () => audible() && !!music && context?.state === "running";
+
   function paint() {
     button.hidden = false;
     button.setAttribute("aria-pressed", String(enabled));
@@ -32,79 +24,82 @@ export function createSound(config, base, button) {
       ? "Sound off"
       : unavailable
         ? "Sound unavailable"
-        : waiting
+        : context?.state !== "running"
           ? "Sound on · starts after interaction"
-          : "Sound on";
+          : music
+            ? "Sound on"
+            : "Loading music…";
   }
-  async function play() {
-    if (!enabled || document.hidden) return;
-    const current = generation;
+
+  async function decode(path) {
+    const response = await fetch(path, { priority: "low" });
+    if (!response.ok) throw new Error("Audio unavailable");
+    return context.decodeAudioData(await response.arrayBuffer());
+  }
+
+  async function prepare() {
+    if (config.footstep_url)
+      decode(sceneAssetUrl(base, config.footstep_url))
+        .then((sample) => {
+          buffer = sample;
+        })
+        .catch(() => {});
     try {
-      await music.play();
-      waiting = false;
-    } catch (error) {
-      waiting = error.name === "NotAllowedError";
-      unavailable = !waiting && error.name !== "AbortError";
+      // One decoded cycle, including the wrapped room tail. Loop on the
+      // audio clock so a busy render frame cannot delay the downbeat.
+      const track = await decode(url);
+      const gain = context.createGain();
+      gain.gain.value = 0.15;
+      gain.connect(context.destination);
+      music = context.createBufferSource();
+      music.buffer = track;
+      music.loop = true;
+      music.connect(gain);
+      music.start();
+    } catch {
+      music = null;
+      unavailable = true;
     }
-    if (!enabled || document.hidden || current !== generation) music.pause();
     paint();
   }
-  async function unlock() {
-    if (!enabled || document.hidden) return;
-    if (!context) {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (AudioContext) {
-        context = new AudioContext();
-        sample
-          .then((data) => data && context.decodeAudioData(data.slice(0)))
-          .then((decoded) => {
-            buffer = decoded;
-          })
-          .catch(() => {});
+
+  function sync() {
+    if (!audible()) {
+      context?.suspend().catch(() => {});
+    } else {
+      try {
+        if (!context) {
+          context = new AudioContext();
+          context.onstatechange = paint;
+          void prepare();
+        }
+        context.resume().catch(paint);
+      } catch {
+        unavailable = true;
       }
     }
-    if (context?.state === "suspended") context.resume().catch(() => {});
-    if (music.paused) void play();
+    paint();
   }
   function gesture(event) {
-    if (event.target.closest?.("#sound-toggle")) return;
-    void unlock();
+    if (
+      event.target.closest?.("#sound-toggle") ||
+      !audible() ||
+      context?.state === "running"
+    )
+      return;
+    sync();
   }
   document.addEventListener("pointerdown", gesture, { capture: true });
   document.addEventListener("keydown", gesture, { capture: true });
-  document.addEventListener("visibilitychange", () => {
-    generation++;
-    if (document.hidden) {
-      music.pause();
-      context?.suspend().catch(() => {});
-    } else if (enabled) {
-      void play();
-    }
-  });
+  document.addEventListener("visibilitychange", sync);
   button.addEventListener("click", () => {
     enabled = !enabled;
-    generation++;
-    if (!enabled) {
-      music.pause();
-      context?.suspend().catch(() => {});
-    } else void unlock();
-    paint();
+    sync();
   });
-  music.addEventListener("error", () => {
-    unavailable = true;
-    paint();
-  });
-  paint();
-  void play();
+  sync();
   return {
     step() {
-      if (
-        !enabled ||
-        document.hidden ||
-        context?.state !== "running" ||
-        !buffer
-      )
-        return;
+      if (!audible() || context?.state !== "running" || !buffer) return;
       const source = context.createBufferSource(),
         gain = context.createGain();
       source.buffer = buffer;
@@ -122,9 +117,10 @@ export function createSound(config, base, button) {
     state: () => ({
       configured: true,
       enabled,
-      waiting,
+      waiting: enabled && !unavailable && context?.state !== "running",
       unavailable,
-      musicPlaying: !music.paused,
+      musicPlaying: playing(),
+      loopSeconds: music?.buffer.duration ?? 0,
       stepsPlayed: steps,
       context: context?.state || "locked",
     }),

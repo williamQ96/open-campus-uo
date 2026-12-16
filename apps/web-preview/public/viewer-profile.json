@@ -82,7 +82,7 @@
   ],
   "footer": "Independent reconstruction project. No University of Oregon endorsement. Public development preview.",
   "loading_message": "Loading the Eugene campus…",
-  "license_notice": "Code: Apache-2.0. Original documentation and model/design contributions: CC BY 4.0. Copyright 2026 Zhongyi “William” Qiu and contributors. Third-party sources retain their own terms. Hero/walker base mesh, animations and skin: Kenney Animated Characters 3, CC0-1.0. Original clothing materials, backpack and procedural vehicles: CC BY 4.0. No university logos or mascot are used. Squirrel base: Innerscene, CC0; low-poly adaptation: Open Campus contributors, CC BY 4.0. Music: Overworld (BGM), IntelligentGene / Another Page Studio, CC0. Footstep sample: original Open Campus synthesis, CC0. Procedural NPC hairstyles, bags, SUV variants and the beta cartoon monster are original exportable model contributions, CC BY 4.0; their generators are Apache-2.0.",
+  "license_notice": "Code: Apache-2.0. Original documentation and model/design contributions: CC BY 4.0. Copyright 2026 Zhongyi “William” Qiu and contributors. Third-party sources retain their own terms. Hero/walker base mesh, animations and skin: Kenney Animated Characters 3, CC0-1.0. Original clothing materials, backpack and procedural vehicles: CC BY 4.0. No university logos or mascot are used. Squirrel base: Innerscene, CC0; low-poly adaptation: Open Campus contributors, CC BY 4.0. Music: A Walk Down 13th, Open Campus contributors, CC BY 4.0. Footstep sample: original Open Campus synthesis, CC0. Procedural NPC hairstyles, bags, SUV variants and the beta cartoon monster are original exportable model contributions, CC BY 4.0; their generators are Apache-2.0.",
   "license_links": [
     {
       "label": "Apache-2.0",
@@ -105,8 +105,8 @@
       "url": "https://www.innerscene.com/tools/library/3d-parts/tree-squirrel-6499352e"
     },
     {
-      "label": "Music · Overworld (BGM) · Another Page Studio · CC0",
-      "url": "https://opengameart.org/content/overworld-bgm"
+      "label": "Music · A Walk Down 13th · Open Campus · CC BY 4.0",
+      "url": "https://github.com/williamQ96/open-campus-uo/blob/main/scripts/generate-campus-score.py"
     },
     {
       "label": "Campus ambience source archive and credits",
@@ -130,7 +130,7 @@
     "source": "https://www.innerscene.com/tools/library/3d-parts/tree-squirrel-6499352e"
   },
   "audio": {
-    "music_url": "audio/overworld.mp3",
+    "music_url": "audio/a-walk-down-13th.flac",
     "footstep_url": "audio/footstep.wav"
   },
   "feedback": {

@@ -7,7 +7,8 @@ Reviewed 2026-10-31. Original downloads remain here; adapted portable assets and
 | Asset | Creator / license | Original and use |
 | --- | --- | --- |
 | [Tree squirrel](https://www.innerscene.com/tools/library/3d-parts/tree-squirrel-6499352e) | Innerscene, CC0-1.0 | `tree-squirrel.glb` is unchanged. Original static model simplified to about 900 faces, one brown flat material and 0.55 m silhouette; no source texture is used. |
-| [Overworld (BGM)](https://opengameart.org/content/overworld-bgm) | IntelligentGene; optional credit **Another Page Studio**, CC0-1.0 | `overworld.mp3` is unchanged; identical runtime copy loops quietly. Creator describes a calm, minimal looping track. |
+| [Overworld (BGM)](https://opengameart.org/content/overworld-bgm) | IntelligentGene; optional credit **Another Page Studio**, CC0-1.0 | `overworld.mp3` is unchanged; retained for previous releases. Creator describes a calm, minimal looping track. |
+| A Walk Down 13th | Open Campus contributors, CC BY 4.0 | Current original 96-second stereo loop, D major, 100 BPM, 24 kHz, 16-bit FLAC. Rebuild with `python scripts/generate-campus-score.py` (NumPy, SciPy, FFmpeg). The score wraps note releases and room reflections across the cycle. No third-party samples. |
 | Soft footstep | Open Campus contributors, CC0-1.0 | Original deterministic noise/tone synthesis from `scripts/generate-footstep.py`; no third-party recording. Output is `apps/web-preview/public/audio/footstep.wav`. |
 
 The [CC0 legal text](CC0-1.0.txt) accompanies the source records. CC0 sources remain CC0. Original squirrel adaptation contributions are CC BY 4.0, credited to Zhongyi “William” Qiu and Open Campus contributors; scripts are Apache-2.0. The squirrel is a generic illustrative animal, not a measured campus species record. It is a static mesh with procedural route motion, brief pauses and bobbing, not a newly rigged animal.
