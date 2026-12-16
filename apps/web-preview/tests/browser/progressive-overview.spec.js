@@ -199,6 +199,12 @@ test("buildings and ground upgrade while another review is still downloading", a
       await route.continue();
     },
   );
+  const detailRequested = page.waitForRequest(
+    "**/scene/johnson-rear-detail.json",
+    {
+      timeout: 65_000,
+    },
+  );
   const shaderErrors = [];
   page.on("console", (event) => {
     if (event.type() === "error" && event.text().includes("THREE.WebGLProgram"))
@@ -239,6 +245,8 @@ test("buildings and ground upgrade while another review is still downloading", a
         measure(streaming.cameraDirection, (await state(page)).cameraDirection),
       )
       .toBeGreaterThan(0.15);
+    // Independent facade bytes should arrive before the held site.
+    await detailRequested;
   } finally {
     release();
   }
@@ -267,6 +275,8 @@ test("scenery requests finish after a camera move and an isolated tile failure",
   const requests = [];
   let release;
   const hold = new Promise((resolve) => (release = resolve));
+  let resumeGroup;
+  const holdGroup = new Promise((resolve) => (resumeGroup = resolve));
   let bad;
   let hazeAtSceneryStart;
   await page.route("**/scenery-blocks/*.glb", async (route) => {
@@ -274,6 +284,7 @@ test("scenery requests finish after a camera move and an isolated tile failure",
     requests.push(url);
     if (requests.length === 1) await hold;
     if (requests.length === 2) bad = url;
+    if (requests.length >= 2 && requests.length <= 4) await holdGroup;
     if (url === bad) return route.fulfill({ status: 404 });
     return route.continue();
   });
@@ -298,6 +309,14 @@ test("scenery requests finish after a camera move and an isolated tile failure",
     );
   } finally {
     release();
+  }
+  try {
+    await expect.poll(() => requests.length, { timeout: 30_000 }).toBe(4);
+    const blocks = (await state(page)).sceneryBlocks;
+    expect(blocks.inFlight).toBe(3);
+    expect(blocks.buffered).toBe(0);
+  } finally {
+    resumeGroup();
   }
   await expect
     .poll(async () => (await state(page)).sceneryBlocks.completed, {

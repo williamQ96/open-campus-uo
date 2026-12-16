@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Optional authored art layer. It never rewrites the measured scene manifest.
 import * as THREE from "three";
+import { loadQueued } from "./campus-overview.js";
 import { applyWallColorPatch } from "./wall-color-patch.js";
 import { applySourceTrianglePatch } from "./source-triangle-patch.js";
 import { applyBatchPalette } from "./batch-palette.js";
@@ -400,9 +401,32 @@ export async function loadPresentation(
   const collisionSupplements = [];
   const localDetails = new Map();
   const buildingOverlayEntries = new Map();
-  [buildingReviews, cascadeReview] = await Promise.all([
+  // Overlap the small, independent downloads with the site queue. Keep
+  // the original byte order and wait for reviews before mutating geometry.
+  const layers = detailUrls.filter(
+    (url) =>
+      !exteriorReview?.skippedDetails.has(url) &&
+      !(
+        furnishingBoxes.length &&
+        (url === "pilot-bench-detail.json" || url === "pilot-lamp-detail.json")
+      ),
+  );
+  const downloads = loadQueued(
+    layers.map((url) => async () => {
+      const response = await fetch(sceneAssetUrl(base, url));
+      if (!response.ok)
+        throw new Error("Could not load exterior detail: " + response.status);
+      return response.arrayBuffer();
+    }),
+    (index) => index,
+    () => {},
+    4,
+  );
+  let layerBytes;
+  [buildingReviews, cascadeReview, layerBytes] = await Promise.all([
     buildingReviews,
     cascadeReview,
+    downloads,
   ]);
   const replacedDetails = new Set(
     buildingReviews.flatMap((review) => review.replacedDetails),
@@ -410,26 +434,23 @@ export async function loadPresentation(
   const detailReplacements = new Map();
   const deferredBatchDetails = new Map();
   let volcanologyOverlay;
-  for (const detailUrl of detailUrls) {
-    if (
-      exteriorReview?.skippedDetails.has(detailUrl) ||
-      (furnishingBoxes.length &&
-        (detailUrl === "pilot-bench-detail.json" ||
-          detailUrl === "pilot-lamp-detail.json"))
-    )
-      continue;
-    const result = await fetch(sceneAssetUrl(base, detailUrl));
-    if (!result.ok)
-      throw new Error("Could not load exterior detail: " + result.status);
+  let layerStart = performance.now();
+  const decoder = new TextDecoder();
+  for (const [index, detailUrl] of layers.entries()) {
+    if (yieldFrame && performance.now() - layerStart > 5) {
+      await yieldFrame();
+      layerStart = performance.now();
+    }
+    const bytes = layerBytes[index];
+    if (!bytes) throw new Error("Missing exterior detail: " + detailUrl);
     const configuredSha =
       detailUrl === config.exterior_detail_url
         ? config.exterior_detail_sha256
         : config.exterior_details?.find((entry) => entry.url === detailUrl)
             ?.sha256;
-    const rawBytes = recipeSupports(detailUrl, configuredSha)
-      ? await result.clone().arrayBuffer()
-      : null;
-    const detail = await result.json();
+    const rawBytes = recipeSupports(detailUrl, configuredSha) ? bytes : null;
+    const detail = JSON.parse(decoder.decode(bytes));
+    onInstalled?.(index / (layers.length + buildingReviews.length));
     const boxes = collisionBoxesForDetail(detail);
     const overlayBoxes = overlayCollisionBoxesForDetail(detail);
     if (boxes.length && overlayBoxes.length)
@@ -586,7 +607,9 @@ export async function loadPresentation(
   const absorbedIds = [];
   let sliceStart = performance.now();
   for (const [slot, review] of buildingReviews.entries()) {
-    onInstalled?.(slot / buildingReviews.length);
+    onInstalled?.(
+      (layers.length + slot) / (layers.length + buildingReviews.length),
+    );
     if (supersededReviews.has(review.descriptorSha)) continue;
     try {
       // A whole-grid cut is expensive. Let the visible overview render

@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-16 - Overlap facade and scenery downloads on Pages
+
+- [Pages deployed 8d7a4a0](https://github.com/williamQ96/open-campus-uo/actions/runs/49866263776). Live Chrome confirmed the 96-second loop, one music request, mute and resume, the expected FLAC checksum, 611 buildings, 170 detail jobs and 110 blocks. Two cold starts took 33.95 and 33.97 seconds. Frames remained responsive, but the second trace held 47.8% for 6.74 seconds during serial facade downloads.
+- Fetch up to four small facade layers alongside site work, then apply their original bytes in order with frame yields. Give the first scenery block exclusive priority and overlap the rest within the existing three-slot buffer. Keep the per-frame upload limit, retry and hash checks.
+- Local cold Chrome finished in 10.60 seconds, or 17.93 seconds with 85 ms added to each fetch. With that delay the longest intermediate progress hold was 465 ms. Build, format, 213 unit tests, override hashes and 11 targeted Chrome scenarios passed, including held files, camera movement and one failed block. Pending Pages verification.
+
 ## 2026-12-16 - A Walk Down 13th and paced map startup
 
 - Replace the default Overworld music with [an original 40-bar score](scripts/generate-campus-score.py). Bells, reeds and a small brass section trade the theme over a light marching rhythm. The 96-second 16-bit stereo FLAC includes the tail from the preceding cycle. Web Audio loops the decoded track on its own clock. A low-priority download does not block the scene. Muting and leaving the tab suspend both music and footsteps.

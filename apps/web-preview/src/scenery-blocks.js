@@ -117,8 +117,8 @@ export function createSceneryStream({
   const fades = [];
   const failed = [];
   const ready = [];
-  let loading = null,
-    shown = 0,
+  const loading = new Set();
+  let shown = 0,
     completed = false;
   let firstBlockMs = null;
   let lastBlockMs = null;
@@ -158,13 +158,19 @@ export function createSceneryStream({
         console.warn("Could not load scenery block " + block.url, error);
       }
     } finally {
-      loading = null;
+      loading.delete(block);
       setTimeout(startNext, 0);
     }
   }
 
   function startNext() {
-    if (loading || !waiting.length || ready.length >= maxReady) return;
+    // Give the first focal block exclusive priority. Then overlap network
+    // latency within the same three-slot buffer and per-frame GPU budget.
+    if (
+      !waiting.length ||
+      loading.size + ready.length >= (shown ? maxReady : 1)
+    )
+      return;
     let best = 0;
     let score = priority(waiting[0].url, [waiting[0].url]);
     for (let i = 1; i < waiting.length; i++) {
@@ -175,8 +181,9 @@ export function createSceneryStream({
         best = i;
       }
     }
-    [loading] = waiting.splice(best, 1);
-    void load(loading);
+    const [next] = waiting.splice(best, 1);
+    loading.add(next);
+    void load(next);
   }
 
   return {
@@ -205,7 +212,7 @@ export function createSceneryStream({
       if (
         !completed &&
         !waiting.length &&
-        !loading &&
+        !loading.size &&
         !ready.length &&
         !fades.length
       ) {
@@ -217,7 +224,8 @@ export function createSceneryStream({
       total: catalog.blocks.length,
       shown,
       pending: waiting.length,
-      active: loading?.url ?? null,
+      active: loading.values().next().value?.url ?? null,
+      inFlight: loading.size,
       buffered: ready.length,
       failed: [...failed],
       firstBlockMs,
