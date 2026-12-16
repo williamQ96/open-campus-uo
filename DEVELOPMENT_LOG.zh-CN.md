@@ -6,6 +6,11 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-15 - 线上验收模型研究页
+
+- [Pages 已部署 bff17e0](https://github.com/williamQ96/open-campus-uo/actions/runs/49747896385)。线上 Chrome 验证了 [333 个模型](https://williamq96.github.io/open-campus-uo/studies/) 的清单摘要和每个 GLB 的字节数及 SHA-256。桌面和 390 像素宽手机布局、筛选、切换视角与下载均通过。
+- 从校园 About 页签可打开研究页。校园本身未请求研究页的 GLB，611 栋建筑（91 栋追踪、520 栋背景）加载完成，170 项精细任务完成，110 个景观块显示完毕。未发现回退模型、失败的景观块或页面错误。
+
 ## 2026-12-15 - 发布校园构件试装展示页
 
 - 新增[模型研究页](https://williamq96.github.io/open-campus-uo/studies/)，可从 Settings / About 的 About 页签进入。支持按建筑和类型筛选、旋转、预设视角及单件 GLB 下载。校园首页不请求展示页模型。

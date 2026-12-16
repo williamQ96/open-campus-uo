@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-15 - Verify the model studies release
+
+- [Pages deployed bff17e0](https://github.com/williamQ96/open-campus-uo/actions/runs/49747896385). Live Chrome verified the [study catalog](https://williamq96.github.io/open-campus-uo/studies/) hash and all 333 GLB byte lengths and SHA-256 digests. Desktop and 390 px phone layouts, filtering, view controls and download passed.
+- The campus About tab links to the gallery. The campus requested no study GLBs. All 611 buildings loaded (91 tracked and 520 background), all 170 detail tasks settled and all 110 scenery blocks appeared. No fallback buildings, failed blocks or page errors were observed.
+
 ## 2026-12-15 - Add the UO model studies gallery
 
 - Open the [model studies](https://williamq96.github.io/open-campus-uo/studies/) from Settings / About → About. Search by building or type, orbit the models, switch views and download individual GLBs. The campus route loads no gallery models.
