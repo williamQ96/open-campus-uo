@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
+import { decodeOverview } from "./fast-campus.js";
+import fastPins from "../data/fast-campus.json";
+import { readPinnedScene } from "./pinned-scene.js";
 import { applyBuildingIdentities } from "./building-identities.js";
 import {
   attachCollisionBoxes,
@@ -155,6 +158,9 @@ let buildings = [],
   cameraTransition = null,
   selectedMapTarget = null;
 let campusReady = false,
+  previewWalk = false,
+  previewScene,
+  canopy,
   overviewData,
   overviewFog,
   overviewRoot,
@@ -319,7 +325,7 @@ addEventListener("resize", resize);
 resize();
 
 function setView(next) {
-  if (!campusReady && next !== "aerial") return;
+  if (!campusReady && !previewWalk && next !== "aerial") return;
   walkMotion.reset();
   motion = { ...motion, bobX: 0, bobY: 0, roll: 0, walking: false };
   if (!views.includes(next)) return;
@@ -426,7 +432,7 @@ function resetPlayer() {
   followDistance = 7.5;
 }
 $("#reset").addEventListener("click", () => {
-  if (!campusReady) {
+  if (!campusReady && !previewWalk) {
     setView("aerial");
     return;
   }
@@ -1033,19 +1039,89 @@ const walkViews = [
 ];
 for (const button of walkViews) button.disabled = true;
 
+async function unpack(url, pin) {
+  const response = new Response(await readPinnedScene(url, pin));
+  return new Response(
+    response.body.pipeThrough(new DecompressionStream("gzip")),
+  ).json();
+}
+
+// Keep camera and player state when the authoritative world takes over.
+// A late packet must never overwrite already assembled collision records.
+async function startPreviewWalk(base) {
+  try {
+    const snapshot = await unpack(base + "campus-walk.bin", fastPins.walk);
+    if (!overviewRoot || field || campusReady) return;
+    const ids = new Set(snapshot.buildings.map((b) => b.id));
+    if (
+      ids.size !== overviewData.buildings.length ||
+      overviewData.buildings.some(([id]) => !ids.has(id)) ||
+      snapshot.field.heights_m.length !==
+        snapshot.field.nx * snapshot.field.ny ||
+      !snapshot.boxes.length
+    )
+      throw Error("Incomplete collision snapshot");
+    field = snapshot.field;
+    buildings = snapshot.buildings;
+    outdoorObstacleBoxes = snapshot.boxes;
+    half = manifest.aoi_size_m / 2;
+    resetPlayer();
+    previewScene.add(character.root, contactShadow);
+    previewWalk = true;
+    for (const button of walkViews) button.disabled = false;
+    performance.mark("campus:walk-ready");
+  } catch (error) {
+    console.warn("Waiting for assembled collision data.", error);
+  }
+}
+
+// A stalled optional layer must not hold the independent footprint fallback.
+async function withOverviewDeadline(work, ms) {
+  let timer;
+  try {
+    return await Promise.race([
+      work,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(Error("Overview layer timed out")), ms);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 async function showInitialOverview(base) {
   try {
-    overviewData = await loadJson(base + "campus-overview.json?v=3");
+    let fast;
+    try {
+      const [packet, map] = await Promise.all([
+        withOverviewDeadline(
+          unpack(base + "campus-fast.bin", fastPins.overview),
+          2500,
+        ).then(decodeOverview),
+        withOverviewDeadline(
+          new THREE.TextureLoader().loadAsync(base + "campus-ground.webp"),
+          800,
+        ).catch(() => null),
+      ]);
+      if (map) map.colorSpace = THREE.SRGBColorSpace;
+      fast = { ...packet, map };
+      overviewData = packet.data;
+    } catch (error) {
+      console.warn("Using footprint overview.", error);
+      overviewData = await loadJson(base + "campus-overview.json?v=3");
+    }
     overviewFog = createContextFog(overviewData.context_fog);
-    const overview = createCampusOverview(overviewData, overviewFog);
+    const overview = createCampusOverview(overviewData, overviewFog, fast);
+    canopy = overview.canopy;
     overviewRoot = overview.root;
+    overviewRoot.userData.surfaceMap = !!fast?.map;
     progressiveBuildings = overview.buildings;
     progressiveTerrain = overview.terrain;
   } catch (error) {
     console.warn("Lightweight overview unavailable.", error);
     return;
   }
-  const preview = new THREE.Scene();
+  const preview = (previewScene = new THREE.Scene());
   preview.background = new THREE.Color(0xc7dfec);
   const sunlight = new THREE.DirectionalLight(0xffedd2, 1.5);
   sunlight.position.set(-200, 700, 350);
@@ -1057,11 +1133,20 @@ async function showInitialOverview(base) {
   setView("aerial");
   overviewFog?.beginReveal(orbit.target.x, orbit.target.z);
   const depth = createOverviewDepth(camera, overviewRoot);
-  let firstFrame = true;
+  let firstFrame = true,
+    fullFrame = false;
   await new Promise((resolve) => {
     renderer.setAnimationLoop((now) => {
-      orbit.update();
-      depth.update("aerial");
+      if (previewWalk && view !== "aerial") {
+        const dt = Math.max(
+          0,
+          Math.min(0.08, (now - previousPreview) / 1000 || 0),
+        );
+        elapsed += dt;
+        if (!modalOpen()) updatePlayer(dt, dt);
+        updateCamera(dt);
+      } else orbit.update();
+      depth.update(view);
       progressiveBuildings.update(now, reducedMotion.matches);
       progressiveTerrain.update(now, camera, reducedMotion.matches);
       if (previousPreview !== undefined)
@@ -1072,6 +1157,15 @@ async function showInitialOverview(base) {
       preparePass?.();
       renderer.render(preview, camera);
       updateCameraReadout();
+      if (
+        !fullFrame &&
+        canopy &&
+        overviewRoot.userData.surfaceMap &&
+        progressiveBuildings.state().introduction === 1
+      ) {
+        fullFrame = true;
+        performance.mark("campus:colored-overview");
+      }
       if (!firstFrame) return;
       firstFrame = false;
       performance.mark("campus:first-overview");
@@ -1080,6 +1174,11 @@ async function showInitialOverview(base) {
       $("#loading-message").textContent = "Loading campus detail…";
       window.__campusPreview = {
         getState: () => ({
+          player: player.toArray(),
+          walkReady: previewWalk,
+          overviewBuildings: overviewData.buildings.length,
+          surfaceMap: overviewRoot.userData.surfaceMap,
+          crowns: canopy?.count ?? 0,
           camera: camera.position.toArray(),
           orbitTarget: orbit.target.toArray(),
           cameraDirection: camera
@@ -1106,6 +1205,14 @@ async function loadCampusScene(base, manifest, settings) {
   const reviewMode = import.meta.env.DEV
     ? new URLSearchParams(location.search).get("exterior-review")
     : null;
+  if (
+    canopy &&
+    !reviewMode &&
+    !new URLSearchParams(location.search).has("return") &&
+    fastPins.model === manifest.model.sha256 &&
+    fastPins.catalog === config?.scenery_blocks?.sha256
+  )
+    void startPreviewWalk(base);
   const cascadeLoad =
     config?.cascade_volcanology_site &&
     reviewMode !== "cascade-volcanology-baseline"
@@ -5070,12 +5177,16 @@ async function loadCampusScene(base, manifest, settings) {
 try {
   const base = import.meta.env.BASE_URL + "scene/";
   loadingProgress.value = 6;
-  await showInitialOverview(base);
-  [profile, manifest, viewerSettings] = await Promise.all([
+  const initial = showInitialOverview(base);
+  const metadata = Promise.all([
     loadJson(import.meta.env.BASE_URL + "viewer-profile.json"),
     loadJson(base + "manifest.json"),
     loadJson(base + "viewer-settings.json"),
-  ]);
+  ]).catch((error) => ({ error }));
+  await initial;
+  const inputs = await metadata;
+  if (inputs.error) throw inputs.error;
+  [profile, manifest, viewerSettings] = inputs;
   if (overviewRoot) {
     applyProfile(profile, manifest, { spacing_m: overviewData.terrain[2] });
     $("#loading-message").textContent = "Loading campus detail…";
@@ -5366,9 +5477,13 @@ try {
       sceneAssetUrl(import.meta.env.BASE_URL, profile.character.asset_url),
       profile.character,
     );
-    scene.remove(character.root);
+    const previous = character.root;
     character = studentFactory();
-    scene.add(character.root);
+    character.root.position.copy(previous.position);
+    character.root.rotation.copy(previous.rotation);
+    character.root.visible = previous.visible;
+    previous.removeFromParent();
+    (previewWalk ? previewScene : scene).add(character.root);
     const personPath = [
       [-42, -46],
       [-42, -34],
@@ -5685,11 +5800,17 @@ try {
   }
   labels.populate(selectableBuildings);
   buildingSearch.populate(selectableBuildings);
-  resetPlayer();
+  if (
+    !previewWalk ||
+    isBlocked(player.x, player.z, buildings, half) ||
+    isOutdoorObstacle(player.x, player.z)
+  )
+    resetPlayer();
+  else if (vertical.grounded) player.y = standingGround(player.x, player.z);
   campusReady = true;
   $("#directions-open").hidden = !navigation;
   for (const button of walkViews) button.disabled = false;
-  if (overviewRoot) character.root.visible = true;
+  if (overviewRoot) character.root.visible = view !== "first";
   else setView("aerial");
   if (new URL(location.href).searchParams.get("return") === "1") {
     const saved = readReturn();
@@ -5767,13 +5888,15 @@ try {
       base,
       camera,
       catalog: presentation.scenery,
-      add: (meshes, progress) =>
+      add: (meshes, progress, url) => {
         presentation.addSceneryMeshes(
           meshes,
           progress,
           $("#wireframe-setting").checked,
           viewerSettings.cache_static_haze === true,
-        ),
+        );
+        canopy?.retire(url, progress);
+      },
       onComplete: () => {
         renderer.shadowMap.needsUpdate = true;
       },
@@ -5798,6 +5921,14 @@ try {
           orbit,
         );
       }
+      if (previewWalk) scene.add(character.root, contactShadow);
+      if (canopy) {
+        scene.add(canopy.mesh);
+        canopy.retire("static", { value: 1 });
+        if (!sceneryStream)
+          for (const key of canopy.keys) canopy.retire(key, { value: 1 });
+      }
+      previewScene = null;
       progressiveBuildings.adopt(scene, model, reducedMotion.matches);
       if (sceneryReveal?.keepTerrain) progressiveTerrain.handoff(scene);
       else progressiveTerrain.dispose();
@@ -5824,6 +5955,7 @@ try {
     depth.update(view);
     sceneryReveal?.update(now);
     sceneryStream?.update(now, reducedMotion.matches);
+    if (canopy?.update()) canopy = null;
     if (!loading.hidden && progressiveBuildings) {
       const reveal = sceneryReveal?.state();
       const stream = sceneryStream?.state();

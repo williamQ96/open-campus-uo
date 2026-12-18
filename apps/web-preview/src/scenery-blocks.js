@@ -201,7 +201,7 @@ export function createSceneryStream({
       while (ready.length && ready[0].block.bytes <= remaining) {
         const { block, meshes } = ready.shift();
         const progress = { value: reducedMotion ? 1 : 0 };
-        add(meshes, progress);
+        add(meshes, progress, block.url);
         if (!reducedMotion) fades.push({ start: now, progress });
         shown++;
         firstBlockMs ??= now;

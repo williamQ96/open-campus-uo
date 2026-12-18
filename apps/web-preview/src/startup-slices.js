@@ -135,7 +135,7 @@ export function createLoadPace() {
     last,
     previousInterval = 0;
   return (target, now, reduced = false) => {
-    // Limit a single hitch, but don't require 157 frames on a slow GPU.
+    // Smooth bursts without enforcing a ten-second minimum.
     // Two consecutive long frames indicate a lower sustained refresh rate.
     const interval = Math.max(0, now - (last ?? now));
     const limit = THREE.MathUtils.clamp(previousInterval * 1.5, 64, 500);
@@ -143,7 +143,7 @@ export function createLoadPace() {
     previousInterval = interval;
     last = now;
     const available = Math.min(1, Math.max(value, target));
-    value = reduced ? available : Math.min(available, value + elapsed / 10000);
+    value = reduced ? available : Math.min(available, value + elapsed / 800);
     return value;
   };
 }

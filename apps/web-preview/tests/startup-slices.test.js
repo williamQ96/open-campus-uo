@@ -13,22 +13,22 @@ import { stageTerrainGridCut } from "../src/site-terrain-grid.js";
 test("startup pace follows real work, ignores regressions and caps a stalled frame", () => {
   const advance = createLoadPace();
   assert.equal(advance(0, 0), 0);
-  assert.equal(advance(0.2, 10), 0.001);
-  assert.equal(advance(0, 30), 0.001);
-  assert.ok(advance(1, 2000) <= 0.0074);
+  assert.equal(advance(0.2, 10), 0.0125);
+  assert.equal(advance(0, 30), 0.0125);
+  assert.ok(advance(1, 2000) < 0.1);
   for (let time = 2016; time < 6000; time += 16) advance(0.25, time);
   assert.equal(advance(0.25, 6000), 0.25);
   assert.equal(advance(0.5, 6016, true), 0.5);
   assert.equal(advance(1, 6020, true), 1);
   const normal = createLoadPace();
-  for (let now = 0; now <= 10000; now += 20)
-    assert.ok(Math.abs(normal(1, now) - now / 10000) < 1e-9);
+  for (let now = 0; now <= 1000; now += 20)
+    assert.ok(Math.abs(normal(1, now) - Math.min(1, now / 800)) < 1e-9);
 });
 
 test("a sustained two-frame-per-second preview can still finish on time", () => {
   const advance = createLoadPace();
   assert.equal(advance(1, 0), 0);
-  assert.ok(advance(1, 500) < 0.01);
+  assert.ok(advance(1, 500) < 0.1);
   for (let now = 1000; now <= 10000; now += 500) advance(1, now);
   assert.equal(advance(1, 10500), 1);
 });

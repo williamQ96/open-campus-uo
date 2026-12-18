@@ -46,7 +46,8 @@ export function createContextFog(config) {
   let revealProgress = 1;
   let revealLimit = 0;
   let lastRevealFrame;
-  const initialRadius = 110;
+  const initialRadius = 110,
+    initialOpacity = 0.16;
   const revealField = `
     varying float vContextHaze;
     uniform vec2 contextRevealFocus;
@@ -122,7 +123,7 @@ export function createContextFog(config) {
       revealProgress = 0;
       lastRevealFrame = undefined;
       uniforms.contextRevealRadius.value = initialRadius;
-      uniforms.contextRevealOpacity.value = 1;
+      uniforms.contextRevealOpacity.value = initialOpacity;
     },
     get revealing() {
       return revealProgress < 1;
@@ -142,7 +143,8 @@ export function createContextFog(config) {
         revealProgress,
       );
       uniforms.contextRevealOpacity.value =
-        1 - THREE.MathUtils.smoothstep(revealProgress, 0.72, 1);
+        initialOpacity *
+        (1 - THREE.MathUtils.smoothstep(revealProgress, 0.72, 1));
     },
     revealState: () => ({
       focus: uniforms.contextRevealFocus.value.toArray(),
@@ -171,11 +173,11 @@ export function createContextFog(config) {
           )
           .replace(
             "#include <project_vertex>",
-            "#include <project_vertex>\nvContextHaze=" +
+            "#include <project_vertex>\nvec4 hazePoint=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\nhazePoint=instanceMatrix*hazePoint;\n#endif\nvec2 hazeWorld=(modelMatrix*hazePoint).xz;\nvContextHaze=" +
               (record.baked
                 ? "contextHazeWeight*contextStrength;"
-                : "contextWeight((modelMatrix*vec4(transformed,1.0)).xz);") +
-              "\nif(contextRevealOpacity>0.0) vContextHaze=max(vContextHaze,contextStrength*revealHaze((modelMatrix*vec4(transformed,1.0)).xz));",
+                : "contextWeight(hazeWorld);") +
+              "\nif(contextRevealOpacity>0.0) vContextHaze=max(vContextHaze,contextStrength*revealHaze(hazeWorld));",
           );
         shader.fragmentShader = shader.fragmentShader
           .replace(

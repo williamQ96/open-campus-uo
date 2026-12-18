@@ -83,11 +83,17 @@ test("the first map accepts gestures and the detail queue completes away from it
   await expect(page.locator("#app")).toHaveAttribute("data-stage", "overview");
   await expect(page.locator("#camera-readout")).toBeVisible();
   await expectCameraReadout(page);
-  await expect(page.locator("[data-view=first]")).toBeDisabled();
+  await expect(page.locator("[data-view=first]")).toBeEnabled({
+    timeout: 15000,
+  });
   await expect(page.locator("#directions-open")).toBeHidden();
   await expect.poll(() => requests.length).toBeGreaterThan(0);
   const initial = await state(page);
   expect(initial.detailQueue.total).toBeGreaterThan(100);
+  expect(initial.overviewBuildings).toBe(611);
+  expect(initial.surfaceMap).toBe(true);
+  expect(initial.crowns).toBeGreaterThan(1000);
+  expect(initial.walkReady).toBe(true);
   await drag(page, 550, 450, 230, 150);
   await expect
     .poll(async () =>
@@ -238,7 +244,9 @@ test("buildings and ground upgrade while another review is still downloading", a
     expect(streaming.detailQueue.settled).toBeLessThan(
       streaming.detailQueue.total,
     );
-    await expect(page.locator("[data-view=first]")).toBeDisabled();
+    await expect(page.locator("[data-view=first]")).toBeEnabled({
+      timeout: 15000,
+    });
     await drag(page, 550, 450, -210, 65, "left");
     await expect
       .poll(async () =>
@@ -498,4 +506,79 @@ test("Overview pans across labels and keeps wheel zoom and left rotation respons
       .toBeGreaterThan(0.04);
     await expectCameraReadout(page);
   }
+});
+
+test("a walk on the collision snapshot survives the detail handoff", async ({
+  page,
+}) => {
+  test.setTimeout(120000);
+  let release;
+  const held = new Promise((resolve) => (release = resolve));
+  await page.route("**/scene/*/site.glb", async (route) => {
+    await held;
+    await route.continue();
+  });
+  let walked;
+  try {
+    await page.goto("/", { waitUntil: "commit" });
+    await page.locator("[data-view=first]").click();
+    await expect(page.locator("#directions-open")).toBeHidden();
+    const start = await state(page);
+    expect(start.walkReady).toBe(true);
+    expect(start.view).toBe("first");
+    await page.locator("#viewport").focus();
+    await page.keyboard.down("w");
+    await expect
+      .poll(async () => measure(start.player, (await state(page)).player))
+      .toBeGreaterThan(0.1);
+    await page.keyboard.up("w");
+    walked = await state(page);
+  } finally {
+    release();
+  }
+  await page.waitForFunction(() => !!window.__campus, null, { timeout: 90000 });
+  const after = await state(page);
+  expect(after.view).toBe("first");
+  for (const i of [0, 2])
+    expect(after.player[i]).toBeCloseTo(walked.player[i], 2);
+  await expect(page.locator("#directions-open")).toBeVisible();
+});
+test("a corrupt overview packet falls back to the independent footprint map", async ({
+  page,
+}) => {
+  await page.route("**/scene/campus-fast.bin", (route) =>
+    route.fulfill({ body: "truncated" }),
+  );
+  await page.route("**/scene/manifest.json", (route) =>
+    route.fulfill({ status: 503 }),
+  );
+  await page.goto("/");
+  await expect(page.locator("#app")).toHaveAttribute("data-stage", "overview");
+  const preview = await state(page);
+  expect(preview.overviewBuildings).toBe(611);
+  expect(preview.crowns).toBe(0);
+  await expect(page.locator("[data-view=first]")).toBeDisabled();
+});
+
+test("a stalled ground image and invalid collision packet leave orbit controls usable", async ({
+  page,
+}) => {
+  await page.route("**/scene/campus-ground.webp", () => {});
+  await page.route("**/scene/campus-walk.bin", (route) =>
+    route.fulfill({ body: "invalid" }),
+  );
+  await page.route("**/scene/*/site.glb", () => {});
+  await page.goto("/", { waitUntil: "commit" });
+  await expect(page.locator("#app")).toHaveAttribute("data-stage", "overview");
+  await expect
+    .poll(async () => (await state(page)).detailQueue.total)
+    .toBeGreaterThan(100);
+  const before = await state(page);
+  expect(before.surfaceMap).toBe(false);
+  expect(before.crowns).toBeGreaterThan(1000);
+  await drag(page, 550, 450, 180, 110);
+  await expect
+    .poll(async () => measure(before.camera, (await state(page)).camera))
+    .toBeGreaterThan(1);
+  await expect(page.locator("[data-view=first]")).toBeDisabled();
 });

@@ -92,7 +92,8 @@ test("spatial haze uses fixed ENU geography, chains existing hooks and can switc
   assert.equal(calls, 1);
   assert.deepEqual(shader.uniforms.contextRing.value[2].toArray(), [20, -30]);
   assert.match(shader.vertexShader, /inside\?0\.0/);
-  assert.match(shader.vertexShader, /modelMatrix\*vec4\(transformed/);
+  assert.match(shader.vertexShader, /instanceMatrix\*hazePoint/);
+  assert.match(shader.vertexShader, /modelMatrix\*hazePoint/);
   assert.doesNotMatch(shader.fragmentShader, /cameraPosition/);
   fog.setEnabled(false);
   assert.equal(shader.uniforms.contextStrength.value, 0);
@@ -155,7 +156,7 @@ test("loading haze opens around one world focus for both shader paths and reache
     radius: 110,
     progress: 0,
   });
-  assert.equal(ready.contextRevealOpacity.value, 1);
+  assert.equal(ready.contextRevealOpacity.value, 0.16);
 
   fog.updateReveal(0.64, 0);
   fog.updateReveal(0.64, 16);

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import * as THREE from "three";
+import { finishBuildings, mapSurface, createCanopy } from "./fast-campus.js";
 import { insidePolygon } from "./world.js";
 import { createProgressiveBuildings } from "./progressive-buildings.js";
 import {
@@ -40,13 +41,13 @@ function appendBuilding(ring, base, top, height, roofs, walls) {
   }
 }
 
-export function createCampusOverview(data, contextFog) {
+export function createCampusOverview(data, contextFog, fast) {
   if (data?.version !== 2) throw new Error("Unsupported campus overview.");
   const [east, north, spacing, width, rows, heights] = data.terrain;
   const land = [],
     roads = [],
-    roofs = [],
-    walls = [];
+    roofs = fast?.positions[0] ?? [],
+    walls = fast?.positions[1] ?? [];
   const ground = (x, n, i, j) => [
     east + (x + i) * spacing,
     heights[(n + j) * width + x + i],
@@ -75,45 +76,57 @@ export function createCampusOverview(data, contextFog) {
       land.push(...a, ...b, ...c, ...c, ...b, ...d);
     }
   }
-  for (const [roadWidth, points] of data.roads) {
-    for (let i = 1; i < points.length; i++) {
-      const [x, n] = points[i - 1],
-        [dx, dn] = [points[i][0] - x, points[i][1] - n],
-        length = Math.hypot(dx, dn);
-      if (length < 0.01) continue;
-      const steps = Math.ceil(length / 9),
-        nx = (dn * roadWidth) / (2 * length),
-        nn = (-dx * roadWidth) / (2 * length);
-      const at = (t, side) => {
-        const e = x + dx * t + nx * side,
-          y = n + dn * t + nn * side;
-        return [e, height(e, y) + 0.78, -y];
-      };
-      for (let j = 0; j < steps; j++) {
-        const a = at(j / steps, -1),
-          b = at(j / steps, 1),
-          c = at((j + 1) / steps, -1),
-          d = at((j + 1) / steps, 1);
-        roads.push(...a, ...b, ...c, ...c, ...b, ...d);
+  if (!fast?.map)
+    for (const [roadWidth, points] of data.roads) {
+      for (let i = 1; i < points.length; i++) {
+        const [x, n] = points[i - 1],
+          [dx, dn] = [points[i][0] - x, points[i][1] - n],
+          length = Math.hypot(dx, dn);
+        if (length < 0.01) continue;
+        const steps = Math.ceil(length / 9),
+          nx = (dn * roadWidth) / (2 * length),
+          nn = (-dx * roadWidth) / (2 * length);
+        const at = (t, side) => {
+          const e = x + dx * t + nx * side,
+            y = n + dn * t + nn * side;
+          return [e, height(e, y) + 0.78, -y];
+        };
+        for (let j = 0; j < steps; j++) {
+          const a = at(j / steps, -1),
+            b = at(j / steps, 1),
+            c = at((j + 1) / steps, -1),
+            d = at((j + 1) / steps, 1);
+          roads.push(...a, ...b, ...c, ...c, ...b, ...d);
+        }
       }
     }
-  }
   const slots = new Map();
-  for (const [id, base, top, ring] of data.buildings) {
-    const roofFirst = roofs.length / 3,
-      wallFirst = walls.length / 3;
-    appendBuilding(ring, base, top, height, roofs, walls);
-    slots.set(id, [
-      roofFirst,
-      roofs.length / 3 - roofFirst,
-      wallFirst,
-      walls.length / 3 - wallFirst,
-    ]);
-  }
+  if (fast) {
+    let r = 0,
+      w = 0;
+    for (const [i, [id]] of data.buildings.entries()) {
+      const [nr, nw] = fast.lengths[i];
+      slots.set(id, [r, nr, w, nw]);
+      r += nr;
+      w += nw;
+    }
+  } else
+    for (const [id, base, top, ring] of data.buildings) {
+      const roofFirst = roofs.length / 3,
+        wallFirst = walls.length / 3;
+      appendBuilding(ring, base, top, height, roofs, walls);
+      slots.set(id, [
+        roofFirst,
+        roofs.length / 3 - roofFirst,
+        wallFirst,
+        walls.length / 3 - wallFirst,
+      ]);
+    }
   const root = new THREE.Group();
   root.name = "First-frame campus geometry";
   const roof = mesh(roofs, 0xe7e3db),
     wall = mesh(walls, 0xd9d6ce);
+  if (fast) finishBuildings(roof, wall, fast);
   const proxies = new THREE.Group();
   proxies.add(roof, wall);
   const ranges = new Map(
@@ -127,7 +140,15 @@ export function createCampusOverview(data, contextFog) {
   );
   const buildings = createProgressiveBuildings(proxies, [roof, wall], ranges);
   const groundMesh = mesh(land, 0xa4ae87);
-  root.add(groundMesh, mesh(roads, 0x7c817c), buildings.root);
+  root.add(groundMesh, buildings.root);
+  if (fast?.map) {
+    groundMesh.material.dispose();
+    groundMesh.material = mapSurface(groundMesh.geometry, fast.map);
+    const texture = fast.map;
+    groundMesh.material.addEventListener("dispose", () => texture.dispose());
+  } else root.add(mesh(roads, 0x7c817c));
+  const canopy = fast ? createCanopy(fast.trees, contextFog, height) : null;
+  if (canopy) root.add(canopy.mesh);
   root.traverse((object) => {
     if (object.isMesh) contextFog?.apply(object.material);
   });
@@ -149,6 +170,7 @@ export function createCampusOverview(data, contextFog) {
   }
   return {
     root,
+    canopy,
     buildings,
     terrain: createProgressiveTerrain(
       root,

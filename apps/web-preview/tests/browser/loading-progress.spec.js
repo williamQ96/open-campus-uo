@@ -47,7 +47,9 @@ test("the campus loading bar advances on a phone and clears after the scenery re
       .poll(() => progress.evaluate((node) => node.value), { timeout: 45000 })
       .toBeGreaterThan(6);
     expect(await progress.evaluate((node) => node.value)).toBeLessThan(100);
-    await expect(page.locator("[data-view=first]")).toBeDisabled();
+    await expect(page.locator("[data-view=first]")).toBeEnabled({
+      timeout: 15000,
+    });
     await expect(page.locator("#directions-open")).toBeHidden();
   } finally {
     releaseManifest();

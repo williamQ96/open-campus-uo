@@ -12,6 +12,22 @@
       content="Explore a reusable geospatial 3D scene."
     />
     <link id="favicon" rel="icon" href="data:," />
+    <script>
+      // Issue outdoor assets alongside the module graph, including on Pages subpaths.
+      if (!new URLSearchParams(location.search).has("interior")) {
+        for (const [file, as] of [
+          ["campus-fast.bin", "fetch"],
+          ["campus-ground.webp", "image"],
+        ]) {
+          const link = document.createElement("link");
+          link.rel = "preload";
+          link.as = as;
+          link.href = "./scene/" + file;
+          link.crossOrigin = "anonymous";
+          document.head.append(link);
+        }
+      }
+    </script>
     <title>OpenCampus · UO Eugene</title>
   </head>
   <body>

@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-18 - Colored campus on the first interactive map
+
+- The outdoor page preloads 234,130 bytes of packed geometry, facade tiles and foliage plus a 320,094-byte orthographic ground image. It draws all 611 buildings with area-weighted colors, shared KTX2 RGBA8 window and normal tiles, Meshopt-compressed geometry and 5,987 instanced crown sections. Counts refer to foliage shells, which may share a tree. The loading haze is lighter. Each streaming block retires only its own proxy foliage. Existing high-detail assets, queue order rules and the modeling queues remain intact.
+- An independently pinned 436,174-byte collision snapshot enables walking before detail assembly. Routes still wait for the live graph. A stale or damaged packet keeps the existing fallback path. Progress follows available work without the ten-second floor. Rebuild with `node scripts/bake-fast-campus.mjs http://127.0.0.1:5173/` in `apps/web-preview` against its local Vite dev server. Review the generated data and refresh downstream hashes before release.
+- Before release, three cold Pages runs had median footprint overview 515 ms, detail handoff 9.67 s and complete 13.12 s. Local production Chrome showed color and trees in under one second and finished 170 jobs and 110 blocks with all buildings retained. Formatting, production build, downstream checksums and 215 Node tests passed. Publication and live measurements are recorded separately.
+
 ## 2026-12-16 - Verify the score and paced reveal on Pages
 
 - [Pages deployed 389c9a1](https://github.com/williamQ96/open-campus-uo/actions/runs/49867954377). Cold-cache desktop Chrome on the same RTX 5090 reached overview at 565 ms, first detail at 1.17 s and full reveal at 20.30 s. The longest unchanged intermediate progress reading fell from 6.74 s to 433 ms. After second three, the longest frame interval was 39.4 ms and none exceeded 100 ms. These are observed network runs, not a fixed duration.

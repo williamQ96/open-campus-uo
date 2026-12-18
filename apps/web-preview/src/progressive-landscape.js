@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import * as THREE from "three";
+import { mapSurface } from "./fast-campus.js";
 import { configureMask } from "./progressive-buildings.js";
 
 export const BLOCK_METRES = 200;
@@ -162,10 +163,12 @@ export function createProgressiveTerrain(
       const [tile] = waiting.splice(best, 1);
       const geometry = tileGeometry(source, field, tile);
       if (!geometry) return;
-      const material = new THREE.MeshLambertMaterial({
-        vertexColors: true,
-        side: THREE.DoubleSide,
-      });
+      const material = proxy.material.map
+        ? mapSurface(geometry, proxy.material.map)
+        : new THREE.MeshLambertMaterial({
+            vertexColors: true,
+            side: THREE.DoubleSide,
+          });
       const progress = { value: reduced ? 1 : 0 };
       contextFog?.apply(material);
       configureMask(material, "in", progress);
