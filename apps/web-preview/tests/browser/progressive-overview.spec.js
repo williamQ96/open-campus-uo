@@ -514,8 +514,14 @@ test("a walk on the collision snapshot survives the detail handoff", async ({
   test.setTimeout(120000);
   let release;
   const held = new Promise((resolve) => (release = resolve));
+  let attempts = 0;
   await page.route("**/scene/*/site.glb", async (route) => {
     await held;
+    if (
+      route.request().url().endsWith("/zirc-exterior-review/site.glb") &&
+      ++attempts === 1
+    )
+      return route.fulfill({ status: 503 });
     await route.continue();
   });
   let walked;
@@ -539,6 +545,8 @@ test("a walk on the collision snapshot survives the detail handoff", async ({
   await page.waitForFunction(() => !!window.__campus, null, { timeout: 90000 });
   const after = await state(page);
   expect(after.view).toBe("first");
+  expect(attempts).toBe(2);
+  expect(after.sceneryBlocks.total).toBe(110);
   for (const i of [0, 2])
     expect(after.player[i]).toBeCloseTo(walked.player[i], 2);
   await expect(page.locator("#directions-open")).toBeVisible();

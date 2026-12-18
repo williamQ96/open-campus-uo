@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-18 - Protect scenery streaming against a temporary site failure
+
+- [Pages deployed ddb0a63](https://github.com/williamQ96/open-campus-uo/actions/runs/50287383353). Three cold runs reached the colored overview at 786, 678 and 718 ms. The first received HTTP 503 for the ZIRC review and used the older scenery path. The next two completed all 110 streamed blocks. Fourteen focused local browser tests passed.
+- Retry a site GLB or descriptor once on HTTP 502, 503 or 504 within its original worker. Respect Retry-After up to three seconds and skip the retry for a longer delay. Keep integrity checks and normal fallback on permanent loss. Added a browser regression injecting the observed ZIRC 503 during early walking. Live results for this change are recorded separately.
+
 ## 2026-12-18 - Keep rig shader compilation out of the first map
 
 - [Pages deployed 57e2ffe](https://github.com/williamQ96/open-campus-uo/actions/runs/50286537321). Three cold runs showed the colored map at 699, 707 and 712 ms, but also a 142–158 ms frame during assembly. The full-load median was 18.47 s. All 611 buildings and 110 scenery blocks loaded each time. Fourteen targeted local browser tests passed on this build.

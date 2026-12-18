@@ -18,7 +18,26 @@ export function readPinnedScene(url, expected) {
 }
 
 async function verifiedBytes(url, expected) {
-  const response = await fetch(url);
+  let response = await fetch(url);
+  // A missing review invalidates the scenery catalog. Absorb one transient
+  // gateway failure inside this worker without widening the site queue.
+  if (
+    /\/site\.(glb|json)$/.test(url) &&
+    [502, 503, 504].includes(response.status)
+  ) {
+    const retry = response.headers.get("Retry-After");
+    const delay =
+      retry === null
+        ? 350
+        : /^\d+$/.test(retry)
+          ? Number(retry) * 1000
+          : Date.parse(retry) - Date.now();
+    if (Number.isFinite(delay) && delay <= 3000) {
+      await response.body?.cancel();
+      await new Promise((resolve) => setTimeout(resolve, Math.max(350, delay)));
+      response = await fetch(url, { cache: "no-cache" });
+    }
+  }
   if (!response.ok) throw new Error("Could not load the exterior scene asset.");
   const data = await response.arrayBuffer();
   const hash = await crypto.subtle.digest("SHA-256", data);
