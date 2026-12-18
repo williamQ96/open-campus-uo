@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-18 - Verify the fast overview on GitHub Pages
+
+- [Pages published d6fba77](https://github.com/williamQ96/open-campus-uo/actions/runs/50287962267). The new bundle was verified in three independent cold Chrome runs at 1920 × 990 on an RTX 5090 with the cache disabled. The complete colored proxy map appeared at 662, 691 and 704 ms. Walking enabled at 1,246, 647 and 658 ms. An independent gesture run confirmed camera rotation by 635 ms and movement by 911 ms.
+- Compared with three bdeab92 runs, median first overview changed from 515 to 595 ms and first detailed building from 711 to 816 ms. Median handoff fell from 9.670 to 7.206 s and full completion from 13.121 to 8.741 s. Completion ranged from 8.459 to 15.018 s on the new release. Transfer rose from 108.01 to 108.94 MB. These network samples are specific to this setup.
+- All three runs loaded 611 buildings without fallback, settled 170/170 reviews, displayed 110/110 scenery blocks and enabled navigation without page errors. The largest frame interval after second three was 58.1 ms. Local checks passed for formatting, build, recorded hashes, 215 unit tests and 14 focused browser regressions including simulated HTTP 503 recovery. No high-detail GLB or modeling queue changed.
+
 ## 2026-12-18 - Protect scenery streaming against a temporary site failure
 
 - [Pages deployed ddb0a63](https://github.com/williamQ96/open-campus-uo/actions/runs/50287383353). Three cold runs reached the colored overview at 786, 678 and 718 ms. The first received HTTP 503 for the ZIRC review and used the older scenery path. The next two completed all 110 streamed blocks. Fourteen focused local browser tests passed.
