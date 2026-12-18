@@ -259,7 +259,8 @@ function updateCameraReadout() {
   compassNeedle.style.transform = `rotate(${bearing}rad)`;
 }
 
-let character = createCharacter();
+let character = createCharacter(),
+  preparedStudent;
 character.root.traverse((object) => {
   if (object.isMesh) object.castShadow = false;
 });
@@ -5031,6 +5032,13 @@ async function loadCampusScene(base, manifest, settings) {
     overviewData?.reviewBounds,
     overviewData?.buildings,
   );
+  // Overlap round trips on slower links. Keep the smaller local buffer
+  // for fast responses so decoding work does not bunch up in one frame.
+  const timing = performance
+    .getEntriesByType("resource")
+    .find((entry) => entry.name.endsWith("/scene/manifest.json"));
+  const highLatency =
+    timing && timing.responseStart - timing.requestStart >= 45;
   const buildingReviews = loadQueued(
     reviewKeys.map((key) => async () => {
       const options = reviewOptions[key];
@@ -5083,7 +5091,7 @@ async function loadCampusScene(base, manifest, settings) {
       available = Math.max(available, 0.06 + 0.39 * ratio);
       if (!overviewRoot) loadingProgress.value = 16 + 46 * ratio;
     },
-    overviewRoot ? 4 : 8,
+    overviewRoot && !highLatency ? 4 : 8,
   ).then((reviews) => reviews.filter(Boolean));
   async function compose(exteriorReview) {
     const sourceScene = exteriorReview
@@ -5477,13 +5485,15 @@ try {
       sceneAssetUrl(import.meta.env.BASE_URL, profile.character.asset_url),
       profile.character,
     );
-    const previous = character.root;
-    character = studentFactory();
-    character.root.position.copy(previous.position);
-    character.root.rotation.copy(previous.rotation);
-    character.root.visible = previous.visible;
-    previous.removeFromParent();
-    (previewWalk ? previewScene : scene).add(character.root);
+    // Keep the animated rig out of the preview renderer. The real scene
+    // warms its skinning shaders in bounded passes before taking over.
+    const student = studentFactory();
+    scene.add(student.root);
+    if (previewWalk) preparedStudent = student;
+    else {
+      character.root.removeFromParent();
+      character = student;
+    }
     const personPath = [
       [-42, -46],
       [-42, -34],
@@ -5920,6 +5930,20 @@ try {
           camera,
           orbit,
         );
+      }
+      if (preparedStudent) {
+        const previous = character.root;
+        character = preparedStudent;
+        preparedStudent = null;
+        character.root.position.copy(previous.position);
+        character.root.rotation.copy(previous.rotation);
+        character.root.visible = previous.visible;
+        previous.removeFromParent();
+        previous.traverse((part) => {
+          if (!part.isMesh) return;
+          part.geometry.dispose();
+          part.material.dispose();
+        });
       }
       if (previewWalk) scene.add(character.root, contactShadow);
       if (canopy) {

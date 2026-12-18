@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-18 - Keep rig shader compilation out of the first map
+
+- [Pages deployed 57e2ffe](https://github.com/williamQ96/open-campus-uo/actions/runs/50286537321). Three cold runs showed the colored map at 699, 707 and 712 ms, but also a 142–158 ms frame during assembly. The full-load median was 18.47 s. All 611 buildings and 110 scenery blocks loaded each time. Fourteen targeted local browser tests passed on this build.
+- A CPU trace showed first-use rendering after loading the detailed avatar. Keep the simple avatar active, prepare the rig in the final scene and carry the pose across at handoff. Overlap up to eight site requests when the manifest time to first byte exceeds 45 ms, retaining four on fast links. Two local Overview runs no longer had a frame over 70 ms after second three. A first-person run still had one 125 ms interval during scenery streaming. This correction awaits its own Pages verification.
+
 ## 2026-12-18 - Colored campus on the first interactive map
 
 - The outdoor page preloads 234,130 bytes of packed geometry, facade tiles and foliage plus a 320,094-byte orthographic ground image. It draws all 611 buildings with area-weighted colors, shared KTX2 RGBA8 window and normal tiles, Meshopt-compressed geometry and 5,987 instanced crown sections. Counts refer to foliage shells, which may share a tree. The loading haze is lighter. Each streaming block retires only its own proxy foliage. Existing high-detail assets, queue order rules and the modeling queues remain intact.
