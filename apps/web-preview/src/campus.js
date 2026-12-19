@@ -157,6 +157,7 @@ let buildings = [],
   focusCameraTarget = null,
   cameraTransition = null,
   selectedMapTarget = null;
+let facadeDetails;
 let campusReady = false,
   previewWalk = false,
   previewScene,
@@ -5979,6 +5980,7 @@ try {
     depth.update(view);
     sceneryReveal?.update(now);
     sceneryStream?.update(now, reducedMotion.matches);
+    facadeDetails?.update(now);
     if (canopy?.update()) canopy = null;
     if (!loading.hidden && progressiveBuildings) {
       const reveal = sceneryReveal?.state();
@@ -6030,6 +6032,27 @@ try {
       (!progressiveBuildings || (available === 1 && !overviewFog?.revealing))
     ) {
       performance.mark("campus:complete");
+      if (!campusScene.reviewMode) {
+        import("./facade-details.js")
+          .then(({ installFacadeDetails }) => {
+            facadeDetails = installFacadeDetails({
+              scene,
+              camera,
+              buildings: buildingRecords,
+              sites: new Set([
+                cascadeReview?.assetSha,
+                ...buildingReviews.map((r) => r.assetSha),
+              ]),
+              fog: presentation?.contextFog,
+              reduced: reducedMotion,
+              base: import.meta.env.BASE_URL,
+            });
+            buildingCard.setDetails(facadeDetails.links);
+          })
+          .catch((error) =>
+            console.warn("Optional facade details unavailable.", error),
+          );
+      }
       loadingProgress.value = 100;
       loading.hidden = true;
     }
@@ -6114,6 +6137,7 @@ try {
   window.__campus = {
     getState: () => ({
       ready: true,
+      facadeDetails: facadeDetails?.state(),
       detailQueue: { ...detailQueue },
       progressiveBuildings: progressiveBuildings?.state(),
       progressiveTerrain: progressiveTerrain?.state(),

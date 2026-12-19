@@ -75,6 +75,7 @@ export async function loadCascadeVolcanologyReview(base, manifest, config) {
     throw new Error("Cascade review nodes are missing.");
 
   return {
+    assetSha: site.sha256,
     link,
     courtyard,
     entrances: Object.fromEntries(

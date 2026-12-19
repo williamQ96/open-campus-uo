@@ -16,6 +16,13 @@ export function createBuildingCard(viewport, camera, { onEnter, onClose }) {
   info.className = "building-card-summary";
   const occupants = document.createElement("p");
   occupants.className = "building-card-occupants";
+  let modelLinks;
+  const models = document.createElement("a");
+  models.className = "building-card-models";
+  models.textContent = "View 3D details ↗";
+  models.target = "_blank";
+  models.rel = "noopener noreferrer";
+  models.hidden = true;
   const source = document.createElement("a");
   source.className = "building-card-source";
   source.target = "_blank";
@@ -23,7 +30,7 @@ export function createBuildingCard(viewport, camera, { onEnter, onClose }) {
   const enter = document.createElement("button");
   enter.className = "building-card-enter";
   enter.textContent = "Enter";
-  card.append(heading, close, info, occupants, source, enter);
+  card.append(heading, close, info, occupants, source, models, enter);
   viewport.append(card);
   for (const type of ["pointerdown", "pointerup", "wheel"])
     card.addEventListener(type, (event) => event.stopPropagation());
@@ -64,6 +71,16 @@ export function createBuildingCard(viewport, camera, { onEnter, onClose }) {
     lastPosition = "";
   let dataset = null;
   function renderInfo() {
+    const component = modelLinks?.get(record.id);
+    models.hidden = !component;
+    if (component)
+      models.href =
+        import.meta.env.BASE_URL +
+        "studies/?building=" +
+        encodeURIComponent(record.id) +
+        "#" +
+        component;
+    else models.removeAttribute("href");
     const details =
       dataset?.version === 1 ? dataset.records?.[record?.id] : null;
     const url = details?.source?.url;
@@ -137,6 +154,10 @@ export function createBuildingCard(viewport, camera, { onEnter, onClose }) {
     }
   }
   return {
+    setDetails(value) {
+      modelLinks = value;
+      if (record) renderInfo();
+    },
     setInfo(value) {
       dataset = value;
       if (record) renderInfo();

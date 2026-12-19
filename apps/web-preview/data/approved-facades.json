@@ -1,0 +1,5918 @@
+[
+  {
+    "id": "backtrim-001",
+    "buildingId": "roof-0de7fadb",
+    "base": "986592d8ccbda0f2ce603fd3af35dcb9438e89b39c673f3ad7688a5714d5fb4f",
+    "inputs": [
+      {
+        "card": "hardware-backtrim-001",
+        "sha256": "d0a40f48b07dfb230561c94e54b2dfe35708b4c11b0883309476b134d84022e9"
+      }
+    ],
+    "sha256": "d0a40f48b07dfb230561c94e54b2dfe35708b4c11b0883309476b134d84022e9",
+    "mount": {
+      "anchor": "south-commons",
+      "center": [
+        267.09996,
+        4.285,
+        223.10742
+      ],
+      "position": [
+        267.09991,
+        2.46,
+        223.2051
+      ],
+      "yaw": -0.0005219,
+      "scale": [
+        0.877366,
+        1.0,
+        0.114865
+      ],
+      "site": "bean-unthank-review/site.glb",
+      "siteSha": "8b4f2385e47d9a52e8d1c27bff13d53d3f540b84c6ec0fb8671a3526fe85b9ee"
+    }
+  },
+  {
+    "id": "backtrim-009",
+    "buildingId": "roof-a55aea46",
+    "base": "0b2653cf3a4e796aee7a45ea1e4cd48729b10cf366429ce0b63804605ec4c5ac",
+    "inputs": [
+      {
+        "card": "hardware-backtrim-009",
+        "sha256": "d062b81f05b4f006722c020b3363615465700b12fc7cdb18410239d23a57dd17"
+      }
+    ],
+    "sha256": "d062b81f05b4f006722c020b3363615465700b12fc7cdb18410239d23a57dd17",
+    "mount": {
+      "anchor": "tennis-west-entrance",
+      "center": [
+        -212.61769,
+        10.083,
+        444.40027
+      ],
+      "position": [
+        -212.71968,
+        8.533,
+        444.40046
+      ],
+      "yaw": -1.5688765,
+      "scale": [
+        0.851568,
+        1.0,
+        0.131885
+      ],
+      "site": "campus-frontage-review/site.glb",
+      "siteSha": "61b9a364b46f530c7b9c7f0892eff102f8ed535acbf799dcec4d30e96b95cd81"
+    }
+  },
+  {
+    "id": "backtrim-018",
+    "buildingId": "roof-453966d5",
+    "base": "0619dd4f5ca5132b17d4aa5c68962f2127d31813577d84b3cf73ddbe08a90899",
+    "inputs": [
+      {
+        "card": "hardware-backtrim-018",
+        "sha256": "242657c52eb2de325310d633679491552c92b4c0a87d9ee5a24d9ec99a9875b3"
+      }
+    ],
+    "sha256": "242657c52eb2de325310d633679491552c92b4c0a87d9ee5a24d9ec99a9875b3",
+    "mount": {
+      "anchor": "llc-south-quad",
+      "center": [
+        -87.87395,
+        3.7,
+        201.48724
+      ],
+      "position": [
+        -87.87386,
+        1.875,
+        201.38822
+      ],
+      "yaw": 3.1407043,
+      "scale": [
+        0.833089,
+        1.0,
+        0.12301
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "backtrim-032",
+    "buildingId": "roof-f61e9b20",
+    "base": "aaef28e7f2ab7c68a1872d6bfed1f9b72a9a896842fa58369f2f6d1c84a2c05a",
+    "inputs": [
+      {
+        "card": "hardware-backtrim-032",
+        "sha256": "3beeed12e6a2cfc1c96b1a9e15215444aaada81efb5113386ab45d0f1f25f5ea"
+      }
+    ],
+    "sha256": "3beeed12e6a2cfc1c96b1a9e15215444aaada81efb5113386ab45d0f1f25f5ea",
+    "mount": {
+      "anchor": "mckenzie-south",
+      "center": [
+        -589.0,
+        3.607,
+        -148.95599
+      ],
+      "position": [
+        -589.0,
+        1.782,
+        -148.85945
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.891149,
+        1.0,
+        0.113636
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "backtrim-038",
+    "buildingId": "roof-9ac93ab7",
+    "base": "b988024c6c50a110a5c1c3b6bedf977b4308547cd26632177d1a8c29886553cb",
+    "inputs": [
+      {
+        "card": "merge-backtrim-038",
+        "sha256": "152c5ead215f66da8c5500d063bdf2194339937c0ddb7b50cb8bf804613e2a5d"
+      }
+    ],
+    "sha256": "152c5ead215f66da8c5500d063bdf2194339937c0ddb7b50cb8bf804613e2a5d",
+    "mount": {
+      "anchor": "gerlinger-hall-east",
+      "center": [
+        -356.59601,
+        10.021,
+        210.74
+      ],
+      "position": [
+        -356.49277,
+        8.471,
+        210.74
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.833588,
+        1.0,
+        0.131173
+      ],
+      "site": "gerlinger-site-review/site.glb",
+      "siteSha": "aa33d00d381f690c7bea3bcf8b740186d707950d0d9bc89cbd2cbb59cdb810c2"
+    }
+  },
+  {
+    "id": "backtrim-040",
+    "buildingId": "context-b0158",
+    "base": "65a767febe9b8b70f9a7a2ea1274424943773278b0943b233777eb461263a398",
+    "inputs": [
+      {
+        "card": "hardware-backtrim-040",
+        "sha256": "7ac49d879d7465f2461f8f22df94ff568f25ad222f9cc66066b0a3759c443049"
+      }
+    ],
+    "sha256": "7ac49d879d7465f2461f8f22df94ff568f25ad222f9cc66066b0a3759c443049",
+    "mount": {
+      "anchor": "scholars-north",
+      "center": [
+        290.56402,
+        6.876,
+        260.41715
+      ],
+      "position": [
+        290.56402,
+        5.051,
+        260.3173
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.87205,
+        1.0,
+        0.114247
+      ],
+      "site": "global-scholars-review/site.glb",
+      "siteSha": "156097e3852fc30b4adb382b1a1f34821de069b39eadbbf11b41952fa4f53a2c"
+    }
+  },
+  {
+    "id": "backtrim-044",
+    "buildingId": "roof-311b157f",
+    "base": "73c0d627839b6759d66437ba13b0e2b3688ede892f6b04a511578b24020072ba",
+    "inputs": [
+      {
+        "card": "merge-backtrim-044",
+        "sha256": "9c102178034e8b0f450548e742a7aeb052854c500cad941f8089a0a9311fc572"
+      }
+    ],
+    "sha256": "9c102178034e8b0f450548e742a7aeb052854c500cad941f8089a0a9311fc572",
+    "mount": {
+      "anchor": "graduate-west",
+      "center": [
+        375.50001,
+        4.443,
+        152.3552
+      ],
+      "position": [
+        375.50001,
+        2.893,
+        152.25517
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.786103,
+        1.0,
+        0.115176
+      ],
+      "site": "graduate-village-review/site.glb",
+      "siteSha": "1264bb13a99b41d37832bcb1ad587b78d826823d80ca8a2fbcdd0afeb08ec3ca"
+    }
+  },
+  {
+    "id": "backtrim-048",
+    "buildingId": "context-b0010",
+    "base": "b2bfc477551ece05fb51517c809976e3af8b81d53ada83039d39f20241e0a946",
+    "inputs": [
+      {
+        "card": "merge-backtrim-048",
+        "sha256": "06a042b0952b5cb69d645d94b1f741547c5e758e5ad81046b2a0fed497fa233e"
+      }
+    ],
+    "sha256": "06a042b0952b5cb69d645d94b1f741547c5e758e5ad81046b2a0fed497fa233e",
+    "mount": {
+      "anchor": "hedco-main",
+      "center": [
+        -645.0,
+        5.525,
+        409.327
+      ],
+      "position": [
+        -644.90251,
+        3.7,
+        409.327
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.832546,
+        1.0,
+        0.132193
+      ],
+      "site": "hedco-exterior-review/site.glb",
+      "siteSha": "c332c90ac78ab5880399f067039b6301be3ef986e3d4cb018083b9890ae3c66e"
+    }
+  },
+  {
+    "id": "backtrim-056",
+    "buildingId": "roof-f52041e8",
+    "base": "859d1b3a5bb4fdb97187bde23e068bfe3c70dbed32fa3de53bd97c42ce7ff706",
+    "inputs": [
+      {
+        "card": "merge-backtrim-056",
+        "sha256": "20b517d4203a62050c6155790edd04df204ea8462e2305fb3aedba2d7eca11fe"
+      },
+      {
+        "card": "hardware-backtrim-056",
+        "sha256": "c47e513fbec17d63f72dfff7a0d1c068d4fd83cd78b94415a3444a1697475fb6"
+      }
+    ],
+    "sha256": "e2ef193c0943a58b5fab002a00ea8867d53b476ec5ec52f678e1d139949ad8f9",
+    "mount": {
+      "anchor": "agate-street",
+      "center": [
+        115.95455,
+        5.134,
+        292.49967
+      ],
+      "position": [
+        115.86715,
+        3.309,
+        292.49955
+      ],
+      "yaw": -1.5721629,
+      "scale": [
+        0.913738,
+        1.0,
+        0.090426
+      ],
+      "site": "knight-law-review/site.glb",
+      "siteSha": "60c8a0c0e10d9952b337a4ef63a293b5586a0e5667e2d200936a991074078879"
+    }
+  },
+  {
+    "id": "backtrim-060",
+    "buildingId": "roof-0a498bf7",
+    "base": "e7de8e17ce751e7daebe6daaea7f0303a6e9ad1330a811a8374f5f89e6bbed3c",
+    "inputs": [
+      {
+        "card": "merge-backtrim-060",
+        "sha256": "34f49e67cd45127070727cda6e6f5605547c38099cb5d86368bde67a679076d2"
+      },
+      {
+        "card": "hardware-backtrim-060",
+        "sha256": "e7ae3ff26e5ca74232f74f4e9e162094241b83d41fab90eaa69b27d5740bf392"
+      }
+    ],
+    "sha256": "b27b9d55e2cfc88098509d9a2ba3a035d3a76211318ee1f2fda777496dba04fc",
+    "mount": {
+      "anchor": "anstett-court",
+      "center": [
+        -531.34998,
+        4.271,
+        -26.49
+      ],
+      "position": [
+        -531.45033,
+        2.721,
+        -26.49
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.849577,
+        1.0,
+        0.116758
+      ],
+      "site": "lillis-complex-review/site.glb",
+      "siteSha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff"
+    }
+  },
+  {
+    "id": "backtrim-066",
+    "buildingId": "context-b0039",
+    "base": "a123a637d2005e30c5f75d2674fff5354ea293fcc942640b1a7403074dbb3137",
+    "inputs": [
+      {
+        "card": "merge-backtrim-066",
+        "sha256": "77338417df894a85053d8ec4f4f8a3fd957fd124cd417a67d503fa4dcd1679c2"
+      },
+      {
+        "card": "hardware-backtrim-066",
+        "sha256": "47d5dfe9a8228e5a413866291b4e411ac4161c49b7a39122afdc3188ba7dec58"
+      }
+    ],
+    "sha256": "597169a3848c96846817fab51ea377dab50b93180fdd6900a7736905519d1a2a",
+    "mount": {
+      "anchor": "computing-north",
+      "center": [
+        -598.787,
+        2.747,
+        -106.794
+      ],
+      "position": [
+        -598.787,
+        0.922,
+        -106.88691
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.842893,
+        1.0,
+        0.083744
+      ],
+      "site": "lillis-complex-review/site.glb",
+      "siteSha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff"
+    }
+  },
+  {
+    "id": "backtrim-070",
+    "buildingId": "roof-0f5fbbd5",
+    "base": "2e35fcd416daa04fb0b4f9e0ec0c9dbd22c2837a3666d7169d9658948de14ea6",
+    "inputs": [
+      {
+        "card": "hardware-backtrim-070",
+        "sha256": "8b6e8642869f5ed27c5f642132f5a6e15e22acd3af75ad4979f0918098af8730"
+      }
+    ],
+    "sha256": "8b6e8642869f5ed27c5f642132f5a6e15e22acd3af75ad4979f0918098af8730",
+    "mount": {
+      "anchor": "cascade-east-court",
+      "center": [
+        -224.209,
+        2.754,
+        -117.02
+      ],
+      "position": [
+        -224.209,
+        1.204,
+        -116.92065
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.815602,
+        1.0,
+        0.125554
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "backtrim-073",
+    "buildingId": "context-b0040",
+    "base": "4e7f73e33c688c0024eaa946f864609d70f79e2a889d14b0175071dcf6be71b4",
+    "inputs": [
+      {
+        "card": "merge-backtrim-073",
+        "sha256": "61a6d5906bff65f4cac3207048e99a66bf020c8228ddda99e52d62ae67d270fd"
+      },
+      {
+        "card": "hardware-backtrim-073",
+        "sha256": "66fa99337a0a511af966205ebeb8dc1578f675e463f13347e4d100806b2d76d2"
+      }
+    ],
+    "sha256": "393fbaaa31fbf1b336d589b0f9d9d138677338bdb8929bcdbe82d3cf365c03fa",
+    "mount": {
+      "anchor": "huestis-west",
+      "center": [
+        -116.41702,
+        3.013,
+        -49.672
+      ],
+      "position": [
+        -116.51637,
+        1.188,
+        -49.672
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.87047,
+        1.0,
+        0.125554
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "backtrim-077",
+    "buildingId": "context-b0045",
+    "base": "c6ac3797b389a50187c4472b60025254b101b38e8f0d987a1e29bbe07b3663cd",
+    "inputs": [
+      {
+        "card": "merge-backtrim-077",
+        "sha256": "7653a693bd723b6a43cef1c14136c730d2a1fbabf2211772d2d0cc1c1b214aa5"
+      },
+      {
+        "card": "hardware-backtrim-077",
+        "sha256": "61709fd127a10e2cd8322fa737a4ce76fa1f9b10b50c05c238fdd550eb05f2aa"
+      }
+    ],
+    "sha256": "13f87aa0757fd79f4605d0cc3cf8c305ac3b07d7cc257df94278747f256a7ce2",
+    "mount": {
+      "anchor": "streisinger-north",
+      "center": [
+        -105.16,
+        2.443,
+        -124.01565
+      ],
+      "position": [
+        -105.16,
+        0.893,
+        -124.115
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.854158,
+        1.0,
+        0.125554
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "backtrim-084",
+    "buildingId": "roof-1f65a447",
+    "base": "14539c5fd4fc1f7bb33573fc2befaedbbd070349d2f2925f6602806a769602dc",
+    "inputs": [
+      {
+        "card": "hardware-backtrim-084",
+        "sha256": "0291cc8531917990e54d454dc1db0e8c11e774d47edbcd006f11c54f8f280d39"
+      }
+    ],
+    "sha256": "0291cc8531917990e54d454dc1db0e8c11e774d47edbcd006f11c54f8f280d39",
+    "mount": {
+      "anchor": "ceramics-west",
+      "center": [
+        -42.08152,
+        -0.734,
+        -339.41019
+      ],
+      "position": [
+        -42.18361,
+        -2.284,
+        -339.40913
+      ],
+      "yaw": -1.5604814,
+      "scale": [
+        0.809872,
+        1.0,
+        0.136766
+      ],
+      "site": "northsite-millrace-review/site.glb",
+      "siteSha": "ccf406a8748e953f5f02fc210acbe401a3a116ffba0721972de5b7db8d84e6c6"
+    }
+  },
+  {
+    "id": "backtrim-086",
+    "buildingId": "roof-17c233f0",
+    "base": "1251625b6f565513a0dec06d8f3581b62043512b60a50af0f15bfeaf3f9969e1",
+    "inputs": [
+      {
+        "card": "merge-backtrim-086",
+        "sha256": "ec589774b99f23df9f7e8cb89ebadfe58c55e33cc36fb6cd4d24171f5950a639"
+      }
+    ],
+    "sha256": "ec589774b99f23df9f7e8cb89ebadfe58c55e33cc36fb6cd4d24171f5950a639",
+    "mount": {
+      "anchor": "uo-annex-north",
+      "center": [
+        -664.59,
+        1.198,
+        -109.29
+      ],
+      "position": [
+        -664.59,
+        -0.352,
+        -109.39543
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.774902,
+        1.0,
+        0.147314
+      ],
+      "site": "office-exterior-review/site.glb",
+      "siteSha": "7317ee627060f11551783d25be5e9e40880b9cd233e50a26ab08c1382518bf3d"
+    }
+  },
+  {
+    "id": "backtrim-087",
+    "buildingId": "roof-11d15952",
+    "base": "db4432be135a48a28c2d14db078b175be00427d6c95d32446b52bae6fb8cdc40",
+    "inputs": [
+      {
+        "card": "hardware-backtrim-087",
+        "sha256": "1fdbf26c8d3479b688e12b0f101996931a659618df0722e869abb22cedfc24ec"
+      }
+    ],
+    "sha256": "1fdbf26c8d3479b688e12b0f101996931a659618df0722e869abb22cedfc24ec",
+    "mount": {
+      "anchor": "oregon-link",
+      "center": [
+        41.94,
+        1.999,
+        -38.586
+      ],
+      "position": [
+        41.94,
+        0.174,
+        -38.48903
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.886364,
+        1.0,
+        0.114094
+      ],
+      "site": "oregon-jaqua-review/site.glb",
+      "siteSha": "c44ee416cce4d60b08ebc6a2ec9157f938568bf92550e20a91c47d6b890254a0"
+    }
+  },
+  {
+    "id": "backtrim-090",
+    "buildingId": "context-b0067",
+    "base": "440f09828163fc963baa1158d3709be0ff9191983794bbcbdfc75ebc9c221ba2",
+    "inputs": [
+      {
+        "card": "merge-backtrim-090",
+        "sha256": "3d3aaf7c53f03abeb148a4b84f07117e8f1c81bd9241da0f3385d1bbb76562fa"
+      }
+    ],
+    "sha256": "3d3aaf7c53f03abeb148a4b84f07117e8f1c81bd9241da0f3385d1bbb76562fa",
+    "mount": {
+      "anchor": "jaqua-south",
+      "center": [
+        132.61,
+        1.786,
+        -19.186
+      ],
+      "position": [
+        132.61,
+        -0.039,
+        -19.08754
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.860771,
+        1.0,
+        0.107323
+      ],
+      "site": "oregon-jaqua-review/site.glb",
+      "siteSha": "c44ee416cce4d60b08ebc6a2ec9157f938568bf92550e20a91c47d6b890254a0"
+    }
+  },
+  {
+    "id": "backtrim-096",
+    "buildingId": "roof-74ecc113",
+    "base": "3166533b288d572386310005c53c2d06bed5a7ca05ae87cc5d43a69c332c16d0",
+    "inputs": [
+      {
+        "card": "hardware-backtrim-096",
+        "sha256": "02b3039cb52ac35a73ecb4b0655b2131d6fbafa94e8a12731022dd2e0cf860b3"
+      }
+    ],
+    "sha256": "02b3039cb52ac35a73ecb4b0655b2131d6fbafa94e8a12731022dd2e0cf860b3",
+    "mount": {
+      "anchor": "lokey-alder",
+      "center": [
+        -703.1956,
+        8.672,
+        323.815
+      ],
+      "position": [
+        -703.29672,
+        6.847,
+        323.815
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.88,
+        1.0,
+        0.120567
+      ],
+      "site": "plc-lokey-tykeson-review/site.glb",
+      "siteSha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8"
+    }
+  },
+  {
+    "id": "backtrim-099",
+    "buildingId": "roof-5bbb5fd1",
+    "base": "4343fb2266071755c0e35a70303fa48bf449675a22f1d95959def9422b18f6fc",
+    "inputs": [
+      {
+        "card": "merge-backtrim-099",
+        "sha256": "2957f3e2ac3b3ef650cea018a759d4b779c8a65dcf769b9a37adfefa3d524ff8"
+      }
+    ],
+    "sha256": "2957f3e2ac3b3ef650cea018a759d4b779c8a65dcf769b9a37adfefa3d524ff8",
+    "mount": {
+      "anchor": "lokey-c-south",
+      "center": [
+        -625.904,
+        9.728,
+        370.76999
+      ],
+      "position": [
+        -625.904,
+        7.903,
+        370.86932
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.868861,
+        1.0,
+        0.124088
+      ],
+      "site": "plc-lokey-tykeson-review/site.glb",
+      "siteSha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8"
+    }
+  },
+  {
+    "id": "backtrim-105",
+    "buildingId": "roof-c1ff8b83",
+    "base": "04ec0d5dc575b92b465711a51b5e06f77ae2e830db74256022ea81291c5173c7",
+    "inputs": [
+      {
+        "card": "merge-backtrim-105",
+        "sha256": "65385e7d5f19f39e791d384a3acfeef9f2d380661fd84f9f7725739abc9af1e2"
+      },
+      {
+        "card": "hardware-backtrim-105",
+        "sha256": "1629b1f632e331de16f26e554dc7b6c4007a9f89f39cd821fe44a13aa4004c54"
+      }
+    ],
+    "sha256": "bd7abcdfd9ffd7e84bf1ef5dc1de0154cd6e6b9b6a57b62ae531ebe1fa571998",
+    "mount": {
+      "anchor": "clinical-south-entry",
+      "center": [
+        -670.10015,
+        9.425,
+        583.29634
+      ],
+      "position": [
+        -670.10023,
+        7.875,
+        583.39894
+      ],
+      "yaw": -0.0007679,
+      "scale": [
+        0.836692,
+        1.0,
+        0.128012
+      ],
+      "site": "public-building-exterior-review/site.glb",
+      "siteSha": "650c722ef0debfd4cc9c4424d5689596ec864c91e0a96a51e140fb6831110044"
+    }
+  },
+  {
+    "id": "backtrim-107",
+    "buildingId": "roof-a997a75f",
+    "base": "89eec618d5f6050f7e8af1c533f00cc7bf508e0b3a4dfc9047344af7ebb03db8",
+    "inputs": [
+      {
+        "card": "merge-backtrim-107",
+        "sha256": "129d451c265aa1ce45b45c17ef515bd5416431827275e7b42e2f5fdc2a79bcb8"
+      }
+    ],
+    "sha256": "129d451c265aa1ce45b45c17ef515bd5416431827275e7b42e2f5fdc2a79bcb8",
+    "mount": {
+      "anchor": "barn-east-bay",
+      "center": [
+        -259.1,
+        12.127,
+        586.4851
+      ],
+      "position": [
+        -259.02609,
+        10.302,
+        586.55626
+      ],
+      "yaw": 0.8043699,
+      "scale": [
+        0.835233,
+        1.0,
+        0.128012
+      ],
+      "site": "public-building-exterior-review/site.glb",
+      "siteSha": "650c722ef0debfd4cc9c4424d5689596ec864c91e0a96a51e140fb6831110044"
+    }
+  },
+  {
+    "id": "backtrim-112",
+    "buildingId": "roof-1c631d7c",
+    "base": "81770e5da48a31ada098c9a689056106f5284b50064b0ffe90f0657d464ace47",
+    "inputs": [
+      {
+        "card": "merge-backtrim-112",
+        "sha256": "795db76bfb5b29f5593e1cd984aed53152769db2d57b55f895f0eb60e47c0574"
+      },
+      {
+        "card": "hardware-backtrim-112",
+        "sha256": "af5ad42c13e32cc2cdcf1525694ed1b4d5125a8cbbb1e5a09ebcc4c223a5ba5c"
+      }
+    ],
+    "sha256": "1a211a88c241f710a43923406b0fee346715967efb8df6bb52d8c3ae2687bcfc",
+    "mount": {
+      "anchor": "olum-main",
+      "center": [
+        161.38956,
+        5.208,
+        415.79923
+      ],
+      "position": [
+        161.28712,
+        3.658,
+        415.79923
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.800708,
+        1.0,
+        0.129179
+      ],
+      "site": "vivian-olum-review/site.glb",
+      "siteSha": "f973ab7d97f9c3a929357053431874d28ed76a411e1db63ed3bde2548b6aa905"
+    }
+  },
+  {
+    "id": "bay-001",
+    "buildingId": "context-b0010",
+    "base": "c0bd9fbd9f7ae6cf28e6421d2bee77875af6ede1d84f1af9eb5c56b7c826b589",
+    "inputs": [
+      {
+        "card": "merge-bay-001",
+        "sha256": "feb7ca122d3dc036f63338bb474282a3922ba1ed3afd04543ddfcb4c8ccf06f8"
+      }
+    ],
+    "sha256": "feb7ca122d3dc036f63338bb474282a3922ba1ed3afd04543ddfcb4c8ccf06f8",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -669.86749,
+        13.64,
+        460.72
+      ],
+      "position": [
+        -669.86749,
+        12.1,
+        460.6855
+      ],
+      "yaw": -3.1415927,
+      "scale": [
+        0.861827,
+        0.895349,
+        0.283333
+      ],
+      "site": "hedco-exterior-review/site.glb",
+      "siteSha": "c332c90ac78ab5880399f067039b6301be3ef986e3d4cb018083b9890ae3c66e"
+    }
+  },
+  {
+    "id": "bay-005",
+    "buildingId": "context-b0067",
+    "base": "b894b4d2a461da28c9b328dc7a494a71c1d53b95382b60612d37b2e37e92b9a8",
+    "inputs": [
+      {
+        "card": "merge-bay-005",
+        "sha256": "3f98fd501423fa9f1fc6209b062fdddf56e3f81cb92568f855119e6abf33b444"
+      }
+    ],
+    "sha256": "3f98fd501423fa9f1fc6209b062fdddf56e3f81cb92568f855119e6abf33b444",
+    "unplaced": "overlaps entrance"
+  },
+  {
+    "id": "bay-010",
+    "buildingId": "roof-03ecaaba",
+    "base": "59c29233a5a4832b33840dfe38e21e4effc3ad5019cbae0ee774b1c9f253d1ba",
+    "inputs": [
+      {
+        "card": "merge-bay-010",
+        "sha256": "c2f8cb01059784b8df627a6ac2b906c54d068c0fb3da233708debdba527a7092"
+      }
+    ],
+    "sha256": "c2f8cb01059784b8df627a6ac2b906c54d068c0fb3da233708debdba527a7092",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        430.95633,
+        4.93358,
+        162.45332
+      ],
+      "position": [
+        430.95649,
+        4.22158,
+        162.48782
+      ],
+      "yaw": 0.0045909,
+      "scale": [
+        0.63075,
+        0.8,
+        0.283333
+      ],
+      "site": "graduate-village-review/site.glb",
+      "siteSha": "1264bb13a99b41d37832bcb1ad587b78d826823d80ca8a2fbcdd0afeb08ec3ca"
+    }
+  },
+  {
+    "id": "bay-013",
+    "buildingId": "roof-0f5fbbd5",
+    "base": "287d76690700e9fe4b9c772f8e81efe16e9ad3d076b030bc94615072543616f1",
+    "inputs": [
+      {
+        "card": "merge-bay-013",
+        "sha256": "04da5124b16c26ac16b08827ddea19fadbdd662b552c0da2430a45d8d150c1db"
+      }
+    ],
+    "sha256": "04da5124b16c26ac16b08827ddea19fadbdd662b552c0da2430a45d8d150c1db",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -233.272,
+        2.46562,
+        -130.68993
+      ],
+      "position": [
+        -233.3065,
+        1.33902,
+        -130.68993
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.869384,
+        0.863295,
+        0.283333
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "bay-015",
+    "buildingId": "roof-17c233f0",
+    "base": "66448ffe16c4ee8cac486671c0ad20f5f3fab5a33e8fe726e7e6f1f5f5ac6b41",
+    "inputs": [
+      {
+        "card": "merge-bay-015",
+        "sha256": "718a6446c612be16316897d19fdd465ccfe05309b1dc7f08181abde2f5bcf66c"
+      }
+    ],
+    "sha256": "718a6446c612be16316897d19fdd465ccfe05309b1dc7f08181abde2f5bcf66c",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -668.53833,
+        1.38796,
+        -109.264
+      ],
+      "position": [
+        -668.53833,
+        0.52796,
+        -109.2985
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.848617,
+        0.826923,
+        0.283333
+      ],
+      "site": "office-exterior-review/site.glb",
+      "siteSha": "7317ee627060f11551783d25be5e9e40880b9cd233e50a26ab08c1382518bf3d"
+    }
+  },
+  {
+    "id": "bay-018",
+    "buildingId": "roof-1f65a447",
+    "base": "73bb4fdd18c5035346c68dabb47e3e6d8b3e4473ecf74dd45e257f68dd0cb21c",
+    "inputs": [
+      {
+        "card": "merge-bay-018",
+        "sha256": "779f508db92be53081601bce533eb6acf4764e3930fb8165eeba4db47e00b1a8"
+      }
+    ],
+    "sha256": "779f508db92be53081601bce533eb6acf4764e3930fb8165eeba4db47e00b1a8",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -40.13087,
+        3.024,
+        -334.29901
+      ],
+      "position": [
+        -40.13087,
+        2.193,
+        -334.26451
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.709319,
+        0.822772,
+        0.283333
+      ],
+      "site": "northsite-millrace-review/site.glb",
+      "siteSha": "ccf406a8748e953f5f02fc210acbe401a3a116ffba0721972de5b7db8d84e6c6"
+    }
+  },
+  {
+    "id": "bay-025",
+    "buildingId": "roof-399c648e",
+    "base": "4cd08db0dba00b7e2657b355cd7d2552f21e90d7cea768f9e2c9d1c6289aaea6",
+    "inputs": [
+      {
+        "card": "merge-bay-025",
+        "sha256": "5bf795df2c2a47c61d4cc2074a06c1a1c580bb10296066a0a1edfb60c6361aef"
+      }
+    ],
+    "sha256": "5bf795df2c2a47c61d4cc2074a06c1a1c580bb10296066a0a1edfb60c6361aef",
+    "unplaced": "unpaired pane faces"
+  },
+  {
+    "id": "bay-028",
+    "buildingId": "roof-556799cc",
+    "base": "7327d82765650472c98abdb076244411146e6c0b066ce84e68d1ad3215283422",
+    "inputs": [
+      {
+        "card": "merge-bay-028",
+        "sha256": "b26c8aaabeaa0804dfcb9c1efd83cb2356e6e8ac60b4cfaab891778ec67e1b26"
+      }
+    ],
+    "sha256": "b26c8aaabeaa0804dfcb9c1efd83cb2356e6e8ac60b4cfaab891778ec67e1b26",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -362.495,
+        16.64788,
+        -21.15
+      ],
+      "position": [
+        -362.5295,
+        15.4612,
+        -21.15
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.807229,
+        0.869359,
+        0.283333
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "bay-036",
+    "buildingId": "roof-9017feee",
+    "base": "f057a0802b4bcc08c46c79f2c292a425d34453916a04e53c62c9a29e2d77ebca",
+    "inputs": [
+      {
+        "card": "merge-bay-036",
+        "sha256": "72dbe6724540c184572b68c1cf79ba16d983751ea1b83c5dd770a07db57099f3"
+      }
+    ],
+    "sha256": "72dbe6724540c184572b68c1cf79ba16d983751ea1b83c5dd770a07db57099f3",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -437.07901,
+        15.97,
+        -128.975
+      ],
+      "position": [
+        -437.04451,
+        14.58,
+        -128.975
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.807236,
+        0.885351,
+        0.283333
+      ],
+      "site": "heritage-miller-review/site.glb",
+      "siteSha": "8d17cb6a60ef4110b1f6f9920e0711dd908158d340ce06234489b91556719f1f"
+    }
+  },
+  {
+    "id": "bay-037",
+    "buildingId": "roof-9ac93ab7",
+    "base": "7b195cfd2ec94408c6618a53574eb1d8e170998753025999f6c3a4fb08e01869",
+    "inputs": [
+      {
+        "card": "merge-bay-037",
+        "sha256": "93f6165e5aff1dddfbd7487df8adb1b4a9609b54f46041fb2d360224a8f65ba1"
+      }
+    ],
+    "sha256": "93f6165e5aff1dddfbd7487df8adb1b4a9609b54f46041fb2d360224a8f65ba1",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -442.45401,
+        15.92,
+        198.57
+      ],
+      "position": [
+        -442.48851,
+        14.53,
+        198.57
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.823207,
+        0.88535,
+        0.283333
+      ],
+      "site": "gerlinger-site-review/site.glb",
+      "siteSha": "aa33d00d381f690c7bea3bcf8b740186d707950d0d9bc89cbd2cbb59cdb810c2"
+    }
+  },
+  {
+    "id": "bay-043",
+    "buildingId": "roof-e5accf83",
+    "base": "618b6446525f4073275d304121efd6512db6e0a83b471a44319d1581a7e87ca5",
+    "inputs": [
+      {
+        "card": "merge-bay-043",
+        "sha256": "fdbb901294bd9676a43715f97eb4e4f83c5bd6d06950d3e8f3baed9777f85c2f"
+      }
+    ],
+    "sha256": "fdbb901294bd9676a43715f97eb4e4f83c5bd6d06950d3e8f3baed9777f85c2f",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -339.32314,
+        7.83877,
+        50.20996
+      ],
+      "position": [
+        -339.29928,
+        6.87877,
+        50.18504
+      ],
+      "yaw": 2.3779432,
+      "scale": [
+        0.738062,
+        0.842105,
+        0.283333
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "bay-045",
+    "buildingId": "roof-f37c4e05",
+    "base": "c6ae4b8571c9384b9231e2a7116609063dcbd67a47f6e798169e25ead5b8428b",
+    "inputs": [
+      {
+        "card": "merge-bay-045",
+        "sha256": "518cdb2f1bff431deccdbaeee9791e36d69f6284733f480c2049828dc0b68fbb"
+      }
+    ],
+    "sha256": "518cdb2f1bff431deccdbaeee9791e36d69f6284733f480c2049828dc0b68fbb",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -40.14715,
+        0.1373,
+        -358.06194
+      ],
+      "position": [
+        -40.14713,
+        -0.2227,
+        -358.02744
+      ],
+      "yaw": 0.0005071,
+      "scale": [
+        0.752249,
+        0.666667,
+        0.283333
+      ],
+      "site": "northsite-millrace-review/site.glb",
+      "siteSha": "ccf406a8748e953f5f02fc210acbe401a3a116ffba0721972de5b7db8d84e6c6"
+    }
+  },
+  {
+    "id": "bay-046",
+    "buildingId": "roof-f42d2ea3",
+    "base": "bee60d61cc48117581e56f77d509a36a7361be5d2f0dedd159309c2ef746106c",
+    "inputs": [
+      {
+        "card": "merge-bay-046",
+        "sha256": "89194f6a2d3b01cd9e85d4c6730653fe754088983215d43888a90d4d5191228f"
+      }
+    ],
+    "sha256": "89194f6a2d3b01cd9e85d4c6730653fe754088983215d43888a90d4d5191228f",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -239.088,
+        4.4,
+        -109.53
+      ],
+      "position": [
+        -239.088,
+        3.445,
+        -109.4955
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.731088,
+        0.84141,
+        0.283333
+      ],
+      "site": "cascade-volcanology-review/site.glb",
+      "siteSha": "15ec2b4d59b149779c51b0ced4d504419cd110652c481948af075608db3c554f"
+    }
+  },
+  {
+    "id": "bay-047",
+    "buildingId": "roof-f52041e8",
+    "base": "031919c24f4ebc82fbfd655c8aecc3c1700df6ce4d954a11b9719980e1faf848",
+    "inputs": [
+      {
+        "card": "merge-bay-047",
+        "sha256": "798ea475a78d7074fd3ac26dc5691a807b731599f33a95e9002064cb1f098fd5"
+      }
+    ],
+    "sha256": "798ea475a78d7074fd3ac26dc5691a807b731599f33a95e9002064cb1f098fd5",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        124.06526,
+        7.54191,
+        268.71848
+      ],
+      "position": [
+        124.06528,
+        6.30191,
+        268.68398
+      ],
+      "yaw": 3.1408843,
+      "scale": [
+        0.682514,
+        0.873239,
+        0.283333
+      ],
+      "site": "knight-law-review/site.glb",
+      "siteSha": "60c8a0c0e10d9952b337a4ef63a293b5586a0e5667e2d200936a991074078879"
+    }
+  },
+  {
+    "id": "bay-050",
+    "buildingId": "uo-035",
+    "base": "e3fedd881f124307beb223f1f16f13dcb5e8598ba4b52638ca7078f7a5c97649",
+    "inputs": [
+      {
+        "card": "merge-bay-050",
+        "sha256": "a82a3ea282b4bd40d76a44f65b4b1cecebd80fa2c04d8f1e6eccb1f68eaa44a7"
+      }
+    ],
+    "sha256": "a82a3ea282b4bd40d76a44f65b4b1cecebd80fa2c04d8f1e6eccb1f68eaa44a7",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -294.28401,
+        5.115,
+        -102.901
+      ],
+      "position": [
+        -294.28401,
+        4.34,
+        -102.8665
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.71992,
+        0.811518,
+        0.283333
+      ],
+      "site": "lawrence-science-review/site.glb",
+      "siteSha": "a39df016f8326df02eed41b68187108ebff4ac1e8590dad2750db9028efccce4"
+    }
+  },
+  {
+    "id": "bay-053",
+    "buildingId": "context-b0020",
+    "base": "95b0e8c942d24772976059f6ee142edfe6c0610be368f4741ad7cc5f62e7e334",
+    "inputs": [
+      {
+        "card": "merge-bay-053",
+        "sha256": "d47a55e8a1cb5da30057e13712d1b60c0c6aa1d0bd2a2a86570f621a2c2869bf"
+      }
+    ],
+    "sha256": "d47a55e8a1cb5da30057e13712d1b60c0c6aa1d0bd2a2a86570f621a2c2869bf",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -239.131,
+        14.51736,
+        456.17
+      ],
+      "position": [
+        -239.0965,
+        14.18236,
+        456.17
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.780811,
+        0.650486,
+        0.283333
+      ],
+      "site": "athletic-exterior-review/site.glb",
+      "siteSha": "96d66bbde7a44bbcb2e0aa7551cb20ffee9ef8ef56612bc021acdf5d9356db2c"
+    }
+  },
+  {
+    "id": "bay-054",
+    "buildingId": "context-b0039",
+    "base": "ea8a5f8ab74889f90c35bdb4ec0d77be7b882edd365bcbafbf0a834936cb432f",
+    "inputs": [
+      {
+        "card": "merge-bay-054",
+        "sha256": "abf2989320e3af91c0a51949871e10fc85cf5cb9c2eb2f62393dfa1cdf9c6e4f"
+      }
+    ],
+    "sha256": "abf2989320e3af91c0a51949871e10fc85cf5cb9c2eb2f62393dfa1cdf9c6e4f",
+    "unplaced": "overlaps entrance"
+  },
+  {
+    "id": "bay-055",
+    "buildingId": "context-b0158",
+    "base": "94e9873900f246f0f62a3c7025808c7a36648c52e83ede5585da995978687654",
+    "inputs": [
+      {
+        "card": "merge-bay-055",
+        "sha256": "1649e48fa6e1cf39c1898e45b8f5bd3ee0a741276218bd1b2f42b5617e29c05e"
+      }
+    ],
+    "sha256": "1649e48fa6e1cf39c1898e45b8f5bd3ee0a741276218bd1b2f42b5617e29c05e",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        330.33714,
+        9.85,
+        350.92847
+      ],
+      "position": [
+        330.37164,
+        9.38,
+        350.92853
+      ],
+      "yaw": 1.5688245,
+      "scale": [
+        0.756378,
+        0.723077,
+        0.283333
+      ],
+      "site": "global-scholars-review/site.glb",
+      "siteSha": "156097e3852fc30b4adb382b1a1f34821de069b39eadbbf11b41952fa4f53a2c"
+    }
+  },
+  {
+    "id": "bay-057",
+    "buildingId": "roof-0a498bf7",
+    "base": "a408d0ac512ee9f862ee348d7e3d0a060ac9ad6c60f0b5949954663df2c07f92",
+    "inputs": [
+      {
+        "card": "merge-bay-057",
+        "sha256": "ad5464759fd0bb3498de52981f96aca1e923dfcbad0719729ef8bbaec533089f"
+      }
+    ],
+    "sha256": "ad5464759fd0bb3498de52981f96aca1e923dfcbad0719729ef8bbaec533089f",
+    "unplaced": "overlaps entrance"
+  },
+  {
+    "id": "bay-059",
+    "buildingId": "roof-11d15952",
+    "base": "1540e58ea6338aa975ccf6e57f705161254a370e6d2728feba68b1b838e329f9",
+    "inputs": [
+      {
+        "card": "merge-bay-059",
+        "sha256": "4fe5e8849c1b5e61b7b3fd658b07d725a1a4d447b5102faeeeae23bfdabb8294"
+      }
+    ],
+    "sha256": "4fe5e8849c1b5e61b7b3fd658b07d725a1a4d447b5102faeeeae23bfdabb8294",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        2.332,
+        1.637,
+        -37.16333
+      ],
+      "position": [
+        2.3665,
+        0.912,
+        -37.16333
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.765195,
+        0.801105,
+        0.283333
+      ],
+      "site": "oregon-jaqua-review/site.glb",
+      "siteSha": "c44ee416cce4d60b08ebc6a2ec9157f938568bf92550e20a91c47d6b890254a0"
+    }
+  },
+  {
+    "id": "bay-060",
+    "buildingId": "roof-29dae856",
+    "base": "f39054557925576193cec4036374f154e0d96728ad9e10f76002dc05ccb5fbdc",
+    "inputs": [
+      {
+        "card": "merge-bay-060",
+        "sha256": "a0ea4f649ea8f67af11ddfc1dfdbe2488756fa4a430e95abdc42c53573dedda4"
+      }
+    ],
+    "sha256": "a0ea4f649ea8f67af11ddfc1dfdbe2488756fa4a430e95abdc42c53573dedda4",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        51.54095,
+        2.38005,
+        13.916
+      ],
+      "position": [
+        51.54106,
+        1.38005,
+        13.8815
+      ],
+      "yaw": 3.1384515,
+      "scale": [
+        0.882368,
+        0.847458,
+        0.283333
+      ],
+      "site": "campus-frontage-review/site.glb",
+      "siteSha": "61b9a364b46f530c7b9c7f0892eff102f8ed535acbf799dcec4d30e96b95cd81"
+    }
+  },
+  {
+    "id": "bay-063",
+    "buildingId": "roof-34f891de",
+    "base": "0f2734dbc83e8197a48d16160dcef00ed34c0691dfed2f5d27ca767b8dfcc57c",
+    "inputs": [
+      {
+        "card": "merge-bay-063",
+        "sha256": "4b22fe1b8ad23b0b32ac66b14cd111f6d3ec632f89f3c30112e5e7b43b817e04"
+      }
+    ],
+    "sha256": "4b22fe1b8ad23b0b32ac66b14cd111f6d3ec632f89f3c30112e5e7b43b817e04",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -201.39703,
+        3.1769,
+        -21.24424
+      ],
+      "position": [
+        -201.4214,
+        1.83235,
+        -21.26867
+      ],
+      "yaw": -2.3574361,
+      "scale": [
+        0.880458,
+        0.881672,
+        0.283333
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "bay-064",
+    "buildingId": "roof-399c648e",
+    "base": "b4b91e4d4fd34ef80e50dc340cc7ae3671b1161bd2c741696ff4efdfae88ecdf",
+    "inputs": [
+      {
+        "card": "merge-bay-064",
+        "sha256": "6211ebe32dfe1deb87dac85376a03e8aa1ab8d4a139fda9796c54398dfbff548"
+      }
+    ],
+    "sha256": "6211ebe32dfe1deb87dac85376a03e8aa1ab8d4a139fda9796c54398dfbff548",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -438.48001,
+        7.042,
+        -184.5
+      ],
+      "position": [
+        -438.44551,
+        6.272,
+        -184.5
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.649787,
+        0.810526,
+        0.283333
+      ],
+      "site": "heritage-miller-review/site.glb",
+      "siteSha": "8d17cb6a60ef4110b1f6f9920e0711dd908158d340ce06234489b91556719f1f"
+    }
+  },
+  {
+    "id": "bay-066",
+    "buildingId": "roof-556799cc",
+    "base": "198f7dada77e8badbb341d09737bb2f66869311f861196c2eae542f9da7b5ebe",
+    "inputs": [
+      {
+        "card": "merge-bay-066",
+        "sha256": "d767fe84ff56d787d25a0d44093795a54e05a71e1060c88b6435e95b92f0dc53"
+      }
+    ],
+    "sha256": "d767fe84ff56d787d25a0d44093795a54e05a71e1060c88b6435e95b92f0dc53",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -339.90926,
+        12.14305,
+        -24.57485
+      ],
+      "position": [
+        -339.87476,
+        11.4546,
+        -24.57483
+      ],
+      "yaw": 1.5703372,
+      "scale": [
+        0.77931,
+        0.791321,
+        0.283333
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "bay-069",
+    "buildingId": "roof-75e776d0",
+    "base": "f272821ad351f1de80c820f54422cdf2371c6291e0eee721f0255803f06ee877",
+    "inputs": [
+      {
+        "card": "merge-bay-069",
+        "sha256": "ee1205474344d4c3b924ff11b62a1666a0b02ed05695361e9a9bdcd0eaceeed8"
+      }
+    ],
+    "sha256": "ee1205474344d4c3b924ff11b62a1666a0b02ed05695361e9a9bdcd0eaceeed8",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -577.2171,
+        2.577,
+        -19.0008
+      ],
+      "position": [
+        -577.21712,
+        1.515,
+        -18.9663
+      ],
+      "yaw": -0.000423,
+      "scale": [
+        0.709118,
+        0.856452,
+        0.283333
+      ],
+      "site": "lillis-complex-review/site.glb",
+      "siteSha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff"
+    }
+  },
+  {
+    "id": "bay-071",
+    "buildingId": "roof-9017feee",
+    "base": "c5c2c4168259b7371ab239a308fdd1ea26105b2015a22c71dddc8c8322be4dc4",
+    "inputs": [
+      {
+        "card": "merge-bay-071",
+        "sha256": "501ecd624d589f558fd53f7d921c5fb8d9d6da7a24f2035020cf2e6eb6f1bdbd"
+      }
+    ],
+    "sha256": "501ecd624d589f558fd53f7d921c5fb8d9d6da7a24f2035020cf2e6eb6f1bdbd",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -472.88,
+        7.958,
+        -124.38
+      ],
+      "position": [
+        -472.9145,
+        7.188,
+        -124.38
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.693079,
+        0.810526,
+        0.283333
+      ],
+      "site": "heritage-miller-review/site.glb",
+      "siteSha": "8d17cb6a60ef4110b1f6f9920e0711dd908158d340ce06234489b91556719f1f"
+    }
+  },
+  {
+    "id": "bay-073",
+    "buildingId": "roof-c1ff8b83",
+    "base": "832f7a794005f91bd8c42bd0f9166b63feebd939b01d4ffd96a8ee7406385733",
+    "inputs": [
+      {
+        "card": "merge-bay-073",
+        "sha256": "3848f8fa77880d69656e4fe72739821266db9ef7d0923c73c8d9e29d365ed7de"
+      }
+    ],
+    "sha256": "3848f8fa77880d69656e4fe72739821266db9ef7d0923c73c8d9e29d365ed7de",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -692.72131,
+        15.235,
+        566.59649
+      ],
+      "position": [
+        -692.75581,
+        14.45,
+        566.59647
+      ],
+      "yaw": -1.5715662,
+      "scale": [
+        0.8467,
+        0.813472,
+        0.283333
+      ],
+      "site": "public-building-exterior-review/site.glb",
+      "siteSha": "650c722ef0debfd4cc9c4424d5689596ec864c91e0a96a51e140fb6831110044"
+    }
+  },
+  {
+    "id": "bay-074",
+    "buildingId": "roof-d2f88f9e",
+    "base": "399a2e0d9002bcc4cbfaa477b09d2e0848a07979e69d16f51320d3f665d52c1a",
+    "inputs": [
+      {
+        "card": "merge-bay-074",
+        "sha256": "ed855b42a0e8859b28e826590505c48475c293899fdb01128d33317cca7b291d"
+      }
+    ],
+    "sha256": "ed855b42a0e8859b28e826590505c48475c293899fdb01128d33317cca7b291d",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -66.57786,
+        6.6833,
+        122.309
+      ],
+      "position": [
+        -66.57783,
+        5.8993,
+        122.2745
+      ],
+      "yaw": 3.1405839,
+      "scale": [
+        0.802702,
+        0.812435,
+        0.283333
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "bay-076",
+    "buildingId": "roof-e5accf83",
+    "base": "087d5feafc15acea60092af6dd80909c757b801e72c04c4f878c1831263c6848",
+    "inputs": [
+      {
+        "card": "merge-bay-076",
+        "sha256": "562064e72c6c65e84a97d1a18866947e746991f5b9fe9cc243bd58369d343b46"
+      }
+    ],
+    "sha256": "562064e72c6c65e84a97d1a18866947e746991f5b9fe9cc243bd58369d343b46",
+    "unplaced": "overlaps entrance"
+  },
+  {
+    "id": "bay-080",
+    "buildingId": "uo-035",
+    "base": "1166dcbc6c0b6c15041c70222e3d6660b98597c48c2536810d2c7173a42bf0ae",
+    "inputs": [
+      {
+        "card": "merge-bay-080",
+        "sha256": "aba4f68c1c85b40efb8beedac91f7702bd6e5c5de09b02734b1144bbd1ffef34"
+      }
+    ],
+    "sha256": "aba4f68c1c85b40efb8beedac91f7702bd6e5c5de09b02734b1144bbd1ffef34",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -295.60901,
+        6.87221,
+        -112.79
+      ],
+      "position": [
+        -295.64214,
+        5.655,
+        -112.79
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.771831,
+        0.872553,
+        0.274194
+      ],
+      "site": "lawrence-science-review/site.glb",
+      "siteSha": "a39df016f8326df02eed41b68187108ebff4ac1e8590dad2750db9028efccce4"
+    }
+  },
+  {
+    "id": "bay-081",
+    "buildingId": "uo-036",
+    "base": "c62c9c97c7aaeb40b813aaadeba40a510693c320e9560a2d09ba807af19d93be",
+    "inputs": [
+      {
+        "card": "merge-bay-081",
+        "sha256": "d1ec7164a9692fba44b25f475a9f3ac7f628b50a2f0afc3bac5862ccda535c79"
+      }
+    ],
+    "sha256": "d1ec7164a9692fba44b25f475a9f3ac7f628b50a2f0afc3bac5862ccda535c79",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -273.159,
+        8.44,
+        -56.016
+      ],
+      "position": [
+        -273.1935,
+        7.07,
+        -56.016
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.774285,
+        0.883871,
+        0.283333
+      ],
+      "site": "lawrence-science-review/site.glb",
+      "siteSha": "a39df016f8326df02eed41b68187108ebff4ac1e8590dad2750db9028efccce4"
+    }
+  },
+  {
+    "id": "bay-082",
+    "buildingId": "context-b0039",
+    "base": "219b4152d0a8442542ed69350aeba34c17585c30b0643c4204f0f7c70bde5703",
+    "inputs": [
+      {
+        "card": "merge-bay-082",
+        "sha256": "b92ccf441760a7e6077b66c056c943bab9424a543942d8d83a9a9365187ac8f9"
+      }
+    ],
+    "sha256": "b92ccf441760a7e6077b66c056c943bab9424a543942d8d83a9a9365187ac8f9",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -602.186,
+        2.74263,
+        -112.146
+      ],
+      "position": [
+        -602.186,
+        1.56263,
+        -112.1805
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.694216,
+        0.867647,
+        0.283333
+      ],
+      "site": "lillis-complex-review/site.glb",
+      "siteSha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff"
+    }
+  },
+  {
+    "id": "bay-083",
+    "buildingId": "context-b0158",
+    "base": "e3085dd6dd7c07cc6d48e61d87c3bde2af252f2a33670bf9457d0f089a047dad",
+    "inputs": [
+      {
+        "card": "merge-bay-083",
+        "sha256": "393e673e22567569e22c656b59332234f72cb80f490eac296eda296a8c2ee2d4"
+      }
+    ],
+    "sha256": "393e673e22567569e22c656b59332234f72cb80f490eac296eda296a8c2ee2d4",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        268.37321,
+        9.23,
+        265.91226
+      ],
+      "position": [
+        268.33872,
+        8.63,
+        265.91184
+      ],
+      "yaw": -1.5830347,
+      "scale": [
+        0.839113,
+        0.769231,
+        0.283333
+      ],
+      "site": "global-scholars-review/site.glb",
+      "siteSha": "156097e3852fc30b4adb382b1a1f34821de069b39eadbbf11b41952fa4f53a2c"
+    }
+  },
+  {
+    "id": "bay-084",
+    "buildingId": "roof-0a498bf7",
+    "base": "94fa791205cfe317091ccf4240c3012fcb877f5638389dfd4c4e6acf80d4154a",
+    "inputs": [
+      {
+        "card": "merge-bay-084",
+        "sha256": "301447995afaf3fa1048d7464dd2663f5f5a60854c7e19c30863d6b80e1d58d5"
+      }
+    ],
+    "sha256": "301447995afaf3fa1048d7464dd2663f5f5a60854c7e19c30863d6b80e1d58d5",
+    "unplaced": "overlaps entrance"
+  },
+  {
+    "id": "bay-086",
+    "buildingId": "roof-453966d5",
+    "base": "b82956249928811b4b912c71bf23d0a34f50aacf57c13a90053bc837440c7a43",
+    "inputs": [
+      {
+        "card": "merge-bay-086",
+        "sha256": "239401587a53b01ebc21f10ae1e7ff540eb3ec01ba4d76b90af591b7ddd681a3"
+      }
+    ],
+    "sha256": "239401587a53b01ebc21f10ae1e7ff540eb3ec01ba4d76b90af591b7ddd681a3",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -91.70815,
+        6.70027,
+        224.95018
+      ],
+      "position": [
+        -91.67365,
+        5.91627,
+        224.95023
+      ],
+      "yaw": 1.5695079,
+      "scale": [
+        0.731499,
+        0.812435,
+        0.283333
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "bay-087",
+    "buildingId": "roof-556799cc",
+    "base": "9935534c28949a8d46d1d41c24619cddcae9ea8bd0d7acc4161f092eeaab1d3c",
+    "inputs": [
+      {
+        "card": "merge-bay-087",
+        "sha256": "ab07de507a8429d39542f578a8f151c87bf5de7fdf1d82a2c50d534ded261f2f"
+      }
+    ],
+    "sha256": "ab07de507a8429d39542f578a8f151c87bf5de7fdf1d82a2c50d534ded261f2f",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -363.06754,
+        6.0146,
+        -52.98765
+      ],
+      "position": [
+        -363.06752,
+        5.1146,
+        -53.02215
+      ],
+      "yaw": 3.1411352,
+      "scale": [
+        0.713754,
+        0.833333,
+        0.283333
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "bay-090",
+    "buildingId": "roof-75e776d0",
+    "base": "0574334003ad2ce6eac8b7207952cb2fe7e33c1a55e72326e3b64253ddebb0fd",
+    "inputs": [
+      {
+        "card": "merge-bay-090",
+        "sha256": "6380e6301b2d61122bb95f2f3d7bff4093fbaaba978e1366c8e2023d23aedb9e"
+      }
+    ],
+    "sha256": "6380e6301b2d61122bb95f2f3d7bff4093fbaaba978e1366c8e2023d23aedb9e",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -564.94632,
+        3.939,
+        -26.61733
+      ],
+      "position": [
+        -564.91182,
+        3.169,
+        -26.6173
+      ],
+      "yaw": 1.5698438,
+      "scale": [
+        0.724348,
+        0.810526,
+        0.283333
+      ],
+      "site": "lillis-complex-review/site.glb",
+      "siteSha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff"
+    }
+  },
+  {
+    "id": "bay-091",
+    "buildingId": "roof-7ffcf31b",
+    "base": "6818250cfff746f9b9233dfd24eaac6d36679a5b15e542f4bbb0f4e1b5cd0a1b",
+    "inputs": [
+      {
+        "card": "merge-bay-091",
+        "sha256": "74716269124f638f94b3c6f94e8c99a2563d1660615fdf784d1c9f0299c12895"
+      }
+    ],
+    "sha256": "74716269124f638f94b3c6f94e8c99a2563d1660615fdf784d1c9f0299c12895",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -613.66998,
+        6.89,
+        31.077
+      ],
+      "position": [
+        -613.66998,
+        5.52,
+        31.1115
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.837576,
+        0.883871,
+        0.283333
+      ],
+      "site": "memorial-quad-review/site.glb",
+      "siteSha": "8fb1bb29efab97dd91d5ed3e9051608cb01049a0ea56585b86f6ab6d33670b53"
+    }
+  },
+  {
+    "id": "bay-092",
+    "buildingId": "roof-9017feee",
+    "base": "22be1909ed13869c907b23791bad6d31c32a0975145bd2f8fd756f925ebea814",
+    "inputs": [
+      {
+        "card": "merge-bay-092",
+        "sha256": "31da71bd089e800c3ef47d999a41e7a91a054dd5250ccb395319ebd642d265cc"
+      }
+    ],
+    "sha256": "31da71bd089e800c3ef47d999a41e7a91a054dd5250ccb395319ebd642d265cc",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -473.021,
+        26.0325,
+        -123.85
+      ],
+      "position": [
+        -473.0555,
+        25.27,
+        -123.85
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.748029,
+        0.81117,
+        0.283333
+      ],
+      "site": "heritage-miller-review/site.glb",
+      "siteSha": "8d17cb6a60ef4110b1f6f9920e0711dd908158d340ce06234489b91556719f1f"
+    }
+  },
+  {
+    "id": "bay-094",
+    "buildingId": "roof-d2f88f9e",
+    "base": "14a9afbd3aa06741e3b296183a54e113edb486617bff951ffeaa012198131c6c",
+    "inputs": [
+      {
+        "card": "merge-bay-094",
+        "sha256": "f389e76cf0c35799423e2206231aada154a2f21f2e4d0c558b4e889d34469a2e"
+      }
+    ],
+    "sha256": "f389e76cf0c35799423e2206231aada154a2f21f2e4d0c558b4e889d34469a2e",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -56.54371,
+        3.6183,
+        167.28336
+      ],
+      "position": [
+        -56.54374,
+        2.2893,
+        167.31786
+      ],
+      "yaw": -0.0008414,
+      "scale": [
+        0.808433,
+        0.880132,
+        0.283333
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "bay-095",
+    "buildingId": "roof-e4a5429f",
+    "base": "ad0eba49ef2af1a118a1df65f4a810e3cdefb7e3d68502a38d85701bae94bd5f",
+    "inputs": [
+      {
+        "card": "merge-bay-095",
+        "sha256": "08af33064f1bb93a8f2b32a2acd431b225b0b1ddd6838215d360b9fad90b423d"
+      }
+    ],
+    "sha256": "08af33064f1bb93a8f2b32a2acd431b225b0b1ddd6838215d360b9fad90b423d",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -606.15997,
+        14.18641,
+        590.375
+      ],
+      "position": [
+        -606.15997,
+        13.40141,
+        590.4095
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.811768,
+        0.813471,
+        0.283333
+      ],
+      "site": "frohnmayer-exterior-review/site.glb",
+      "siteSha": "977517831ca5bab81df733063037be32930467cedfc18059f1c0c00ce98bc3cb"
+    }
+  },
+  {
+    "id": "bay-097",
+    "buildingId": "roof-fd061857",
+    "base": "9f8ab093e7c3855ee3c67f7109576f315762252893909f0410213332fe320ec0",
+    "inputs": [
+      {
+        "card": "merge-bay-097",
+        "sha256": "270cde5ddb4755f139b37e9635d894d5cfdc777ff96a29c2893d22ead59c5c56"
+      }
+    ],
+    "sha256": "270cde5ddb4755f139b37e9635d894d5cfdc777ff96a29c2893d22ead59c5c56",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -454.15399,
+        17.92839,
+        156.21999
+      ],
+      "position": [
+        -454.18849,
+        17.40839,
+        156.21999
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.735537,
+        0.742856,
+        0.283333
+      ],
+      "site": "womens-quad-review/site.glb",
+      "siteSha": "90bf426d2411fef62db8464e9116196f8a7fe1d9eb4c540417e05c45a20594d9"
+    }
+  },
+  {
+    "id": "bay-098",
+    "buildingId": "context-b0039",
+    "base": "258dbd78da8e693951bc720362992ae47e155412e03e2a5759e35ef830fff6c0",
+    "inputs": [
+      {
+        "card": "merge-bay-098",
+        "sha256": "9477502675bd669eb19add22a220ad18417ad08a216dacd7a38aa147f19cb39c"
+      }
+    ],
+    "sha256": "9477502675bd669eb19add22a220ad18417ad08a216dacd7a38aa147f19cb39c",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -602.186,
+        6.61632,
+        -112.146
+      ],
+      "position": [
+        -602.186,
+        5.20263,
+        -112.1805
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.694216,
+        0.886323,
+        0.283333
+      ],
+      "site": "lillis-complex-review/site.glb",
+      "siteSha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff"
+    }
+  },
+  {
+    "id": "bay-099",
+    "buildingId": "context-b0158",
+    "base": "8c9d0bb9180a24d89de8e45f999894b90fd5587648b6dfe3bf1d73aa3ec4e949",
+    "inputs": [
+      {
+        "card": "merge-bay-099",
+        "sha256": "ae71669664220a0ca06639c7810009a95d7140c871f5d04d2a45265b4b2dce1a"
+      }
+    ],
+    "sha256": "ae71669664220a0ca06639c7810009a95d7140c871f5d04d2a45265b4b2dce1a",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        267.99338,
+        9.23,
+        310.25122
+      ],
+      "position": [
+        267.95888,
+        8.63,
+        310.25109
+      ],
+      "yaw": -1.5746399,
+      "scale": [
+        0.812448,
+        0.769231,
+        0.283333
+      ],
+      "site": "global-scholars-review/site.glb",
+      "siteSha": "156097e3852fc30b4adb382b1a1f34821de069b39eadbbf11b41952fa4f53a2c"
+    }
+  },
+  {
+    "id": "bay-101",
+    "buildingId": "roof-556799cc",
+    "base": "c3ac2a691bea5be72db63f9d6befc473d33670c348dc114b58aaa1bdd065a562",
+    "inputs": [
+      {
+        "card": "merge-bay-101",
+        "sha256": "c185c96de2136ff5e93c6341749f47d0eaf67fa11fa6a39a5c3dacc9c078d7dd"
+      }
+    ],
+    "sha256": "c185c96de2136ff5e93c6341749f47d0eaf67fa11fa6a39a5c3dacc9c078d7dd",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -363.06754,
+        8.8823,
+        -52.98765
+      ],
+      "position": [
+        -363.06752,
+        8.2746,
+        -53.02215
+      ],
+      "yaw": 3.1411352,
+      "scale": [
+        0.713754,
+        0.76924,
+        0.283333
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "bay-102",
+    "buildingId": "roof-7ffcf31b",
+    "base": "04f629a1af0d208ac16d400bf5ab5fa25bda7c459dae2ad4c2e799c6eef3db61",
+    "inputs": [
+      {
+        "card": "merge-bay-102",
+        "sha256": "9df1bad03ed0fdf8f20f5c4087c0af31b9bf1aaa600351ea9920d9299a9552c3"
+      }
+    ],
+    "sha256": "9df1bad03ed0fdf8f20f5c4087c0af31b9bf1aaa600351ea9920d9299a9552c3",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -572.17297,
+        7.015,
+        28.97
+      ],
+      "position": [
+        -572.13847,
+        5.66,
+        28.97
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.804878,
+        0.882736,
+        0.283333
+      ],
+      "site": "memorial-quad-review/site.glb",
+      "siteSha": "8fb1bb29efab97dd91d5ed3e9051608cb01049a0ea56585b86f6ab6d33670b53"
+    }
+  },
+  {
+    "id": "bay-103",
+    "buildingId": "roof-9ac93ab7",
+    "base": "f5671d941a65a1beb9d8bcb4ef9d7f8abba8962b3923a9b6b4d477d88e9ea098",
+    "inputs": [
+      {
+        "card": "merge-bay-103",
+        "sha256": "4e059940f2f62d63b84e670fb9e5cb19c7f94826f8bb5f532baa84b5429dc5d3"
+      }
+    ],
+    "sha256": "4e059940f2f62d63b84e670fb9e5cb19c7f94826f8bb5f532baa84b5429dc5d3",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -418.12,
+        24.81,
+        217.694
+      ],
+      "position": [
+        -418.12,
+        24.1,
+        217.7285
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.788081,
+        0.797753,
+        0.283333
+      ],
+      "site": "gerlinger-site-review/site.glb",
+      "siteSha": "aa33d00d381f690c7bea3bcf8b740186d707950d0d9bc89cbd2cbb59cdb810c2"
+    }
+  },
+  {
+    "id": "bay-104",
+    "buildingId": "roof-e4a5429f",
+    "base": "51b4d7b8e6ea2ca8d78010ec1c1060744fccca51f3a56c16f6455a9c6f8d29d7",
+    "inputs": [
+      {
+        "card": "merge-bay-104",
+        "sha256": "d2d10542c8e79a0304d1aeb53b056ec0817580aa14bf4662748a0764f2e6a8de"
+      }
+    ],
+    "sha256": "d2d10542c8e79a0304d1aeb53b056ec0817580aa14bf4662748a0764f2e6a8de",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -606.15997,
+        17.78642,
+        590.375
+      ],
+      "position": [
+        -606.15997,
+        16.85142,
+        590.4095
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.811768,
+        0.838565,
+        0.283333
+      ],
+      "site": "frohnmayer-exterior-review/site.glb",
+      "siteSha": "977517831ca5bab81df733063037be32930467cedfc18059f1c0c00ce98bc3cb"
+    }
+  },
+  {
+    "id": "bay-105",
+    "buildingId": "roof-f61e9b20",
+    "base": "d0388edfde9f699f7fff90ee5dbe87765f4395bd8c6cf06abbb1bb099f9f8f0f",
+    "inputs": [
+      {
+        "card": "merge-bay-105",
+        "sha256": "802a79d1b3b211b019bb0a37da891775a97185aceacad4ddac463324c52d0714"
+      }
+    ],
+    "sha256": "802a79d1b3b211b019bb0a37da891775a97185aceacad4ddac463324c52d0714",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -583.19681,
+        -0.305,
+        -170.485
+      ],
+      "position": [
+        -583.19681,
+        -1.38,
+        -170.5195
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.750971,
+        0.856574,
+        0.283333
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "bay-106",
+    "buildingId": "context-b0039",
+    "base": "b11753582d723b5da3b055854f23f5dff90716f6bf1c1808ccaf63cb65c413f2",
+    "inputs": [
+      {
+        "card": "merge-bay-106",
+        "sha256": "9fa75d080c0b5abcda2aba797da2f1bc66a9571b22467901aa1047ae9ee0f15a"
+      }
+    ],
+    "sha256": "9fa75d080c0b5abcda2aba797da2f1bc66a9571b22467901aa1047ae9ee0f15a",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -601.9772,
+        2.093,
+        -72.70743
+      ],
+      "position": [
+        -601.97723,
+        1.031,
+        -72.67293
+      ],
+      "yaw": -0.0007915,
+      "scale": [
+        0.76979,
+        0.856452,
+        0.283333
+      ],
+      "site": "lillis-complex-review/site.glb",
+      "siteSha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff"
+    }
+  },
+  {
+    "id": "bay-107",
+    "buildingId": "context-b0158",
+    "base": "1ca0a283ca0471bcd1cee810925aa54802c2bca24fe6889ee72a6b47e5c39734",
+    "inputs": [
+      {
+        "card": "merge-bay-107",
+        "sha256": "4f3cabb77ce9f7b6e10ee504de176d626f9ebce0a711f70a0edc14d06ad245da"
+      }
+    ],
+    "sha256": "4f3cabb77ce9f7b6e10ee504de176d626f9ebce0a711f70a0edc14d06ad245da",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        267.66949,
+        9.23,
+        350.92844
+      ],
+      "position": [
+        267.635,
+        8.63,
+        350.92825
+      ],
+      "yaw": -1.576176,
+      "scale": [
+        0.860876,
+        0.769231,
+        0.283333
+      ],
+      "site": "global-scholars-review/site.glb",
+      "siteSha": "156097e3852fc30b4adb382b1a1f34821de069b39eadbbf11b41952fa4f53a2c"
+    }
+  },
+  {
+    "id": "bay-110",
+    "buildingId": "roof-7ffcf31b",
+    "base": "39d2fa66bed12bc429cfb489bbfe6af214f3833261fc21ace034f4bb9eaa0a24",
+    "inputs": [
+      {
+        "card": "merge-bay-110",
+        "sha256": "70817d8e24161ad8d3f7f1b66f84471920bd5b864ed8b6c6262b3e3c9f7df8ea"
+      }
+    ],
+    "sha256": "70817d8e24161ad8d3f7f1b66f84471920bd5b864ed8b6c6262b3e3c9f7df8ea",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -572.08801,
+        12.3925,
+        26.73
+      ],
+      "position": [
+        -572.05592,
+        10.995,
+        26.73
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.762963,
+        0.884494,
+        0.267296
+      ],
+      "site": "memorial-quad-review/site.glb",
+      "siteSha": "8fb1bb29efab97dd91d5ed3e9051608cb01049a0ea56585b86f6ab6d33670b53"
+    }
+  },
+  {
+    "id": "bay-111",
+    "buildingId": "roof-9ac93ab7",
+    "base": "0e6e2731429d8293f5ae8c5927a3b484c17bdf8431bccc97ee31b5ae377b9324",
+    "inputs": [
+      {
+        "card": "merge-bay-111",
+        "sha256": "01035390cc582a37148dfaa7f29517f0907934bbc847b8dc5fac00623b2ebc9a"
+      }
+    ],
+    "sha256": "01035390cc582a37148dfaa7f29517f0907934bbc847b8dc5fac00623b2ebc9a",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -356.59601,
+        19.985,
+        214.64
+      ],
+      "position": [
+        -356.56151,
+        19.14,
+        214.64
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.823199,
+        0.824391,
+        0.283333
+      ],
+      "site": "gerlinger-site-review/site.glb",
+      "siteSha": "aa33d00d381f690c7bea3bcf8b740186d707950d0d9bc89cbd2cbb59cdb810c2"
+    }
+  },
+  {
+    "id": "bay-112",
+    "buildingId": "roof-f61e9b20",
+    "base": "9b41f6c0211770043c9856cda3209f1714a9b0e0c27b8380902f3bf79d99c6ff",
+    "inputs": [
+      {
+        "card": "merge-bay-112",
+        "sha256": "d37588ae4f6b39405d3ebaf245cb439e4428b8ee0fdc34398d94a478385d9b22"
+      }
+    ],
+    "sha256": "d37588ae4f6b39405d3ebaf245cb439e4428b8ee0fdc34398d94a478385d9b22",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -582.28329,
+        -0.305,
+        -195.71566
+      ],
+      "position": [
+        -582.24879,
+        -1.38,
+        -195.71572
+      ],
+      "yaw": 1.5726468,
+      "scale": [
+        0.702414,
+        0.856574,
+        0.283333
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "bay-114",
+    "buildingId": "roof-9ac93ab7",
+    "base": "95859184af46fd1426863e8852989c4b4ce422f588093d3c8de1f0957d9afee1",
+    "inputs": [
+      {
+        "card": "merge-bay-114",
+        "sha256": "042ced1d35b5bf916a0431c573ee48d5fb02d52e4e746744d1661a03e047eda4"
+      }
+    ],
+    "sha256": "042ced1d35b5bf916a0431c573ee48d5fb02d52e4e746744d1661a03e047eda4",
+    "unplaced": "unpaired pane faces"
+  },
+  {
+    "id": "bay-115",
+    "buildingId": "roof-f61e9b20",
+    "base": "286bad5247ae876f5a9c94306e16f12f2f7ef10c1a6aba4fe3cf92a593d822ac",
+    "inputs": [
+      {
+        "card": "merge-bay-115",
+        "sha256": "42bca2529631ba00f115112cf6eca3f0cf88ac53a63eb620c24147ad0997bd41"
+      }
+    ],
+    "sha256": "42bca2529631ba00f115112cf6eca3f0cf88ac53a63eb620c24147ad0997bd41",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -575.60126,
+        -0.305,
+        -220.68232
+      ],
+      "position": [
+        -575.56676,
+        -1.38,
+        -220.6828
+      ],
+      "yaw": 1.5848459,
+      "scale": [
+        0.835118,
+        0.856574,
+        0.283333
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "door-021",
+    "buildingId": "context-oc-cedar",
+    "base": "7176beb60d820dcee5daddd4e8997ea6d9e714f85923b37e8bde2150f87faa9e",
+    "inputs": [
+      {
+        "card": "hardware-door-021",
+        "sha256": "b1de0dc40058f0e57da47015098d23fca6f2f095b78c0682dbc95b7846a6d0fc"
+      }
+    ],
+    "sha256": "b1de0dc40058f0e57da47015098d23fca6f2f095b78c0682dbc95b7846a6d0fc",
+    "mount": {
+      "anchor": "cedar-agate",
+      "center": [
+        60.06516,
+        2.705,
+        159.5242
+      ],
+      "position": [
+        60.06537,
+        1.235,
+        159.44755
+      ],
+      "yaw": 3.13876,
+      "scale": [
+        1.0,
+        1.0,
+        0.693878
+      ],
+      "site": "cedar-yasui-review/site.glb",
+      "siteSha": "80148117ff6971b2aee8898e57534406b3b1c8bcdfcaab5dd1ef297e2fde53b0"
+    }
+  },
+  {
+    "id": "door-028",
+    "buildingId": "roof-556799cc",
+    "base": "f9135d12e80a2ada0af80d8bc2daf12361fdd7a040e63b08bcb3d9c6d7af9a2a",
+    "inputs": [
+      {
+        "card": "hardware-door-028",
+        "sha256": "43ed1b81c7363ca343a8552edc26961c2fe1ac29e3db30df5cb990afb3ad748d"
+      }
+    ],
+    "sha256": "43ed1b81c7363ca343a8552edc26961c2fe1ac29e3db30df5cb990afb3ad748d",
+    "mount": {
+      "anchor": "friendly-west-south",
+      "center": [
+        -362.57401,
+        6.189,
+        -32.5575
+      ],
+      "position": [
+        -362.65059,
+        4.859,
+        -32.5575
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        1.0,
+        1.0,
+        0.829268
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "door-031",
+    "buildingId": "roof-e5accf83",
+    "base": "8b6fba0bad1c746d97ec6de21e11b2d45b0ec6b5468c65eb94bae790ba3f6267",
+    "inputs": [
+      {
+        "card": "hardware-door-031",
+        "sha256": "88a031b0843fce05bdd7c88e2b3c6ccd113828a4b05a20fdc214e67e241efece"
+      }
+    ],
+    "sha256": "88a031b0843fce05bdd7c88e2b3c6ccd113828a4b05a20fdc214e67e241efece",
+    "mount": {
+      "anchor": "collier-annex",
+      "center": [
+        -354.7748,
+        6.547,
+        60.41282
+      ],
+      "position": [
+        -354.7748,
+        5.377,
+        60.33624
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        1.0,
+        1.0,
+        0.829268
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "door-046",
+    "buildingId": "context-oc-hayward",
+    "base": "b44fe616b1cb6b5063086d27f0ccd1e8713f1a5836cc7b1d3aae6f79e2020637",
+    "inputs": [
+      {
+        "card": "hardware-door-046",
+        "sha256": "0d68c50525254761d04c4f663bdc38b3f5f01adbaf20d1b96bfc198bc16784ed"
+      }
+    ],
+    "sha256": "0d68c50525254761d04c4f663bdc38b3f5f01adbaf20d1b96bfc198bc16784ed",
+    "unplaced": "open gate"
+  },
+  {
+    "id": "door-064",
+    "buildingId": "roof-86754ad7",
+    "base": "6f1147ce46d1eef91e6bc432994f861a3b8a40c9684440d0019e625b33ecd7b2",
+    "inputs": [
+      {
+        "card": "hardware-door-064",
+        "sha256": "31d86d8150bb07aca996c5866fad05bc06b08b02909c341898fff65afddbd2dd"
+      }
+    ],
+    "sha256": "31d86d8150bb07aca996c5866fad05bc06b08b02909c341898fff65afddbd2dd",
+    "mount": {
+      "anchor": "lillis-south",
+      "center": [
+        -548.023,
+        2.888,
+        -45.0069
+      ],
+      "position": [
+        -548.023,
+        1.418,
+        -44.92884
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        0.705394
+      ],
+      "site": "lillis-complex-review/site.glb",
+      "siteSha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff"
+    }
+  },
+  {
+    "id": "door-079",
+    "buildingId": "roof-34f891de",
+    "base": "26e605036354078cd1fd65424c65d0b6195a3cfffdfcf5e07b6ea8dc7c2428b4",
+    "inputs": [
+      {
+        "card": "hardware-door-079",
+        "sha256": "515c5e036c04e9947f3d8c43142253e8ccfbe46c4893004b56ebcb7da25cd5c7"
+      }
+    ],
+    "sha256": "515c5e036c04e9947f3d8c43142253e8ccfbe46c4893004b56ebcb7da25cd5c7",
+    "mount": {
+      "anchor": "willamette-atrium",
+      "center": [
+        -162.766,
+        2.625,
+        -39.27655
+      ],
+      "position": [
+        -162.766,
+        1.155,
+        -39.20192
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        0.677291
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "pane-001",
+    "buildingId": "context-b0020",
+    "base": "82ca600bba5be0d71b89b91504d06f5af39e89d9ba1eccde954deea1e58162f1",
+    "inputs": [
+      {
+        "card": "merge-pane-001",
+        "sha256": "5a68da22803e70f7582293d3193f364f9da9c292a75e6c483d72ff73d9d8cba6"
+      }
+    ],
+    "sha256": "5a68da22803e70f7582293d3193f364f9da9c292a75e6c483d72ff73d9d8cba6",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -279.53,
+        13.08486,
+        462.75
+      ],
+      "position": [
+        -279.53,
+        12.38486,
+        462.7155
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.896107,
+        0.795454,
+        0.283333
+      ],
+      "site": "athletic-exterior-review/site.glb",
+      "siteSha": "96d66bbde7a44bbcb2e0aa7551cb20ffee9ef8ef56612bc021acdf5d9356db2c"
+    }
+  },
+  {
+    "id": "pane-003",
+    "buildingId": "roof-0de7fadb",
+    "base": "8eba71f8003186dc3993d4392d3e45cd1d39d247ec4f6ae87fab0b397536381f",
+    "inputs": [
+      {
+        "card": "merge-pane-003",
+        "sha256": "ae63d8987630d777875a0d139d3eabe5afda715ab405bae09fbcb58591f60b6f"
+      }
+    ],
+    "sha256": "ae63d8987630d777875a0d139d3eabe5afda715ab405bae09fbcb58591f60b6f",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        202.35576,
+        7.2665,
+        223.15567
+      ],
+      "position": [
+        202.35574,
+        6.5075,
+        223.19017
+      ],
+      "yaw": -0.0005309,
+      "scale": [
+        0.806139,
+        0.807447,
+        0.283333
+      ],
+      "site": "bean-unthank-review/site.glb",
+      "siteSha": "8b4f2385e47d9a52e8d1c27bff13d53d3f540b84c6ec0fb8671a3526fe85b9ee"
+    }
+  },
+  {
+    "id": "pane-006",
+    "buildingId": "roof-a55aea46",
+    "base": "f94df6c9ec37d8315f6bd931bd946205ee9af3cb42e186aa98b923ac5536b7e8",
+    "inputs": [
+      {
+        "card": "merge-pane-006",
+        "sha256": "69e850ee1ad29ef383f16a23968a811f5d819911fd1b8f094ebbcb7917da102a"
+      }
+    ],
+    "sha256": "69e850ee1ad29ef383f16a23968a811f5d819911fd1b8f094ebbcb7917da102a",
+    "unplaced": "overlaps entrance"
+  },
+  {
+    "id": "pane-008",
+    "buildingId": "roof-2cd1068b",
+    "base": "2f1a898d8c7eccaa224901a155e3462ad4f4ac93b171179f6d69f745177afd83",
+    "inputs": [
+      {
+        "card": "merge-pane-008",
+        "sha256": "764ba5305876f8fd12f5846e9abf199a19fc3e3cfbafc64fac059e2be3f599e5"
+      }
+    ],
+    "sha256": "764ba5305876f8fd12f5846e9abf199a19fc3e3cfbafc64fac059e2be3f599e5",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -75.90413,
+        6.31352,
+        56.33227
+      ],
+      "position": [
+        -75.93863,
+        5.55402,
+        56.33224
+      ],
+      "yaw": -1.5714325,
+      "scale": [
+        0.713063,
+        0.807979,
+        0.283333
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "pane-011",
+    "buildingId": "roof-f42d2ea3",
+    "base": "5541939a056038e15cbde587f7a59c4e5cbf6531abf4208ee143b4c936effdbb",
+    "inputs": [
+      {
+        "card": "merge-pane-011",
+        "sha256": "f5349729e367c17f6ec7f664bd2178ca7676a1533327f08b3ac4bb59f9e594f1"
+      }
+    ],
+    "sha256": "f5349729e367c17f6ec7f664bd2178ca7676a1533327f08b3ac4bb59f9e594f1",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -243.53,
+        8.1,
+        -100.059
+      ],
+      "position": [
+        -243.4955,
+        7.045,
+        -100.059
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.780821,
+        0.854251,
+        0.283333
+      ],
+      "site": "cascade-volcanology-review/site.glb",
+      "siteSha": "15ec2b4d59b149779c51b0ced4d504419cd110652c481948af075608db3c554f"
+    }
+  },
+  {
+    "id": "pane-022",
+    "buildingId": "roof-f0b575d6",
+    "base": "aeed2dafe72b54c7167fa17e918e3d5cde04990b87782fa683020bf1929c2324",
+    "inputs": [
+      {
+        "card": "merge-pane-022",
+        "sha256": "aa5251604e91f347ab926dc42be21251cfee087ce8289e44671826a7246d48d8"
+      }
+    ],
+    "sha256": "aa5251604e91f347ab926dc42be21251cfee087ce8289e44671826a7246d48d8",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -454.17001,
+        13.07282,
+        233.08501
+      ],
+      "position": [
+        -454.17001,
+        11.77565,
+        233.05188
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.858408,
+        0.879442,
+        0.274194
+      ],
+      "site": "gerlinger-site-review/site.glb",
+      "siteSha": "aa33d00d381f690c7bea3bcf8b740186d707950d0d9bc89cbd2cbb59cdb810c2"
+    }
+  },
+  {
+    "id": "pane-025",
+    "buildingId": "roof-03ecaaba",
+    "base": "14e1221b4f414986c58902e258aa0fc66526f0ca4750df462a2c76cf445560bc",
+    "inputs": [
+      {
+        "card": "merge-pane-025",
+        "sha256": "97f40bd8ff7260fe5778b1d3e6d1dc06da508250dc2bb86a6dcc8b61a0f532df"
+      }
+    ],
+    "sha256": "97f40bd8ff7260fe5778b1d3e6d1dc06da508250dc2bb86a6dcc8b61a0f532df",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        424.34735,
+        4.93358,
+        156.60133
+      ],
+      "position": [
+        424.31285,
+        4.22158,
+        156.60148
+      ],
+      "yaw": -1.5662073,
+      "scale": [
+        0.72234,
+        0.8,
+        0.283333
+      ],
+      "site": "graduate-village-review/site.glb",
+      "siteSha": "1264bb13a99b41d37832bcb1ad587b78d826823d80ca8a2fbcdd0afeb08ec3ca"
+    }
+  },
+  {
+    "id": "pane-026",
+    "buildingId": "context-oc-hayward",
+    "base": "00b235e08001807d71c88f2d918553d57277e1ce4c4d8251b1f9ddba184f87f5",
+    "inputs": [
+      {
+        "card": "merge-pane-026",
+        "sha256": "b7e4cae3c5fe4860fa2420ce287f0e7f7fff5534423d17e139e05d07392c19a5"
+      }
+    ],
+    "sha256": "b7e4cae3c5fe4860fa2420ce287f0e7f7fff5534423d17e139e05d07392c19a5",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        60.15784,
+        56.08245,
+        294.84659
+      ],
+      "position": [
+        60.12377,
+        55.7384,
+        294.85199
+      ],
+      "yaw": -1.4137171,
+      "scale": [
+        0.862397,
+        0.655332,
+        0.283333
+      ],
+      "site": "hayward-exterior-review/site.glb",
+      "siteSha": "e6a92188ac4d3d2561c563b3df4f2e4f4128d282fc8ffa64545d127690bfc9b7"
+    }
+  },
+  {
+    "id": "pane-027",
+    "buildingId": "context-b0010",
+    "base": "4de2bf85d03dddfe0299ef2b4fdf62fca727c061b0bc20c488ed9549f287e3a0",
+    "inputs": [
+      {
+        "card": "merge-pane-027",
+        "sha256": "a6b27311b0ab498ee7eb396f2eec9bd90eef22bd65e44b6bd1c63cc1ab9ad206"
+      }
+    ],
+    "sha256": "a6b27311b0ab498ee7eb396f2eec9bd90eef22bd65e44b6bd1c63cc1ab9ad206",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -640.98102,
+        10.55,
+        455.8
+      ],
+      "position": [
+        -640.94652,
+        9.18,
+        455.8
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.703684,
+        0.883871,
+        0.283333
+      ],
+      "site": "hedco-exterior-review/site.glb",
+      "siteSha": "c332c90ac78ab5880399f067039b6301be3ef986e3d4cb018083b9890ae3c66e"
+    }
+  },
+  {
+    "id": "pane-028",
+    "buildingId": "roof-9017feee",
+    "base": "7e226ac204bbc75e4ef64b24231b75a0001da48e23d3a01d26ee967a1ce639e0",
+    "inputs": [
+      {
+        "card": "merge-pane-028",
+        "sha256": "887d8c628ca8d9ec55569bd1a93175eb463e88bf2836eb0d9e831e20f97d1bb5"
+      }
+    ],
+    "sha256": "887d8c628ca8d9ec55569bd1a93175eb463e88bf2836eb0d9e831e20f97d1bb5",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -437.07901,
+        6.2575,
+        -128.975
+      ],
+      "position": [
+        -437.04451,
+        5.32,
+        -128.975
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.73229,
+        0.837054,
+        0.283333
+      ],
+      "site": "heritage-miller-review/site.glb",
+      "siteSha": "8d17cb6a60ef4110b1f6f9920e0711dd908158d340ce06234489b91556719f1f"
+    }
+  },
+  {
+    "id": "pane-029",
+    "buildingId": "roof-399c648e",
+    "base": "eef56b7c8208d8176aaf219caafb1d409b1bbae5437d2290f90533a8d43a151c",
+    "inputs": [
+      {
+        "card": "merge-pane-029",
+        "sha256": "dc2783cb6de3bd9fc454ec8d23f09c95bb1bfa50c672c0817c71e10cdf8b6f7b"
+      }
+    ],
+    "sha256": "dc2783cb6de3bd9fc454ec8d23f09c95bb1bfa50c672c0817c71e10cdf8b6f7b",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -458.89099,
+        8.2625,
+        -199.43501
+      ],
+      "position": [
+        -458.92549,
+        6.77,
+        -199.43501
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.828879,
+        0.891045,
+        0.283333
+      ],
+      "site": "heritage-miller-review/site.glb",
+      "siteSha": "8d17cb6a60ef4110b1f6f9920e0711dd908158d340ce06234489b91556719f1f"
+    }
+  },
+  {
+    "id": "pane-031",
+    "buildingId": "context-oc-knight-2",
+    "base": "752be97f20908a97d7250c2cdfb55a78ddb2e3500807b2c31abeea43d7732251",
+    "inputs": [
+      {
+        "card": "merge-pane-031",
+        "sha256": "c69ab56369f2ffd3ca164090868b831dbd85c2bedd394d01f1465184f5da6967"
+      }
+    ],
+    "sha256": "c69ab56369f2ffd3ca164090868b831dbd85c2bedd394d01f1465184f5da6967",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        33.5734,
+        6.0995,
+        -229.29931
+      ],
+      "position": [
+        33.60723,
+        4.615,
+        -229.29256
+      ],
+      "yaw": 1.3737902,
+      "scale": [
+        0.833197,
+        0.891592,
+        0.283333
+      ],
+      "site": "knight-campus-review/site.glb",
+      "siteSha": "749cff66572bb431d3d1249fdb846b0df2515c0d20491689e2376cc006e337b6"
+    }
+  },
+  {
+    "id": "pane-033",
+    "buildingId": "roof-57a37f8e",
+    "base": "29ddfe0896b9ea972e1f2fc627c509481079b088259129fa81886a675b1bb56f",
+    "inputs": [
+      {
+        "card": "merge-pane-033",
+        "sha256": "2a70aeefa0481ef6d3510aaa16a471be9ee5fc12b731d016434ffeebf4be073c"
+      }
+    ],
+    "sha256": "2a70aeefa0481ef6d3510aaa16a471be9ee5fc12b731d016434ffeebf4be073c",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -360.5817,
+        5.32,
+        -132.03101
+      ],
+      "position": [
+        -360.5817,
+        4.34,
+        -131.99651
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.674281,
+        0.844828,
+        0.283333
+      ],
+      "site": "lawrence-science-review/site.glb",
+      "siteSha": "a39df016f8326df02eed41b68187108ebff4ac1e8590dad2750db9028efccce4"
+    }
+  },
+  {
+    "id": "pane-039",
+    "buildingId": "roof-f736712f",
+    "base": "625f7526953959c20ccf32b027e2b48fd7f763c59204f85c7574bbc5925b9d0a",
+    "inputs": [
+      {
+        "card": "merge-pane-039",
+        "sha256": "1446f4697d8f4c7c30ad995408e8cf3c90c73d65ecc822d28e795118ae4d3c41"
+      }
+    ],
+    "sha256": "1446f4697d8f4c7c30ad995408e8cf3c90c73d65ecc822d28e795118ae4d3c41",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        203.494,
+        5.4,
+        370.35001
+      ],
+      "position": [
+        203.5285,
+        4.338,
+        370.35001
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.67675,
+        0.856452,
+        0.283333
+      ],
+      "site": "longhouse-review/site.glb",
+      "siteSha": "47bfb75c387e44b71e30ef9fde845ff46d3f2aa502298c6b57663fcc5ee31a86"
+    }
+  },
+  {
+    "id": "pane-041",
+    "buildingId": "roof-0f5fbbd5",
+    "base": "2f1bb26545ae3b0a9b1694930ee7874763a494742b1cab4554c3bcf1b0b0d1d0",
+    "inputs": [
+      {
+        "card": "merge-pane-041",
+        "sha256": "248efc82122fd88fafb3edccc3141cb1cbf7c5fd91f6f3cb906fb70f691fc36e"
+      }
+    ],
+    "sha256": "248efc82122fd88fafb3edccc3141cb1cbf7c5fd91f6f3cb906fb70f691fc36e",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -217.76089,
+        2.46562,
+        -136.03538
+      ],
+      "position": [
+        -217.72639,
+        1.33902,
+        -136.03527
+      ],
+      "yaw": 1.5677669,
+      "scale": [
+        0.884664,
+        0.863295,
+        0.283333
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "pane-042",
+    "buildingId": "context-b0038",
+    "base": "78233592f87010691d9b9d6e2096dcccd01dc0e84df913f80244def45beef459",
+    "inputs": [
+      {
+        "card": "merge-pane-042",
+        "sha256": "3870f3460de9725d4a840fdec99ff8ddf6e28eccac7d234082f47ccadc82f4fc"
+      }
+    ],
+    "sha256": "3870f3460de9725d4a840fdec99ff8ddf6e28eccac7d234082f47ccadc82f4fc",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -167.54715,
+        3.18187,
+        -127.97992
+      ],
+      "position": [
+        -167.58146,
+        1.70037,
+        -127.97995
+      ],
+      "yaw": -1.5716086,
+      "scale": [
+        0.852345,
+        0.89247,
+        0.282067
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "pane-045",
+    "buildingId": "roof-34f891de",
+    "base": "42901d3ae3d82aebba806dd660db90ff17a7075301e03573e7e66aed024c418a",
+    "inputs": [
+      {
+        "card": "merge-pane-045",
+        "sha256": "0fa6e90664f15ceba1a2c4b1f981a7537d99815a6e09cf37968706078fd7aec2"
+      }
+    ],
+    "sha256": "0fa6e90664f15ceba1a2c4b1f981a7537d99815a6e09cf37968706078fd7aec2",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -165.24485,
+        3.1769,
+        -69.77827
+      ],
+      "position": [
+        -165.24483,
+        1.83235,
+        -69.81277
+      ],
+      "yaw": 3.1408832,
+      "scale": [
+        0.846775,
+        0.881672,
+        0.283333
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "pane-046",
+    "buildingId": "roof-f37c4e05",
+    "base": "a6775e9be440bd64adb6058c4987c8f6b5644537f356987df39b95106552a2d7",
+    "inputs": [
+      {
+        "card": "merge-pane-046",
+        "sha256": "3bd7159fb74f177b3eb8dd52eded0312f2b50a0d82ec674b418477b8a5b7f230"
+      }
+    ],
+    "sha256": "3bd7159fb74f177b3eb8dd52eded0312f2b50a0d82ec674b418477b8a5b7f230",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -39.86087,
+        3.0458,
+        -363.319
+      ],
+      "position": [
+        -39.86087,
+        2.1666,
+        -363.2845
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.709319,
+        0.829434,
+        0.283333
+      ],
+      "site": "northsite-millrace-review/site.glb",
+      "siteSha": "ccf406a8748e953f5f02fc210acbe401a3a116ffba0721972de5b7db8d84e6c6"
+    }
+  },
+  {
+    "id": "pane-050",
+    "buildingId": "roof-11d15952",
+    "base": "5ce3dadcb0e028e3e2e14b8049a19dfb2e5ee498ed9b6e071cb3be1b1fb7d963",
+    "inputs": [
+      {
+        "card": "merge-pane-050",
+        "sha256": "9c04bc372a1b284e9d120c5b8c04e014326053540d4241d458ed9771743f42ac"
+      }
+    ],
+    "sha256": "9c04bc372a1b284e9d120c5b8c04e014326053540d4241d458ed9771743f42ac",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        66.172,
+        1.637,
+        -22.18708
+      ],
+      "position": [
+        66.2065,
+        0.912,
+        -22.18708
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.734022,
+        0.801105,
+        0.283333
+      ],
+      "site": "oregon-jaqua-review/site.glb",
+      "siteSha": "c44ee416cce4d60b08ebc6a2ec9157f938568bf92550e20a91c47d6b890254a0"
+    }
+  },
+  {
+    "id": "pane-051",
+    "buildingId": "context-b0067",
+    "base": "5a13031e7f28de1cfb53ede81542bdff11ec790cd7ac79f91cbf3726a2157e46",
+    "inputs": [
+      {
+        "card": "merge-pane-051",
+        "sha256": "1cef6f6e04b7286fb51e208c653be48eec20f0ce560699778f1c90bf00502e5d"
+      }
+    ],
+    "sha256": "1cef6f6e04b7286fb51e208c653be48eec20f0ce560699778f1c90bf00502e5d",
+    "unplaced": "overlaps entrance"
+  },
+  {
+    "id": "pane-052",
+    "buildingId": "roof-8f611273",
+    "base": "44390881634c07b6821aa83043f4d5d4f9f1561a7157c239bd90402c07bf5ecb",
+    "inputs": [
+      {
+        "card": "merge-pane-052",
+        "sha256": "03a21802ba7d6fa5b645260a9b419e11479c9568a279459cd2bd2057a6520d6f"
+      }
+    ],
+    "sha256": "03a21802ba7d6fa5b645260a9b419e11479c9568a279459cd2bd2057a6520d6f",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -612.88876,
+        5.88065,
+        126.69193
+      ],
+      "position": [
+        -612.92326,
+        4.5948,
+        126.6919
+      ],
+      "yaw": -1.5716121,
+      "scale": [
+        0.88492,
+        0.877709,
+        0.283333
+      ],
+      "site": "plc-lokey-tykeson-review/site.glb",
+      "siteSha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8"
+    }
+  },
+  {
+    "id": "pane-054",
+    "buildingId": "roof-5bbb5fd1",
+    "base": "a4eae0bacd5814df1f8c71d862a5a5aad31d930adbdba9579b8516d6f61a06a4",
+    "inputs": [
+      {
+        "card": "merge-pane-054",
+        "sha256": "7f33b745c0ae9094c08ea8887e94c34364844bd4f79ba73e4ed2254e30690d1e"
+      }
+    ],
+    "sha256": "7f33b745c0ae9094c08ea8887e94c34364844bd4f79ba73e4ed2254e30690d1e",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -612.91122,
+        9.63965,
+        362.81927
+      ],
+      "position": [
+        -612.9112,
+        8.27806,
+        362.78477
+      ],
+      "yaw": 3.1408162,
+      "scale": [
+        0.885676,
+        0.884144,
+        0.283333
+      ],
+      "site": "plc-lokey-tykeson-review/site.glb",
+      "siteSha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8"
+    }
+  },
+  {
+    "id": "pane-055",
+    "buildingId": "roof-c1ff8b83",
+    "base": "92dcd9bed8cd43d076a79b99e290abf46ea7af294dce94b7dfc6322a7cbce791",
+    "inputs": [
+      {
+        "card": "merge-pane-055",
+        "sha256": "41df4ce498365acb933048cb7066bffa3f89dde1fed8cf4ac1ce99467ae773cb"
+      }
+    ],
+    "sha256": "41df4ce498365acb933048cb7066bffa3f89dde1fed8cf4ac1ce99467ae773cb",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -649.03887,
+        10.63922,
+        531.34908
+      ],
+      "position": [
+        -649.02794,
+        9.85422,
+        531.31636
+      ],
+      "yaw": 2.8190576,
+      "scale": [
+        0.82456,
+        0.813471,
+        0.283333
+      ],
+      "site": "public-building-exterior-review/site.glb",
+      "siteSha": "650c722ef0debfd4cc9c4424d5689596ec864c91e0a96a51e140fb6831110044"
+    }
+  },
+  {
+    "id": "pane-057",
+    "buildingId": "roof-a997a75f",
+    "base": "bb0ed0c5a5ddf2583b863c14fb1db68572b9a0342262320eb3b676363b917bff",
+    "inputs": [
+      {
+        "card": "merge-pane-057",
+        "sha256": "aabb7a4ec0ff8463f38549e6a21e75c3152919b74cd9a01c28d54be1c9d8eebc"
+      }
+    ],
+    "sha256": "aabb7a4ec0ff8463f38549e6a21e75c3152919b74cd9a01c28d54be1c9d8eebc",
+    "unplaced": "overlaps entrance"
+  },
+  {
+    "id": "pane-058",
+    "buildingId": "roof-b068940e",
+    "base": "7ac5d34e6eafff38faa8e05ec9a6906b06a996e733b9ef6f4b593bdc06901663",
+    "inputs": [
+      {
+        "card": "merge-pane-058",
+        "sha256": "ca6f2e3db2eb86f8d43acf3421fc46c0918dab3186d5cf893a802938a66b1565"
+      }
+    ],
+    "sha256": "ca6f2e3db2eb86f8d43acf3421fc46c0918dab3186d5cf893a802938a66b1565",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        112.30387,
+        7.27189,
+        579.64767
+      ],
+      "position": [
+        112.26938,
+        6.59689,
+        579.64763
+      ],
+      "yaw": -1.5721909,
+      "scale": [
+        0.848994,
+        0.789474,
+        0.283333
+      ],
+      "site": "public-building-exterior-review/site.glb",
+      "siteSha": "650c722ef0debfd4cc9c4424d5689596ec864c91e0a96a51e140fb6831110044"
+    }
+  },
+  {
+    "id": "pane-060",
+    "buildingId": "roof-1c631d7c",
+    "base": "34c94afe75f2d181362d8ce6f357e50500f89961af74569fe8c94e5e4c495275",
+    "inputs": [
+      {
+        "card": "merge-pane-060",
+        "sha256": "ffcdfbf5b618d2582dff90a511c637fd4edd3c180f827a1ff6b791e7e41cf3ea"
+      }
+    ],
+    "sha256": "ffcdfbf5b618d2582dff90a511c637fd4edd3c180f827a1ff6b791e7e41cf3ea",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        162.64568,
+        5.67595,
+        423.2048
+      ],
+      "position": [
+        162.64592,
+        5.06095,
+        423.2393
+      ],
+      "yaw": 0.0071673,
+      "scale": [
+        0.715939,
+        0.773585,
+        0.283333
+      ],
+      "site": "vivian-olum-review/site.glb",
+      "siteSha": "f973ab7d97f9c3a929357053431874d28ed76a411e1db63ed3bde2548b6aa905"
+    }
+  },
+  {
+    "id": "pane-063",
+    "buildingId": "roof-fd061857",
+    "base": "17e7fc2b9d7c42acebef704a41cf9681932c265972faed2eec8f36ed521b61db",
+    "inputs": [
+      {
+        "card": "merge-pane-063",
+        "sha256": "e99544dc72066b77fa7e5800f2820545da14902d73a3b46ff919b4ec1c039fb2"
+      }
+    ],
+    "sha256": "e99544dc72066b77fa7e5800f2820545da14902d73a3b46ff919b4ec1c039fb2",
+    "mount": {
+      "anchor": "pane",
+      "center": [
+        -443.599,
+        13.575,
+        148.23333
+      ],
+      "position": [
+        -443.5645,
+        12.61,
+        148.23333
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.793546,
+        0.842795,
+        0.283333
+      ],
+      "site": "womens-quad-review/site.glb",
+      "siteSha": "90bf426d2411fef62db8464e9116196f8a7fe1d9eb4c540417e05c45a20594d9"
+    }
+  },
+  {
+    "id": "pier-bay-004",
+    "buildingId": "context-b0045",
+    "base": "5a55b7c8af0af8cd60393424149f199786574c203d027250eb47d23508faaaf7",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-004",
+        "sha256": "40ecb34af0faf3a393590babd1a55e57c27839dd5cf7f9ba52ff083ec3132cfe"
+      }
+    ],
+    "sha256": "40ecb34af0faf3a393590babd1a55e57c27839dd5cf7f9ba52ff083ec3132cfe",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -113.37036,
+        6.7064,
+        -99.70185
+      ],
+      "position": [
+        -113.37037,
+        5.39505,
+        -99.66735
+      ],
+      "yaw": -0.0005055,
+      "scale": [
+        0.934373,
+        0.880101,
+        0.283333
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "pier-bay-008",
+    "buildingId": "context-oc-unthank",
+    "base": "471757c5b012f4280a19ee221d4f4ea9784b2b0db0628a87c9e4ddb3dd5d33b7",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-008",
+        "sha256": "fefb732d8f7ba8cf11ca4e87016740c0a2b0961e432e03471f0c7e25ebf7d2ec"
+      }
+    ],
+    "sha256": "fefb732d8f7ba8cf11ca4e87016740c0a2b0961e432e03471f0c7e25ebf7d2ec",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        112.74315,
+        9.028,
+        167.32613
+      ],
+      "position": [
+        112.70865,
+        8.186,
+        167.32624
+      ],
+      "yaw": -1.567594,
+      "scale": [
+        0.932421,
+        0.82549,
+        0.283333
+      ],
+      "site": "bean-unthank-review/site.glb",
+      "siteSha": "8b4f2385e47d9a52e8d1c27bff13d53d3f540b84c6ec0fb8671a3526fe85b9ee"
+    }
+  },
+  {
+    "id": "pier-bay-016",
+    "buildingId": "roof-1c631d7c",
+    "base": "84c7505480a88fe5464e7792b6b776e6fdea14d52ec6ae82dc749b31bc74b5a7",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-016",
+        "sha256": "c1e926de26951edb9be2111a3e4287c27e63c2f6b9ab66e0eb4fedf7ce0127ed"
+      }
+    ],
+    "sha256": "c1e926de26951edb9be2111a3e4287c27e63c2f6b9ab66e0eb4fedf7ce0127ed",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        188.56731,
+        5.69036,
+        411.49604
+      ],
+      "position": [
+        188.56687,
+        5.07536,
+        411.46154
+      ],
+      "yaw": -3.1290812,
+      "scale": [
+        0.874466,
+        0.773585,
+        0.283333
+      ],
+      "site": "vivian-olum-review/site.glb",
+      "siteSha": "f973ab7d97f9c3a929357053431874d28ed76a411e1db63ed3bde2548b6aa905"
+    }
+  },
+  {
+    "id": "pier-bay-020",
+    "buildingId": "roof-29dae856",
+    "base": "33dd862cc87097e90b82f3b163e3aa7eb4cd6beefa7ef974ebe0f96ae11a5edf",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-020",
+        "sha256": "bdd1d857f802ae9dbff8f5e3ab8da26883a962200cd0b8a1d97a38b0de6f8bca"
+      }
+    ],
+    "sha256": "bdd1d857f802ae9dbff8f5e3ab8da26883a962200cd0b8a1d97a38b0de6f8bca",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        49.70143,
+        5.86505,
+        13.95222
+      ],
+      "position": [
+        49.70154,
+        4.40005,
+        13.91772
+      ],
+      "yaw": 3.1384512,
+      "scale": [
+        0.951689,
+        0.890577,
+        0.283333
+      ],
+      "site": "campus-frontage-review/site.glb",
+      "siteSha": "61b9a364b46f530c7b9c7f0892eff102f8ed535acbf799dcec4d30e96b95cd81"
+    }
+  },
+  {
+    "id": "pier-bay-024",
+    "buildingId": "roof-34f891de",
+    "base": "52e12405381b4363edfcf7326204c79ca725f45e4d39511ed2b1f9e495abd323",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-024",
+        "sha256": "0fd6bceb76a90eeb3c927bbb6658b6ddd4d52da5987d13460e139111908f1d55"
+      }
+    ],
+    "sha256": "0fd6bceb76a90eeb3c927bbb6658b6ddd4d52da5987d13460e139111908f1d55",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -166.92606,
+        9.72117,
+        -66.46359
+      ],
+      "position": [
+        -166.96056,
+        9.37235,
+        -66.4636
+      ],
+      "yaw": -1.5712608,
+      "scale": [
+        0.939901,
+        0.658163,
+        0.283333
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "pier-bay-029",
+    "buildingId": "roof-57a37f8e",
+    "base": "2d1d8512462e0a2e1a625a3b5f7f7610927ad8a164c5b44a88bfb0646a7ff723",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-029",
+        "sha256": "6a969c5193b43f510b86a56e62c6199140c27e0f05a91135dc941256b12089db"
+      }
+    ],
+    "sha256": "6a969c5193b43f510b86a56e62c6199140c27e0f05a91135dc941256b12089db",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -328.849,
+        5.115,
+        -175.77667
+      ],
+      "position": [
+        -328.8835,
+        4.34,
+        -175.77667
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.895548,
+        0.811518,
+        0.283333
+      ],
+      "site": "lawrence-science-review/site.glb",
+      "siteSha": "a39df016f8326df02eed41b68187108ebff4ac1e8590dad2750db9028efccce4"
+    }
+  },
+  {
+    "id": "pier-bay-032",
+    "buildingId": "roof-74ecc113",
+    "base": "8efefeabb6b5da73d38105894d34e981911eeebbf9a05d86c49da03fb829a803",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-032",
+        "sha256": "652e7805bb9e481dec4b3aba62b9e3800e8eeba0f89d4230c90bbe3ff16d1820"
+      }
+    ],
+    "sha256": "652e7805bb9e481dec4b3aba62b9e3800e8eeba0f89d4230c90bbe3ff16d1820",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -684.43106,
+        8.82854,
+        340.49988
+      ],
+      "position": [
+        -684.39995,
+        7.71033,
+        340.4999
+      ],
+      "yaw": 1.5700149,
+      "scale": [
+        0.945523,
+        0.860162,
+        0.260736
+      ],
+      "site": "plc-lokey-tykeson-review/site.glb",
+      "siteSha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8"
+    }
+  },
+  {
+    "id": "pier-bay-038",
+    "buildingId": "roof-b3b290df",
+    "base": "b4e15f2167ea6e68ac8f5ea4492dd2dc7ddf72d787d6f81f046f5abf96e9f1d4",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-038",
+        "sha256": "2c9eeee7b2dde0bd8f176df51c09eaae42c536c46a62e6ea3171e8a0bcc2cb5c"
+      }
+    ],
+    "sha256": "2c9eeee7b2dde0bd8f176df51c09eaae42c536c46a62e6ea3171e8a0bcc2cb5c",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        760.97043,
+        8.18678,
+        124.0764
+      ],
+      "position": [
+        760.93593,
+        7.32678,
+        124.07636
+      ],
+      "yaw": -1.5716761,
+      "scale": [
+        0.945205,
+        0.826923,
+        0.283333
+      ],
+      "site": "walnut-alder-broadway-exterior-review/site.glb",
+      "siteSha": "10e2ac3f8abe65694039239341abda8719019f71b68437384e9027bbf894b8bf"
+    }
+  },
+  {
+    "id": "pier-bay-040",
+    "buildingId": "roof-d2f88f9e",
+    "base": "f90dea2da35457c82c9614854f0ed3aa31cf87a14bd375acfbe5025f49a3b94e",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-040",
+        "sha256": "174c82d568165719faa2f76fa3ddee4b5fe9f3fbb7e6d2b207392af1ea45c717"
+      }
+    ],
+    "sha256": "174c82d568165719faa2f76fa3ddee4b5fe9f3fbb7e6d2b207392af1ea45c717",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -102.7883,
+        3.3252,
+        137.73163
+      ],
+      "position": [
+        -102.8228,
+        2.5662,
+        137.7316
+      ],
+      "yaw": -1.5716667,
+      "scale": [
+        0.937188,
+        0.807447,
+        0.283333
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "pier-bay-048",
+    "buildingId": "roof-f61e9b20",
+    "base": "9437a9eeb6fcd94b96e904b91ba1c30a6f9618f7239240ac57c1c25e5539ede4",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-048",
+        "sha256": "502d711e67ebded404cc8f71ea49bba5f44cab9071faca783c0b4cf952a1ceaa"
+      }
+    ],
+    "sha256": "502d711e67ebded404cc8f71ea49bba5f44cab9071faca783c0b4cf952a1ceaa",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -604.13256,
+        -0.305,
+        -194.16648
+      ],
+      "position": [
+        -604.1325,
+        -1.38,
+        -194.13198
+      ],
+      "yaw": 0.0017392,
+      "scale": [
+        0.922155,
+        0.856574,
+        0.283333
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "pier-bay-051",
+    "buildingId": "uo-036",
+    "base": "2c8a7ae1d772b9916ccbb1b794dbc4f69aa06b4ff19d5d986f7cbf5e38951c5c",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-051",
+        "sha256": "8459177d9b822b5d540ae714ff7bcca75482c2b0cae5b6c26ad7b1f4a84b0af1"
+      }
+    ],
+    "sha256": "8459177d9b822b5d540ae714ff7bcca75482c2b0cae5b6c26ad7b1f4a84b0af1",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -258.35667,
+        5.115,
+        -48.849
+      ],
+      "position": [
+        -258.35667,
+        4.34,
+        -48.8835
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.910779,
+        0.811518,
+        0.283333
+      ],
+      "site": "lawrence-science-review/site.glb",
+      "siteSha": "a39df016f8326df02eed41b68187108ebff4ac1e8590dad2750db9028efccce4"
+    }
+  },
+  {
+    "id": "pier-bay-056",
+    "buildingId": "context-oc-yasui",
+    "base": "e4000c29c8da8b489906bc046fc405ef8a01e02a42f0a420fe691b1ef21561ee",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-056",
+        "sha256": "b1392abdb6c0e2a71c21219afdfb7aeca9dab196a36768d881a0e81f67b3924b"
+      }
+    ],
+    "sha256": "b1392abdb6c0e2a71c21219afdfb7aeca9dab196a36768d881a0e81f67b3924b",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        16.83186,
+        6.81574,
+        217.36962
+      ],
+      "position": [
+        16.83195,
+        5.96074,
+        217.40412
+      ],
+      "yaw": 0.0024822,
+      "scale": [
+        0.919052,
+        0.826087,
+        0.283333
+      ],
+      "site": "cedar-yasui-review/site.glb",
+      "siteSha": "80148117ff6971b2aee8898e57534406b3b1c8bcdfcaab5dd1ef297e2fde53b0"
+    }
+  },
+  {
+    "id": "pier-bay-062",
+    "buildingId": "roof-2cd1068b",
+    "base": "e88bcd24486a4680e47d3e1b43eb29bff7adbc82cbb1437e8e7c026b6a9545d8",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-062",
+        "sha256": "9e6ef71f9d2f1a63610afd242b1f8ccd3e5f1e06a9207c9bd5775889a7933009"
+      }
+    ],
+    "sha256": "9e6ef71f9d2f1a63610afd242b1f8ccd3e5f1e06a9207c9bd5775889a7933009",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -87.64153,
+        6.31352,
+        44.5119
+      ],
+      "position": [
+        -87.67603,
+        5.55402,
+        44.51188
+      ],
+      "yaw": -1.5715468,
+      "scale": [
+        0.854372,
+        0.807979,
+        0.283333
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "pier-bay-067",
+    "buildingId": "roof-5bbb5fd1",
+    "base": "8d571e14a6a8e163c9be21683f4dae3665c0c135537c2a4d7f00931100a51788",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-067",
+        "sha256": "e4c249993f7c794ef2cade88ef57373683cff4428313dffb059ddd2ca832cc34"
+      }
+    ],
+    "sha256": "e4c249993f7c794ef2cade88ef57373683cff4428313dffb059ddd2ca832cc34",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -637.33208,
+        9.4303,
+        379.76646
+      ],
+      "position": [
+        -637.3321,
+        8.27806,
+        379.80096
+      ],
+      "yaw": -0.0007762,
+      "scale": [
+        0.952661,
+        0.86634,
+        0.283333
+      ],
+      "site": "plc-lokey-tykeson-review/site.glb",
+      "siteSha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8"
+    }
+  },
+  {
+    "id": "pier-bay-072",
+    "buildingId": "roof-9ac93ab7",
+    "base": "c1f4925b118f893cf0502b3615b6c1c5b5c05f2a500ca5edea4ee2d17991c896",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-072",
+        "sha256": "0bd648a9072e98a7e2a0febde5ec91b6c80bc5efb2873cd561e71c03aca774d7"
+      }
+    ],
+    "sha256": "0bd648a9072e98a7e2a0febde5ec91b6c80bc5efb2873cd561e71c03aca774d7",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -442.45401,
+        19.215,
+        203.64
+      ],
+      "position": [
+        -442.48851,
+        18.39,
+        203.64
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.93509,
+        0.820896,
+        0.283333
+      ],
+      "site": "gerlinger-site-review/site.glb",
+      "siteSha": "aa33d00d381f690c7bea3bcf8b740186d707950d0d9bc89cbd2cbb59cdb810c2"
+    }
+  },
+  {
+    "id": "pier-bay-077",
+    "buildingId": "roof-f52041e8",
+    "base": "c701f357b7c54ddba238662b1122ec21975b4cae380aa0857682ca04ee3bd08c",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-077",
+        "sha256": "25b7707fb0f9dfd36f5056a880727919de84639d4451dbc494227393bf5e8889"
+      }
+    ],
+    "sha256": "25b7707fb0f9dfd36f5056a880727919de84639d4451dbc494227393bf5e8889",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        120.53609,
+        17.67691,
+        268.716
+      ],
+      "position": [
+        120.53612,
+        17.04191,
+        268.6815
+      ],
+      "yaw": 3.1408843,
+      "scale": [
+        0.861781,
+        0.779141,
+        0.283333
+      ],
+      "site": "knight-law-review/site.glb",
+      "siteSha": "60c8a0c0e10d9952b337a4ef63a293b5586a0e5667e2d200936a991074078879"
+    }
+  },
+  {
+    "id": "pier-bay-079",
+    "buildingId": "roof-fd061857",
+    "base": "4d6b20cc128c831af6313952858bac693ab570f379441a78e5439c76ed4febe6",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-079",
+        "sha256": "5e9c3e7434298f8f6c1592e84d7cb3e644916f1b88c93166b16cf3eb6a563fd8"
+      }
+    ],
+    "sha256": "5e9c3e7434298f8f6c1592e84d7cb3e644916f1b88c93166b16cf3eb6a563fd8",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -450.875,
+        18.1695,
+        169.15401
+      ],
+      "position": [
+        -450.875,
+        17.6495,
+        169.18851
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.92506,
+        0.742858,
+        0.283333
+      ],
+      "site": "womens-quad-review/site.glb",
+      "siteSha": "90bf426d2411fef62db8464e9116196f8a7fe1d9eb4c540417e05c45a20594d9"
+    }
+  },
+  {
+    "id": "pier-bay-096",
+    "buildingId": "roof-f61e9b20",
+    "base": "332265e4147dc32f2d6de1d5017e063f8d6b6980536cce59f45da4a660442d4f",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-096",
+        "sha256": "e01a792d82e8e913384c1b206dca3d29ce1d69a8d8b32fcc149c2fc3ef4e78b1"
+      }
+    ],
+    "sha256": "e01a792d82e8e913384c1b206dca3d29ce1d69a8d8b32fcc149c2fc3ef4e78b1",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -616.05423,
+        6.2,
+        -191.78533
+      ],
+      "position": [
+        -616.08873,
+        5.62,
+        -191.78527
+      ],
+      "yaw": -1.5690037,
+      "scale": [
+        0.92214,
+        0.763158,
+        0.283333
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "pier-bay-113",
+    "buildingId": "roof-556799cc",
+    "base": "3f84a96bfaf613f458c2f8cf57480774cca9ac330fd1f00b3f85df0bf114732c",
+    "inputs": [
+      {
+        "card": "merge-pier-bay-113",
+        "sha256": "28c7124f6fb3a7d42a6ba2152ad4134ef5ce0c417540ce083dbc79bb0fdee8df"
+      }
+    ],
+    "sha256": "28c7124f6fb3a7d42a6ba2152ad4134ef5ce0c417540ce083dbc79bb0fdee8df",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -339.90068,
+        8.82737,
+        -41.01221
+      ],
+      "position": [
+        -339.86618,
+        8.27454,
+        -41.0122
+      ],
+      "yaw": 1.5703372,
+      "scale": [
+        0.906159,
+        0.752157,
+        0.283333
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "pier-pane-004",
+    "buildingId": "context-oc-unthank",
+    "base": "941a6630e24b2e22a4152802ffb712f68667f6ede8604ca2d2c153bc333533ec",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-004",
+        "sha256": "02dc71759d5ecf27cfae265485de7b83f30cebc7fa5a6b98ad0c2f190767dfae"
+      }
+    ],
+    "sha256": "02dc71759d5ecf27cfae265485de7b83f30cebc7fa5a6b98ad0c2f190767dfae",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        126.651,
+        9.028,
+        193.9099
+      ],
+      "position": [
+        126.6855,
+        8.186,
+        193.9099
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.921172,
+        0.82549,
+        0.283333
+      ],
+      "site": "bean-unthank-review/site.glb",
+      "siteSha": "8b4f2385e47d9a52e8d1c27bff13d53d3f540b84c6ec0fb8671a3526fe85b9ee"
+    }
+  },
+  {
+    "id": "pier-pane-009",
+    "buildingId": "roof-d2f88f9e",
+    "base": "8dc92f868f66ae0c42c01ec7744f762782a5d8afed7a40f51cd6073f0bf2c95a",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-009",
+        "sha256": "0c06000d45444360e99b6c21d6d3bb6f919339f5e63d01ebcd720d94ae9f3827"
+      }
+    ],
+    "sha256": "0c06000d45444360e99b6c21d6d3bb6f919339f5e63d01ebcd720d94ae9f3827",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -102.7883,
+        6.6833,
+        137.73163
+      ],
+      "position": [
+        -102.8228,
+        5.8993,
+        137.7316
+      ],
+      "yaw": -1.5716631,
+      "scale": [
+        0.942701,
+        0.812435,
+        0.283333
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "pier-pane-012",
+    "buildingId": "context-oc-cedar",
+    "base": "e322ea14f12cea9826115e2c4abd0b5b97c9436bd5d8893f99b47be00fca28ad",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-012",
+        "sha256": "b1c88dec807c904b5fc394d751356317b9f81cec613090254dc74bde49f550bc"
+      }
+    ],
+    "sha256": "b1c88dec807c904b5fc394d751356317b9f81cec613090254dc74bde49f550bc",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        10.88661,
+        6.64985,
+        177.03275
+      ],
+      "position": [
+        10.8865,
+        5.70585,
+        177.06725
+      ],
+      "yaw": -0.0032564,
+      "scale": [
+        0.924758,
+        0.839111,
+        0.283333
+      ],
+      "site": "cedar-yasui-review/site.glb",
+      "siteSha": "80148117ff6971b2aee8898e57534406b3b1c8bcdfcaab5dd1ef297e2fde53b0"
+    }
+  },
+  {
+    "id": "pier-pane-014",
+    "buildingId": "uo-education-annex",
+    "base": "6b4326871ac913b46ba462dbf641e9208ff93de8817492c7b9a2e34d40a3764c",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-014",
+        "sha256": "94632fc0582a10836eebeb396204808fb7619709e9f9a85858281eabc66ff146"
+      }
+    ],
+    "sha256": "94632fc0582a10836eebeb396204808fb7619709e9f9a85858281eabc66ff146",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -605.99548,
+        11.88,
+        410.45
+      ],
+      "position": [
+        -606.02998,
+        11.11,
+        410.45
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.91061,
+        0.810526,
+        0.283333
+      ],
+      "site": "education-annex-review/site.glb",
+      "siteSha": "8db7fbd77c5c379373601fdf602d76604758dfe0731e46c19782353a247ef21f"
+    }
+  },
+  {
+    "id": "pier-pane-016",
+    "buildingId": "roof-556799cc",
+    "base": "a9c80b4c7564f2635f98d27c0aa58a1e3dcad0331ab814e8640d5526222d691c",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-016",
+        "sha256": "80b538f186671684c0fca88ad71f82f617f73a8273b77917e4aa6c97aff1489d"
+      }
+    ],
+    "sha256": "80b538f186671684c0fca88ad71f82f617f73a8273b77917e4aa6c97aff1489d",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -354.97864,
+        6.0146,
+        -17.35694
+      ],
+      "position": [
+        -354.97865,
+        5.1146,
+        -17.32244
+      ],
+      "yaw": -0.0004591,
+      "scale": [
+        0.91795,
+        0.833333,
+        0.283333
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "pier-pane-019",
+    "buildingId": "roof-e4a5429f",
+    "base": "88b1c32ea4dfe21271d26afe6eb77de853ece3475144d52d0ed504bbd5ac8ecf",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-019",
+        "sha256": "a968f888232f4686e13975ac497af0c36b561569fe5903e16c6aae4a1db02fab"
+      }
+    ],
+    "sha256": "a968f888232f4686e13975ac497af0c36b561569fe5903e16c6aae4a1db02fab",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -551.829,
+        19.61,
+        532.76659
+      ],
+      "position": [
+        -551.82922,
+        18.66,
+        532.80109
+      ],
+      "yaw": -0.0063755,
+      "scale": [
+        0.924715,
+        0.840708,
+        0.283333
+      ],
+      "site": "frohnmayer-exterior-review/site.glb",
+      "siteSha": "977517831ca5bab81df733063037be32930467cedfc18059f1c0c00ce98bc3cb"
+    }
+  },
+  {
+    "id": "pier-pane-023",
+    "buildingId": "context-b0158",
+    "base": "c89667ca06e61290bacc59108b923bda246e9e08c656916a17b592a29cccad92",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-023",
+        "sha256": "d9848f075dc148c01656591d0a72f1d27df92e04f52ed492f167d2b174105303"
+      }
+    ],
+    "sha256": "d9848f075dc148c01656591d0a72f1d27df92e04f52ed492f167d2b174105303",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        282.41709,
+        7.75,
+        362.0096
+      ],
+      "position": [
+        282.41709,
+        7.08,
+        362.0441
+      ],
+      "yaw": -0.0001622,
+      "scale": [
+        0.918824,
+        0.788235,
+        0.283333
+      ],
+      "site": "global-scholars-review/site.glb",
+      "siteSha": "156097e3852fc30b4adb382b1a1f34821de069b39eadbbf11b41952fa4f53a2c"
+    }
+  },
+  {
+    "id": "pier-pane-032",
+    "buildingId": "roof-f52041e8",
+    "base": "04e98a12edf5e12be2c22eb99c2526115951efc678154286afa99639881fef26",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-032",
+        "sha256": "67311a48e771896e3979a6cf808bf92487449ec6477982dce96c2a34becf2763"
+      }
+    ],
+    "sha256": "67311a48e771896e3979a6cf808bf92487449ec6477982dce96c2a34becf2763",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        157.36061,
+        4.969,
+        304.56024
+      ],
+      "position": [
+        157.36064,
+        4.024,
+        304.52574
+      ],
+      "yaw": 3.1407072,
+      "scale": [
+        0.877138,
+        0.84,
+        0.283333
+      ],
+      "site": "knight-law-review/site.glb",
+      "siteSha": "60c8a0c0e10d9952b337a4ef63a293b5586a0e5667e2d200936a991074078879"
+    }
+  },
+  {
+    "id": "pier-pane-035",
+    "buildingId": "uo-036",
+    "base": "31d0f472179fac8d34817216099b7ee9b8a64edb8093408158b15a6a5f515b7e",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-035",
+        "sha256": "6c1e0413086a2f0f4be3bf9edd6df37277d20d003478f74bd80f75e1f77b960a"
+      }
+    ],
+    "sha256": "6c1e0413086a2f0f4be3bf9edd6df37277d20d003478f74bd80f75e1f77b960a",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -254.911,
+        5.115,
+        -22.09636
+      ],
+      "position": [
+        -254.8765,
+        4.34,
+        -22.09636
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.901778,
+        0.811518,
+        0.283333
+      ],
+      "site": "lawrence-science-review/site.glb",
+      "siteSha": "a39df016f8326df02eed41b68187108ebff4ac1e8590dad2750db9028efccce4"
+    }
+  },
+  {
+    "id": "pier-pane-037",
+    "buildingId": "roof-75e776d0",
+    "base": "2f8edc855b9ccdab89c751b6c67eba2e9ce3e8b8fc9264579674e9f7da3cb0bd",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-037",
+        "sha256": "802d5e1090680325610b072e8d785a33288277ea9c0898f3b1deb63ba625dbf8"
+      }
+    ],
+    "sha256": "802d5e1090680325610b072e8d785a33288277ea9c0898f3b1deb63ba625dbf8",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -581.63338,
+        1.72359,
+        -19.16367
+      ],
+      "position": [
+        -581.63339,
+        1.30859,
+        -19.12917
+      ],
+      "yaw": -0.0004226,
+      "scale": [
+        0.9194,
+        0.697479,
+        0.283333
+      ],
+      "site": "lillis-complex-review/site.glb",
+      "siteSha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff"
+    }
+  },
+  {
+    "id": "pier-pane-040",
+    "buildingId": "roof-7ffcf31b",
+    "base": "334004c2609ced4cd663510b1d4ae8bc81e23a2dff2446c580594acc505e6462",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-040",
+        "sha256": "4bfd988d30e313a9f7767868addde62b0c3784426d48051dce6f0675b4d2d8aa"
+      }
+    ],
+    "sha256": "4bfd988d30e313a9f7767868addde62b0c3784426d48051dce6f0675b4d2d8aa",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -585.98297,
+        7.295,
+        57.14182
+      ],
+      "position": [
+        -585.94847,
+        6.15,
+        57.14182
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.926606,
+        0.864151,
+        0.283333
+      ],
+      "site": "memorial-quad-review/site.glb",
+      "siteSha": "8fb1bb29efab97dd91d5ed3e9051608cb01049a0ea56585b86f6ab6d33670b53"
+    }
+  },
+  {
+    "id": "pier-pane-048",
+    "buildingId": "roof-4071cebd",
+    "base": "a61b41d202fda1aa5c663b844e31b91c8e909b8257d45d1d261dd90d36289e71",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-048",
+        "sha256": "097f202e0427d95887548340c880731d5cdd5956aa48da728382c275cf36a730"
+      }
+    ],
+    "sha256": "097f202e0427d95887548340c880731d5cdd5956aa48da728382c275cf36a730",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -24.74,
+        3.046,
+        -305.29901
+      ],
+      "position": [
+        -24.74,
+        2.237,
+        -305.26451
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.923869,
+        0.817172,
+        0.283333
+      ],
+      "site": "northsite-millrace-review/site.glb",
+      "siteSha": "ccf406a8748e953f5f02fc210acbe401a3a116ffba0721972de5b7db8d84e6c6"
+    }
+  },
+  {
+    "id": "pier-pane-053",
+    "buildingId": "roof-74ecc113",
+    "base": "eeed2cf11e26d614e1ce73abd600ef36432570c00d5482de2b3a8f6cac7ad928",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-053",
+        "sha256": "8dcdd9b888956249dde202a7d15e253d852a20a551389d7cf2d8bc0c114eaf22"
+      }
+    ],
+    "sha256": "8dcdd9b888956249dde202a7d15e253d852a20a551389d7cf2d8bc0c114eaf22",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        -641.14601,
+        8.80286,
+        329.70901
+      ],
+      "position": [
+        -641.14604,
+        7.71033,
+        329.74344
+      ],
+      "yaw": -0.0007561,
+      "scale": [
+        0.939013,
+        0.85689,
+        0.282866
+      ],
+      "site": "plc-lokey-tykeson-review/site.glb",
+      "siteSha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8"
+    }
+  },
+  {
+    "id": "pier-pane-061",
+    "buildingId": "roof-1d1be960",
+    "base": "eca23203b0e2afd1ae62e4eefba5b0c7508c65c4b3b2274e7b3e5b50a2abab4f",
+    "inputs": [
+      {
+        "card": "merge-pier-pane-061",
+        "sha256": "e028f9cdb77620a04c7b6786f7de267e8b2d30f61d903b9ae6b22f2e5a95ff4a"
+      }
+    ],
+    "sha256": "e028f9cdb77620a04c7b6786f7de267e8b2d30f61d903b9ae6b22f2e5a95ff4a",
+    "mount": {
+      "anchor": "pair",
+      "center": [
+        169.14268,
+        5.11569,
+        399.36681
+      ],
+      "position": [
+        169.10818,
+        4.50069,
+        399.36678
+      ],
+      "yaw": -1.5717843,
+      "scale": [
+        0.899368,
+        0.773585,
+        0.283333
+      ],
+      "site": "vivian-olum-review/site.glb",
+      "siteSha": "f973ab7d97f9c3a929357053431874d28ed76a411e1db63ed3bde2548b6aa905"
+    }
+  },
+  {
+    "id": "surround-002",
+    "buildingId": "roof-0de7fadb",
+    "base": "203e0bf1e098929a0172e63668e0ed422832eb945b0fdbdd8ca70acf5bbd4fe8",
+    "inputs": [
+      {
+        "card": "merge-surround-002",
+        "sha256": "e60ac63ca70bb49d0170790d3e430754c887d9663e92ab5f4fcc3e2ce9652890"
+      }
+    ],
+    "sha256": "e60ac63ca70bb49d0170790d3e430754c887d9663e92ab5f4fcc3e2ce9652890",
+    "mount": {
+      "anchor": "north-commons",
+      "center": [
+        257.40013,
+        3.9035,
+        144.15488
+      ],
+      "position": [
+        257.40022,
+        2.176,
+        144.08128
+      ],
+      "yaw": 3.140329,
+      "scale": [
+        0.896552,
+        1.0,
+        0.34
+      ],
+      "site": "bean-unthank-review/site.glb",
+      "siteSha": "8b4f2385e47d9a52e8d1c27bff13d53d3f540b84c6ec0fb8671a3526fe85b9ee"
+    }
+  },
+  {
+    "id": "surround-004",
+    "buildingId": "context-oc-unthank",
+    "base": "8cb62f3e2c8eeccbad214e71ce050c9de7ff0f7d76f7770d6b42d5e698ea2914",
+    "inputs": [
+      {
+        "card": "hardware-surround-004",
+        "sha256": "3d084de87efd6f8bc0b0a23beebd3056ec45073da85c786f69b2080a9bb05511"
+      }
+    ],
+    "sha256": "3d084de87efd6f8bc0b0a23beebd3056ec45073da85c786f69b2080a9bb05511",
+    "mount": {
+      "anchor": "market-west",
+      "center": [
+        112.93031,
+        3.399,
+        181.12023
+      ],
+      "position": [
+        112.85331,
+        1.639,
+        181.12047
+      ],
+      "yaw": -1.5675902,
+      "scale": [
+        0.906422,
+        1.0,
+        0.303571
+      ],
+      "site": "bean-unthank-review/site.glb",
+      "siteSha": "8b4f2385e47d9a52e8d1c27bff13d53d3f540b84c6ec0fb8671a3526fe85b9ee"
+    }
+  },
+  {
+    "id": "surround-005",
+    "buildingId": "context-oc-unthank",
+    "base": "b4f512b637d7271912ebfb9f685319ceeaec51d4aaa445107ae4c5b8e7346d96",
+    "inputs": [
+      {
+        "card": "merge-surround-005",
+        "sha256": "79a6da457f59173a6be1da49021b7f7cb4545ebf9ae23de13549e87860021fe5"
+      }
+    ],
+    "sha256": "79a6da457f59173a6be1da49021b7f7cb4545ebf9ae23de13549e87860021fe5",
+    "mount": {
+      "anchor": "market-south",
+      "center": [
+        139.20881,
+        4.073,
+        202.31741
+      ],
+      "position": [
+        139.19409,
+        2.328,
+        202.39299
+      ],
+      "yaw": -0.1923946,
+      "scale": [
+        0.906422,
+        1.0,
+        0.34
+      ],
+      "site": "bean-unthank-review/site.glb",
+      "siteSha": "8b4f2385e47d9a52e8d1c27bff13d53d3f540b84c6ec0fb8671a3526fe85b9ee"
+    }
+  },
+  {
+    "id": "surround-006",
+    "buildingId": "context-oc-unthank",
+    "base": "c936e009638d27c125eb654221062413917e8398a5afeb5273030ef94ffc9601",
+    "inputs": [
+      {
+        "card": "hardware-surround-006",
+        "sha256": "fb5684ac2233b737797f78d959d10e26e511d6ca76fb3273fd5cd98714dc3a14"
+      }
+    ],
+    "sha256": "fb5684ac2233b737797f78d959d10e26e511d6ca76fb3273fd5cd98714dc3a14",
+    "mount": {
+      "anchor": "market-north",
+      "center": [
+        130.97987,
+        3.037,
+        148.50222
+      ],
+      "position": [
+        130.97965,
+        1.402,
+        148.42522
+      ],
+      "yaw": -3.1388158,
+      "scale": [
+        0.904348,
+        1.0,
+        0.303571
+      ],
+      "site": "bean-unthank-review/site.glb",
+      "siteSha": "8b4f2385e47d9a52e8d1c27bff13d53d3f540b84c6ec0fb8671a3526fe85b9ee"
+    }
+  },
+  {
+    "id": "surround-008",
+    "buildingId": "roof-29dae856",
+    "base": "6e443d93bbf010e4ebfbc7498aa63bcaa6057fc22c39132e7dfda2ded6b0ce8e",
+    "inputs": [
+      {
+        "card": "merge-surround-008",
+        "sha256": "12e50ad69835eddea5d78d21c4375a650e2ca2a4251c21eb7c6f21f8dc217826"
+      }
+    ],
+    "sha256": "12e50ad69835eddea5d78d21c4375a650e2ca2a4251c21eb7c6f21f8dc217826",
+    "mount": {
+      "anchor": "health-west-side",
+      "center": [
+        -4.5813,
+        1.736,
+        40.9994
+      ],
+      "position": [
+        -4.6583,
+        0.291,
+        40.99916
+      ],
+      "yaw": -1.5739205,
+      "scale": [
+        0.820591,
+        1.0,
+        0.253731
+      ],
+      "site": "campus-frontage-review/site.glb",
+      "siteSha": "61b9a364b46f530c7b9c7f0892eff102f8ed535acbf799dcec4d30e96b95cd81"
+    }
+  },
+  {
+    "id": "surround-012",
+    "buildingId": "roof-2cd1068b",
+    "base": "e17b98d0a1c0e2d2d71aa8b5c4be36bd2444e18e475f8c6ea00992fc1fbe32d6",
+    "inputs": [
+      {
+        "card": "hardware-surround-012",
+        "sha256": "f9875fe57e68c8fa2837242c6912cbc7849d8161c2632d5d9a166883f92c5c9b"
+      }
+    ],
+    "sha256": "f9875fe57e68c8fa2837242c6912cbc7849d8161c2632d5d9a166883f92c5c9b",
+    "mount": {
+      "anchor": "carson-west",
+      "center": [
+        -79.86005,
+        4.987,
+        52.86433
+      ],
+      "position": [
+        -79.86012,
+        3.337,
+        52.94133
+      ],
+      "yaw": -0.0008779,
+      "scale": [
+        0.885106,
+        1.0,
+        0.265625
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "surround-014",
+    "buildingId": "roof-d2f88f9e",
+    "base": "7b645f4b957a8b7e2687769d2649881d6eb8c3f7e23310474d8084d0b94baa05",
+    "inputs": [
+      {
+        "card": "merge-surround-014",
+        "sha256": "19c50f45925d0a0130a2645d20f91f917f416f2186b1ed46e0d56419e3a8ce29"
+      }
+    ],
+    "sha256": "19c50f45925d0a0130a2645d20f91f917f416f2186b1ed46e0d56419e3a8ce29",
+    "mount": {
+      "anchor": "llc-north-quad-west",
+      "center": [
+        -100.21605,
+        3.5745,
+        163.93116
+      ],
+      "position": [
+        -100.21611,
+        1.967,
+        164.00689
+      ],
+      "yaw": -0.0008779,
+      "scale": [
+        0.857297,
+        1.0,
+        0.253731
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "surround-015",
+    "buildingId": "roof-d2f88f9e",
+    "base": "7fa1db5e6dafb7dbf1e4b2e76d25f863fa50131a663bf5b91dba7c3ecdee61f7",
+    "inputs": [
+      {
+        "card": "hardware-surround-015",
+        "sha256": "01bf8aef39eda8edfbbd64e2e8dc08ef0ca107770841dd05dcbe8a847444db7f"
+      }
+    ],
+    "sha256": "01bf8aef39eda8edfbbd64e2e8dc08ef0ca107770841dd05dcbe8a847444db7f",
+    "mount": {
+      "anchor": "llc-north-west",
+      "center": [
+        -103.82398,
+        3.51,
+        126.02095
+      ],
+      "position": [
+        -103.90098,
+        1.89,
+        126.02088
+      ],
+      "yaw": -1.5717371,
+      "scale": [
+        0.889219,
+        1.0,
+        0.25
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "surround-016",
+    "buildingId": "roof-d2f88f9e",
+    "base": "7777b74ac380f0a2ad324c9a54ca11a9eb0c06bf29229e1b5434af426459f8d4",
+    "inputs": [
+      {
+        "card": "merge-surround-016",
+        "sha256": "bfc57d831269bc993543d79f88578769100053bd1a5e26574dfb7f69e664cc7f"
+      }
+    ],
+    "sha256": "bfc57d831269bc993543d79f88578769100053bd1a5e26574dfb7f69e664cc7f",
+    "mount": {
+      "anchor": "llc-north-east",
+      "center": [
+        -50.3455,
+        3.4855,
+        120.19705
+      ],
+      "position": [
+        -50.2685,
+        1.833,
+        120.19713
+      ],
+      "yaw": 1.5698172,
+      "scale": [
+        0.896667,
+        1.0,
+        0.34
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "surround-017",
+    "buildingId": "roof-d2f88f9e",
+    "base": "704b7a7a469b9c40834aadfd594c10f2b5c4db1df77b420afe62c471a220ad3c",
+    "inputs": [
+      {
+        "card": "hardware-surround-017",
+        "sha256": "a3e6ef3ce03ad19a4a6fdc60763fe955311e55939d062fbbf0dd7ada4e1c7907"
+      }
+    ],
+    "sha256": "a3e6ef3ce03ad19a4a6fdc60763fe955311e55939d062fbbf0dd7ada4e1c7907",
+    "mount": {
+      "anchor": "llc-north-inner",
+      "center": [
+        -66.62602,
+        3.5545,
+        117.16895
+      ],
+      "position": [
+        -66.70068,
+        1.927,
+        117.16888
+      ],
+      "yaw": -1.5717214,
+      "scale": [
+        0.871,
+        1.0,
+        0.311927
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "surround-019",
+    "buildingId": "roof-453966d5",
+    "base": "bf42944a9addaa2d89c421c72c7f552220872802aea8e83721c1210204d5d92a",
+    "inputs": [
+      {
+        "card": "merge-surround-019",
+        "sha256": "c22d759bd952b386b5357bd7acbe11fdae90f2df901ff1f62adc7b9528bd956f"
+      }
+    ],
+    "sha256": "c22d759bd952b386b5357bd7acbe11fdae90f2df901ff1f62adc7b9528bd956f",
+    "mount": {
+      "anchor": "llc-south-east-terrace",
+      "center": [
+        -63.73108,
+        3.592,
+        218.39575
+      ],
+      "position": [
+        -63.73114,
+        1.957,
+        218.47275
+      ],
+      "yaw": -0.0007749,
+      "scale": [
+        0.902641,
+        1.0,
+        0.265625
+      ],
+      "site": "carson-llc-review/site.glb",
+      "siteSha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0"
+    }
+  },
+  {
+    "id": "surround-022",
+    "buildingId": "context-oc-cedar",
+    "base": "a281b6fbe5c2b2fc5f2a1967d6e71cc7c7b74703c6d169fef6c29cf91a20b8f9",
+    "inputs": [
+      {
+        "card": "merge-surround-022",
+        "sha256": "f83635cf69c83dead7cef393dfadd2217de569c8178d839275f7db5537db21ee"
+      },
+      {
+        "card": "hardware-surround-022",
+        "sha256": "b6825c3648c946c18efdc83a5c101f08709becfb69f46670b77db0dafab9136d"
+      }
+    ],
+    "sha256": "9702e4780aecfa9a7dd1ef72c5ceb730526a74b083af6e8fd4480518299aa255",
+    "mount": {
+      "anchor": "cedar-north-court",
+      "center": [
+        42.16026,
+        1.927,
+        162.68389
+      ],
+      "position": [
+        42.1605,
+        0.292,
+        162.60689
+      ],
+      "yaw": 3.1385523,
+      "scale": [
+        0.892537,
+        1.0,
+        0.34
+      ],
+      "site": "cedar-yasui-review/site.glb",
+      "siteSha": "80148117ff6971b2aee8898e57534406b3b1c8bcdfcaab5dd1ef297e2fde53b0"
+    }
+  },
+  {
+    "id": "surround-024",
+    "buildingId": "context-oc-cedar",
+    "base": "4f63c6c5da391e7cfae06879d31f71852ec12895edee636cf2c6277f39559b20",
+    "inputs": [
+      {
+        "card": "merge-surround-024",
+        "sha256": "ebd258b7c0d364d7293e5dd74ba17503a5e7f94bdfdf1ca4395469ebcfef2672"
+      }
+    ],
+    "sha256": "ebd258b7c0d364d7293e5dd74ba17503a5e7f94bdfdf1ca4395469ebcfef2672",
+    "mount": {
+      "anchor": "cedar-north-wing",
+      "center": [
+        43.40876,
+        3.252,
+        130.77483
+      ],
+      "position": [
+        43.33176,
+        1.602,
+        130.77458
+      ],
+      "yaw": -1.5740793,
+      "scale": [
+        0.890411,
+        1.0,
+        0.303571
+      ],
+      "site": "cedar-yasui-review/site.glb",
+      "siteSha": "80148117ff6971b2aee8898e57534406b3b1c8bcdfcaab5dd1ef297e2fde53b0"
+    }
+  },
+  {
+    "id": "surround-026",
+    "buildingId": "context-oc-yasui",
+    "base": "816e1697b10688baf99701ef4dda582e3573e74dbf139b48ade81fd1e3cff54a",
+    "inputs": [
+      {
+        "card": "hardware-surround-026",
+        "sha256": "dbb18e57a6e90b6315fb77c545ad7a740d185292ff5bc1db8f3bb45e4da84fe4"
+      }
+    ],
+    "sha256": "dbb18e57a6e90b6315fb77c545ad7a740d185292ff5bc1db8f3bb45e4da84fe4",
+    "mount": {
+      "anchor": "yasui-breezeway",
+      "center": [
+        -25.0,
+        3.15,
+        185.685
+      ],
+      "position": [
+        -25.0,
+        1.545,
+        185.608
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.889933,
+        1.0,
+        0.265625
+      ],
+      "site": "cedar-yasui-review/site.glb",
+      "siteSha": "80148117ff6971b2aee8898e57534406b3b1c8bcdfcaab5dd1ef297e2fde53b0"
+    }
+  },
+  {
+    "id": "surround-033",
+    "buildingId": "roof-f61e9b20",
+    "base": "165eef200255593eee571847fddf172a075e06e659ca6586025c58d4aa2ea886",
+    "inputs": [
+      {
+        "card": "merge-surround-033",
+        "sha256": "286adbc7605b110f079b1828ef2f199c16693ddfb7c10e1a392511c61fad064c"
+      }
+    ],
+    "sha256": "286adbc7605b110f079b1828ef2f199c16693ddfb7c10e1a392511c61fad064c",
+    "mount": {
+      "anchor": "mckenzie-court",
+      "center": [
+        -583.79602,
+        -0.026,
+        -184.62
+      ],
+      "position": [
+        -583.71902,
+        -1.661,
+        -184.62
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.8944,
+        1.0,
+        0.25
+      ],
+      "site": "friendly-collier-mckenzie-review/site.glb",
+      "siteSha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc"
+    }
+  },
+  {
+    "id": "surround-039",
+    "buildingId": "roof-9ac93ab7",
+    "base": "57dcdf250f19ad6c7640bdaa6e17633b97c9073ea173ac3cf2a4675d09308959",
+    "inputs": [
+      {
+        "card": "merge-surround-039",
+        "sha256": "54b0458808504b57146881bd3cb7bee5b8afe5c336bf7aca43d943bbf1d8776f"
+      }
+    ],
+    "sha256": "54b0458808504b57146881bd3cb7bee5b8afe5c336bf7aca43d943bbf1d8776f",
+    "mount": {
+      "anchor": "gerlinger-hall-north",
+      "center": [
+        -400.06,
+        9.961,
+        200.386
+      ],
+      "position": [
+        -400.06,
+        8.471,
+        200.309
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.827961,
+        1.0,
+        0.265625
+      ],
+      "site": "gerlinger-site-review/site.glb",
+      "siteSha": "aa33d00d381f690c7bea3bcf8b740186d707950d0d9bc89cbd2cbb59cdb810c2"
+    }
+  },
+  {
+    "id": "surround-041",
+    "buildingId": "context-b0158",
+    "base": "a9092f92e7da8a85bc785ef3b0fb08a7e96611f8adeb882ec5d0c2952521c64e",
+    "inputs": [
+      {
+        "card": "hardware-surround-041",
+        "sha256": "85bcdd09dbcc30be4c7d16284406f918207e19f1bae9cf70621ac39a0d150438"
+      }
+    ],
+    "sha256": "85bcdd09dbcc30be4c7d16284406f918207e19f1bae9cf70621ac39a0d150438",
+    "mount": {
+      "anchor": "scholars-west",
+      "center": [
+        271.95071,
+        7.06,
+        322.01956
+      ],
+      "position": [
+        271.87371,
+        5.455,
+        322.01956
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.871409,
+        1.0,
+        0.25
+      ],
+      "site": "global-scholars-review/site.glb",
+      "siteSha": "156097e3852fc30b4adb382b1a1f34821de069b39eadbbf11b41952fa4f53a2c"
+    }
+  },
+  {
+    "id": "surround-042",
+    "buildingId": "context-b0158",
+    "base": "165e2137a69ea0ee79042fbde554c5a757e5da5a16a3b94db921bdcf3a09f47f",
+    "inputs": [
+      {
+        "card": "merge-surround-042",
+        "sha256": "95a2806eece7a5f65e543a08f5043d0300a56fbf3dd1d8562b7c259dff6f321c"
+      }
+    ],
+    "sha256": "95a2806eece7a5f65e543a08f5043d0300a56fbf3dd1d8562b7c259dff6f321c",
+    "mount": {
+      "anchor": "scholars-south",
+      "center": [
+        275.17091,
+        7.699,
+        362.12355
+      ],
+      "position": [
+        275.17091,
+        6.064,
+        362.20055
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.854574,
+        1.0,
+        0.34
+      ],
+      "site": "global-scholars-review/site.glb",
+      "siteSha": "156097e3852fc30b4adb382b1a1f34821de069b39eadbbf11b41952fa4f53a2c"
+    }
+  },
+  {
+    "id": "surround-043",
+    "buildingId": "context-b0158",
+    "base": "322fc312d25ad35b989f67e2748b66ee656353dc2d6fb7057a19dea41d3e1145",
+    "inputs": [
+      {
+        "card": "hardware-surround-043",
+        "sha256": "13d85a331b0ab7d07f6984953015ac8aa6bfd3170b5f2a858bc493f2dad10d6d"
+      }
+    ],
+    "sha256": "13d85a331b0ab7d07f6984953015ac8aa6bfd3170b5f2a858bc493f2dad10d6d",
+    "mount": {
+      "anchor": "scholars-court",
+      "center": [
+        301.36905,
+        7.124,
+        319.22067
+      ],
+      "position": [
+        301.36905,
+        5.699,
+        319.29767
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.84386,
+        1.0,
+        0.303571
+      ],
+      "site": "global-scholars-review/site.glb",
+      "siteSha": "156097e3852fc30b4adb382b1a1f34821de069b39eadbbf11b41952fa4f53a2c"
+    }
+  },
+  {
+    "id": "surround-047",
+    "buildingId": "context-oc-hayward",
+    "base": "7350f5b8f080c58215ba6aab0ac7fef649c51c4a5d8d61d32c17b80685ff3581",
+    "inputs": [
+      {
+        "card": "merge-surround-047",
+        "sha256": "3d7d1ddd27affb2e577d02aa090b6ac096f832b4cb42ecf612e84d00e5b17284"
+      }
+    ],
+    "sha256": "3d7d1ddd27affb2e577d02aa090b6ac096f832b4cb42ecf612e84d00e5b17284",
+    "mount": {
+      "anchor": "tower-public-entry",
+      "center": [
+        64.76874,
+        3.9955,
+        291.31737
+      ],
+      "position": [
+        64.78078,
+        2.533,
+        291.24132
+      ],
+      "yaw": 2.984513,
+      "scale": [
+        0.84898,
+        1.0,
+        0.265625
+      ],
+      "site": "hayward-exterior-review/site.glb",
+      "siteSha": "e6a92188ac4d3d2561c563b3df4f2e4f4128d282fc8ffa64545d127690bfc9b7"
+    }
+  },
+  {
+    "id": "surround-051",
+    "buildingId": "context-oc-knight-1",
+    "base": "8cf7f9528c173d273dd7b67d1a9a54b0c8c3e6d4b606f28a122052963fb43eb7",
+    "inputs": [
+      {
+        "card": "merge-surround-051",
+        "sha256": "856e4bf7b082dd16354d5a6d37df208fdd8c39de66ceccdf03e37359f64d10c8"
+      },
+      {
+        "card": "hardware-surround-051",
+        "sha256": "935115f18df4eb7a69e6e1761e977aa0facbfc695ee887241ce1ff8a17cc6b79"
+      }
+    ],
+    "sha256": "33c93e628168410b19365f86c02b70022f709e18eabab82452d15b151045bd4e",
+    "mount": {
+      "anchor": "knight-west-entry",
+      "center": [
+        -37.40143,
+        1.4095,
+        -180.97433
+      ],
+      "position": [
+        -37.4008,
+        -0.198,
+        -180.89733
+      ],
+      "yaw": 0.0082065,
+      "scale": [
+        0.886197,
+        1.0,
+        0.34
+      ],
+      "site": "knight-campus-review/site.glb",
+      "siteSha": "749cff66572bb431d3d1249fdb846b0df2515c0d20491689e2376cc006e337b6"
+    }
+  },
+  {
+    "id": "surround-054",
+    "buildingId": "context-oc-knight-2",
+    "base": "e0365a6e024301b8163bf1b277c08edb9fe0481a21baeb32cbf4ba3b701a0c60",
+    "inputs": [
+      {
+        "card": "merge-surround-054",
+        "sha256": "6d33751f2f091b36e1d4d626f1c64197eb5642a094610c34fe7f58a8ff9bd1ab"
+      }
+    ],
+    "sha256": "6d33751f2f091b36e1d4d626f1c64197eb5642a094610c34fe7f58a8ff9bd1ab",
+    "mount": {
+      "anchor": "knight-riverfront-entry",
+      "center": [
+        65.64552,
+        -0.863,
+        -284.40015
+      ],
+      "position": [
+        65.72252,
+        -2.448,
+        -284.4004
+      ],
+      "yaw": 1.5741334,
+      "scale": [
+        0.893548,
+        1.0,
+        0.265625
+      ],
+      "site": "knight-campus-review/site.glb",
+      "siteSha": "749cff66572bb431d3d1249fdb846b0df2515c0d20491689e2376cc006e337b6"
+    }
+  },
+  {
+    "id": "surround-057",
+    "buildingId": "roof-f52041e8",
+    "base": "589e39a1129f890cd3581124eb708d7a1a7615f93226534d27e196fd0b45934e",
+    "inputs": [
+      {
+        "card": "merge-surround-057",
+        "sha256": "3caa1e441afa2f88b416f461ece9f16d4d0d621451df1ad5c744c6e41145c60d"
+      },
+      {
+        "card": "hardware-surround-057",
+        "sha256": "ed21165e7519e1d9481da2e5acb013e9f6b675e7cd8f568361c0ce5858d31d20"
+      }
+    ],
+    "sha256": "c2f316b0cf069c8ed432171c4f3390c96f68e9058fd15f4d1eaa4904c24a7fd2",
+    "mount": {
+      "anchor": "east-courtyard",
+      "center": [
+        152.26253,
+        4.634,
+        331.4534
+      ],
+      "position": [
+        152.33951,
+        3.049,
+        331.45484
+      ],
+      "yaw": 1.5521614,
+      "scale": [
+        0.892929,
+        1.0,
+        0.303571
+      ],
+      "site": "knight-law-review/site.glb",
+      "siteSha": "60c8a0c0e10d9952b337a4ef63a293b5586a0e5667e2d200936a991074078879"
+    }
+  },
+  {
+    "id": "surround-061",
+    "buildingId": "roof-0a498bf7",
+    "base": "815466418733259fface91249cb52c700735c2606278ebdf3b2a278064d92725",
+    "inputs": [
+      {
+        "card": "merge-surround-061",
+        "sha256": "5b77f78121a29209e218116cbde57b88e0b35c47408444efdaed09f16617ea89"
+      },
+      {
+        "card": "hardware-surround-061",
+        "sha256": "51f0ab9433806482cc541778d45bc771ef78688211e165bedf9fbe1c3d424948"
+      }
+    ],
+    "sha256": "6f23392e14bf42312df7e04d6d3c4356c7e4eb53931b5be4eb58ba97ba5f82db",
+    "mount": {
+      "anchor": "anstett-east",
+      "center": [
+        -505.86176,
+        3.487,
+        -27.678
+      ],
+      "position": [
+        -505.78476,
+        2.017,
+        -27.678
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.830175,
+        1.0,
+        0.298246
+      ],
+      "site": "lillis-complex-review/site.glb",
+      "siteSha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff"
+    }
+  },
+  {
+    "id": "surround-065",
+    "buildingId": "roof-86754ad7",
+    "base": "d5550bd2abea27cae018f61c5156be59f821ac044ad61ed8174a5e1b38d19261",
+    "inputs": [
+      {
+        "card": "merge-surround-065",
+        "sha256": "11545bc2a90076c5dce749969c901218a99fe07d6d63a73ae7f0199595329c03"
+      }
+    ],
+    "sha256": "11545bc2a90076c5dce749969c901218a99fe07d6d63a73ae7f0199595329c03",
+    "mount": {
+      "anchor": "lillis-north",
+      "center": [
+        -547.564,
+        3.082,
+        -79.044
+      ],
+      "position": [
+        -547.564,
+        1.322,
+        -79.121
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.932941,
+        1.0,
+        0.265625
+      ],
+      "site": "lillis-complex-review/site.glb",
+      "siteSha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff"
+    }
+  },
+  {
+    "id": "surround-072",
+    "buildingId": "context-b0038",
+    "base": "aa7c5e558d8f89cd9292ee35bb1936284b9496c804fbf5cec03b53f4d1078f93",
+    "inputs": [
+      {
+        "card": "merge-surround-072",
+        "sha256": "addf6c91379dba0899ddf393c463ed1e9952e8826c753e5d9556f393de6053da"
+      },
+      {
+        "card": "hardware-surround-072",
+        "sha256": "a10b0883141ea5947667fea2a39e0f7b3c3f5566d4fee987a32c77c91edb3bf1"
+      }
+    ],
+    "sha256": "0d12aa1ec3a16372a2f95c48b46066c1c22e36ecc0fbc1e35b9f7a2e0c4a11cf",
+    "mount": {
+      "anchor": "klamath-east",
+      "center": [
+        -127.00752,
+        2.649,
+        -113.9
+      ],
+      "position": [
+        -126.93052,
+        1.029,
+        -113.9
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.866667,
+        1.0,
+        0.34
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "surround-076",
+    "buildingId": "roof-0ca67b60",
+    "base": "4d624d0fbadc711bdfb14864af8823da81c144e25be8dc21df51c0234bf99789",
+    "inputs": [
+      {
+        "card": "merge-surround-076",
+        "sha256": "ec3fd3534ad9d38c75a74aa582aec71e9787ee709154f9d02efa6697ce0cef79"
+      },
+      {
+        "card": "hardware-surround-076",
+        "sha256": "496c4364208e519a858ca2529c5d2e54d11771b5ee5ed8b63e476284920ab368"
+      }
+    ],
+    "sha256": "82e1e0790dc8713e1042b00f57867e3e28bfd827f181abc41ba2ace513b1ac62",
+    "mount": {
+      "anchor": "deschutes-north",
+      "center": [
+        -26.27,
+        1.978,
+        -70.9724
+      ],
+      "position": [
+        -26.27,
+        0.373,
+        -71.0494
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.846236,
+        1.0,
+        0.265625
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "surround-080",
+    "buildingId": "roof-34f891de",
+    "base": "dd7e071789e243763f43c445a16181da49bbbb88f79dbed0e2c909d275eb36b8",
+    "inputs": [
+      {
+        "card": "merge-surround-080",
+        "sha256": "22b57dc1c1ffd8a925ea60f6bcb83fd91d22927822229f965396ae25ccfb9d10"
+      },
+      {
+        "card": "hardware-surround-080",
+        "sha256": "dccf079446c3aac10edf72c9bed8b7c15afdb616b0407aae74b2a37f98031c5b"
+      }
+    ],
+    "sha256": "bb1407b5058d8a116560d1cbf6d159e9fd26b0fad18bfed8d2888f284ef957fa",
+    "mount": {
+      "anchor": "willamette-porch",
+      "center": [
+        -190.97776,
+        2.66,
+        -47.394
+      ],
+      "position": [
+        -191.05476,
+        1.075,
+        -47.394
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.887372,
+        1.0,
+        0.34
+      ],
+      "site": "northeast-science-review/site.glb",
+      "siteSha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e"
+    }
+  },
+  {
+    "id": "surround-083",
+    "buildingId": "roof-f37c4e05",
+    "base": "b9a145c1350803b5aefd7883506c6e44aa72394d9e974f4b080c2ebe1a7fbbc7",
+    "inputs": [
+      {
+        "card": "merge-surround-083",
+        "sha256": "7e75e8a93811efa25de6bcf9bdf6ed49456b8a74c9e030ad2a72f0ff90fe949e"
+      }
+    ],
+    "sha256": "7e75e8a93811efa25de6bcf9bdf6ed49456b8a74c9e030ad2a72f0ff90fe949e",
+    "mount": {
+      "anchor": "sculpture-court",
+      "center": [
+        -32.48991,
+        -0.832,
+        -358.03965
+      ],
+      "position": [
+        -32.48987,
+        -2.322,
+        -357.96265
+      ],
+      "yaw": 0.0004887,
+      "scale": [
+        0.842124,
+        1.0,
+        0.265625
+      ],
+      "site": "northsite-millrace-review/site.glb",
+      "siteSha": "ccf406a8748e953f5f02fc210acbe401a3a116ffba0721972de5b7db8d84e6c6"
+    }
+  },
+  {
+    "id": "surround-088",
+    "buildingId": "roof-11d15952",
+    "base": "bb95022a8f66b6e625816b0a66e77e00d513c43ee6926fadaf6084d615e3be02",
+    "inputs": [
+      {
+        "card": "hardware-surround-088",
+        "sha256": "8dafb232d3c458d0b3880ef46a7b5b70490df3bb660c6d7c6b84155e18c5388e"
+      }
+    ],
+    "sha256": "8dafb232d3c458d0b3880ef46a7b5b70490df3bb660c6d7c6b84155e18c5388e",
+    "mount": {
+      "anchor": "oregon-south",
+      "center": [
+        17.82,
+        1.892,
+        -36.506
+      ],
+      "position": [
+        17.82,
+        0.242,
+        -36.429
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.89052,
+        1.0,
+        0.25
+      ],
+      "site": "oregon-jaqua-review/site.glb",
+      "siteSha": "c44ee416cce4d60b08ebc6a2ec9157f938568bf92550e20a91c47d6b890254a0"
+    }
+  },
+  {
+    "id": "surround-091",
+    "buildingId": "context-b0067",
+    "base": "66206017953e1d8a32261779f5dc2116bf386cab4cf5fe7f157495403686a678",
+    "inputs": [
+      {
+        "card": "hardware-surround-091",
+        "sha256": "66b222955b397e9fc33614829b41303dd578db9394b05f153a64fd201ccc22bb"
+      }
+    ],
+    "sha256": "66b222955b397e9fc33614829b41303dd578db9394b05f153a64fd201ccc22bb",
+    "mount": {
+      "anchor": "jaqua-west",
+      "center": [
+        110.036,
+        1.596,
+        -26.56
+      ],
+      "position": [
+        109.959,
+        -0.039,
+        -26.56
+      ],
+      "yaw": -1.5707963,
+      "scale": [
+        0.870698,
+        1.0,
+        0.34
+      ],
+      "site": "oregon-jaqua-review/site.glb",
+      "siteSha": "c44ee416cce4d60b08ebc6a2ec9157f938568bf92550e20a91c47d6b890254a0"
+    }
+  },
+  {
+    "id": "surround-093",
+    "buildingId": "roof-8f611273",
+    "base": "15ecb0467eb0b337b6214f1e737185b63b7c33fd50ec2257ca150a0a1cc00e73",
+    "inputs": [
+      {
+        "card": "merge-surround-093",
+        "sha256": "305b7c472c0c63c40c8211f63720e76339b67599bd3ad2fa0c07d3f901bcc847"
+      }
+    ],
+    "sha256": "305b7c472c0c63c40c8211f63720e76339b67599bd3ad2fa0c07d3f901bcc847",
+    "mount": {
+      "anchor": "plc-court-west",
+      "center": [
+        -599.629,
+        5.904,
+        125.44396
+      ],
+      "position": [
+        -599.629,
+        4.319,
+        125.52096
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8736,
+        1.0,
+        0.303571
+      ],
+      "site": "plc-lokey-tykeson-review/site.glb",
+      "siteSha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8"
+    }
+  },
+  {
+    "id": "surround-094",
+    "buildingId": "roof-8f611273",
+    "base": "b6440349fcffafb5573461243a535c8eb280a8263cfd637274e03dede85377b0",
+    "inputs": [
+      {
+        "card": "hardware-surround-094",
+        "sha256": "3f4be29c363174ce7bf895b09842e62a0caec63209e771bc462d43f92aee4a5d"
+      }
+    ],
+    "sha256": "3f4be29c363174ce7bf895b09842e62a0caec63209e771bc462d43f92aee4a5d",
+    "mount": {
+      "anchor": "plc-south-wing",
+      "center": [
+        -583.467,
+        6.193,
+        174.0196
+      ],
+      "position": [
+        -583.467,
+        4.733,
+        174.0966
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.854915,
+        1.0,
+        0.265625
+      ],
+      "site": "plc-lokey-tykeson-review/site.glb",
+      "siteSha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8"
+    }
+  },
+  {
+    "id": "surround-095",
+    "buildingId": "roof-8f611273",
+    "base": "acf5174f14a0656aa4dae79a6cc0b2c7256b78e50249d76b16441863b5e88c26",
+    "inputs": [
+      {
+        "card": "merge-surround-095",
+        "sha256": "9aaa21af95ee9efddc32cba6bdc52bb02a41ac8f921a40591f880510789ee11b"
+      }
+    ],
+    "sha256": "9aaa21af95ee9efddc32cba6bdc52bb02a41ac8f921a40591f880510789ee11b",
+    "mount": {
+      "anchor": "plc-auditorium-north",
+      "center": [
+        -599.49,
+        5.8605,
+        108.78779
+      ],
+      "position": [
+        -599.49,
+        4.368,
+        108.71079
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.823961,
+        1.0,
+        0.25
+      ],
+      "site": "plc-lokey-tykeson-review/site.glb",
+      "siteSha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8"
+    }
+  },
+  {
+    "id": "surround-098",
+    "buildingId": "roof-74ecc113",
+    "base": "9f3752d6f22aca68c80fea4514cf1d8536122a88666d03d9ccb72f712ac8e100",
+    "inputs": [
+      {
+        "card": "merge-surround-098",
+        "sha256": "ba6e0ecca8ec94ce4d0d453a85daaaed3f49ebfd4165ba75bbeaeed44aa6e278"
+      },
+      {
+        "card": "hardware-surround-098",
+        "sha256": "3ff17497023d87817452489ff7297e2dc0a0fa599d295f27cab7d6fe924ee30c"
+      }
+    ],
+    "sha256": "c81a65a7044a1e28555ec99a98949395ca80fb9dcb97870a9eca9c073e7617bc",
+    "mount": {
+      "anchor": "lokey-court",
+      "center": [
+        -657.82,
+        8.608,
+        325.65152
+      ],
+      "position": [
+        -657.82,
+        7.133,
+        325.72852
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.856471,
+        1.0,
+        0.303571
+      ],
+      "site": "plc-lokey-tykeson-review/site.glb",
+      "siteSha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8"
+    }
+  },
+  {
+    "id": "surround-102",
+    "buildingId": "context-b0103",
+    "base": "e39916157dfa6e8c382246706eb8cd05cbe4adbf65a13a15f0fdf18c587f4b55",
+    "inputs": [
+      {
+        "card": "merge-surround-102",
+        "sha256": "212173ad06e3e31a352b3c2ef76aa5e2df0b4d5770615f632020f0c189e345f6"
+      },
+      {
+        "card": "hardware-surround-102",
+        "sha256": "2470cb93e7dde9016f39a57c0110cdee227d9d9bda7b75ed550d42558b2d714a"
+      }
+    ],
+    "sha256": "8026ad52302be35a0075a926bec6dcad2d1117f00bbf342f5bb901eebb9cff4b",
+    "mount": {
+      "anchor": "tykeson-thirteenth",
+      "center": [
+        -453.535,
+        4.63,
+        22.61
+      ],
+      "position": [
+        -453.535,
+        3.01,
+        22.533
+      ],
+      "yaw": 3.1415927,
+      "scale": [
+        0.888333,
+        1.0,
+        0.25
+      ],
+      "site": "plc-lokey-tykeson-review/site.glb",
+      "siteSha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8"
+    }
+  },
+  {
+    "id": "surround-104",
+    "buildingId": "context-b0103",
+    "base": "5864dabefca0ebc6d04c7c85322636b5317cd7b4c0646159c685fd33691dca67",
+    "inputs": [
+      {
+        "card": "merge-surround-104",
+        "sha256": "687dd9a134ebc249f587334a988be892786de8ae80dea553f63b63184986f410"
+      }
+    ],
+    "sha256": "687dd9a134ebc249f587334a988be892786de8ae80dea553f63b63184986f410",
+    "mount": {
+      "anchor": "tykeson-east",
+      "center": [
+        -437.42976,
+        5.006,
+        43.005
+      ],
+      "position": [
+        -437.35276,
+        3.401,
+        43.005
+      ],
+      "yaw": 1.5707963,
+      "scale": [
+        0.870698,
+        1.0,
+        0.303571
+      ],
+      "site": "plc-lokey-tykeson-review/site.glb",
+      "siteSha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8"
+    }
+  },
+  {
+    "id": "surround-108",
+    "buildingId": "roof-a997a75f",
+    "base": "877d6a7b355e98ff3e8202a62344d27b639bb7473bbfb9a590059c6a0e98dd1c",
+    "inputs": [
+      {
+        "card": "hardware-surround-108",
+        "sha256": "1d54ba0ad0d3192d9909de05ea7234700fdc837d00c745558591878bb7d76e50"
+      }
+    ],
+    "sha256": "1d54ba0ad0d3192d9909de05ea7234700fdc837d00c745558591878bb7d76e50",
+    "mount": {
+      "anchor": "barn-south-rental",
+      "center": [
+        -270.80128,
+        13.29948,
+        593.10468
+      ],
+      "position": [
+        -270.85483,
+        11.822,
+        593.16002
+      ],
+      "yaw": -0.7689397,
+      "scale": [
+        0.842124,
+        1.0,
+        0.265625
+      ],
+      "site": "public-building-exterior-review/site.glb",
+      "siteSha": "650c722ef0debfd4cc9c4424d5689596ec864c91e0a96a51e140fb6831110044"
+    }
+  },
+  {
+    "id": "surround-110",
+    "buildingId": "roof-b068940e",
+    "base": "39407d36b490958aad2b851114c80feaeb43eff762e6bb4e46ac0d17ffc27ecc",
+    "inputs": [
+      {
+        "card": "merge-surround-110",
+        "sha256": "1f0aa3cb934f62989ee0829de9f4b4927cc53fa66d597912858f9bcd4a7e0263"
+      }
+    ],
+    "sha256": "1f0aa3cb934f62989ee0829de9f4b4927cc53fa66d597912858f9bcd4a7e0263",
+    "mount": {
+      "anchor": "agate-east-approach",
+      "center": [
+        155.20296,
+        6.8645,
+        589.45022
+      ],
+      "position": [
+        155.27996,
+        5.437,
+        589.45033
+      ],
+      "yaw": 1.5694175,
+      "scale": [
+        0.835799,
+        1.0,
+        0.25
+      ],
+      "site": "public-building-exterior-review/site.glb",
+      "siteSha": "650c722ef0debfd4cc9c4424d5689596ec864c91e0a96a51e140fb6831110044"
+    }
+  }
+]

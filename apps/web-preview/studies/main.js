@@ -136,7 +136,8 @@ async function select(row, scroll = false) {
   el("building").textContent = row.building;
   el("label").textContent = row.title + " / " + row.id;
   el("dimensions").textContent = "";
-  const url = "../studies/models/" + row.id + ".glb";
+  const url =
+    "../studies/models/" + row.id + ".glb?v=" + row.sha256.slice(0, 12);
   el("download").href = url;
   el("download").download = row.id + ".glb";
   el("download").hidden = false;
@@ -223,8 +224,16 @@ async function start() {
   el("next").onclick = () => step(1);
   for (const b of views) b.onclick = () => view(b.dataset.view);
   search.oninput = filter.onchange = refresh;
+  const building = new URLSearchParams(location.search).get("building");
+  if (building && catalog.some((row) => row.buildingId === building))
+    search.value = building;
   const preferred =
-    catalog.find((r) => r.id === location.hash.slice(1)) ||
+    catalog.find(
+      (r) =>
+        r.id === location.hash.slice(1) &&
+        (!search.value || r.buildingId === search.value),
+    ) ||
+    catalog.find((r) => r.buildingId === search.value) ||
     catalog.find((r) => r.id === "backtrim-087") ||
     catalog[0];
   selected = preferred;

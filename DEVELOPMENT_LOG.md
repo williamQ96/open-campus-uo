@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-19 - Integrate 200 accepted facade updates
+
+- Published asset preparation covers 157 frame assemblies and 43 handle installations on 60 tracked buildings. Sixteen shared components combine both edits by subtracting only the old handle triangles, preserving frame materials and adding the approved handle zones. The 184 resulting GLBs retain catalog IDs. The five quarantined frame edits remain excluded, including on two entries that received only approved handles. [Provenance and site anchors](apps/web-preview/data/approved-facades.json) record the prior and accepted digests.
+- After loading, the outdoor viewer streams nearby components for 173 inferred placements on matching site revisions. Entry gates use existing threshold data. Windows use representative facade panes and spacing. Eight entrance conflicts, two incomplete face pairs and one open gate remain catalog-only. Building cards link to the filtered models. The new layer does not change routes, collision, picking or the tracking list.
+- Local verification passed 216 unit tests, 23 targeted Chrome tests, formatting, production build and all 333 catalog checksums. The campus retained 611 buildings, 170 review jobs and 110 scenery blocks. Browser comparisons sampled doors, windows and paired bays. Deployment verification follows separately.
+
 ## 2026-12-18 - Verify the fast overview on GitHub Pages
 
 - [Pages published d6fba77](https://github.com/williamQ96/open-campus-uo/actions/runs/50287962267). The new bundle was verified in three independent cold Chrome runs at 1920 × 990 on an RTX 5090 with the cache disabled. The complete colored proxy map appeared at 662, 691 and 704 ms. Walking enabled at 1,246, 647 and 658 ms. An independent gesture run confirmed camera rotation by 635 ms and movement by 911 ms.
