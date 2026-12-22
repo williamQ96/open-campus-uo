@@ -51,7 +51,69 @@ test("accepted facade work maps to exact current models and registered sites", (
         b.entrances.some((en) => en.gate === m.anchor && !en.estimated),
       );
   }
-  assert.equal(new Set(rows.map((r) => r.id)).size, 184);
+  assert.equal(new Set(rows.map((r) => r.id)).size, 307);
   assert.equal(cards.size, 200);
-  assert.equal(rows.filter((r) => r.mount).length, 173);
+  assert.equal(rows.filter((r) => r.mount).length, 254);
+});
+test("release receipts cover the 2026-12-21 facade and distance assets without double-counting", () => {
+  const { models } = JSON.parse(load("data/facade-release-1221.json"));
+  const catalog = new Map(
+    JSON.parse(load("public/studies/catalog.json")).map((r) => [r.id, r]),
+  );
+  const receipts = new Set(),
+    sha = (b) => createHash("sha256").update(b).digest("hex");
+  let count = 0,
+    members = 0;
+  assert.equal(new Set(models.map((r) => r.id)).size, 305);
+  for (const row of models) {
+    const entry = catalog.get(row.id);
+    assert.equal(row.published, entry.sha256);
+    assert.notEqual(row.old, entry.sha256);
+    members += row.members;
+    for (const [id, queue, input] of row.tasks) {
+      assert.ok(!receipts.has(id));
+      receipts.add(id);
+      assert.ok(queue);
+      assert.match(input, /^[a-f0-9]{64}$/);
+    }
+    const near = load("public/studies/models/" + entry.id + ".glb");
+    const parsed = JSON.parse(
+      near.toString("utf8", 20, 20 + near.readUInt32LE(12)),
+    );
+    for (const name of row.materials) {
+      const found = parsed.materials.filter((m) => m.name === name);
+      assert.ok(found.length > 0);
+      assert.ok(
+        found.every(
+          (m) =>
+            m.normalTexture && m.pbrMetallicRoughness.metallicRoughnessTexture,
+        ),
+      );
+    }
+    if (!entry.distance) continue;
+    count++;
+    const file = load("public/studies/distance/" + row.id + ".glb");
+    assert.equal(sha(file), entry.distance.sha256);
+    assert.equal(file.length, entry.distance.bytes);
+    const data = JSON.parse(
+      file.toString("utf8", 20, 20 + file.readUInt32LE(12)),
+    );
+    assert.equal(data.images.length, 2);
+    assert.ok(
+      data.images.every(
+        (i) => !i.uri && data.bufferViews[i.bufferView]?.byteLength > 0,
+      ),
+    );
+    assert.ok(data.buffers.every((b) => !b.uri));
+    assert.deepEqual(data.materials.map((m) => m.alphaMode).sort(), [
+      "BLEND",
+      "MASK",
+    ]);
+    assert.equal(data.meshes.length, 2);
+    for (const m of data.meshes)
+      assert.equal(data.accessors[m.primitives[0].indices].count, 6);
+  }
+  assert.equal(count, 300);
+  assert.equal(receipts.size, 4594);
+  assert.equal(members, 7984);
 });

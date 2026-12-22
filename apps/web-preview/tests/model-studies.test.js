@@ -38,7 +38,13 @@ test("UO study catalog references verified local GLBs and excludes background bu
     assert.ok(
       data.meshes.length &&
         data.buffers.every((b) => !b.uri) &&
-        !data.images?.length,
+        (data.images ?? []).every(
+          (image) =>
+            !image.uri &&
+            Number.isInteger(image.bufferView) &&
+            image.mimeType === "image/png" &&
+            data.bufferViews[image.bufferView]?.byteLength > 0,
+        ),
       entry.id,
     );
   }

@@ -116,7 +116,14 @@ function dispose(model) {
   model?.traverse((o) => {
     if (o.isMesh) {
       o.geometry.dispose();
-      for (const m of [].concat(o.material)) m.dispose();
+      for (const m of [].concat(o.material)) {
+        for (const tex of Object.values(m))
+          if (tex?.isTexture) {
+            tex.dispose();
+            tex.image?.close?.();
+          }
+        m.dispose();
+      }
     }
   });
 }
@@ -141,6 +148,16 @@ async function select(row, scroll = false) {
   el("download").href = url;
   el("download").download = row.id + ".glb";
   el("download").hidden = false;
+  const low = el("distance-download");
+  low.hidden = !row.distance;
+  if (row.distance) {
+    low.href =
+      "../studies/distance/" +
+      row.id +
+      ".glb?v=" +
+      row.distance.sha256.slice(0, 12);
+    low.download = row.id + "-distance.glb";
+  } else low.removeAttribute("href");
   message("Loading model…");
   canvas.style.visibility = "hidden";
   try {

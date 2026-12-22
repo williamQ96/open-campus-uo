@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-21 - Integrate the facade completion snapshot
+
+- At 18:15:24 PST, 4,600 completed deliveries were available across the current edge, surface, distance and earlier unmerged assembly batches. Independently verified 4,594, including an immutable snapshot of 655 completed ScaleDown cards. The original queue continues on its original inputs. Six assembly variants with intersecting solids remain excluded. Only individual validated candidate artifacts are included, without treating open or paused queues as finished.
+- Updated 305 components on 72 tracked buildings. Replaced 7,984 measured rectangular members in place, retained glass geometry and fitted 227 stone or metal material layers. Combined 300 cutouts and 300 contact shadows into 300 downloadable distance models. [Release inputs and digests](apps/web-preview/data/facade-release-1221.json) identify individual contributions.
+- The map now has 254 representative placements on 66 buildings, including 249 distance variants. The remaining components are accessible through the gallery. Mounts are inferred, remain outside collision and routing, and do not promote whole buildings to a higher verification level. Added file and embedded texture checks. Local Chrome verified 633 GLB hashes, 18 near, transition and distant views across six locations, both download modes and a phone layout. Publication is recorded separately.
+
 ## 2026-12-19 - Verify the published facade integration
 
 - [Pages deployed ce6c766](https://github.com/williamQ96/open-campus-uo/actions/runs/50475346416). Chrome checked the deployed catalog and every one of the 333 GLB lengths and SHA-256 hashes. All 184 updated components are available through building-specific links. The on-map layer registered 173 placements. The Gerlinger Hall card, its filtered gallery, narrow layout and file download were checked.
