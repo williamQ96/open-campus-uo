@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-21 - Verify the published distance and facade layers
+
+- [Pages published b693170](https://github.com/williamQ96/open-campus-uo/actions/runs/50954223245). Live Chrome verified all 333 main GLBs and 300 distance GLBs against the release catalog by byte length and SHA-256. The Gerlinger Hall card, building-specific gallery, both downloads and 390 px layout passed. The map registered 254 nearby placements, including 249 with distance assets.
+- The live visit loaded 611 buildings without fallback, 170/170 site reviews and 110/110 scenery blocks without an error. Colored overview appeared at 771 ms, walking at 1.166 s and completion at 16.233 s in this single network run. Local checks passed 217 unit tests, 23 targeted browser tests, formatting, production build and downstream hashes. The 18:15:24 PST cutoff remains fixed. Subsequent candidate files are outside this release.
+
 ## 2026-12-21 - Integrate the facade completion snapshot
 
 - At 18:15:24 PST, 4,600 completed deliveries were available across the current edge, surface, distance and earlier unmerged assembly batches. Independently verified 4,594, including an immutable snapshot of 655 completed ScaleDown cards. The original queue continues on its original inputs. Six assembly variants with intersecting solids remain excluded. Only individual validated candidate artifacts are included, without treating open or paused queues as finished.
