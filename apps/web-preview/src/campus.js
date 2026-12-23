@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import { finishState } from "./finish-atlas.js";
 import { decodeOverview } from "./fast-campus.js";
 import fastPins from "../data/fast-campus.json";
 import { readPinnedScene } from "./pinned-scene.js";
@@ -18,6 +19,7 @@ import { installWorldLifecycle } from "./world-lifecycle.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { createScooter, rideInput, rideSpeed } from "./scooter.js";
 import { createCharacter } from "./character.js";
 import { applyFoundationGrade } from "./foundation-l2.js";
 import {
@@ -209,8 +211,8 @@ const touchControls = createTouchControls(renderer.domElement, {
 });
 const touchHint = document.createElement("p");
 touchHint.className = "touch-hint";
-touchHint.textContent =
-  "Lower half: drag to walk / run · Upper half: drag to look";
+const walkHint = "Lower half: drag to walk / run · Upper half: drag to look";
+touchHint.textContent = walkHint;
 $("#app").append(touchHint);
 const sky = createEugeneSky(scene);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x929b94, 1.9));
@@ -266,6 +268,52 @@ character.root.traverse((object) => {
   if (object.isMesh) object.castShadow = false;
 });
 scene.add(character.root);
+const rideButton = $("#scooter-toggle");
+let scooter = null,
+  riding = false,
+  scooterSpeed = 0,
+  throttle = 0;
+function setRiding(active) {
+  if (active === riding) return;
+  if (
+    active &&
+    (view === "aerial" ||
+      !vertical.grounded ||
+      modalOpen() ||
+      !character.ridePose)
+  )
+    return;
+  riding = active;
+  scooterSpeed = 0;
+  throttle = 0;
+  if (active) {
+    scooter ??= createScooter();
+    scooter.root.position.copy(player);
+    character.root.rotation.y = yaw + Math.PI;
+    focusCameraTarget = null;
+  } else {
+    scooter.root.removeFromParent();
+    character.root.rotation.set(0, character.root.rotation.y, 0, "XYZ");
+  }
+  character.ridePose?.set(active);
+  walkMotion.reset();
+  $("#app").classList.toggle("riding", active);
+  touchHint.textContent = active
+    ? "Lower half: ride · Upper half: look"
+    : walkHint;
+  character.root.visible = view !== "first" || (riding && !!character.rigged);
+  rideButton.setAttribute("aria-pressed", String(active));
+  rideButton.title = active ? "Dismount scooter (G)" : "Ride scooter (G)";
+  rideButton.setAttribute(
+    "aria-label",
+    active ? "Dismount scooter" : "Ride scooter",
+  );
+}
+rideButton.addEventListener("click", () => {
+  if (modalOpen()) return;
+  setRiding(!riding);
+  viewport.focus({ preventScroll: true });
+});
 const contactShadow = new THREE.Mesh(
   new THREE.CircleGeometry(0.4, 24),
   new THREE.MeshBasicMaterial({
@@ -336,7 +384,9 @@ function setView(next) {
   focusCameraTarget = null;
   touchControls.reset();
   drag = null;
+  if (next === "aerial") setRiding(false);
   view = next;
+  rideButton.hidden = view === "aerial";
   $("#app").dataset.view = view;
   orbit.enabled = view === "aerial";
   character.root.visible = view !== "first";
@@ -400,6 +450,7 @@ function blocksHardscapeStep(x, z, y) {
   return nextSurface - footing > 0.28;
 }
 function resetPlayer() {
+  setRiding(false);
   if (!manifest) return;
   clearSelection();
   player.set(manifest.spawn_enu_m[0], 0, -manifest.spawn_enu_m[1]);
@@ -539,7 +590,11 @@ addEventListener("keydown", (event) => {
       event.preventDefault();
       entrances?.activate();
     }
-    if (event.code === "Space") startJump(vertical);
+    if (event.code === "KeyG" && view !== "aerial") {
+      event.preventDefault();
+      setRiding(!riding);
+    }
+    if (event.code === "Space" && !riding) startJump(vertical);
     if (event.code === "KeyV") setView(views[(views.indexOf(view) + 1) % 3]);
     if (["Digit1", "Digit2", "Digit3"].includes(event.code))
       setView(views[Number(event.code.slice(-1)) - 1]);
@@ -832,12 +887,18 @@ function updatePlayer(dt, movementDt = dt) {
   const right =
     (keys.has("KeyD") || keys.has("ArrowRight") ? 1 : 0) -
     (keys.has("KeyA") || keys.has("ArrowLeft") ? 1 : 0);
-  const input = movementInput(
+  let input = movementInput(
     forward,
     right,
     keys.has("ShiftLeft") || keys.has("ShiftRight"),
     view !== "aerial" ? touchControls.axes : undefined,
   );
+  if (riding) {
+    input = rideInput(input, !!(forward || right));
+    throttle = input.speed ? Math.min(1, throttle + movementDt * 4) : 0;
+    input.forward *= throttle;
+    input.right *= throttle;
+  }
   moving = input.speed > 0;
   if (moving) {
     focusCameraTarget = null;
@@ -871,10 +932,11 @@ function updatePlayer(dt, movementDt = dt) {
         zombies?.blockedPlayer(x, z, y) ||
         false,
     );
-    character.root.rotation.y = Math.atan2(
-      player.x - before.x,
-      player.z - before.z,
-    );
+    if (!riding || player.x !== before.x || player.z !== before.z)
+      character.root.rotation.y = Math.atan2(
+        player.x - before.x,
+        player.z - before.z,
+      );
   }
   const ground = standingGround(player.x, player.z);
   stepVertical(player, vertical, dt, ground);
@@ -882,15 +944,31 @@ function updatePlayer(dt, movementDt = dt) {
   moving = travelled > 0.0001;
   motion = walkMotion.update(dt, travelled, {
     grounded: vertical.grounded,
-    enabled: view !== "aerial",
+    enabled: !riding && view !== "aerial",
     reducedMotion: reducedMotion.matches,
     motionLevel: Number($("#motion-setting").value),
-    running: travelled / Math.max(movementDt, 0.001) > RUN_THRESHOLD,
+    running: !riding && travelled / Math.max(movementDt, 0.001) > RUN_THRESHOLD,
   });
   if (motion.step) sound.step();
   character.root.position.copy(player);
-  character.animate(elapsed, moving && vertical.grounded, motion);
-  contactShadow.position.set(player.x, ground + 0.035, player.z);
+  if (riding) {
+    // The vehicle remains visible when first-person hides the hero. Follow the
+    // active scene across the fast preview -> full campus handoff.
+    character.ridePose?.firstPerson?.(view === "first");
+    character.root.visible = view !== "first" || !!character.rigged;
+    if (view === "first") character.root.rotation.y = yaw + Math.PI;
+    scooter.place(character.root, player, standingGround, vertical.grounded);
+    scooter.roll(travelled);
+    scooterSpeed = travelled / Math.max(movementDt, 0.001);
+    if (!character.rigged) character.root.position.y += 0.16;
+  } else character.animate(elapsed, moving && vertical.grounded, motion);
+  contactShadow.position.set(
+    player.x,
+    riding && vertical.grounded
+      ? scooter.root.position.y + 0.012
+      : ground + 0.035,
+    player.z,
+  );
   const altitude = player.y - ground;
   contactShadow.material.opacity = 0.16 / (1 + altitude);
   contactShadow.scale.setScalar(1 + altitude * 0.2);
@@ -918,7 +996,8 @@ function updateCamera(dt, snap = false) {
     orbit.update();
     return;
   }
-  const eye = player.clone().add(new THREE.Vector3(0, 1.58, 0));
+  const eye = (riding ? scooter.root.position : player).clone();
+  eye.y += riding ? (view === "first" ? 1.7 : 1.1) : 1.58;
   if (view === "first") {
     eye.x += Math.cos(yaw) * motion.bobX;
     eye.z -= Math.sin(yaw) * motion.bobX;
@@ -969,6 +1048,7 @@ function updateCamera(dt, snap = false) {
 }
 function enterBuilding(entry) {
   if (modalOpen()) return;
+  setRiding(false);
   const record = buildings.find((b) => b.id === entry.id);
   keys.clear();
   touchControls.reset();
@@ -5703,7 +5783,10 @@ try {
     field,
     buildings,
     half,
-    onCaught: () => death.show(),
+    onCaught: () => {
+      setRiding(false);
+      death.show();
+    },
     getPlayer: () => player,
     router: outdoorRouter,
     clearSegment: (a, b) => {
@@ -5935,6 +6018,10 @@ try {
       if (preparedStudent) {
         const previous = character.root;
         character = preparedStudent;
+        if (riding) {
+          if (character.ridePose) character.ridePose.set(true);
+          else setRiding(false);
+        }
         preparedStudent = null;
         character.root.position.copy(previous.position);
         character.root.rotation.copy(previous.rotation);
@@ -6149,7 +6236,16 @@ try {
       hoveredBuilding: buildingHighlight.hovered,
       touchSpeed:
         Math.hypot(touchControls.axes.forward, touchControls.axes.right) *
-        RUN_SPEED,
+        (riding ? rideSpeed * throttle : RUN_SPEED),
+      riding,
+      scooter: riding
+        ? {
+            speed: scooterSpeed,
+            rigError: character.ridePose?.error,
+            wheelAngle: scooter.root.children[0].rotation.x,
+          }
+        : null,
+      appliedFinishes: finishState(),
       riggedHero: !!character.rigged,
       developerMode: developer.enabled,
       dead: death.dead,

@@ -6,6 +6,19 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-23 - Scooter and outdoor finish release
+
+- Prepared the rideable scooter below for main. Applied 3,600 individually rechecked exterior studies across 78 tracked buildings, including 2,000 opaque relief groups, 771 glazing groups and 829 surface finishes. The optional compressed layer is pinned to the source GLBs. It runs after the Johnson Hall hardscape cuts and includes Cascade Hall's separate loader. Missing or mismatched inputs retain the original model.
+- Integrated the remaining 144 verified edge studies into 83 existing near models. Preserved the December 21 receipts and all distance assets. See [release chain](apps/web-preview/data/exterior-release-1223.json) and [surface audit](apps/web-preview/data/finish-audit.csv). These are inferred details. Five photo studies, unconfirmed output, interior plans and new work in progress are excluded.
+- Local release checks passed 221 unit tests, formatting, viewer hashes and the production build. Chrome loaded 611 buildings without fallback, 78/78 finish layers, 170/170 reviews and 110/110 scenery blocks. The G shortcut, riding, camera change and touch dismount passed. Pages publication and live checks pending at this commit.
+
+## 2026-12-22 - Ride a scooter in the outdoor campus
+
+- Added a round scooter control for Follow and First person. Click, tap or press G to mount or dismount. Keyboard and analog drag accelerate to a maximum of 16 m/s with the existing movement collision checks. Overview, reset, entry and death end the ride. Jump, running and footfalls are disabled during a ride.
+- Adapted the original campus prop for the student. The hero uses a reversible two-link pose at each arm and leg. The first-person camera retains hands and bars. The early placeholder hands off to the rigged student. Each tire samples local ground and raised road markings for visual alignment.
+- Passed 220 unit tests, seven Chrome browser tests including emulated mobile input, formatting checks for the changed viewer files, downstream hash checks and the production build. A separate local production preview verified mounting, first-person hands and touch dismount after full load with no page or HTTP errors. No physical phone was used.
+- Local only in codex/scooter from d2cc67d. No commit, push or deployment. The shared viewer lock is unchanged.
+
 ## 2026-12-21 - Verify the published distance and facade layers
 
 - [Pages published b693170](https://github.com/williamQ96/open-campus-uo/actions/runs/50954223245). Live Chrome verified all 333 main GLBs and 300 distance GLBs against the release catalog by byte length and SHA-256. The Gerlinger Hall card, building-specific gallery, both downloads and 390 px layout passed. The map registered 254 nearby placements, including 249 with distance assets.

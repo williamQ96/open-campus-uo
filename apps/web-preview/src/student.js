@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { clipTimeFromPhase } from "./ambience.js";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
+import { bindScooterPose } from "./scooter.js";
 import { createStudentWalk } from "./student-walk.js";
 
 export async function loadStudentFactory(
@@ -252,6 +253,9 @@ export async function loadStudentFactory(
     idle.play();
     walk.play();
     walk.setEffectiveWeight(0);
+    // Only the hero uses the scooter. NPC clones keep their normal animation.
+    if (!p) mixer.update(0);
+    const ridePose = p ? null : bindScooterPose(body);
     let fittedWalk = null;
     if (plantFeet && p?.gait === "walk") {
       mixer.update(0);
@@ -264,6 +268,7 @@ export async function loadStudentFactory(
     return {
       root,
       rigged: true,
+      ridePose,
       properties: p,
       animate(time, moving, gait = {}) {
         const dt = Math.min(0.08, Math.max(0, time - last));

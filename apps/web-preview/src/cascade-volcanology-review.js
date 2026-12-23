@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import { applyFinishes } from "./finish-atlas.js";
 import { BufferAttribute } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import {
@@ -62,6 +63,7 @@ export async function loadCascadeVolcanologyReview(base, manifest, config) {
     readPinned(base + manifest.heightfield_url, site.source_heightfield_sha256),
   ]);
   const { scene } = await new GLTFLoader().parseAsync(glb, base);
+  await applyFinishes(scene, base, site.sha256);
   const link = scene.getObjectByName("cascade-link");
   const courtyard = scene.getObjectByName("cascade-courtyard");
   if (

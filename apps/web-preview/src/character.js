@@ -42,6 +42,15 @@ export function createCharacter(properties = null) {
   const legs = [limb(-0.12, 0.75, 0.085, 0.54), limb(0.12, 0.75, 0.085, 0.54)];
   return {
     root,
+    ridePose: {
+      set(active) {
+        for (const arm of arms) arm.rotation.x = active ? -1.22 : 0;
+        legs.forEach((leg, i) => {
+          leg.rotation.x = active ? (i === 0 ? 0.24 : -0.21) : 0;
+          leg.position.x = (i === 0 ? -1 : 1) * (active ? 0.065 : 0.12);
+        });
+      },
+    },
     dispose() {
       const mats = new Set();
       root.traverse((o) => {

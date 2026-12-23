@@ -1,0 +1,1267 @@
+{
+  "file": "finish-b26f524e57f7.bin",
+  "sha": "b26f524e57f747c2288a5787a317a49466c9d03cc3378d8c3f63a067d8283ad8",
+  "bytes": 44292692,
+  "buildings": {
+    "alder-duck-store": {
+      "sha": "2e3486f8f3bb7f4aabc84a768d309f7e770ea48c162a88c23db65edb88d8b3a2",
+      "parts": [
+        {
+          "offset": 0,
+          "vertices": 14566,
+          "indices": 21942,
+          "removed": 262,
+          "split": 0,
+          "added": 7074,
+          "roughness": 0.7394
+        }
+      ],
+      "cards": 18
+    },
+    "context-b0010": {
+      "sha": "c332c90ac78ab5880399f067039b6301be3ef986e3d4cb018083b9890ae3c66e",
+      "parts": [
+        {
+          "offset": 257384,
+          "vertices": 39216,
+          "indices": 39216,
+          "removed": 206,
+          "split": 0,
+          "added": 5562,
+          "roughness": 0.7827
+        }
+      ],
+      "cards": 19
+    },
+    "context-b0020": {
+      "sha": "96d66bbde7a44bbcb2e0aa7551cb20ffee9ef8ef56612bc021acdf5d9356db2c",
+      "parts": [
+        {
+          "offset": 570808,
+          "vertices": 51120,
+          "indices": 51120,
+          "removed": 82,
+          "split": 0,
+          "added": 2214,
+          "roughness": 0.8338
+        }
+      ],
+      "cards": 24
+    },
+    "context-b0038": {
+      "sha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e",
+      "parts": [
+        {
+          "offset": 837608,
+          "vertices": 54456,
+          "indices": 81708,
+          "removed": 90,
+          "split": 0,
+          "added": 2430,
+          "roughness": 0.7637
+        }
+      ],
+      "cards": 39
+    },
+    "context-b0039": {
+      "sha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff",
+      "parts": [
+        {
+          "offset": 1123832,
+          "vertices": 20864,
+          "indices": 33048,
+          "removed": 236,
+          "split": 0,
+          "added": 6372,
+          "roughness": 0.8294
+        }
+      ],
+      "cards": 71
+    },
+    "context-b0040": {
+      "sha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e",
+      "parts": [
+        {
+          "offset": 1386648,
+          "vertices": 36904,
+          "indices": 55656,
+          "removed": 28,
+          "split": 0,
+          "added": 756,
+          "roughness": 0.7512
+        }
+      ],
+      "cards": 28
+    },
+    "context-b0045": {
+      "sha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e",
+      "parts": [
+        {
+          "offset": 1555544,
+          "vertices": 46470,
+          "indices": 73332,
+          "removed": 86,
+          "split": 0,
+          "added": 2322,
+          "roughness": 0.7854
+        }
+      ],
+      "cards": 25
+    },
+    "context-b0067": {
+      "sha": "c44ee416cce4d60b08ebc6a2ec9157f938568bf92550e20a91c47d6b890254a0",
+      "parts": [
+        {
+          "offset": 1806784,
+          "vertices": 64800,
+          "indices": 97272,
+          "removed": 658,
+          "split": 0,
+          "added": 17766,
+          "roughness": 0.704
+        }
+      ],
+      "cards": 76
+    },
+    "context-b0103": {
+      "sha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8",
+      "parts": [
+        {
+          "offset": 2566064,
+          "vertices": 43118,
+          "indices": 65664,
+          "removed": 30,
+          "split": 0,
+          "added": 810,
+          "roughness": 0.784
+        }
+      ],
+      "cards": 30
+    },
+    "context-b0158": {
+      "sha": "156097e3852fc30b4adb382b1a1f34821de069b39eadbbf11b41952fa4f53a2c",
+      "parts": [
+        {
+          "offset": 2761336,
+          "vertices": 127313,
+          "indices": 191766,
+          "removed": 1494,
+          "split": 0,
+          "added": 40338,
+          "roughness": 0.8247
+        }
+      ],
+      "cards": 80
+    },
+    "context-oc-cedar": {
+      "sha": "80148117ff6971b2aee8898e57534406b3b1c8bcdfcaab5dd1ef297e2fde53b0",
+      "parts": [
+        {
+          "offset": 4406028,
+          "vertices": 88150,
+          "indices": 132564,
+          "removed": 728,
+          "split": 0,
+          "added": 19656,
+          "roughness": 0.7386
+        }
+      ],
+      "cards": 68
+    },
+    "context-oc-hayward": {
+      "sha": "e6a92188ac4d3d2561c563b3df4f2e4f4128d282fc8ffa64545d127690bfc9b7",
+      "parts": [
+        {
+          "offset": 5311908,
+          "vertices": 77616,
+          "indices": 116472,
+          "removed": 0,
+          "split": 0,
+          "added": 0,
+          "roughness": 0.7149
+        }
+      ],
+      "cards": 18
+    },
+    "context-oc-knight-1": {
+      "sha": "749cff66572bb431d3d1249fdb846b0df2515c0d20491689e2376cc006e337b6",
+      "parts": [
+        {
+          "offset": 5622372,
+          "vertices": 39540,
+          "indices": 62562,
+          "removed": 20,
+          "split": 0,
+          "added": 540,
+          "roughness": 0.5949
+        }
+      ],
+      "cards": 30
+    },
+    "context-oc-knight-2": {
+      "sha": "749cff66572bb431d3d1249fdb846b0df2515c0d20491689e2376cc006e337b6",
+      "parts": [
+        {
+          "offset": 5795732,
+          "vertices": 70970,
+          "indices": 106122,
+          "removed": 966,
+          "split": 0,
+          "added": 26082,
+          "roughness": 0.6671
+        }
+      ],
+      "cards": 64
+    },
+    "context-oc-unthank": {
+      "sha": "8b4f2385e47d9a52e8d1c27bff13d53d3f540b84c6ec0fb8671a3526fe85b9ee",
+      "parts": [
+        {
+          "offset": 6813772,
+          "vertices": 117372,
+          "indices": 177408,
+          "removed": 2324,
+          "split": 0,
+          "added": 62748,
+          "roughness": 0.7713
+        }
+      ],
+      "cards": 145
+    },
+    "context-oc-yasui": {
+      "sha": "80148117ff6971b2aee8898e57534406b3b1c8bcdfcaab5dd1ef297e2fde53b0",
+      "parts": [
+        {
+          "offset": 9049500,
+          "vertices": 83045,
+          "indices": 125184,
+          "removed": 776,
+          "split": 0,
+          "added": 20952,
+          "roughness": 0.7419
+        }
+      ],
+      "cards": 80
+    },
+    "roof-03ecaaba": {
+      "sha": "1264bb13a99b41d37832bcb1ad587b78d826823d80ca8a2fbcdd0afeb08ec3ca",
+      "parts": [
+        {
+          "offset": 9971440,
+          "vertices": 60330,
+          "indices": 90804,
+          "removed": 102,
+          "split": 0,
+          "added": 2754,
+          "roughness": 0.6567
+        }
+      ],
+      "cards": 27
+    },
+    "roof-0a498bf7": {
+      "sha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff",
+      "parts": [
+        {
+          "offset": 10290280,
+          "vertices": 30180,
+          "indices": 46620,
+          "removed": 312,
+          "split": 0,
+          "added": 8424,
+          "roughness": 0.8363
+        }
+      ],
+      "cards": 59
+    },
+    "roof-0ca67b60": {
+      "sha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e",
+      "parts": [
+        {
+          "offset": 10648120,
+          "vertices": 30646,
+          "indices": 46212,
+          "removed": 2,
+          "split": 0,
+          "added": 54,
+          "roughness": 0.8003
+        }
+      ],
+      "cards": 15
+    },
+    "roof-0de7fadb": {
+      "sha": "8b4f2385e47d9a52e8d1c27bff13d53d3f540b84c6ec0fb8671a3526fe85b9ee",
+      "parts": [
+        {
+          "offset": 10772224,
+          "vertices": 122596,
+          "indices": 184824,
+          "removed": 140,
+          "split": 0,
+          "added": 3780,
+          "roughness": 0.82
+        }
+      ],
+      "cards": 21
+    },
+    "roof-0f5fbbd5": {
+      "sha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e",
+      "parts": [
+        {
+          "offset": 11369008,
+          "vertices": 5064,
+          "indices": 7608,
+          "removed": 48,
+          "split": 0,
+          "added": 1296,
+          "roughness": 0.8289
+        }
+      ],
+      "cards": 11
+    },
+    "roof-11d15952": {
+      "sha": "c44ee416cce4d60b08ebc6a2ec9157f938568bf92550e20a91c47d6b890254a0",
+      "parts": [
+        {
+          "offset": 11425744,
+          "vertices": 69538,
+          "indices": 105744,
+          "removed": 2612,
+          "split": 0,
+          "added": 70524,
+          "roughness": 0.6962
+        }
+      ],
+      "cards": 90
+    },
+    "roof-16751515": {
+      "sha": "c22a94e235b12748e1dffc689f44b73118918c041d9b2cd4e91da5ce79ca9a63",
+      "parts": [
+        {
+          "offset": 13689016,
+          "vertices": 31485,
+          "indices": 31485,
+          "removed": 286,
+          "split": 0,
+          "added": 7722,
+          "roughness": 0.8591
+        }
+      ],
+      "cards": 31
+    },
+    "roof-17c233f0": {
+      "sha": "7317ee627060f11551783d25be5e9e40880b9cd233e50a26ab08c1382518bf3d",
+      "parts": [
+        {
+          "offset": 14032316,
+          "vertices": 5741,
+          "indices": 8664,
+          "removed": 20,
+          "split": 0,
+          "added": 540,
+          "roughness": 0.8405
+        }
+      ],
+      "cards": 7
+    },
+    "roof-1afe792e": {
+      "sha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff",
+      "parts": [
+        {
+          "offset": 14070480,
+          "vertices": 10796,
+          "indices": 17292,
+          "removed": 100,
+          "split": 0,
+          "added": 2700,
+          "roughness": 0.8379
+        }
+      ],
+      "cards": 28
+    },
+    "roof-1c631d7c": {
+      "sha": "f973ab7d97f9c3a929357053431874d28ed76a411e1db63ed3bde2548b6aa905",
+      "parts": [
+        {
+          "offset": 14189664,
+          "vertices": 23505,
+          "indices": 35634,
+          "removed": 304,
+          "split": 0,
+          "added": 8208,
+          "roughness": 0.8089
+        }
+      ],
+      "cards": 43
+    },
+    "roof-1d1be960": {
+      "sha": "f973ab7d97f9c3a929357053431874d28ed76a411e1db63ed3bde2548b6aa905",
+      "parts": [
+        {
+          "offset": 14514724,
+          "vertices": 6996,
+          "indices": 10512,
+          "removed": 34,
+          "split": 0,
+          "added": 918,
+          "roughness": 0.8288
+        }
+      ],
+      "cards": 8
+    },
+    "roof-1f65a447": {
+      "sha": "ccf406a8748e953f5f02fc210acbe401a3a116ffba0721972de5b7db8d84e6c6",
+      "parts": [
+        {
+          "offset": 14568548,
+          "vertices": 18930,
+          "indices": 28608,
+          "removed": 10,
+          "split": 0,
+          "added": 270,
+          "roughness": 0.8481
+        }
+      ],
+      "cards": 9
+    },
+    "roof-266f13fd": {
+      "sha": "327eedcee5ec9f06d46455b98b82017fb31f4dafdf06b40fc0e8bca6c2c7b684",
+      "parts": [
+        {
+          "offset": 14651868,
+          "vertices": 78180,
+          "indices": 78180,
+          "removed": 116,
+          "split": 0,
+          "added": 3132,
+          "roughness": 0.7962
+        }
+      ],
+      "cards": 46
+    },
+    "roof-29dae856": {
+      "sha": "61b9a364b46f530c7b9c7f0892eff102f8ed535acbf799dcec4d30e96b95cd81",
+      "parts": [
+        {
+          "offset": 15052748,
+          "vertices": 33439,
+          "indices": 50568,
+          "removed": 468,
+          "split": 0,
+          "added": 12636,
+          "roughness": 0.797
+        }
+      ],
+      "cards": 64
+    },
+    "roof-2cd1068b": {
+      "sha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0",
+      "parts": [
+        {
+          "offset": 15542184,
+          "vertices": 36999,
+          "indices": 56124,
+          "removed": 1368,
+          "split": 0,
+          "added": 36936,
+          "roughness": 0.8038
+        }
+      ],
+      "cards": 177
+    },
+    "roof-311b157f": {
+      "sha": "1264bb13a99b41d37832bcb1ad587b78d826823d80ca8a2fbcdd0afeb08ec3ca",
+      "parts": [
+        {
+          "offset": 16729860,
+          "vertices": 63298,
+          "indices": 95244,
+          "removed": 104,
+          "split": 0,
+          "added": 2808,
+          "roughness": 0.6392
+        }
+      ],
+      "cards": 28
+    },
+    "roof-34f891de": {
+      "sha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e",
+      "parts": [
+        {
+          "offset": 17062092,
+          "vertices": 59012,
+          "indices": 89484,
+          "removed": 30,
+          "split": 0,
+          "added": 810,
+          "roughness": 0.8007
+        }
+      ],
+      "cards": 29
+    },
+    "roof-399c648e": {
+      "sha": "8d17cb6a60ef4110b1f6f9920e0711dd908158d340ce06234489b91556719f1f",
+      "parts": [
+        {
+          "offset": 17320940,
+          "vertices": 55224,
+          "indices": 55224,
+          "removed": 292,
+          "split": 0,
+          "added": 7884,
+          "roughness": 0.844
+        }
+      ],
+      "cards": 18
+    },
+    "roof-4071cebd": {
+      "sha": "ccf406a8748e953f5f02fc210acbe401a3a116ffba0721972de5b7db8d84e6c6",
+      "parts": [
+        {
+          "offset": 17763756,
+          "vertices": 10800,
+          "indices": 16344,
+          "removed": 8,
+          "split": 0,
+          "added": 216,
+          "roughness": 0.8519
+        }
+      ],
+      "cards": 8
+    },
+    "roof-453966d5": {
+      "sha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0",
+      "parts": [
+        {
+          "offset": 17813036,
+          "vertices": 48522,
+          "indices": 73284,
+          "removed": 10,
+          "split": 0,
+          "added": 270,
+          "roughness": 0.8078
+        }
+      ],
+      "cards": 16
+    },
+    "roof-4f0c798e": {
+      "sha": "60464b582614cd6954a185b0b535de09a1d4944d4721c821d5a412671cd0243b",
+      "parts": [
+        {
+          "offset": 18014724,
+          "vertices": 96678,
+          "indices": 96678,
+          "removed": 234,
+          "split": 0,
+          "added": 6318,
+          "roughness": 0.8242
+        }
+      ],
+      "cards": 31
+    },
+    "roof-556799cc": {
+      "sha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc",
+      "parts": [
+        {
+          "offset": 18579276,
+          "vertices": 62526,
+          "indices": 97314,
+          "removed": 46,
+          "split": 480,
+          "added": 1242,
+          "roughness": 0.8297
+        }
+      ],
+      "cards": 19
+    },
+    "roof-57a37f8e": {
+      "sha": "a39df016f8326df02eed41b68187108ebff4ac1e8590dad2750db9028efccce4",
+      "parts": [
+        {
+          "offset": 18870100,
+          "vertices": 302688,
+          "indices": 302688,
+          "removed": 2676,
+          "split": 0,
+          "added": 72252,
+          "roughness": 0.8286
+        }
+      ],
+      "cards": 95
+    },
+    "roof-5bbb5fd1": {
+      "sha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8",
+      "parts": [
+        {
+          "offset": 22114612,
+          "vertices": 17705,
+          "indices": 26766,
+          "removed": 156,
+          "split": 0,
+          "added": 4212,
+          "roughness": 0.8163
+        }
+      ],
+      "cards": 33
+    },
+    "roof-5ded2bf0": {
+      "sha": "a3ba4c228451c17fd85f2d865aed398d7b2a88e22417e87c5063a213be6b4573",
+      "parts": [
+        {
+          "offset": 22303992,
+          "vertices": 212748,
+          "indices": 212730,
+          "removed": 2150,
+          "split": 0,
+          "added": 58050,
+          "roughness": 0.8507
+        }
+      ],
+      "cards": 111
+    },
+    "roof-6684e091": {
+      "sha": "98b73be35332374cd1f46a9ed45e6e00290f0aa2dc98e11bc2d382b38a246cbd",
+      "parts": [
+        {
+          "offset": 24788984,
+          "vertices": 26050,
+          "indices": 30072,
+          "removed": 586,
+          "split": 0,
+          "added": 15822,
+          "roughness": 0.8386
+        }
+      ],
+      "cards": 54
+    },
+    "roof-74ecc113": {
+      "sha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8",
+      "parts": [
+        {
+          "offset": 25338544,
+          "vertices": 40052,
+          "indices": 60456,
+          "removed": 338,
+          "split": 0,
+          "added": 9126,
+          "roughness": 0.8374
+        }
+      ],
+      "cards": 47
+    },
+    "roof-75e776d0": {
+      "sha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff",
+      "parts": [
+        {
+          "offset": 25755632,
+          "vertices": 30679,
+          "indices": 47322,
+          "removed": 324,
+          "split": 0,
+          "added": 8748,
+          "roughness": 0.8399
+        }
+      ],
+      "cards": 57
+    },
+    "roof-7b7893d6": {
+      "sha": "3612159d9bdcf1bbe550e1d05d8b541adbfd1e499b4b82dd4eb5909504ce382b",
+      "parts": [
+        {
+          "offset": 26124588,
+          "vertices": 62016,
+          "indices": 62016,
+          "removed": 650,
+          "split": 0,
+          "added": 17550,
+          "roughness": 0.8352
+        }
+      ],
+      "cards": 63
+    },
+    "roof-7ffcf31b": {
+      "sha": "8fb1bb29efab97dd91d5ed3e9051608cb01049a0ea56585b86f6ab6d33670b53",
+      "parts": [
+        {
+          "offset": 26866652,
+          "vertices": 128538,
+          "indices": 128538,
+          "removed": 400,
+          "split": 0,
+          "added": 10800,
+          "roughness": 0.8288
+        }
+      ],
+      "cards": 66
+    },
+    "roof-86754ad7": {
+      "sha": "9215892a4e3353676a98393e744eb69abad9de401ca82a3e00f6da0e2dc518ff",
+      "parts": [
+        {
+          "offset": 27684804,
+          "vertices": 91796,
+          "indices": 144735,
+          "removed": 920,
+          "split": 0,
+          "added": 24840,
+          "roughness": 0.662
+        }
+      ],
+      "cards": 217
+    },
+    "roof-8f611273": {
+      "sha": "b3501df08fb4a64a07818b8009b7c5618dd51116e18b31be9501a8d488f1bfd8",
+      "parts": [
+        {
+          "offset": 28751188,
+          "vertices": 102585,
+          "indices": 154488,
+          "removed": 1866,
+          "split": 120,
+          "added": 50382,
+          "roughness": 0.7618
+        }
+      ],
+      "cards": 206
+    },
+    "roof-9017feee": {
+      "sha": "8d17cb6a60ef4110b1f6f9920e0711dd908158d340ce06234489b91556719f1f",
+      "parts": [
+        {
+          "offset": 30581128,
+          "vertices": 73854,
+          "indices": 73854,
+          "removed": 342,
+          "split": 0,
+          "added": 9234,
+          "roughness": 0.8464
+        }
+      ],
+      "cards": 42
+    },
+    "roof-906c030e": {
+      "sha": "29f22c38eb5737fba2c8b3ab9618e049443c052e169e175f19428e66174ae896",
+      "parts": [
+        {
+          "offset": 31136464,
+          "vertices": 48,
+          "indices": 72,
+          "removed": 4,
+          "split": 0,
+          "added": 108,
+          "roughness": 0.8485
+        },
+        {
+          "offset": 31139696,
+          "vertices": 3912,
+          "indices": 5940,
+          "removed": 102,
+          "split": 4,
+          "added": 2754,
+          "roughness": 0.8595
+        },
+        {
+          "offset": 31232912,
+          "vertices": 24,
+          "indices": 36,
+          "removed": 0,
+          "split": 0,
+          "added": 0,
+          "roughness": 0.8749
+        },
+        {
+          "offset": 31233008,
+          "vertices": 5208,
+          "indices": 8028,
+          "removed": 0,
+          "split": 0,
+          "added": 0,
+          "roughness": 0.87
+        },
+        {
+          "offset": 31253840,
+          "vertices": 1298,
+          "indices": 2232,
+          "removed": 0,
+          "split": 0,
+          "added": 0,
+          "roughness": 0.87
+        },
+        {
+          "offset": 31259032,
+          "vertices": 1920,
+          "indices": 2616,
+          "removed": 0,
+          "split": 0,
+          "added": 0,
+          "roughness": 0.448
+        },
+        {
+          "offset": 31266712,
+          "vertices": 792,
+          "indices": 1188,
+          "removed": 0,
+          "split": 0,
+          "added": 0,
+          "roughness": 0.4488
+        },
+        {
+          "offset": 31269880,
+          "vertices": 408,
+          "indices": 612,
+          "removed": 0,
+          "split": 0,
+          "added": 0,
+          "roughness": 0.87
+        },
+        {
+          "offset": 31271512,
+          "vertices": 24,
+          "indices": 36,
+          "removed": 0,
+          "split": 0,
+          "added": 0,
+          "roughness": 0.87
+        },
+        {
+          "offset": 31271608,
+          "vertices": 224,
+          "indices": 336,
+          "removed": 0,
+          "split": 0,
+          "added": 0,
+          "roughness": 0.87
+        },
+        {
+          "offset": 31272504,
+          "vertices": 240,
+          "indices": 360,
+          "removed": 4,
+          "split": 0,
+          "added": 108,
+          "roughness": 0.8595
+        }
+      ],
+      "cards": 25
+    },
+    "roof-944fcd46": {
+      "sha": "8d17cb6a60ef4110b1f6f9920e0711dd908158d340ce06234489b91556719f1f",
+      "parts": [
+        {
+          "offset": 31276504,
+          "vertices": 19980,
+          "indices": 19980,
+          "removed": 46,
+          "split": 0,
+          "added": 1242,
+          "roughness": 0.8579
+        }
+      ],
+      "cards": 24
+    },
+    "roof-9ac93ab7": {
+      "sha": "aa33d00d381f690c7bea3bcf8b740186d707950d0d9bc89cbd2cbb59cdb810c2",
+      "parts": [
+        {
+          "offset": 31391384,
+          "vertices": 78933,
+          "indices": 78933,
+          "removed": 304,
+          "split": 0,
+          "added": 8208,
+          "roughness": 0.8439
+        }
+      ],
+      "cards": 82
+    },
+    "roof-a55aea46": {
+      "sha": "61b9a364b46f530c7b9c7f0892eff102f8ed535acbf799dcec4d30e96b95cd81",
+      "parts": [
+        {
+          "offset": 31938156,
+          "vertices": 8799,
+          "indices": 13284,
+          "removed": 280,
+          "split": 0,
+          "added": 7560,
+          "roughness": 0.8704
+        }
+      ],
+      "cards": 9
+    },
+    "roof-a5a51275": {
+      "sha": "50e875b1b427c2d8e47dc9a42c316f0cde2cf0d0a4063f6ce0185af5a3e9502e",
+      "parts": [
+        {
+          "offset": 32186152,
+          "vertices": 33432,
+          "indices": 50532,
+          "removed": 200,
+          "split": 0,
+          "added": 5400,
+          "roughness": 0.7098
+        }
+      ],
+      "cards": 60
+    },
+    "roof-a5ff3d5a": {
+      "sha": "96d66bbde7a44bbcb2e0aa7551cb20ffee9ef8ef56612bc021acdf5d9356db2c",
+      "parts": [
+        {
+          "offset": 32471880,
+          "vertices": 16008,
+          "indices": 16008,
+          "removed": 10,
+          "split": 0,
+          "added": 270,
+          "roughness": 0.8343
+        }
+      ],
+      "cards": 10
+    },
+    "roof-a997a75f": {
+      "sha": "650c722ef0debfd4cc9c4424d5689596ec864c91e0a96a51e140fb6831110044",
+      "parts": [
+        {
+          "offset": 32543512,
+          "vertices": 6591,
+          "indices": 10008,
+          "removed": 2,
+          "split": 0,
+          "added": 54,
+          "roughness": 0.8489
+        }
+      ],
+      "cards": 6
+    },
+    "roof-af9a4442": {
+      "sha": "96d66bbde7a44bbcb2e0aa7551cb20ffee9ef8ef56612bc021acdf5d9356db2c",
+      "parts": [
+        {
+          "offset": 32571396,
+          "vertices": 32280,
+          "indices": 32280,
+          "removed": 20,
+          "split": 0,
+          "added": 540,
+          "roughness": 0.8526
+        }
+      ],
+      "cards": 19
+    },
+    "roof-b068940e": {
+      "sha": "650c722ef0debfd4cc9c4424d5689596ec864c91e0a96a51e140fb6831110044",
+      "parts": [
+        {
+          "offset": 32715716,
+          "vertices": 32565,
+          "indices": 49236,
+          "removed": 340,
+          "split": 0,
+          "added": 9180,
+          "roughness": 0.8381
+        }
+      ],
+      "cards": 25
+    },
+    "roof-b36ba733": {
+      "sha": "c4c552be68d4e58ccc7dd892e8182299a548fe0a70261403f4b03c391f5d9522",
+      "parts": [
+        {
+          "offset": 33104376,
+          "vertices": 217404,
+          "indices": 217368,
+          "removed": 1132,
+          "split": 0,
+          "added": 30564,
+          "roughness": 0.8445
+        }
+      ],
+      "cards": 114
+    },
+    "roof-b3b290df": {
+      "sha": "10e2ac3f8abe65694039239341abda8719019f71b68437384e9027bbf894b8bf",
+      "parts": [
+        {
+          "offset": 34834312,
+          "vertices": 3460,
+          "indices": 5232,
+          "removed": 8,
+          "split": 0,
+          "added": 216,
+          "roughness": 0.8396
+        }
+      ],
+      "cards": 8
+    },
+    "roof-c1ff8b83": {
+      "sha": "650c722ef0debfd4cc9c4424d5689596ec864c91e0a96a51e140fb6831110044",
+      "parts": [
+        {
+          "offset": 34854232,
+          "vertices": 28471,
+          "indices": 43800,
+          "removed": 128,
+          "split": 0,
+          "added": 3456,
+          "roughness": 0.8298
+        }
+      ],
+      "cards": 27
+    },
+    "roof-d2f88f9e": {
+      "sha": "3fc20573481e9d3c890387b985d39edd6529e1b9e3d3fda3cbc4c0edc64d01a0",
+      "parts": [
+        {
+          "offset": 35065396,
+          "vertices": 78986,
+          "indices": 119544,
+          "removed": 66,
+          "split": 0,
+          "added": 1782,
+          "roughness": 0.8132
+        }
+      ],
+      "cards": 42
+    },
+    "roof-e11ec58d": {
+      "sha": "650c722ef0debfd4cc9c4424d5689596ec864c91e0a96a51e140fb6831110044",
+      "parts": [
+        {
+          "offset": 35431500,
+          "vertices": 6857,
+          "indices": 10728,
+          "removed": 52,
+          "split": 0,
+          "added": 1404,
+          "roughness": 0.8537
+        }
+      ],
+      "cards": 28
+    },
+    "roof-e4a5429f": {
+      "sha": "977517831ca5bab81df733063037be32930467cedfc18059f1c0c00ce98bc3cb",
+      "parts": [
+        {
+          "offset": 35498448,
+          "vertices": 29580,
+          "indices": 29544,
+          "removed": 44,
+          "split": 0,
+          "added": 1188,
+          "roughness": 0.8569
+        }
+      ],
+      "cards": 25
+    },
+    "roof-e5accf83": {
+      "sha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc",
+      "parts": [
+        {
+          "offset": 35650208,
+          "vertices": 44166,
+          "indices": 66948,
+          "removed": 110,
+          "split": 0,
+          "added": 2970,
+          "roughness": 0.8358
+        }
+      ],
+      "cards": 26
+    },
+    "roof-f01c8434": {
+      "sha": "a3ba4c228451c17fd85f2d865aed398d7b2a88e22417e87c5063a213be6b4573",
+      "parts": [
+        {
+          "offset": 35910472,
+          "vertices": 327708,
+          "indices": 327672,
+          "removed": 2392,
+          "split": 0,
+          "added": 64584,
+          "roughness": 0.7635
+        }
+      ],
+      "cards": 43
+    },
+    "roof-f0b575d6": {
+      "sha": "aa33d00d381f690c7bea3bcf8b740186d707950d0d9bc89cbd2cbb59cdb810c2",
+      "parts": [
+        {
+          "offset": 39039224,
+          "vertices": 6144,
+          "indices": 6144,
+          "removed": 88,
+          "split": 0,
+          "added": 2376,
+          "roughness": 0.8564
+        }
+      ],
+      "cards": 29
+    },
+    "roof-f37c4e05": {
+      "sha": "ccf406a8748e953f5f02fc210acbe401a3a116ffba0721972de5b7db8d84e6c6",
+      "parts": [
+        {
+          "offset": 39130680,
+          "vertices": 10776,
+          "indices": 16308,
+          "removed": 8,
+          "split": 0,
+          "added": 216,
+          "roughness": 0.8538
+        }
+      ],
+      "cards": 8
+    },
+    "roof-f42d2ea3": {
+      "sha": "15ec2b4d59b149779c51b0ced4d504419cd110652c481948af075608db3c554f",
+      "parts": [
+        {
+          "offset": 39179864,
+          "vertices": 16116,
+          "indices": 16116,
+          "removed": 10,
+          "split": 0,
+          "added": 270,
+          "roughness": 0.8536
+        }
+      ],
+      "cards": 11
+    },
+    "roof-f52041e8": {
+      "sha": "60c8a0c0e10d9952b337a4ef63a293b5586a0e5667e2d200936a991074078879",
+      "parts": [
+        {
+          "offset": 39251928,
+          "vertices": 145233,
+          "indices": 219213,
+          "removed": 1168,
+          "split": 0,
+          "added": 31536,
+          "roughness": 0.8234
+        }
+      ],
+      "cards": 112
+    },
+    "roof-f5cea51d": {
+      "sha": "8fb1bb29efab97dd91d5ed3e9051608cb01049a0ea56585b86f6ab6d33670b53",
+      "parts": [
+        {
+          "offset": 40720540,
+          "vertices": 90258,
+          "indices": 90258,
+          "removed": 176,
+          "split": 0,
+          "added": 4752,
+          "roughness": 0.8058
+        }
+      ],
+      "cards": 43
+    },
+    "roof-f61e9b20": {
+      "sha": "a9a96e1c3d6a92356bbcc7be99a3138afc95844725ae794849f2e289a5e5e3dc",
+      "parts": [
+        {
+          "offset": 41215332,
+          "vertices": 104305,
+          "indices": 158358,
+          "removed": 538,
+          "split": 0,
+          "added": 14526,
+          "roughness": 0.7974
+        }
+      ],
+      "cards": 117
+    },
+    "roof-f736712f": {
+      "sha": "47bfb75c387e44b71e30ef9fde845ff46d3f2aa502298c6b57663fcc5ee31a86",
+      "parts": [
+        {
+          "offset": 42041432,
+          "vertices": 17220,
+          "indices": 17220,
+          "removed": 196,
+          "split": 0,
+          "added": 5292,
+          "roughness": 0.8422
+        }
+      ],
+      "cards": 17
+    },
+    "roof-fd061857": {
+      "sha": "90bf426d2411fef62db8464e9116196f8a7fe1d9eb4c540417e05c45a20594d9",
+      "parts": [
+        {
+          "offset": 42259272,
+          "vertices": 63828,
+          "indices": 63828,
+          "removed": 26,
+          "split": 0,
+          "added": 702,
+          "roughness": 0.8407
+        }
+      ],
+      "cards": 9
+    },
+    "uo-035": {
+      "sha": "a39df016f8326df02eed41b68187108ebff4ac1e8590dad2750db9028efccce4",
+      "parts": [
+        {
+          "offset": 42534344,
+          "vertices": 115284,
+          "indices": 115284,
+          "removed": 1174,
+          "split": 0,
+          "added": 31698,
+          "roughness": 0.8339
+        }
+      ],
+      "cards": 52
+    },
+    "uo-036": {
+      "sha": "a39df016f8326df02eed41b68187108ebff4ac1e8590dad2750db9028efccce4",
+      "parts": [
+        {
+          "offset": 43887720,
+          "vertices": 37428,
+          "indices": 37428,
+          "removed": 278,
+          "split": 0,
+          "added": 7506,
+          "roughness": 0.8495
+        }
+      ],
+      "cards": 28
+    },
+    "uo-duck-dunes-support": {
+      "sha": "813bafbd4df72a6043fc1fb57632b21b68e5a2d9598efef3ed87c55cb3c5619b",
+      "parts": [
+        {
+          "offset": 44248712,
+          "vertices": 3216,
+          "indices": 4824,
+          "removed": 4,
+          "split": 0,
+          "added": 108,
+          "roughness": 0.8545
+        }
+      ],
+      "cards": 3
+    },
+    "uo-education-annex": {
+      "sha": "8db7fbd77c5c379373601fdf602d76604758dfe0731e46c19782353a247ef21f",
+      "parts": [
+        {
+          "offset": 44264616,
+          "vertices": 4609,
+          "indices": 8541,
+          "removed": 4,
+          "split": 550,
+          "added": 108,
+          "roughness": 0.8884
+        }
+      ],
+      "cards": 7
+    }
+  }
+}

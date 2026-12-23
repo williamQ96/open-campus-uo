@@ -1,0 +1,761 @@
+{
+  "previous": "d2cc67d",
+  "batches": {
+    "whole-toolcall-1221": {
+      "verified": 771,
+      "exhausted": 2,
+      "pending": 27
+    },
+    "whole-deepseek-1221": {
+      "verified": 795,
+      "photo_hold": 5
+    },
+    "facades-deepseek-2000": {
+      "verified": 2000
+    },
+    "go-pair-trial": {
+      "verified": 6
+    },
+    "dual-check": {
+      "verified": 10
+    },
+    "quad-check": {
+      "verified": 4,
+      "retry": 2,
+      "pending": 4
+    },
+    "finish-deepseek-1222": {
+      "verified": 14,
+      "retry": 2,
+      "pending": 392
+    }
+  },
+  "components": [
+    {
+      "id": "backtrim-009",
+      "previous": "c72a93f0860043c128e9cbee6ab49e8f51f7d9ea1bbfc7d3edcfa22918dbf713",
+      "sha256": "9ad6ef111d1bf7caaa21f3282ad8c2a64be23a0fb2a959c5e8bf8e6e0458546e",
+      "cards": [
+        "edge29-masonry-0784"
+      ]
+    },
+    {
+      "id": "backtrim-013",
+      "previous": "0ee0db0a6b77c1440afefee0f49766d5300ebcf5ec49cfa27a70da1de91ea6e5",
+      "sha256": "5de620a76dfaecf41af62bd71b627290cd31e27d85d2526eacd31dc8434bc7d3",
+      "cards": [
+        "edge29-masonry-0667",
+        "edge29-masonry-0706",
+        "edge29-masonry-0797"
+      ]
+    },
+    {
+      "id": "backtrim-018",
+      "previous": "b4de921e58e91e75ad341c1027ee2cf61cf97ec2aa57bf7f9086dd276491e9b1",
+      "sha256": "851fc61984b7eb97c13b6e18f9236c0e591933459041d8023dad0c51916b95ca",
+      "cards": [
+        "edge29-masonry-0659",
+        "edge29-masonry-0663"
+      ]
+    },
+    {
+      "id": "backtrim-025",
+      "previous": "415fe47640e979179a0d4fa093db606c6aff1b62acf22db45b6707f4042c83bf",
+      "sha256": "bc69abc651f5d55f5954dfcd68c73b7d704d2d31ee5eb4dd03f4dd12a4fb83d2",
+      "cards": [
+        "edge29-masonry-0708"
+      ]
+    },
+    {
+      "id": "backtrim-032",
+      "previous": "08af21765c1747f45bdddb77ccbc6f6b9e882b0547191775bba38a3a46cab6fc",
+      "sha256": "38c99827f303d9f8df3acc9df84ea040357ba96d8bbc1070794922750cbf888b",
+      "cards": [
+        "edge29-masonry-0721",
+        "edge29-masonry-0730",
+        "edge29-masonry-0734"
+      ]
+    },
+    {
+      "id": "backtrim-035",
+      "previous": "e2ad8915e25e7128b78e24f382f4913d3bf33926f759b3f3e431b1f58acabe1a",
+      "sha256": "4e107a96ab27be5577059db47b00c099b44117dbc8bb7ad925aa361e11715b55",
+      "cards": [
+        "edge29-masonry-0671",
+        "edge29-masonry-0781"
+      ]
+    },
+    {
+      "id": "backtrim-038",
+      "previous": "f60e8f0865567927055b512fa383209a2999a498db9cbabffb69b9f133f5bcb9",
+      "sha256": "a0051f2aab2a63e485d5cac0897a85cda1db66758c700694c87f3129327bfe58",
+      "cards": [
+        "edge29-masonry-0798"
+      ]
+    },
+    {
+      "id": "backtrim-040",
+      "previous": "6f7ca97a5619430afad26cef544c7172a7bc052438ca2b88e5705805c8f610d1",
+      "sha256": "202171f9bee213c53148a75a509c48db63e7c68a120ccd2c75e976fe4b5e3a38",
+      "cards": [
+        "edge29-masonry-0705",
+        "edge29-masonry-0754"
+      ]
+    },
+    {
+      "id": "backtrim-056",
+      "previous": "83a40663601aca73e4329b2478670b06545726d40cc32a1e665fd71661178b59",
+      "sha256": "af328024e4fda7ae310bec8f6ae0d0f3480ae61ef568955f2398d048cac751e4",
+      "cards": [
+        "edge29-masonry-0713"
+      ]
+    },
+    {
+      "id": "backtrim-059",
+      "previous": "2d70bba62d836f8fde39b4387a6771f3a73db2f52ffcdb66f7830651ba6709af",
+      "sha256": "4a1de63feeddc19f2490a5cb150dab87381972207475e2feadb90c3bbe530613",
+      "cards": [
+        "edge29-masonry-0715",
+        "edge29-masonry-0737",
+        "edge29-masonry-0777"
+      ]
+    },
+    {
+      "id": "backtrim-066",
+      "previous": "6b9b8d488b0f80a98d18a4c4d1cc9597a18f51f9b5d1b290fb7b13925bac1b62",
+      "sha256": "680a9fc7094c01742cf519c2e28e20d8f59e58424070924218c43a25a8ec8093",
+      "cards": [
+        "edge29-masonry-0657"
+      ]
+    },
+    {
+      "id": "backtrim-077",
+      "previous": "baaea65ac6da72f72a271ecc000b7e914f002828b8fbd91ae90b1141689abaa0",
+      "sha256": "d59b0babb7b4bdfd85f5fca33136a4c8360b4f19e45c6f505ca12e37329407a8",
+      "cards": [
+        "edge29-masonry-0728",
+        "edge29-masonry-0752"
+      ]
+    },
+    {
+      "id": "backtrim-082",
+      "previous": "bc424279ac6d5209a223765a4610ac11e725f756d368007ca34c983b981745c9",
+      "sha256": "a3d7756d5e3bffab78f5ae971b6b768c206d59ebbe2fdfe04532bb8485452012",
+      "cards": [
+        "edge29-masonry-0669",
+        "edge29-masonry-0711",
+        "edge29-masonry-0764",
+        "edge29-masonry-0786"
+      ]
+    },
+    {
+      "id": "backtrim-085",
+      "previous": "fae4e59113e519ba5b09784a65ebe76e3c9eb46f43fa10e2ba503ce8b903eb62",
+      "sha256": "1a35819201005a48d9e91efde79e25b2e9e8fc55363dcfc95c78d5babb36cb64",
+      "cards": [
+        "edge29-masonry-0729"
+      ]
+    },
+    {
+      "id": "backtrim-087",
+      "previous": "f9e2056083fa1cc8a1745b1d3c1fafb50757c7dea588dd8f7c4fb2f906146ca1",
+      "sha256": "27f08d14b202d72ac5f813799c97d99348c91363f090e7b0bd3eda1f54c2704e",
+      "cards": [
+        "edge29-masonry-0670",
+        "edge29-masonry-0673",
+        "edge29-masonry-0720",
+        "edge29-masonry-0757",
+        "edge29-masonry-0780"
+      ]
+    },
+    {
+      "id": "backtrim-096",
+      "previous": "8321352175751081f2d48eae49d9c7d06807a2bcdc856f094034d6d749c62eb4",
+      "sha256": "d1d140ffa758eb98a2f0d28f87fa5eb11ae4fb7eaa055e7b1d3fdd134d82cbbd",
+      "cards": [
+        "edge29-masonry-0693",
+        "edge29-masonry-0738"
+      ]
+    },
+    {
+      "id": "backtrim-099",
+      "previous": "5fef99fff2d30d56a38f26b1265ae44feb8c7afa45fb4326ccbed4572982c605",
+      "sha256": "0992b8f07be172d40f3960152a7f8990812451189f22446819e93d8d9b69e1bd",
+      "cards": [
+        "edge29-masonry-0676",
+        "edge29-masonry-0760"
+      ]
+    },
+    {
+      "id": "backtrim-105",
+      "previous": "5e23f707388735aa7ce87529726d61bb50703082cbb201298ea1cb643e2c5aa5",
+      "sha256": "f619ece49bd71e25fb70c5fe05358ee1a4641f9db292d8630bbcfa74a06662e4",
+      "cards": [
+        "edge29-masonry-0682",
+        "edge29-masonry-0774"
+      ]
+    },
+    {
+      "id": "backtrim-106",
+      "previous": "d9f84b5376afa28b3eebf6b3073a78e1152ac4f7c8973b0398ecc3c126143bf0",
+      "sha256": "7ffe56488fbe10be970980eb50beaf6ee1adb7df424ad550caa7b590969418f6",
+      "cards": [
+        "edge29-masonry-0767"
+      ]
+    },
+    {
+      "id": "backtrim-109",
+      "previous": "01779b3d70a8ff6bb1949a6a9c8a4078b75a98daacd110d2c2e8f97441c1f7cb",
+      "sha256": "22c01ed48f036b534deed8a82393689ff7b76f65d9a665f7a0da0e3e4a4fff9f",
+      "cards": [
+        "edge29-masonry-0736"
+      ]
+    },
+    {
+      "id": "backtrim-113",
+      "previous": "d8623dfd72a78f4bf698f9c2e354579ba126d7aa2ddc9acf3ccc5fb2f1755dd7",
+      "sha256": "e8af7cbdc047990a6570f393eb0d76f0459e5a2be7433665e949075f0d5a6327",
+      "cards": [
+        "edge29-masonry-0742"
+      ]
+    },
+    {
+      "id": "bay-015",
+      "previous": "59e58ac7237bbd8d196ffcc73b52893b52501e9a19b04ea5930534cb64e83c78",
+      "sha256": "643c3bc9d10b4fbad7cbb13169b8130bcac194974fe15eeee23fbd768dbcd328",
+      "cards": [
+        "edge29-masonry-0749"
+      ]
+    },
+    {
+      "id": "chiles-bay-v2",
+      "previous": "f89cebe42879d7c4cd94f064b0a713b3f25004172b3fc5fc4cbbc330531f324f",
+      "sha256": "40c60fa09b5a3d4b3b8906e234acd650b1e3b71e5c46dcdd6379b1081442f0f9",
+      "cards": [
+        "edge29-masonry-0678"
+      ]
+    },
+    {
+      "id": "earl-bay-v2",
+      "previous": "f94c91def42e6973972b66dfd550fab3cec3ffa1b43946b4c3a7e0af7fb03515",
+      "sha256": "c3f248add9da0f0dcfba1a699e18adc1de9445a8cd60aa7a021b6be1e01d5eb8",
+      "cards": [
+        "edge29-masonry-0772"
+      ]
+    },
+    {
+      "id": "emu-openwork-v2",
+      "previous": "8166d6a0a28212a80478cd0945fcf4e1a5380720249890e36bb0411ad9f10e9c",
+      "sha256": "302511d4425b17dc4da525656c75f85c160846c57a3937db7cae098cc4b40829",
+      "cards": [
+        "edge29-masonry-0658",
+        "edge29-masonry-0783",
+        "edge29-masonry-0794"
+      ]
+    },
+    {
+      "id": "knight-cornice-v2",
+      "previous": "288573e88381734de10fc7f74d8a4078ed8a0a190a66850c2d169999f3843ed9",
+      "sha256": "e0fb68e74c44e7786ced5f6b4a4c72dd0e877b1171cd3dd049994dde979d72b9",
+      "cards": [
+        "edge29-masonry-0766"
+      ]
+    },
+    {
+      "id": "lawrence-arcade-v2",
+      "previous": "5c2284ac56d385b8287ca031c4a463f0a6043cc7fc2ced62c158beefffd469fc",
+      "sha256": "514eac10ae997a24af63c671c87eff590f66e63526c85f1b79d4991202196fb3",
+      "cards": [
+        "edge29-masonry-0660",
+        "edge29-masonry-0681"
+      ]
+    },
+    {
+      "id": "pier-bay-004",
+      "previous": "c6d37a504dbac458b31530cce30118c1d268cedc2f948c660ca8f1107c1c825c",
+      "sha256": "070bcb457eaa739043998d4eb6f0d76366774df889fb0999c43276c5115bf927",
+      "cards": [
+        "edge29-masonry-0679"
+      ]
+    },
+    {
+      "id": "pier-bay-009",
+      "previous": "92f05034aaaeb491137d0bff3e27280312ebf315416cd3ada19845befdb20edc",
+      "sha256": "0c0330e9d32ec0f883e26ec3b305bd167fc3bc98d4f9a544b447f26ec09b2f60",
+      "cards": [
+        "edge29-masonry-0701"
+      ]
+    },
+    {
+      "id": "pier-bay-016",
+      "previous": "f0df876f57073fc6af8a272c20ec6bdee63f075e3cdb59e9f506495999426112",
+      "sha256": "3fd85d2e23454ab9fefaad62b12b33eac68a96695dcffcd940df79504ac2fa43",
+      "cards": [
+        "edge29-masonry-0668",
+        "edge29-masonry-0672"
+      ]
+    },
+    {
+      "id": "pier-bay-026",
+      "previous": "37818521cead9ef383dd01cee3ba3ee00737622c66ff84d029f5b1a2a37d7710",
+      "sha256": "631cac85d28b31689c9937ffbe3f74672e39c36388a4c723807e3ecd517023b4",
+      "cards": [
+        "edge29-masonry-0745"
+      ]
+    },
+    {
+      "id": "pier-bay-030",
+      "previous": "6262d8d7de86bd32e7d5ff4e125161fff493f268a47ac3965a10a2cf6b9b5351",
+      "sha256": "c19c6f3c41d2fbbe035ccdc4b172e39949f5cfc061d56a7744099cceed5b71cc",
+      "cards": [
+        "edge29-masonry-0700"
+      ]
+    },
+    {
+      "id": "pier-bay-034",
+      "previous": "a96330a8662d6b5f765516860890e7a78e3770eb72173c270140ff2801b175e0",
+      "sha256": "e15b813307229e8bc84abdb78516fc58ea5ceeb6742f04da3e31d1830fe16b05",
+      "cards": [
+        "edge29-masonry-0688",
+        "edge29-masonry-0704"
+      ]
+    },
+    {
+      "id": "pier-bay-038",
+      "previous": "6c3e5f5cfc357718d8a70d8cde01002b8091732131dd6e5b8e3e27b64777f6fc",
+      "sha256": "b0e1618dc648e3ea5ed835c5191fda4b16c5bcf0e30518140d45c96a710e9824",
+      "cards": [
+        "edge29-masonry-0782"
+      ]
+    },
+    {
+      "id": "pier-bay-039",
+      "previous": "2ba21c0cb6b5a2a9b6b93a17edca71c790238facb549910bf4e6375b8e13d8ef",
+      "sha256": "95e3fadd658c4bc003fa705236b64a204371c7b8a03a8230648d23ffb35b12c9",
+      "cards": [
+        "edge29-masonry-0740"
+      ]
+    },
+    {
+      "id": "pier-bay-048",
+      "previous": "201b49ea3a35716f175d879bbad3bfae27db0b1557fdd6aad380270bf2ff7c5c",
+      "sha256": "588168bcd343b849ee0de26690d0f6d1353daaf4ea9d529014aae53a1b302eb7",
+      "cards": [
+        "edge29-masonry-0770"
+      ]
+    },
+    {
+      "id": "pier-bay-049",
+      "previous": "406c22c77725d2b7b5df032ef6108f90dc5903a42ca525fee10eab2fcca891a0",
+      "sha256": "8fd246ab25623040cd275d3534919ff46264f7c5de168f22248cbd0ba3786fef",
+      "cards": [
+        "edge29-masonry-0731"
+      ]
+    },
+    {
+      "id": "pier-bay-051",
+      "previous": "487e803f644a4beff7a4ab9a3680679bea7100f6c8cd4f74eadf05b07886bcaf",
+      "sha256": "c15de52a90b66ffcd336c266739794a035ceb1f39eb043a8e2c0966fca746876",
+      "cards": [
+        "edge29-masonry-0723",
+        "edge29-masonry-0755"
+      ]
+    },
+    {
+      "id": "pier-bay-056",
+      "previous": "f901436966711f5057ec2e3e9328a90c785c3f199762ed7aad93d8193404fe59",
+      "sha256": "00eef086c088dcc43f9de091ebd8959dc7790a84e1332cbc217cb2587ffcfaed",
+      "cards": [
+        "edge29-masonry-0684"
+      ]
+    },
+    {
+      "id": "pier-bay-058",
+      "previous": "1306970a6b0cdf78553fe967cc34a965083e3ef2292e3b09407037b0083a3c5f",
+      "sha256": "9e2d2e83f1df42a3bcd364491a4600f50834444b3e5b00c5d985bc3a54c6292c",
+      "cards": [
+        "edge29-masonry-0722",
+        "edge29-masonry-0741"
+      ]
+    },
+    {
+      "id": "pier-bay-067",
+      "previous": "b6e9f6808e01e6d178e0920876e8579291211a704aa04a96ebe16470f31b716d",
+      "sha256": "483d5a304853d1d9d03a0feace2127ced8a96d596e26e97254727a95a3d3659f",
+      "cards": [
+        "edge29-masonry-0719"
+      ]
+    },
+    {
+      "id": "pier-bay-070",
+      "previous": "4606a496b6a177d3771d5ec7386dc5c9e5d4c49418b21091bd2de4128e25439a",
+      "sha256": "34c7e0d2e6c4bbcfc7c62e61ed9ef303724cd302d73e73423360318ecd90e142",
+      "cards": [
+        "edge29-masonry-0712"
+      ]
+    },
+    {
+      "id": "pier-bay-075",
+      "previous": "21c6be342887693353ae01ac5b65198e29d84c6d7836a9fba255b70c5c0e744d",
+      "sha256": "48fa0168f8866655feba6eb61692b9deb3f5fbf6369593fb63dc01e2e1ae985b",
+      "cards": [
+        "edge29-masonry-0735"
+      ]
+    },
+    {
+      "id": "pier-bay-077",
+      "previous": "a25e4d6d94c53cdcef0549c9fb45cec0a4b6ecba53e4c46d979274e0c376ba00",
+      "sha256": "a997c52f30a71f09730aaa27e7fe47311b65728890705e2d67fa62a411d04f47",
+      "cards": [
+        "edge29-masonry-0677"
+      ]
+    },
+    {
+      "id": "pier-bay-079",
+      "previous": "4e547e611fde4d8a0f4ceb8089cb2d05bb0182d7e8739db2627614e53530fddb",
+      "sha256": "e2992aa1b418b19795f2aa144b45bd24df244166d11b7eab3e4a2fbb933fbe82",
+      "cards": [
+        "edge29-masonry-0739"
+      ]
+    },
+    {
+      "id": "pier-bay-088",
+      "previous": "505d73b5797cea3963571013c33d738163f6942a5bb4ddec4f98d2dc17754f77",
+      "sha256": "5431fca102ee6a80ca474d0bb1a42aba4357ea7750ce82306535a3026eb2e3a1",
+      "cards": [
+        "edge29-masonry-0694",
+        "edge29-masonry-0771"
+      ]
+    },
+    {
+      "id": "pier-bay-096",
+      "previous": "1a20abf807cad037035f9cb2f39b364f1392d2fb2ae8b4b62cfacd65056d788c",
+      "sha256": "6fc17f7642d15225a3eec7c7d3003b513dda47c16bc03e1681b37d494d4c7741",
+      "cards": [
+        "edge29-masonry-0746"
+      ]
+    },
+    {
+      "id": "pier-pane-010",
+      "previous": "b236d7eedcb09106d7c8473668d8aa7a874e9e50be443b1d3a7af289f4c6584a",
+      "sha256": "dbf97818266a8d681925121f438006e2c8c30e309e79c0c12a58ecdf9496a051",
+      "cards": [
+        "edge29-masonry-0683",
+        "edge29-masonry-0695",
+        "edge29-masonry-0768",
+        "edge29-masonry-0793"
+      ]
+    },
+    {
+      "id": "pier-pane-019",
+      "previous": "40fd16c1a1718d956f5f4730f912fe4b80f5054bccd1ba996f9b5ec81ead057a",
+      "sha256": "6c6c8c221bc75756940e7794fef2be86f683715befc89ca105d075036cde150a",
+      "cards": [
+        "edge29-masonry-0697"
+      ]
+    },
+    {
+      "id": "pier-pane-021",
+      "previous": "bbc781344489772fbb4280e6713bc1e587efefa6d3e31fab0052ece9fda10be6",
+      "sha256": "ee836c20b5a3ff77bc6c746ba8ec5c99987eb20648be30c64558e4574256a0cb",
+      "cards": [
+        "edge29-masonry-0762"
+      ]
+    },
+    {
+      "id": "pier-pane-023",
+      "previous": "9c2eb6556a7b39d2b9acb987aaf2f64b1ba6838cca9509d78c37ce5dc004bcca",
+      "sha256": "a3a6302c25b752c5e3b3cf9b25438f7a811bb624b91b1854b54d4a6d1acb0bb5",
+      "cards": [
+        "edge29-masonry-0661",
+        "edge29-masonry-0699",
+        "edge29-masonry-0756"
+      ]
+    },
+    {
+      "id": "pier-pane-032",
+      "previous": "bf08e6a443c3c8f09c2586f7496be4ae35c8d4e18ef2a8083b0adc5cbba84e9d",
+      "sha256": "c1d01e5870cb3d5d50b5c89e7831decabede33011cb6525069ff7d22c5cc9db4",
+      "cards": [
+        "edge29-masonry-0698"
+      ]
+    },
+    {
+      "id": "pier-pane-035",
+      "previous": "6cc4dd84a4900758434a9b691ff7bee125acbab3f338c2bc242ee8dc8fd2785f",
+      "sha256": "8c5842b21ca334837dccd7cc3bc8b05b8d472d3111e785f145652d501e138454",
+      "cards": [
+        "edge29-masonry-0692",
+        "edge29-masonry-0796"
+      ]
+    },
+    {
+      "id": "pier-pane-038",
+      "previous": "5ade25fa453ac1e31a36fe62aa801072ae3707a78847fb2dd1053e2f7f08e703",
+      "sha256": "c3f252860822bfa61f1b4e1e9e80856b6efca34f673f82380c64198d69545438",
+      "cards": [
+        "edge29-masonry-0716"
+      ]
+    },
+    {
+      "id": "pier-pane-040",
+      "previous": "1fb40f3401a84734a1eb5f412bdfae9f1324ce0ed4db9f7852e44d64ae2b5a4a",
+      "sha256": "4bfb73a76205d52930fbbcd9696b3d3d564e98e4c432012305386897c5021822",
+      "cards": [
+        "edge29-masonry-0725"
+      ]
+    },
+    {
+      "id": "pier-pane-049",
+      "previous": "8036b745d4785ddc5d153dd32bc2be2551712db11d78b8941d33b85358a53dfa",
+      "sha256": "81b0e844984af6e2123d5d61959f6df9fd360f47f3e83dc34bc2528262f4dcd1",
+      "cards": [
+        "edge29-masonry-0724"
+      ]
+    },
+    {
+      "id": "pier-pane-053",
+      "previous": "58e9d83d44cc00e2d0ff3c08d4418f88adc4c5d1b4ca7896e663c609bb91a026",
+      "sha256": "61f9204799560f7bc12240b8a62606ec6fbc8042648ff9a45a10795481c96bd6",
+      "cards": [
+        "edge29-masonry-0800"
+      ]
+    },
+    {
+      "id": "pier-pane-056",
+      "previous": "34370877720de32409c4553c88f059b02582ca16c562c8afe528cfe1e5a42ec3",
+      "sha256": "3011dd1248334aaa14678e932957b9d81858c2ba46643f48359123f3e26fb9b8",
+      "cards": [
+        "edge29-masonry-0702"
+      ]
+    },
+    {
+      "id": "pier-pane-062",
+      "previous": "738d8916715c6e0eb6762954b167244c88f522833ee0a750aec16fe777ac7666",
+      "sha256": "c42c818b36fdb093aff834d2bfb216197580ad6133e995ee997b20fa7adf4b44",
+      "cards": [
+        "edge29-masonry-0744",
+        "edge29-masonry-0751"
+      ]
+    },
+    {
+      "id": "portal-006",
+      "previous": "41e2a88b78e484aec0e3d651e8f81e3b03d634e68b0d7044fbb76f44a5f36379",
+      "sha256": "c894a8208014501bb13b440bf096c8fe27e580679fda2643f64dc64cbe42e3f2",
+      "cards": [
+        "edge29-masonry-0689"
+      ]
+    },
+    {
+      "id": "portal-009",
+      "previous": "11dd2326427a5cbe0e240093164628c51eb6fd602f9d23f38ff07cd19c259f76",
+      "sha256": "cb1fa9a42dc48c04b9e746922836f38f6aedf773ce66f4148219b4214c7382a6",
+      "cards": [
+        "edge29-masonry-0707",
+        "edge29-masonry-0761",
+        "edge29-masonry-0763",
+        "edge29-masonry-0773",
+        "edge29-masonry-0795"
+      ]
+    },
+    {
+      "id": "straub-window",
+      "previous": "7eff4a9ecc3ecfb78a4a11325dc1ceaac9a5b712cc923484ee0a293578aee13c",
+      "sha256": "653b6a31af3feb63ff6f897fbee9caabd94a2e1053eb60e1b1c8c2b26593f475",
+      "cards": [
+        "edge29-masonry-0675",
+        "edge29-masonry-0717",
+        "edge29-masonry-0718",
+        "edge29-masonry-0747",
+        "edge29-masonry-0791"
+      ]
+    },
+    {
+      "id": "surround-012",
+      "previous": "54c3b8ca8e3ce02cda4a6e3feb8b861102c955d7756696d6e0cce1ec7141b122",
+      "sha256": "e2533c11070e9a96095906865df10f454d3912fb7aacce34c07e6b22fe097e18",
+      "cards": [
+        "edge29-masonry-0690"
+      ]
+    },
+    {
+      "id": "surround-014",
+      "previous": "99022ff13b9406a8a013770a612e3b7fbf5118855f60bba4eabbd5297df3f344",
+      "sha256": "11ae9d09d165d652721d22281b9b71a4417afc3761e13c6a106313d86f67e3fe",
+      "cards": [
+        "edge29-masonry-0687"
+      ]
+    },
+    {
+      "id": "surround-015",
+      "previous": "1a8f8390a5b0f537bac91c5f82f34fcc9fd24a1ba9566df268818460d0ca5e97",
+      "sha256": "3d4a14bc35a6473e54e3356be40b4d5dc0058a18297b2e213178cd9d50b48abe",
+      "cards": [
+        "edge29-masonry-0759",
+        "edge29-masonry-0789"
+      ]
+    },
+    {
+      "id": "surround-016",
+      "previous": "aed345e49f5d8afb3537418485280e87ff362109fdddf21afb876acd73c313d4",
+      "sha256": "664e9abfe137b44512b590388553cd7851ed3f09b1fd10e25b62a01defe8fd4e",
+      "cards": [
+        "edge29-masonry-0686",
+        "edge29-masonry-0743",
+        "edge29-masonry-0790"
+      ]
+    },
+    {
+      "id": "surround-019",
+      "previous": "a4986d2dcfc094b904dd4806c6a3965d0ccba3b58dd0492f8274da5854e5f176",
+      "sha256": "aa5c64bdf5a6e645f213cada1500cb02491c9ce85b36d43b567efb0d431af099",
+      "cards": [
+        "edge29-masonry-0732"
+      ]
+    },
+    {
+      "id": "surround-023",
+      "previous": "b0935f6a7e2535e5e066f42ebd52397fe67dec1c3ccd5864e0fe4237ab3e178c",
+      "sha256": "00b45ac4708209387d93af2a4c35ebcdb943adf4080e93713e8a385caf3ea492",
+      "cards": [
+        "edge29-masonry-0758"
+      ]
+    },
+    {
+      "id": "surround-024",
+      "previous": "77b23423dc4f975f6c0de6fdc3773de8429997ad362ed6428ce57aa1e2bda955",
+      "sha256": "34b12b9b028a2a28095e17c6ea8e3ed0fdc6460ebd6806c1608cb49797de04f4",
+      "cards": [
+        "edge29-masonry-0769"
+      ]
+    },
+    {
+      "id": "surround-026",
+      "previous": "1dc938ca576b57f357c6d6f35ce93e2b968f68ca314995e118ce144dec65a635",
+      "sha256": "39e73a9fcf95e3fe9cebb6ca1d229baed0bcd7ba22914aade44e7dc8e3d363a9",
+      "cards": [
+        "edge29-masonry-0696"
+      ]
+    },
+    {
+      "id": "surround-036",
+      "previous": "913ec6ae6318540e641180bbb7b25f9b5b1a827aa3fea5f6a39df57926d2e61e",
+      "sha256": "727f452417580bd9b8d68ebdbda739ff2b7fca1c7bd251088e61108af8bdcf23",
+      "cards": [
+        "edge29-masonry-0776",
+        "edge29-masonry-0792"
+      ]
+    },
+    {
+      "id": "surround-042",
+      "previous": "103fbfb965fcfa678d0a2c241965542277555f64ff8bfe4c348b46fdf60de41e",
+      "sha256": "2f478813648f856b0ca0bf4a50813918e6c5896b1e975070d03a4ffe1d8edac2",
+      "cards": [
+        "edge29-masonry-0662"
+      ]
+    },
+    {
+      "id": "surround-043",
+      "previous": "57a51104d7ac1af238840f04526e99f2dd36498d327fa88ced5fca16c54a9d80",
+      "sha256": "a1d289923aa2f7f074b21bb3103f2892cf062fc933e5b0ac24e12ecbcf295ff1",
+      "cards": [
+        "edge29-masonry-0665",
+        "edge29-masonry-0775"
+      ]
+    },
+    {
+      "id": "surround-047",
+      "previous": "43d2fa7c2d00974d9ebaa43fdef3536a7cdb29c1a2ced275f79d712a24a10a8f",
+      "sha256": "05528b06a633d8cdf7f48eae0a196ee6677513b697476687a27bac750f337ce7",
+      "cards": [
+        "edge29-masonry-0787"
+      ]
+    },
+    {
+      "id": "surround-058",
+      "previous": "70864b31a8f0e624cf4259e2b40f4e1aa1a260699c07cb24031332d68add6ee2",
+      "sha256": "ee3c9adbaeef287809490ee1abd395a3946d9233b087a517465b4731701eeb96",
+      "cards": [
+        "edge29-masonry-0664",
+        "edge29-masonry-0691",
+        "edge29-masonry-0750",
+        "edge29-masonry-0765",
+        "edge29-masonry-0799"
+      ]
+    },
+    {
+      "id": "surround-067",
+      "previous": "6aaa852697810359ed0a0c109859e09810b48ba12f30e264a999b4606367effa",
+      "sha256": "c69f66015b73754531b6d1704fa7471047a2fd65aec2dea7be0c539470443ebc",
+      "cards": [
+        "edge29-masonry-0685",
+        "edge29-masonry-0748",
+        "edge29-masonry-0753",
+        "edge29-masonry-0779"
+      ]
+    },
+    {
+      "id": "surround-076",
+      "previous": "35e4704f0727b518cdfcd4744c05712556e3fd24ef482fdd5674537e8941b287",
+      "sha256": "29299df952295b3ad7115a36f239a9c6df678b3cb768512b392195b32fb9a214",
+      "cards": [
+        "edge29-masonry-0726"
+      ]
+    },
+    {
+      "id": "surround-080",
+      "previous": "6b44ad7b13fcb25601092da425f9df65b76b1d3352694fcb1712f3fa9327b37f",
+      "sha256": "5db4bb0e3fca97e8438c80bc3944e745fb9ab9708e93c062f890fd08174c4a4a",
+      "cards": [
+        "edge29-masonry-0733"
+      ]
+    },
+    {
+      "id": "surround-093",
+      "previous": "874659914a8dc81220d3edda8ef4a8f9dc64b321de7ad44bc197c3f62ef5746a",
+      "sha256": "ea2aba9bc5df9af5340d6f6c9c0671c073b83e2a41103b9c2fd21bdfb2e2446a",
+      "cards": [
+        "edge29-masonry-0703"
+      ]
+    },
+    {
+      "id": "surround-095",
+      "previous": "07d32c79b635ea1f8f8cd7ffb64565f9aeed98043ce052d987f18d56875393b9",
+      "sha256": "1c78b0c1903e401d5bc1857d5715d1b528bdf0a7a679662ce2a5d8af6e35af28",
+      "cards": [
+        "edge29-masonry-0785"
+      ]
+    },
+    {
+      "id": "surround-097",
+      "previous": "bb3b38a15ea7a2a5a91403fb799cd0071863149f2ae09e59f0afbb1c714c534c",
+      "sha256": "3c131085aec61457e0ab035ee14dd1e23ccb0e29c695f7f05bdfe63ec342078b",
+      "cards": [
+        "edge29-masonry-0666",
+        "edge29-masonry-0674",
+        "edge29-masonry-0714",
+        "edge29-masonry-0788"
+      ]
+    },
+    {
+      "id": "surround-098",
+      "previous": "5dc1ef0b4b64572946e464911cd56db551a901c3fcc0a599041a6c2db02f2e24",
+      "sha256": "1bd10d25eb0fb255ef56dd423ef679ee31e2152b12bc7e0d84cf10bcf83265bc",
+      "cards": [
+        "edge29-masonry-0709",
+        "edge29-masonry-0727",
+        "edge29-masonry-0778"
+      ]
+    },
+    {
+      "id": "surround-100",
+      "previous": "fa6f5592813503428d2fff88613fbc2b6d159102855121b476adb2fafc498001",
+      "sha256": "7a519a32bda62959746fe5559ba4ee7cef51a009dcfd8bc7e90afad2a6f0f48a",
+      "cards": [
+        "edge29-masonry-0680",
+        "edge29-masonry-0710"
+      ]
+    }
+  ],
+  "policy": "Local geometry and palette studies only. No surveyed dimensions or exterior grade change. Photography review, unconfirmed results and indoor plans excluded."
+}

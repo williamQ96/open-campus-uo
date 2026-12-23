@@ -60,6 +60,11 @@ test("release receipts cover the 2026-12-21 facade and distance assets without d
   const catalog = new Map(
     JSON.parse(load("public/studies/catalog.json")).map((r) => [r.id, r]),
   );
+  const releases = JSON.parse(
+    load("data/exterior-release-1223.json"),
+  ).components;
+  const updates = new Map(releases.map((r) => [r.id, r]));
+  assert.equal(updates.size, 83);
   const receipts = new Set(),
     sha = (b) => createHash("sha256").update(b).digest("hex");
   let count = 0,
@@ -67,7 +72,13 @@ test("release receipts cover the 2026-12-21 facade and distance assets without d
   assert.equal(new Set(models.map((r) => r.id)).size, 305);
   for (const row of models) {
     const entry = catalog.get(row.id);
-    assert.equal(row.published, entry.sha256);
+    const next = updates.get(row.id);
+    assert.equal(row.published, next?.previous ?? entry.sha256);
+    if (next) {
+      assert.equal(next.sha256, entry.sha256);
+      assert.notEqual(next.previous, next.sha256);
+      updates.delete(row.id);
+    }
     assert.notEqual(row.old, entry.sha256);
     members += row.members;
     for (const [id, queue, input] of row.tasks) {
@@ -115,5 +126,12 @@ test("release receipts cover the 2026-12-21 facade and distance assets without d
   }
   assert.equal(count, 300);
   assert.equal(receipts.size, 4594);
+  assert.equal(updates.size, 0);
+  for (const update of releases)
+    for (const key of update.cards) {
+      assert.ok(!receipts.has(key));
+      receipts.add(key);
+    }
+  assert.equal(receipts.size, 4594 + 144);
   assert.equal(members, 7984);
 });

@@ -1607,3 +1607,79 @@ dialog::backdrop {
   font-size: 22px;
   cursor: pointer;
 }
+
+#scooter-toggle {
+  position: absolute;
+  z-index: 6;
+  right: 256px;
+  bottom: 100px;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--green);
+  border: 2px solid white;
+  box-shadow:
+    0 3px 14px #122e2838,
+    inset 0 0 0 1px #204d3d26;
+  touch-action: manipulation;
+}
+#scooter-toggle[aria-pressed="true"] {
+  color: white;
+  background: var(--green);
+  border-color: #f7d276;
+}
+#scooter-toggle kbd {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--paper);
+  color: white;
+  background: var(--green);
+  font:
+    500 12px "IBM Plex Mono",
+    monospace;
+}
+#scooter-toggle[aria-pressed="true"] kbd {
+  color: var(--green);
+  background: #f7d276;
+}
+#scooter-toggle:active {
+  transform: scale(0.94);
+}
+#app[data-dead="true"] #scooter-toggle {
+  display: none;
+}
+@media (max-width: 1000px) {
+  #scooter-toggle {
+    right: 212px;
+  }
+}
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+  #scooter-toggle {
+    right: 14px;
+    bottom: calc(122px + env(safe-area-inset-bottom, 0px));
+    width: 54px;
+    height: 54px;
+  }
+  #scooter-toggle kbd {
+    display: none;
+  }
+}
+.riding .control-hint .on-foot {
+  display: none;
+}
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+  #app.riding .camera-readout {
+    bottom: calc(97px + env(safe-area-inset-bottom, 0px));
+  }
+}

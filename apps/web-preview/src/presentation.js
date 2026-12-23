@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import { applyFinishes } from "./finish-atlas.js";
 // Optional authored art layer. It never rewrites the measured scene manifest.
 import * as THREE from "three";
 import { loadQueued } from "./campus-overview.js";
@@ -704,6 +705,8 @@ export async function loadPresentation(
   const pilotHardscape = skipPilotHardscape
     ? null
     : await installPilotHardscape(gltf.scene, base, config, installedReviews);
+  if (config.verify_source_sha256)
+    await applyFinishes(gltf.scene, base, config.asset_sha256);
   const terrainSurfaces = installedReviews
     .map(({ terrainHeight }) => terrainHeight)
     .filter(Boolean);

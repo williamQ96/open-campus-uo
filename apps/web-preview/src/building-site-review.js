@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import { applyFinishes } from "./finish-atlas.js";
 import { replaceQuadRoutes } from "./paving-corridors-l2.js";
 import { BufferAttribute } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -763,6 +764,7 @@ export async function loadBuildingSiteReview(
       }),
   ]);
   const { scene } = await new GLTFLoader().parseAsync(bytes, base);
+  await applyFinishes(scene, base, site.sha256);
   const ground = groundNode ? scene.getObjectByName(groundNode) : undefined;
   const surface = walkableGroundNode
     ? scene.getObjectByName(walkableGroundNode)
