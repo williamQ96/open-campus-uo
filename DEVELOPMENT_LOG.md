@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-23 - Live scooter and exterior verification
+
+- [Pages deployed 2eab171](https://github.com/williamQ96/open-campus-uo/actions/runs/51310210399). Chrome verified mounting with G, moving above 10 m/s, changing camera, touchscreen toggling and returning to Overview. The live scene loaded all 611 buildings, 78 finish layers, 170 site reviews and 110 scenery blocks with no fallback. A second run checked the Gerlinger gallery and all 333 main and 300 distance files by size and SHA-256.
+- The local developer-mode scooter test passed. Two older checks failed on both 2eab171 and its unmodified parent d2cc67d. The old library stair test uses a strict inequality at the collision boundary and the visual pilot test expects superseded batching and tree counts. Full downstream browser CI was still in progress at verification time.
+
 ## 2026-12-23 - Scooter and outdoor finish release
 
 - Prepared the rideable scooter below for main. Applied 3,600 individually rechecked exterior studies across 78 tracked buildings, including 2,000 opaque relief groups, 771 glazing groups and 829 surface finishes. The optional compressed layer is pinned to the source GLBs. It runs after the Johnson Hall hardscape cuts and includes Cascade Hall's separate loader. Missing or mismatched inputs retain the original model.
