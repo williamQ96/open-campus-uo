@@ -6,6 +6,11 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-24 - Pages verification of the combined exterior layer
+
+- [Pages deployed 1e13406](https://github.com/williamQ96/open-campus-uo/actions/runs/51674596595). Two live Chrome sessions confirmed 611 buildings, all 78 finish targets and 7,023 active edits, 170 site reviews and 110 scenery blocks. The finish payload matched the release digest. No building fallback or page errors occurred. Colored overview appeared at 945 ms and 798 ms in these runs.
+- Verified scooter riding, camera switching, touch toggling, gallery access and all 633 main and distance files by byte count and SHA-256. The separate downstream browser workflow was still running at verification time.
+
 ## 2026-12-24 - Integrate checked exterior geometry
 
 - Rechecked the frozen set of 3,440 completed geometry cards against their input triangles and exported GLBs. The 72 local study assemblies cover 11,156 panels. The production layer adds 2,837 DeepSeek, 393 OpenRouter and 193 Gemini contributions to the 3,600 existing studies. Seventeen other cards targeted Johnson Hall faces already removed by the reviewed hardscape cuts. Their hashes are recorded but the deleted geometry stays out of the scene.
