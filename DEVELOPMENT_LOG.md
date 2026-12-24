@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-24 - Integrate checked exterior geometry
+
+- Rechecked the frozen set of 3,440 completed geometry cards against their input triangles and exported GLBs. The 72 local study assemblies cover 11,156 panels. The production layer adds 2,837 DeepSeek, 393 OpenRouter and 193 Gemini contributions to the 3,600 existing studies. Seventeen other cards targeted Johnson Hall faces already removed by the reviewed hardscape cuts. Their hashes are recorded but the deleted geometry stays out of the scene.
+- The [release receipt](apps/web-preview/data/exterior-release-1224.json) identifies the previous layer, current layer and superseded work. The [face audit](apps/web-preview/data/finish-audit.csv) covers 7,023 active edits. The old payload remains available for cached clients. No new survey claims, interiors, background-only buildings or in-flight jobs were added.
+- Formatting, 222 unit tests and a production build passed. Local Chrome loaded 611 buildings without fallback, 78 finish targets, 170 site reviews and 110 scenery blocks. The scooter hotkey, motion, view switching and touch controls passed. Local verification complete. Pages verification pending at this commit.
+
 ## 2026-12-23 - Live scooter and exterior verification
 
 - [Pages deployed 2eab171](https://github.com/williamQ96/open-campus-uo/actions/runs/51310210399). Chrome verified mounting with G, moving above 10 m/s, changing camera, touchscreen toggling and returning to Overview. The live scene loaded all 611 buildings, 78 finish layers, 170 site reviews and 110 scenery blocks with no fallback. A second run checked the Gerlinger gallery and all 333 main and 300 distance files by size and SHA-256.

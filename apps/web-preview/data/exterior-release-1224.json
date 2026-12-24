@@ -1,0 +1,135 @@
+{
+  "previous": "00f2bcb",
+  "source_sha256": "b26f524e57f747c2288a5787a317a49466c9d03cc3378d8c3f63a067d8283ad8",
+  "payload_sha256": "7836724baeb1ee276edbd1ff666915d393b05d9925a5bc303096982d92c5bc03",
+  "previous_cards": 3600,
+  "reviewed": 3440,
+  "incorporated": {
+    "relief-deepseek-4000": 2837,
+    "relief-or-resume": 393,
+    "facade-helium-eight": 193
+  },
+  "active": 7023,
+  "superseded": [
+    {
+      "card": "relief37-1512",
+      "building": "roof-906c030e",
+      "panels": 2,
+      "sha256": "7f269dd0e8942353960523c743ce773951a9d30b33bc23c637d8f4c503a39fbf",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-1996",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "22c678ceac5e427891b99bc53f947b67703b8ce163bfcde6877f9f65519bd2ea",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-1997",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "fae512f95d5dfc28877a4e15b288f58ceea8df3a59cff987dadf14fd95b44b39",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-2151",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "1135f99752efd937515b9367c0a752017f8b890456e1d8d5cdd27cc757c42182",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-2152",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "c0153c851641e745a3ffa5284acb7e5ec718229eceab9cc0a1d2d7b936d3fca7",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-3424",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "f30fd1606f375d1bd1f7ad9f806c1e45fca5f80334f86fb66f1d34e060b72f5b",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-3425",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "8d166ef82a790d7faa571c66cdcb054e90f72ea8646245a240d374aa44c52534",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-3426",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "4b97521c9407453cc96d1ff5d975b93f50149ceded8078dafbdfe14f2e9bc791",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-3427",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "b6dffd3091163f67a2b8f5671e96c7d7d3544f135640c926c8fb59971a3ef477",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-3428",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "ae8cc682662d7747f4c62a0459ed28a7deef49c84b59656951f9e4911bc2e4d0",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-3429",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "57f2ef97a90cee772dd0046655bda322a4e6e9a38e00eabf743ea74cb968f431",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-3430",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "07daef7adbab34f5d763c32ca2b562a2b94e0b27d8c054d9c29853df98463e33",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-3431",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "c70ea997c09e5fd7dc11b2f35dcc280515e19deeece88871c8385e8ae9a0202f",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-3432",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "6fed77102973d921c755b8e9d09774bd8f16d9adf1cd26a22a4535e92575d54a",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-3433",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "6f72b2d2843789339d068228ef1d1d76a44fb20b2861eb1ec6cc889a55923c96",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-3434",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "ee8e4daef39f360139dee46ed21978af81441097bec7118a30501c78891a52dc",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief37-3435",
+      "building": "roof-906c030e",
+      "panels": 1,
+      "sha256": "0a5b74ba5a9653df04f11b9dec889cfd9fab176a1e4a121c7d06a7ee3bf315be",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    }
+  ],
+  "scope": "Exterior geometry studies only. Retain the reviewed Johnson Hall stair cuts in place of superseded faces. No as-built claims or floor plan data."
+}

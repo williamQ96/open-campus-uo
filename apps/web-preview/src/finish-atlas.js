@@ -123,6 +123,11 @@ export async function applyFinishes(scene, base, source) {
 export function finishState() {
   return {
     applied: applied.size,
+    release: atlas.sha,
+    cards: Object.values(atlas.buildings).reduce(
+      (sum, item) => sum + item.cards,
+      0,
+    ),
     expected: Object.keys(atlas.buildings).length,
     failed: [...failures],
     missing: Object.keys(atlas.buildings).filter((id) => !applied.has(id)),

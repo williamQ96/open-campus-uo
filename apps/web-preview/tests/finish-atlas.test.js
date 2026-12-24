@@ -58,3 +58,41 @@ test("exterior release keeps face edits in bounds and excludes background buildi
   assert.equal(audit.length, cards);
   assert.equal(new Set(audit.map((x) => x.split(",")[0])).size, cards);
 });
+
+test("December exterior update retains prior finishes and excludes replaced stair faces", () => {
+  const receipt = json("data/exterior-release-1224.json");
+  const atlas = json("data/finish-atlas.json");
+  assert.equal(receipt.payload_sha256, atlas.sha);
+  assert.equal(
+    createHash("sha256")
+      .update(
+        file(
+          "public/scene/finish-" + receipt.source_sha256.slice(0, 12) + ".bin",
+        ),
+      )
+      .digest("hex"),
+    receipt.source_sha256,
+  );
+  const added = Object.values(receipt.incorporated).reduce((a, b) => a + b, 0);
+  assert.equal(added + receipt.superseded.length, receipt.reviewed);
+  assert.equal(receipt.previous_cards + added, receipt.active);
+  const rows = file("data/finish-audit.csv")
+    .toString()
+    .trim()
+    .split(/\r?\n/)
+    .slice(1);
+  const ids = new Set(rows.map((r) => r.split(",")[0]));
+  assert.equal(ids.size, receipt.active);
+  const counts = new Map();
+  for (const row of rows) {
+    const [, id] = row.split(",");
+    counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  assert.equal(counts.size, Object.keys(atlas.buildings).length);
+  for (const [id, entry] of Object.entries(atlas.buildings))
+    assert.equal(counts.get(id), entry.cards);
+  for (const item of receipt.superseded) {
+    assert.equal(item.building, "roof-906c030e");
+    assert.ok(!ids.has(item.card));
+  }
+});
