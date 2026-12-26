@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import * as THREE from "three";
+import { programsFor } from "./academic-programs.js";
 
 export function createBuildingCard(viewport, camera, { onEnter, onClose }) {
   const card = document.createElement("section");
@@ -16,6 +17,10 @@ export function createBuildingCard(viewport, camera, { onEnter, onClose }) {
   info.className = "building-card-summary";
   const occupants = document.createElement("p");
   occupants.className = "building-card-occupants";
+  const programs = document.createElement("div");
+  programs.className = "building-card-programs";
+  const programTitle = document.createElement("strong");
+  programTitle.textContent = "Academic programs";
   let modelLinks;
   const models = document.createElement("a");
   models.className = "building-card-models";
@@ -30,7 +35,7 @@ export function createBuildingCard(viewport, camera, { onEnter, onClose }) {
   const enter = document.createElement("button");
   enter.className = "building-card-enter";
   enter.textContent = "Enter";
-  card.append(heading, close, info, occupants, source, models, enter);
+  card.append(heading, close, programs, info, occupants, source, models, enter);
   viewport.append(card);
   for (const type of ["pointerdown", "pointerup", "wheel"])
     card.addEventListener(type, (event) => event.stopPropagation());
@@ -136,17 +141,27 @@ export function createBuildingCard(viewport, camera, { onEnter, onClose }) {
       h = card.offsetHeight;
     const top = height < 500 ? 88 : width <= 600 ? 154 : 174,
       bottom = width <= 600 || height < 500 ? 110 : 24;
-    const x = THREE.MathUtils.clamp(
-      ((point.x + 1) * width) / 2 + 18,
-      12,
-      Math.max(12, width - w - 12),
-    );
+    // Keep the center clear while the camera circles the selected building.
+    const framed = card.classList.contains("is-framed");
+    const x = framed
+      ? width <= 600
+        ? 12
+        : 30
+      : THREE.MathUtils.clamp(
+          ((point.x + 1) * width) / 2 + 18,
+          12,
+          Math.max(12, width - w - 12),
+        );
     const maxY = Math.max(12, height - bottom - h);
-    const y = THREE.MathUtils.clamp(
-      ((1 - point.y) * height) / 2 - h / 2,
-      Math.min(top, maxY),
-      maxY,
-    );
+    const y = framed
+      ? width <= 600
+        ? maxY
+        : Math.min(top, maxY)
+      : THREE.MathUtils.clamp(
+          ((1 - point.y) * height) / 2 - h / 2,
+          Math.min(top, maxY),
+          maxY,
+        );
     const position = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
     if (position !== lastPosition) {
       card.style.transform = position;
@@ -162,13 +177,28 @@ export function createBuildingCard(viewport, camera, { onEnter, onClose }) {
       dataset = value;
       if (record) renderInfo();
     },
-    show(building, position) {
+    show(building, position, framed = false) {
+      card.classList.toggle("is-framed", framed);
       const keyboard =
         keyboardOrigin?.dataset.buildingId === building.id
           ? keyboardOrigin
           : null;
       keyboardOrigin = null;
-      if (record?.id !== building.id) returnFocus = keyboard;
+      if (record?.id !== building.id) {
+        returnFocus = keyboard;
+        card.scrollTop = 0;
+        const links = programsFor(building.id).map(({ name, url, role }) => {
+          const link = document.createElement("a");
+          link.textContent = role ? name + " · " + role : name;
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.title = "View UO program information";
+          return link;
+        });
+        programs.hidden = !links.length;
+        programs.replaceChildren(programTitle, ...links);
+      }
       pendingRestore = null;
       record = building;
       card.dataset.buildingId = building.id;

@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
+import { programsFor } from "./academic-programs.js";
+
 const normalize = (text) =>
   text
     .normalize("NFKD")
@@ -59,7 +61,31 @@ export function createBuildingSearch(root, { onSelect, onClear, onFocus }) {
                   : tokens.every((token) => item.name.includes(token))
                     ? 300
                     : 0;
-        return { ...item, score };
+        let best = score,
+          match = null;
+        if (query.length >= 2) {
+          for (const program of item.programs) {
+            for (const term of program.terms) {
+              const rank =
+                term === query
+                  ? 850
+                  : term.startsWith(query)
+                    ? 600
+                    : tokens.every((token) =>
+                          term
+                            .split(" ")
+                            .some((word) => word.startsWith(token)),
+                        )
+                      ? 450
+                      : 0;
+              if (rank > best) {
+                match = program.name;
+                best = rank;
+              }
+            }
+          }
+        }
+        return { ...item, score: best, match };
       })
       .filter((item) => item.score)
       .sort(
@@ -80,19 +106,23 @@ export function createBuildingSearch(root, { onSelect, onClear, onFocus }) {
       const name = document.createElement("span"),
         abbreviation = document.createElement("small");
       name.textContent = item.building.name;
+      if (item.match) {
+        const context = document.createElement("span");
+        context.className = "search-program";
+        context.textContent = item.match;
+        name.append(context);
+      }
       abbreviation.textContent = item.acronyms[0].toUpperCase();
       option.append(name, abbreviation);
       option.addEventListener("pointerdown", (event) => event.preventDefault());
-      option.addEventListener("pointerenter", () => {
-        active = i;
-        updateActive();
-      });
+      // A list opening under a stationary cursor must not override Enter.
+      // Hover is visual only. Clicking chooses that row directly.
       option.addEventListener("click", () => choose(i));
       list.append(option);
     });
     status.textContent = results.length
       ? `${results.length} building${results.length === 1 ? "" : "s"} · Enter to locate`
-      : "No buildings found. Try a name or abbreviation.";
+      : "No buildings found. Try a building, program or abbreviation.";
     dropdown.hidden = false;
     input.setAttribute("aria-expanded", "true");
     input.removeAttribute("aria-activedescendant");
@@ -150,6 +180,12 @@ export function createBuildingSearch(root, { onSelect, onClear, onFocus }) {
           return {
             building,
             name,
+            programs: programsFor(building.id).map(
+              ({ name, aliases = [] }) => ({
+                name,
+                terms: [name, ...aliases].map(normalize),
+              }),
+            ),
             acronyms: [
               ...new Set([
                 words.map((word) => word[0]).join(""),

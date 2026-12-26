@@ -27,7 +27,12 @@ test("Overview label opens a card, hides only its label, and Enter inspects with
   await expect(label).toBeVisible();
   await expect(card).toBeHidden();
   await label.click();
-  const hero = await page.evaluate(() => __campus.getState().player),
+  // Label selection now flies to the building. Return restores the pose at
+  // entry, including any tour rotation, rather than the initial overview.
+  await page.waitForFunction(() => !__campus.getState().cameraTransition);
+  await page.keyboard.press("Shift");
+  const entry = await page.evaluate(() => __campus.getState());
+  const hero = entry.player,
     requests = [];
   page.on("request", (r) => requests.push(r.url()));
   await card.getByRole("button", { name: "Enter", exact: true }).click();
@@ -49,7 +54,7 @@ test("Overview label opens a card, hides only its label, and Enter inspects with
   expect(after.player).toEqual(before.player);
   expect(after.view).toBe("aerial");
   for (let i = 0; i < 3; i++)
-    expect(after.camera[i]).toBeCloseTo(before.camera[i], 3);
+    expect(after.camera[i]).toBeCloseTo(entry.camera[i], 3);
   expect(errors).toEqual([]);
 });
 
@@ -112,6 +117,12 @@ test("model hover highlights without selecting, click opens card, mode change re
   await expect(page.locator(".building-card")).toBeHidden();
   await page.getByRole("combobox", { name: "Search buildings" }).fill(name);
   await page.getByRole("option").first().click();
+  // An explicit search from walking mode frames the building in Overview.
+  await expect(page.locator(".building-card")).toBeVisible();
+  await page.waitForFunction(() => !__campus.getState().cameraTransition);
+  expect(await page.evaluate(() => __campus.getState().view)).toBe("aerial");
+  await page.keyboard.press("Digit2");
+  await expect(page.locator(".building-card")).toBeHidden();
   await expect(
     page.locator(`.building-label[data-building-id="${id}"]`),
   ).toBeVisible();

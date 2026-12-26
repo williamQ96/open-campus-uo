@@ -29,18 +29,18 @@
     },
     "src/campus.js": {
       "upstream_sha256": "4bf2ff010dda83db26ce0907c5b3281edc08ee8bbb68d6848341646304532242",
-      "local_sha256": "a295df8344b9d35af849fcf7a444d3b526a0e91900455125b513549977b75870",
-      "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load. Retain provisional ground during the view-ordered final landscape reveal. Register Glenn Starlin courtyard paving and fixture collisions. Register the Hayward Field 3 apron and University Hall Walk. Report distinct named terrain and walkable meshes in the viewer diagnostic. Allow the cemetery package to register the ninth GAR paving bounds box. Apply the Student Recreation Center fountain source-pinned terrain grid cut while retaining the East 15th walkable paving. Allow the SRC north approaches to register up to 16 authored paths. Register the East 15th north sidewalk and source-pinned Unthank terrain cut. Register the Bean south stairs, East 15th sidewalk and Moss approach. Register the Moss Street corridor, its campus cross-path and both street junctions. Carry the opening context haze through the campus model and scenery reveal. Register the Memorial Square paving and support, Science Walk and Deschutes Bridge, and campus tree memorials. Pace UO loading, warm the real scene in frame slices and preserve the orbit during handoff. Connect riding to movement, touch, camera and progressive loading. Load locally verified exterior finishes by source hash."
+      "local_sha256": "7da6c9e82a072f64455a0313fecd9160f0aef36443bc64967874b38d411e3eb3",
+      "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load. Retain provisional ground during the view-ordered final landscape reveal. Register Glenn Starlin courtyard paving and fixture collisions. Register the Hayward Field 3 apron and University Hall Walk. Report distinct named terrain and walkable meshes in the viewer diagnostic. Allow the cemetery package to register the ninth GAR paving bounds box. Apply the Student Recreation Center fountain source-pinned terrain grid cut while retaining the East 15th walkable paving. Allow the SRC north approaches to register up to 16 authored paths. Register the East 15th north sidewalk and source-pinned Unthank terrain cut. Register the Bean south stairs, East 15th sidewalk and Moss approach. Register the Moss Street corridor, its campus cross-path and both street junctions. Carry the opening context haze through the campus model and scenery reveal. Register the Memorial Square paving and support, Science Walk and Deschutes Bridge, and campus tree memorials. Pace UO loading, warm the real scene in frame slices and preserve the orbit during handoff. Connect riding to movement, touch, camera and progressive loading. Load locally verified exterior finishes by source hash. Start a cancellable UO campus orbit after loading and frame explicit building selections."
     },
     "src/building-card.js": {
       "upstream_sha256": "d02bbfa215841405730fa2cc2dc35764b44840c03772e20e0395ebc9d4134104",
-      "local_sha256": "a4ddfb97c0fe4a5d38d7dfec157b570994f25b708ecc715a9599104369695492",
-      "reason": "Sourced building information; synchronous first-frame placement and keyboard focus/native activation"
+      "local_sha256": "d48bf958cf44e861c9780785810e72737119a8ebfe6eb2826fa63f9368e0552d",
+      "reason": "Sourced building information; synchronous first-frame placement and keyboard focus/native activation Show UO academic links and keep framed buildings visible during tours."
     },
     "src/style.css": {
       "upstream_sha256": "7ef8336da7df7d502eb32edc85fcb7f82f8ea4044c714f8f1770f2639834c709",
-      "local_sha256": "f01009df11855395eb057763dc537cd4ca3fdfe76bc86f683af1ba3aa12fca1d",
-      "reason": "Optional sourced building cards, anchored fixed-person card and campus startup progress. Show nonblocking detail progress after the lightweight overview frame. Display the live camera pose in the campus HUD. Style the round scooter button and its mobile and mounted states."
+      "local_sha256": "f49afb82b83542686d81a242dda0e1f7c5b8266d10c7547595204dc65b689005",
+      "reason": "Optional sourced building cards, anchored fixed-person card and campus startup progress. Show nonblocking detail progress after the lightweight overview frame. Display the live camera pose in the campus HUD. Style the round scooter button and its mobile and mounted states. Style program links and dock framed building cards on narrow displays."
     },
     "src/world.js": {
       "upstream_sha256": "ca35ab32d55da7f5a95b7004db80e743736e2ebeb05be943ed13eb6ee0dddc79",
@@ -79,8 +79,8 @@
     },
     "index.html": {
       "upstream_sha256": "6b08b0e49ce2c3cbcc7a48cc5e50718b5265c1ae3cfd9bac334745103dfecf9c",
-      "local_sha256": "8f2233fd9a0066f509423535148e06842925f286f2b3b242d4afb01d3c03d937",
-      "reason": "Campus startup progress with the profile loading label. Display the live camera pose in the campus HUD. Add the outdoor scooter control and G shortcut."
+      "local_sha256": "d4322a0ac4420073ad812725dbc40385da28367c447d3f244b8ea7ad8cd1048f",
+      "reason": "Campus startup progress with the profile loading label. Display the live camera pose in the campus HUD. Add the outdoor scooter control and G shortcut. Make academic program search discoverable."
     },
     "src/life.js": {
       "upstream_sha256": "8806111f8d99de78e67fb3fafe001892c66c57766715626b820ad2f2ae20e5cf",
@@ -121,6 +121,11 @@
       "upstream_sha256": "6e4fe2c7691012b2966083a2f44897749489a1d6cb8b44ed0f38b5db492e5a2c",
       "local_sha256": "2878cd6ac421523b3a47029c0a0495f2b7dae0d2eaf68a0c14f04919e350899f",
       "reason": "Provide a riding pose for the early walking preview."
+    },
+    "src/search.js": {
+      "upstream_sha256": "adc553fd48252055efa75e1553ee39b8f8ced27a5981426ac02477bd9fb65ae2",
+      "reason": "Rank UO academic programs alongside selectable building names and acronyms.",
+      "local_sha256": "6cb743b587acc23e45ea22b59b798877a13a9a545a4acb32634c438c79c637df"
     }
   },
   "outputs": {

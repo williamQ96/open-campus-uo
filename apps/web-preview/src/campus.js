@@ -156,6 +156,7 @@ let buildings = [],
   selected = null,
   selectedId = null,
   searchFocusId = null,
+  framedSelection = false,
   focusCameraTarget = null,
   cameraTransition = null,
   selectedMapTarget = null;
@@ -349,7 +350,7 @@ const labels = createBuildingLabels(
   scene,
   viewport,
   camera,
-  selectBuilding,
+  (id) => focusBuilding(id, { fromLabel: true }),
   (id) => buildingHighlight.hover(id),
 );
 const buildingSearch = createBuildingSearch($("#building-search"), {
@@ -361,7 +362,43 @@ const buildingSearch = createBuildingSearch($("#building-search"), {
     touchControls.reset();
   },
 });
+// Only a fresh selection can restart a tour after the visitor takes control.
+let tour = null,
+  tourAge = 0,
+  visitorActive = false;
+const upAxis = new THREE.Vector3(0, 1, 0);
+function takeControl() {
+  visitorActive = true;
+  if (tour || cameraTransition) cancelCameraTransition();
+}
+for (const event of [
+  "pointerdown",
+  "pointermove",
+  "wheel",
+  "keydown",
+  "touchstart",
+  "input",
+  "click",
+])
+  window.addEventListener(event, takeControl, { capture: true, passive: true });
+reducedMotion.addEventListener("change", takeControl);
 orbit.addEventListener("start", cancelCameraTransition);
+function startTour(mode) {
+  if (view !== "aerial" || reducedMotion.matches || modalOpen()) return;
+  tour = mode;
+  tourAge = 0;
+}
+function advanceTour(dt) {
+  if (!tour || document.hidden || modalOpen()) return;
+  tourAge += dt;
+  const speed = tour === "campus" ? 1.6 : 4;
+  const step =
+    THREE.MathUtils.degToRad(speed) * dt * Math.min(1, tourAge / 1.2);
+  camera.position
+    .sub(orbit.target)
+    .applyAxisAngle(upAxis, step)
+    .add(orbit.target);
+}
 function resize() {
   touchControls.reset();
   const w = viewport.clientWidth,
@@ -709,6 +746,7 @@ function buildingAnchor(record) {
   );
 }
 function cancelCameraTransition() {
+  tour = null;
   cameraTransition = null;
   orbit.enableDamping = true;
 }
@@ -724,7 +762,7 @@ function clearSelection() {
   buildingCard.hide();
   labels.setSuppressed(null);
 }
-function selectBuilding(id, { fromSearch = false } = {}) {
+function selectBuilding(id, { fromSearch = false, frame = false } = {}) {
   const record = buildingRecords.get(id);
   if (!record) {
     clearSelection();
@@ -735,6 +773,7 @@ function selectBuilding(id, { fromSearch = false } = {}) {
   selected = meshesById.get(id) || null;
   selectedId = id;
   searchFocusId = fromSearch ? id : null;
+  framedSelection = frame;
   selectedMapTarget = buildingAnchor(record);
   labels.setSelected(record.name ? id : null);
   buildingSearch.setSelection(record);
@@ -760,20 +799,26 @@ function selectBuilding(id, { fromSearch = false } = {}) {
 function syncBuildingCard() {
   const record = buildingRecords.get(selectedId);
   const shown = view === "aerial" && !!record;
-  if (shown) buildingCard.show(record, buildingAnchor(record));
+  if (shown) buildingCard.show(record, buildingAnchor(record), framedSelection);
   else buildingCard.hide();
   labels.setSuppressed(shown ? selectedId : null);
   $("#selection").hidden = !record || shown;
 }
-function focusBuilding(id, { animate = true } = {}) {
+function focusBuilding(id, { animate = true, fromLabel = false } = {}) {
   const record = buildingRecords.get(id);
   if (!record?.name) return;
-  analytics.event("building-search-selected");
+  if (!fromLabel && animate) analytics.event("building-search-selected");
   keys.clear();
   drag = null;
   touchControls.reset();
-  selectBuilding(id, { fromSearch: true });
-  navigation?.acceptBuilding(record);
+  // Directions owns endpoint selection. Preserve its camera fit and walking mode.
+  const routed = animate && navigation?.acceptBuilding(record);
+  if (animate && !routed && view !== "aerial") {
+    searchFocusId = null;
+    setView("aerial");
+  }
+  selectBuilding(id, { fromSearch: !fromLabel, frame: !routed });
+  if (routed) return;
   const anchor = buildingAnchor(record);
   if (view === "aerial") {
     const target = anchor.clone();
@@ -804,7 +849,7 @@ function focusBuilding(id, { animate = true } = {}) {
     }
     orbit.enableDamping = false;
     orbit.update();
-    if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (animate && !reducedMotion.matches) {
       cameraTransition = {
         fromPosition: camera.position.clone(),
         fromTarget: orbit.target.clone(),
@@ -831,7 +876,7 @@ function focusBuilding(id, { animate = true } = {}) {
     character.root.rotation.y = yaw + Math.PI;
     updateCamera(0, true);
   }
-  viewport.focus({ preventScroll: true });
+  if (!fromLabel) viewport.focus({ preventScroll: true });
 }
 function selectAt(event) {
   if (!campusReady) return;
@@ -991,8 +1036,9 @@ function updateCamera(dt, snap = false) {
       if (t === 1) {
         cameraTransition = null;
         orbit.enableDamping = true;
+        startTour("building");
       }
-    }
+    } else advanceTour(dt);
     orbit.update();
     return;
   }
@@ -6119,6 +6165,13 @@ try {
       (!progressiveBuildings || (available === 1 && !overviewFog?.revealing))
     ) {
       performance.mark("campus:complete");
+      if (
+        !visitorActive &&
+        !selectedId &&
+        !campusScene.reviewMode &&
+        new URL(location.href).searchParams.get("return") !== "1"
+      )
+        startTour("campus");
       if (!campusScene.reviewMode) {
         import("./facade-details.js")
           .then(({ installFacadeDetails }) => {
@@ -6272,6 +6325,7 @@ try {
       selectedBuilding: selectedId,
       orbitTarget: orbit.target.toArray(),
       cameraTransition: !!cameraTransition,
+      tour,
       fps,
       buildings: detailedBuildings.length,
       fallbackBuildingIds: fallbackBuildings.map(({ id }) => id),
