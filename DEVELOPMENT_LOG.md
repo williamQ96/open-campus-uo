@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-26 - Pages verification of campus tours and academic search
+
+- [Pages deployed a0faeb5](https://github.com/williamQ96/open-campus-uo/actions/runs/51937081369) from main. The live HTML and campus JavaScript matched the local production build byte for byte. The separate downstream checks were still running at verification time.
+- In a fresh Chrome session the colored overview appeared at 882 ms and loading completed at 21.68 s. The viewer reported 611 buildings, 170 settled site reviews, 110 scenery blocks, 78 finish targets and no building fallbacks or page errors.
+- Verified automatic rotation, label selection, Psychology ranking Straub Hall first, 45° framing, the three Straub program links and input interruption by mouse, keyboard, wheel and touch. The mobile search for Linguistics also located Straub Hall.
+
 ## 2026-12-26 - Overview tours and UO program search
 
 - After the campus finishes loading, an untouched Overview eases into a 1.6°/s orbit. Label and search selections frame the building at 45° and orbit at 4°/s. Pointer motion, touch, wheel, keyboard and other input interrupt the transition or orbit. Directions retains control of endpoint selection. Returning from an interior preserves the entry camera. Reduced motion skips both animation and automatic rotation.
