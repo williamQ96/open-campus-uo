@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-27 - First L5 batch on Pages
+
+[Pages deployed ccc4cf7](https://github.com/williamQ96/open-campus-uo/actions/runs/52079226880). The public HTML and campus script matched the local build by SHA-256. Chrome confirmed 611 buildings without fallback, 170 settled site reviews, 110 scenery blocks and 10,370 edits across 78 facade targets. One session reached the colored overview at 903 ms and finished loading at 20.985 s.
+
+Verified the automatic orbit, Psychology ranking Straub Hall first, 45° framing, touch interruption, cancellation of pending endpoint selection, the modeled west approach and Eugene clock diagnostics. No page errors or failed site requests were observed. The separate downstream browser suite was still running at verification time. The existing draw-call budget issue remains open.
+
 ## 2026-12-27 - Prepare the first approved L5 changes for Pages
 
 The release includes the outdoor Straub west approach, cancellation of pending endpoint selection, Eugene time diagnostics, the corrected ledger and 3,347 additional exterior edits. It retains the 7,023 earlier edits. Private interior sources, 97 isolated candidates and two superseded cuts stay out. The room template and asset grades are unchanged.
