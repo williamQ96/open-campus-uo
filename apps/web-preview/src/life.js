@@ -342,6 +342,9 @@ export function createCampusLife({
   }
   setDensity(2, initialSpawns);
   return {
+    get instanceCount() {
+      return instances;
+    },
     update,
     setDensity,
     pickables: () => [...entities.values()].map((e) => e.root),

@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { installWorldLifecycle } from "./world-lifecycle.js";
 import { campusTime } from "./campus-time.js";
+import { installFrameProfile } from "./frame-profile.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createClassroom } from "./classroom.js";
 import { createCharacter } from "./character.js";
@@ -17,8 +18,10 @@ const inspection =
   new URL(location.href).searchParams.get("interior_mode") === "overview";
 const snapshot = readReturn(),
   buildingId = new URL(location.href).searchParams.get("interior");
-const name =
-  snapshot?.buildingId === buildingId
+const study = buildingId === "roof-5ded2bf0";
+const name = study
+  ? "Straub Hall"
+  : snapshot?.buildingId === buildingId
     ? snapshot.buildingName
     : "Campus building";
 // Replace outdoor chrome before any renderer/resources are constructed.
@@ -34,9 +37,14 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0x938878, 2.4));
 const sun = new THREE.DirectionalLight(0xfff0d5, 2);
 sun.position.set(8, 15, 4);
 scene.add(sun);
-const room = createClassroom();
+const frameProfile = installFrameProfile();
+const studyKit = study ? await import("./straub-study.js") : null;
+const roomStart = frameProfile && performance.now();
+const room = study ? studyKit.createStraubStudy() : createClassroom();
+const template = room.template ?? "classroom-v1";
 scene.add(room.root);
-const camera = new THREE.PerspectiveCamera(55, 1, 0.08, 120);
+frameProfile?.event("interior", roomStart, performance.now(), template);
+const camera = new THREE.PerspectiveCamera(55, 1, 0.08, study ? 240 : 120);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -45,10 +53,13 @@ installWorldLifecycle(renderer, scene);
 const orbit = new OrbitControls(camera, renderer.domElement);
 orbit.enableDamping = true;
 orbit.minDistance = 4;
-orbit.maxDistance = 45;
+orbit.maxDistance = study ? 160 : 45;
 orbit.maxPolarAngle = Math.PI * 0.47;
-const player = new THREE.Vector3(0, 0, 7),
+const player = new THREE.Vector3(0, 0, study ? 11.8 : 7),
   vertical = { velocity: 0, grounded: true };
+let footing = 0,
+  cutFloor = "1F",
+  floorPanel;
 let character = inspection ? null : createCharacter();
 if (character) scene.add(character.root);
 if (inspection) {
@@ -61,14 +72,51 @@ if (inspection) {
     if (button.dataset.view !== "aerial") button.hidden = true;
   });
 }
+if (study) {
+  document.title = "Straub Hall · Interior study";
+  viewport.setAttribute("aria-label", "Straub Hall schematic interior");
+  document.querySelector(".interior-header small").textContent =
+    "Illustrative layout · Not for navigation";
+  document.querySelector("#room-exit").textContent = "Exit model · E";
+  floorPanel = document.createElement("section");
+  floorPanel.className = "study-levels";
+  floorPanel.setAttribute("aria-label", "Study floors");
+  floorPanel.innerHTML =
+    '<b>1F</b><span>Lobby</span><button data-floor="1F">1F</button><button data-floor="B1">B1</button>';
+  for (const button of floorPanel.querySelectorAll("button"))
+    button.onclick = () => {
+      cutFloor = button.dataset.floor;
+      setView("aerial");
+    };
+  if (inspection) {
+    const visit = document.createElement("button");
+    visit.className = "study-walk";
+    visit.textContent = "Walk through";
+    visit.onclick = () => {
+      const url = new URL(location.href);
+      url.searchParams.set("interior_mode", "visit");
+      location.replace(url.href);
+    };
+    floorPanel.append(visit);
+  }
+  app.append(floorPanel);
+  scene.background.setHex(0xdbe5dc);
+  lamp(0, 2.99, 8.1, 0xffedd0);
+  lamp(0, -1.05, -8.1, 0xffe5b8);
+}
+function lamp(x, y, z, color) {
+  const light = new THREE.PointLight(color, 13, 9, 1.8);
+  light.position.set(x, y, z);
+  scene.add(light);
+}
 let view = "first",
   yaw = 0,
-  pitch = 0,
+  pitch = study ? 0.02 : 0,
   drag = null,
   last = 0,
   time = 0,
   nearExit = false,
-  followDistance = 4.5;
+  followDistance = study ? 3.1 : 4.5;
 let sound = { step() {}, state: () => ({ enabled: false }) };
 const walk = createWalkMotion(),
   reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -94,11 +142,21 @@ function setView(next) {
   )
     return;
   pause();
+  if (study && view !== "aerial" && !inspection)
+    cutFloor = footing < studyKit.basementY / 2 ? "B1" : "1F";
   view = next;
   viewport.focus({ preventScroll: true });
   app.dataset.view = view;
   orbit.enabled = view === "aerial";
   room.ceiling.visible = view !== "aerial";
+  if (study) {
+    floorPanel.classList.toggle("cutaway", orbit.enabled);
+    room.cutaway(orbit.enabled ? cutFloor : null);
+    for (const b of floorPanel.querySelectorAll("[data-floor]"))
+      b.setAttribute("aria-pressed", String(b.dataset.floor === cutFloor));
+    if (view !== "aerial")
+      camera.position.copy(player).add(new THREE.Vector3(0, 1.58, 0));
+  }
   if (character) character.root.visible = view !== "first";
   document
     .querySelectorAll("[data-view]")
@@ -108,8 +166,17 @@ function setView(next) {
   if (orbit.enabled) {
     orbit.target.set(0, 0, 0);
     camera.position.set(18, 24, 20);
+    if (study) fitStudy();
     orbit.update();
   }
+}
+function fitStudy() {
+  const y = cutFloor === "B1" ? studyKit.basementY : 0;
+  orbit.target.set(0, y, 0);
+  camera.position
+    .set(14, 35, 29)
+    .multiplyScalar(1 / Math.min(1, camera.aspect * 1.23));
+  camera.position.y += y;
 }
 document
   .querySelectorAll("button[data-view]")
@@ -124,6 +191,10 @@ function resize() {
   renderer.setSize(viewport.clientWidth, viewport.clientHeight);
   camera.aspect = viewport.clientWidth / viewport.clientHeight;
   camera.updateProjectionMatrix();
+  if (study && view === "aerial") {
+    fitStudy();
+    orbit.update();
+  }
 }
 addEventListener("resize", resize);
 addEventListener("blur", pause);
@@ -201,7 +272,10 @@ function pickExit(e) {
     ),
     camera,
   );
-  const hit = ray.intersectObject(room.root, true)[0];
+  const hit = ray.intersectObject(room.root, true).find((hit) => {
+    for (let o = hit.object; o; o = o.parent) if (!o.visible) return false;
+    return true;
+  });
   if (hit?.object === room.exit) leaveInterior();
 }
 try {
@@ -252,13 +326,46 @@ renderer.setAnimationLoop((now) => {
       dz = (-Math.cos(yaw) * input.forward - Math.sin(yaw) * input.right) * dt,
       steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.15));
     for (let i = 0; i < steps; i++) {
+      if (study) {
+        const nextX = room.ground(player.x + dx / steps, player.z, footing);
+        if (nextX !== null) {
+          player.x += dx / steps;
+          footing = nextX;
+        }
+        const nextZ = room.ground(player.x, player.z + dz / steps, footing);
+        if (nextZ !== null) {
+          player.z += dz / steps;
+          footing = nextZ;
+        }
+        continue;
+      }
       if (!room.blocked(player.x + dx / steps, player.z))
         player.x += dx / steps;
       if (!room.blocked(player.x, player.z + dz / steps))
         player.z += dz / steps;
     }
   }
-  stepVertical(player, vertical, dt, 0);
+  stepVertical(player, vertical, dt, footing);
+  if (study) {
+    const level =
+      view === "aerial"
+        ? cutFloor
+        : footing === 0
+          ? "1F"
+          : footing === studyKit.basementY
+            ? "B1"
+            : "↕";
+    if (floorPanel.dataset.current !== level) {
+      floorPanel.dataset.current = level;
+      floorPanel.querySelector("b").textContent = level;
+      floorPanel.querySelector("span").textContent =
+        level === "1F" ? "Lobby" : level === "B1" ? "Lower gallery" : "Stairs";
+    }
+    if (player.y > footing + 1.57) {
+      player.y = footing + 1.57;
+      vertical.velocity = Math.min(0, vertical.velocity);
+    }
+  }
   const travelled = Math.hypot(player.x - before.x, player.z - before.z),
     motion = walk.update(dt, travelled, {
       grounded: vertical.grounded,
@@ -298,23 +405,43 @@ renderer.setAnimationLoop((now) => {
           Math.cos(yaw) * followDistance,
         ),
       );
-    desired.x = THREE.MathUtils.clamp(desired.x, -11.7, 11.7);
-    desired.z = THREE.MathUtils.clamp(desired.z, -8.7, 8.7);
-    desired.y = THREE.MathUtils.clamp(desired.y, 0.6, 3.9);
+    if (study) {
+      desired.y = THREE.MathUtils.clamp(
+        desired.y,
+        footing + 0.65,
+        footing + 3.15,
+      );
+      room.clampCamera(eye, desired);
+    } else {
+      desired.x = THREE.MathUtils.clamp(desired.x, -11.7, 11.7);
+      desired.z = THREE.MathUtils.clamp(desired.z, -8.7, 8.7);
+      desired.y = THREE.MathUtils.clamp(desired.y, 0.6, 3.9);
+    }
     camera.position.lerp(desired, 1 - Math.exp(-dt * 12));
+    if (study) room.clampCamera(eye, camera.position);
     camera.lookAt(eye);
   }
   nearExit =
-    !inspection && Math.hypot(player.x, player.z - 8.8) < 3 && player.y < 1;
+    !inspection &&
+    (study
+      ? view !== "aerial" && room.nearExit(player)
+      : Math.hypot(player.x, player.z - 8.8) < 3 && player.y < 1);
   document.querySelector("#room-exit").hidden = !nearExit;
   renderer.render(scene, camera);
+  if (!document.hidden)
+    frameProfile?.frame(now, "interior", view, renderer.info, 0);
 });
 window.__interior = {
   getState: () => ({
     ready: true,
     campusTime: campusTime(),
     buildingId,
-    template: "classroom-v1",
+    template,
+    ...(study && {
+      studyFloor: floorPanel.dataset.current,
+      footing,
+      illustrative: true,
+    }),
     view,
     player: inspection ? null : player.toArray(),
     inspectionMode: inspection,

@@ -26,7 +26,7 @@ try {
     [
       "campus",
       "window.__campus = {",
-      "window.bake={scene,renderer,buildings,outdoorObstacleBoxes,presentation,field,THREE};",
+      "window.bake={scene,renderer,buildings,outdoorObstacleBoxes,presentation,field,THREE,restoreDraws:()=>staticDraws?.update(false,false)};",
     ],
     [
       "scenery-blocks",
@@ -64,6 +64,7 @@ try {
       } = window.bake;
       const state = window.__campus.getState();
       if (
+        state.presentation.landcoverLevel !== 2 ||
         state.fallbackBuildingIds.length ||
         state.sceneryBlocks.failed.length ||
         buildings.length !== ids.length ||
@@ -71,6 +72,9 @@ try {
       )
         throw Error("Incomplete source campus.");
       renderer.setAnimationLoop(null);
+      // The bake filters original meshes by layer. A mixed static batch
+      // cannot be filtered that way and hides its sources during display.
+      window.bake.restoreDraws();
       presentation.contextFog.setEnabled(false);
       const v = new T.Vector3(),
         b = new T.Vector3(),
@@ -234,6 +238,14 @@ try {
   );
 } finally {
   await browser.close();
+}
+
+if (process.argv.includes("--ground-only")) {
+  fs.writeFileSync(
+    dir + "campus-ground.webp",
+    Buffer.from(result.map, "base64"),
+  );
+  process.exit(0);
 }
 
 // Small shared RGBA8 KTX2 tiles. Compression is on the whole packet, so

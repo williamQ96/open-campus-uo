@@ -6,6 +6,30 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-27 - Combined campus viewer release candidate
+
+Combined the ground palette and overview map, static draw batching with optional local frame diagnostics, the 15-second idle tour and the illustrative Straub 1F/B1 study. Rechecked the scene inventory, ground audit, viewer hashes, formatting, 235 unit tests and production build against b6aff7b. The package excludes research floor plans, queue outputs and local-only viewers. Pages verification follows the push to main.
+
+## 2026-12-27 - Continuous ground color through the campus haze
+
+The underlying grid mixed aerial brightness, vegetation estimates and a reduced green weight around buildings. It showed through between authored surfaces as blurred gray and green patches, including under the haze. The main and fallback grids now use the adjacent lawn palette with restrained world-space variation. Unclassified exposed land is illustrative. Water colors and heights are preserved, the verified University District lot has a uniform paved tone, and authored roads and live shadows remain separate. Rebuilt only the overview ground map, from 320,094 to 187,760 bytes. The bake restores original draw sources before filtering layers.
+
+Verified all 160,801 vertices on each grid, including 12,419 main and 12,453 fallback water vertices. Local Chrome comparisons at the quadrangle, south sports fields, power station riverbank and eastern blocks retained the same draw and triangle counts per view. The production preview served the rebuilt map and loaded 611 buildings. All 235 unit tests, seven targeted browser tests, formatting, override checks and production build passed. Local only, uncommitted and unpublished.
+
+## 2026-12-27 - Static drawing, idle tours and the Straub walking study
+
+Grouped compatible static draws over several frames on devices with WebGL multi-draw support. The settled overview dropped from 928–929 calls to 149, and the close view from 132 to 49, with equal triangle counts in each comparison. The unchanged budget of fewer than 180 calls passed. Three 60-second production pan runs had a median of 114.59 FPS against 80.56 FPS in the earlier local baseline.
+
+Hover leaves tours running. Deliberate input pauses rotation until 15 seconds of inactivity. Added a separate Straub Hall walk from the 1F lobby to B1 and back, with a two-floor cutaway. The stairs, dimensions and doors are illustrative. No research plans or verified room routes are included. Rechecked 10,240 previous candidates and accepted 796 additional path studies locally. Staged successors for two running queues and isolated failed attempts before a free ScaleDown-only continuation.
+
+Verified scope, override hashes, formatting, 233 unit tests, the production build and browser checks covering selection, idle rotation, activity, navigation, profiling, entry, return and floor changes. Fixed the old entrance test to use a tracked building and separate in-flight outdoor requests from indoor traffic. See the [third execution record](docs/zh-CN/l5-execution-03.md). Local changes on top of b6aff7b, uncommitted and unpublished.
+
+## 2026-12-27 - Local follow-up after Pages verification
+
+Rechecked 10,240 accepted research candidates and assembled an offline, local-only floor viewer for 51 buildings and 196 floors. Verified each building offline, including the Straub 1F/B1 views. Kept the research files outside the website. Started 144 new junction and 384 new boundary studies. OpenRouter resumed from the 200 unsubmitted tasks and entered endpoint backoff. See the [second execution record](docs/zh-CN/l5-execution-02.md).
+
+Added opt-in indoor and outdoor frame profiling with bounded history and visibility handling. Formatting, override checks, 228 unit cases, six targeted Chrome cases and a production build passed. The older clean-map draw budget is still unresolved. These follow-up changes are local and unpublished.
+
 ## 2026-12-27 - First L5 batch on Pages
 
 [Pages deployed ccc4cf7](https://github.com/williamQ96/open-campus-uo/actions/runs/52079226880). The public HTML and campus script matched the local build by SHA-256. Chrome confirmed 611 buildings without fallback, 170 settled site reviews, 110 scenery blocks and 10,370 edits across 78 facade targets. One session reached the colored overview at 903 ms and finished loading at 20.985 s.

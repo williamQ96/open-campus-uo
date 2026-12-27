@@ -36,12 +36,15 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__campus?.getState().ready);
 });
-test("campus and program tours stop on input, including during approach", async ({
+test("campus and program tours ignore hover and stop on deliberate input", async ({
   page,
 }, testInfo) => {
   await awaitTour(page, "campus");
   await checkOrbit(page);
   await page.mouse.move(300, 240);
+  expect((await state(page)).tour).toBe("campus");
+  await page.mouse.down({ button: "right" });
+  await page.mouse.up({ button: "right" });
   await awaitTour(page, null);
   const stopped = await state(page);
   await page.evaluate(
@@ -65,6 +68,8 @@ test("campus and program tours stop on input, including during approach", async 
   const [x, y, z] = focused.camera.map((a, i) => a - focused.orbitTarget[i]);
   expect(Math.atan2(y, Math.hypot(x, z))).toBeCloseTo(Math.PI / 4, 4);
   await checkOrbit(page);
+  await page.mouse.move(490, 310);
+  expect((await state(page)).tour).toBe("building");
   const links = page.locator(".building-card-programs a");
   await expect(links).toHaveText(["Psychology", "Linguistics", "Neuroscience"]);
   await expect(links.first()).toHaveAttribute(
@@ -91,6 +96,29 @@ test("campus and program tours stop on input, including during approach", async 
   expect((await state(page)).selectedBuilding).toBe(id);
   await page.mouse.wheel(0, 110);
   await awaitTour(page, null);
+});
+test("a drag pauses rotation until 15 seconds after release, without resetting the pan", async ({
+  page,
+}) => {
+  await awaitTour(page, "campus");
+  await page.mouse.move(840, 430);
+  await page.mouse.down({ button: "right" });
+  await page.mouse.move(935, 495, { steps: 6 });
+  await page.mouse.up({ button: "right" });
+  const released = await page.evaluate(() => performance.now());
+  await awaitTour(page, null);
+  await page.waitForTimeout(12500);
+  const paused = await state(page);
+  expect(paused.tour).toBeNull();
+  await page.mouse.move(400, 350);
+  await expect
+    .poll(async () => (await state(page)).tour, { timeout: 5500 })
+    .toBe("campus");
+  expect(
+    (await page.evaluate(() => performance.now())) - released,
+  ).toBeGreaterThanOrEqual(14900);
+  expect((await state(page)).orbitTarget).toEqual(paused.orbitTarget);
+  await checkOrbit(page);
 });
 test.describe("touch", () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });

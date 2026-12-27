@@ -46,7 +46,10 @@ import { loadSceneryCatalog } from "./scenery-blocks.js";
 import { configureMask } from "./progressive-buildings.js";
 import { freezeStaticTransforms } from "./render-stability.js";
 import { loadFoundationL2 } from "./foundation-l2.js";
-import { uncoverUniversityDistrictParking } from "./foundation-lawn-corrections.js";
+import {
+  styleFoundation,
+  uncoverUniversityDistrictParking,
+} from "./foundation-lawn-corrections.js";
 
 export function sceneAssetUrl(base, name) {
   if (
@@ -571,6 +574,7 @@ export async function loadPresentation(
       land = exteriorReview
         ? await exteriorReview.loadSource(url, config.landcover_sha256, base)
         : await new GLTFLoader().loadAsync(url);
+      land.scene.traverse(styleFoundation);
     }
     gltf.scene.add(land.scene);
     if (foundationGrade) {

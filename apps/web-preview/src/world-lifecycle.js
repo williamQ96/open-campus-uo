@@ -9,7 +9,9 @@ export function installWorldLifecycle(renderer, scene) {
         materials = new Set(),
         textures = new Set();
       scene.traverse((object) => {
-        if (object.geometry) geometries.add(object.geometry);
+        // BatchedMesh also owns per-instance transforms and indirection textures.
+        if (object.isBatchedMesh) object.dispose();
+        else if (object.geometry) geometries.add(object.geometry);
         for (const material of [object.material].flat().filter(Boolean)) {
           materials.add(material);
           for (const value of Object.values(material))

@@ -1,6 +1,43 @@
 // SPDX-License-Identifier: Apache-2.0
-import { Vector3 } from "three";
+import { Color, Vector3 } from "three";
 import spec from "../data/foundation-lawn-corrections.json" with { type: "json" };
+
+const extension = new Color(0x9cb980);
+const pilot = new Color(0x91b66f);
+
+// Both foundation grids encode imagery-derived brightness in their vertex
+// colors. It includes old canopy and roof shadows, even on empty parcels.
+// Only water has this strong a blue surplus in either linear RGB palette.
+function isWater(colors, i) {
+  const r = colors.getX(i);
+  return colors.getZ(i) - r > 0.08 && colors.getY(i) - r > 0.08;
+}
+
+export function styleFoundation(ground) {
+  if (!ground.isMesh || ground.userData.surface_layer !== "foundation") return;
+  const geometry = ground.geometry;
+  const { position, color } = geometry.attributes;
+  if (!color || color.count !== position.count) return;
+  const [west, south, east, north] = spec.universityDistrictParking.boundsEnuM;
+  for (let i = 0; i < position.count; i++) {
+    if (isWater(color, i)) continue;
+    const x = position.getX(i),
+      n = -position.getZ(i);
+    if (x >= west && x <= east && n >= south && n <= north) {
+      color.setXYZ(i, 0.215, 0.225, 0.2);
+      continue;
+    }
+    // Sample the adjacent lawn-tone.js pattern at half contrast on the 5 m
+    // grid so the interpolated colors stay subtle across large, open blocks.
+    const a = Math.sin(x * 0.095 + Math.cos(n * 0.067) * 1.1);
+    const b = Math.cos(-n * 0.11 + Math.sin(x * 0.041));
+    const tone = 1 + 0.035 * a * b;
+    color.setXYZ(i, extension.r * tone, extension.g * tone, extension.b * tone);
+  }
+  ground.userData.context_haze_weight = 0.48;
+  ground.userData.correctedLawnVertices = restoreFoundationLawns(geometry);
+  color.needsUpdate = true;
+}
 
 export function uncoverUniversityDistrictParking(root, sourceSha256) {
   const correction = spec.universityDistrictParking;
@@ -88,18 +125,16 @@ export function restoreFoundationLawns(geometry) {
       )
         blend = Math.max(blend, lawnWeight(e, n, lawn.ring));
     }
-    if (!blend) continue;
+    if (!blend || isWater(colors, i)) continue;
     const r = colors.getX(i),
       g = colors.getY(i),
       b = colors.getZ(i);
-    if (g >= 0.33 && g - r > 0.08) continue;
-    // L2 ground materials use linear vertex colors. Lift the aerial shadow
-    // estimate into the neighboring lawn palette without touching light maps.
+    // These confirmed planting strips border the richer pilot lawn (#91b66f).
     colors.setXYZ(
       i,
-      r + (0.244 - r) * blend,
-      g + (0.356 - g) * blend,
-      b + (0.152 - b) * blend,
+      r + (pilot.r - r) * blend,
+      g + (pilot.g - g) * blend,
+      b + (pilot.b - b) * blend,
     );
     changed++;
   }

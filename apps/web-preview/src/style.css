@@ -146,6 +146,56 @@
 .interior-header button {
   min-height: 44px;
 }
+.study-levels {
+  position: absolute;
+  z-index: 10;
+  top: 110px;
+  left: 24px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: var(--paper);
+  padding: 5px;
+  border: 1px solid #ffffffca;
+  box-shadow: 0 4px 14px #12322817;
+  font-size: 13px;
+}
+.study-levels b,
+.study-levels button {
+  min-width: 44px;
+  min-height: 44px;
+  line-height: 44px;
+  padding: 0 10px;
+  text-align: center;
+}
+.study-levels b,
+.study-levels button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+.study-levels span {
+  padding: 0 10px 0 4px;
+}
+.study-levels .study-walk {
+  background: #e8d7a5;
+  color: #163a30;
+}
+.study-levels:not(.cutaway) button,
+.study-levels.cutaway :is(b, span) {
+  display: none;
+}
+@media (max-width: 900px) {
+  .study-levels {
+    left: 10px;
+    top: 94px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 500px) {
+  .study-levels {
+    top: 79px;
+  }
+}
 .interior-hint {
   position: absolute;
   bottom: 16px;

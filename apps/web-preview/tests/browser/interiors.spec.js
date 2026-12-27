@@ -17,12 +17,22 @@ test("direct indoor link works when session storage is denied and exit falls bac
   await page.waitForFunction(() => window.__campus?.getState().ready);
 });
 
-async function atEntrance(page, view = "first") {
+async function atEntrance(page, view = "first", id = null) {
   await page.goto("/");
   await page.waitForFunction(() => window.__campus?.getState().ready);
-  const entry = await page.evaluate(() =>
-    __campus.entranceInfo().find((e) => e.walkable),
-  );
+  const entry = await page.evaluate((id) => {
+    // The physical catalog also includes doors on background-only buildings.
+    const tracked = new Set(__campus.selectableBuildingIds());
+    return __campus
+      .entranceInfo()
+      .find(
+        (e) =>
+          e.walkable &&
+          tracked.has(e.id) &&
+          (id ? e.id === id : !e.gate && e.id !== "roof-5ded2bf0"),
+      );
+  }, id);
+  expect(entry).toBeTruthy();
   await page.evaluate(
     ({ entry, view }) =>
       sessionStorage.setItem(
@@ -50,12 +60,33 @@ async function atEntrance(page, view = "first") {
   return entry;
 }
 
+test("Straub campus entrance opens the study and preserves the outdoor return", async ({
+  page,
+}) => {
+  await atEntrance(page, "first", "roof-5ded2bf0");
+  const before = await page.evaluate(() => __campus.getState().player);
+  await page.locator("#viewport").focus();
+  await page.keyboard.press("KeyE");
+  await page.waitForFunction(() => window.__interior?.getState().ready);
+  const state = await page.evaluate(() => __interior.getState());
+  expect(state.template).toBe("straub-study-v1");
+  expect(state.studyFloor).toBe("1F");
+  await page.getByRole("button", { name: /Return to campus/ }).click();
+  await page.waitForFunction(() => window.__campus?.getState().ready);
+  expect(await page.evaluate(() => __campus.getState().player)).toEqual(before);
+});
+
 test("E enters a shared classroom without outdoor assets; exit restores position and view", async ({
   page,
 }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await atEntrance(page, "third");
+  // Movement is available while outdoor scenery is still streaming. Drain that
+  // queue first so this assertion measures requests made by the interior.
+  await page.waitForFunction(
+    () => performance.getEntriesByName("campus:complete").length > 0,
+  );
   const before = await page.evaluate(() => __campus.getState()),
     requests = [];
   page.on("request", (r) => requests.push(new URL(r.url()).pathname));

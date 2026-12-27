@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import { finishState } from "./finish-atlas.js";
 import { campusTime } from "./campus-time.js";
+import { installFrameProfile } from "./frame-profile.js";
+import { createStaticDraws } from "./static-draws.js";
 import { decodeOverview } from "./fast-campus.js";
 import fastPins from "../data/fast-campus.json";
 import { readPinnedScene } from "./pinned-scene.js";
@@ -182,6 +184,7 @@ const cameraOrbit = $("#camera-orbit");
 const compassNeedle = $(".compass i");
 const cameraDirection = new THREE.Vector3();
 const scene = new THREE.Scene();
+const frameProfile = installFrameProfile();
 scene.background = new THREE.Color(0xe3e5e4);
 scene.fog = new THREE.Fog(0xe3e5e4, 3500, 7500);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.08, 9000);
@@ -364,13 +367,19 @@ const buildingSearch = createBuildingSearch($("#building-search"), {
     touchControls.reset();
   },
 });
-// Only a fresh selection can restart a tour after the visitor takes control.
+// Hover remains available during a tour. Resume around the current target
+// without resetting a user's pan, pitch or zoom.
 let tour = null,
   tourAge = 0,
-  visitorActive = false;
+  resumeAt = Infinity,
+  canResume = false;
+const activePointers = new Set();
+const idleMs = 15000;
 const upAxis = new THREE.Vector3(0, 1, 0);
-function takeControl() {
-  visitorActive = true;
+function takeControl(event) {
+  if (event.type === "pointermove" && !event.buttons) return;
+  if (event.type === "pointerdown") activePointers.add(event.pointerId);
+  resumeAt = performance.now() + idleMs;
   if (tour || cameraTransition) cancelCameraTransition();
 }
 for (const event of [
@@ -383,6 +392,23 @@ for (const event of [
   "click",
 ])
   window.addEventListener(event, takeControl, { capture: true, passive: true });
+for (const type of ["pointerup", "pointercancel"]) {
+  window.addEventListener(
+    type,
+    (event) => {
+      if (activePointers.delete(event.pointerId))
+        resumeAt = performance.now() + idleMs;
+    },
+    true,
+  );
+}
+window.addEventListener(
+  "keyup",
+  () => {
+    if (Number.isFinite(resumeAt)) resumeAt = performance.now() + idleMs;
+  },
+  true,
+);
 reducedMotion.addEventListener("change", takeControl);
 orbit.addEventListener("start", cancelCameraTransition);
 function startTour(mode) {
@@ -391,7 +417,17 @@ function startTour(mode) {
   tourAge = 0;
 }
 function advanceTour(dt) {
-  if (!tour || document.hidden || modalOpen()) return;
+  if (document.hidden || modalOpen() || reducedMotion.matches) return;
+  if (
+    !tour &&
+    canResume &&
+    !activePointers.size &&
+    !keys.size &&
+    performance.now() >= resumeAt
+  ) {
+    startTour(selectedId && framedSelection ? "building" : "campus");
+  }
+  if (!tour) return;
   tourAge += dt;
   const speed = tour === "campus" ? 1.6 : 4;
   const step =
@@ -582,6 +618,8 @@ $("#wireframe-setting").addEventListener("change", (event) =>
   }),
 );
 $("#shadows-setting").addEventListener("change", (event) => {
+  const at = frameProfile && performance.now();
+  frameProfile?.event("setting", at, at, "shadows:" + event.target.checked);
   renderer.shadowMap.enabled = event.target.checked;
   renderer.shadowMap.needsUpdate = true;
   model?.traverse((object) => {
@@ -641,12 +679,14 @@ addEventListener("keydown", (event) => {
 });
 addEventListener("keyup", (event) => keys.delete(event.code));
 addEventListener("blur", () => {
+  activePointers.clear();
   keys.clear();
   drag = null;
   touchControls.reset();
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
+    activePointers.clear();
     keys.clear();
     drag = null;
     touchControls.reset();
@@ -1286,6 +1326,8 @@ async function showInitialOverview(base) {
       showProgress(available, now);
       preparePass?.();
       renderer.render(preview, camera);
+      if (!document.hidden)
+        frameProfile?.frame(now, "overview", view, renderer.info, 0);
       updateCameraReadout();
       if (
         !fullFrame &&
@@ -5197,7 +5239,9 @@ async function loadCampusScene(base, manifest, settings) {
             for (const [id, mesh] of review.previewBuildings) {
               for (const material of [mesh.material].flat())
                 overviewFog?.apply(material, mesh.userData.context_haze_weight);
+              const start = frameProfile && performance.now();
               progressiveBuildings.promote(id, mesh, reducedMotion.matches);
+              frameProfile?.event("building", start, performance.now(), id);
             }
           }
           return review;
@@ -5824,7 +5868,14 @@ try {
       await runInSlices(initialSpawns, (spawn) => spawn(), yieldFrame);
       $("#immersion-settings").hidden = false;
       $("#activity-density").addEventListener("input", (e) => {
+        const at = frameProfile && performance.now();
         life.setDensity(e.target.value);
+        frameProfile?.event(
+          "setting",
+          at,
+          performance.now(),
+          "density:" + e.target.value,
+        );
         const name = DENSITY_NAMES[life.state().densityLevel];
         $("#activity-density-value").textContent = name;
         e.target.setAttribute("aria-valuetext", name);
@@ -5961,6 +6012,7 @@ try {
   if (overviewRoot) character.root.visible = view !== "first";
   else setView("aerial");
   if (new URL(location.href).searchParams.get("return") === "1") {
+    resumeAt = performance.now() + idleMs;
     const saved = readReturn();
     if (
       saved &&
@@ -6037,6 +6089,7 @@ try {
       camera,
       catalog: presentation.scenery,
       add: (meshes, progress, url) => {
+        const start = frameProfile && performance.now();
         presentation.addSceneryMeshes(
           meshes,
           progress,
@@ -6044,6 +6097,7 @@ try {
           viewerSettings.cache_static_haze === true,
         );
         canopy?.retire(url, progress);
+        frameProfile?.event("scenery", start, performance.now(), url);
       },
       onComplete: () => {
         renderer.shadowMap.needsUpdate = true;
@@ -6051,6 +6105,7 @@ try {
     });
   }
   let betaLastUpdate = 0;
+  let staticDraws;
   let initialShadow = !sceneryReveal?.shadowsPending && !sceneryStream;
   if (initialShadow) renderer.shadowMap.needsUpdate = true;
   renderer.setAnimationLoop((now) => {
@@ -6161,7 +6216,31 @@ try {
       $("#beta-badge").textContent =
         `ZOMBIE SCHOOL!!! · ${zombies.state().chasing} chasing`;
     }
+    if (
+      !staticDraws &&
+      presentation &&
+      loading.hidden &&
+      $("#toon-setting").checked &&
+      !$("#wireframe-setting").checked &&
+      !progressiveBuildings?.state().active &&
+      (!sceneryStream || sceneryStream.state().completed) &&
+      renderer.extensions.has("WEBGL_multi_draw")
+    ) {
+      staticDraws = createStaticDraws(presentation.root);
+    }
+    staticDraws?.update(
+      $("#toon-setting").checked,
+      $("#wireframe-setting").checked,
+    );
     renderer.render(scene, camera);
+    if (!document.hidden)
+      frameProfile?.frame(
+        now,
+        loading.hidden ? "campus" : "handoff",
+        view,
+        renderer.info,
+        life?.instanceCount ?? 0,
+      );
     updateCameraReadout();
     fadeOverview?.();
     if (releasePrograms) {
@@ -6173,12 +6252,8 @@ try {
       (!progressiveBuildings || (available === 1 && !overviewFog?.revealing))
     ) {
       performance.mark("campus:complete");
-      if (
-        !visitorActive &&
-        !selectedId &&
-        !campusScene.reviewMode &&
-        new URL(location.href).searchParams.get("return") !== "1"
-      )
+      canResume = !campusScene.reviewMode;
+      if (!Number.isFinite(resumeAt) && !selectedId && canResume)
         startTour("campus");
       if (!campusScene.reviewMode) {
         import("./facade-details.js")
@@ -6353,6 +6428,7 @@ try {
       blocked: isBlocked(player.x, player.z, buildings, half),
       ground: standingGround(player.x, player.z),
       drawCalls: renderer.info.render.calls,
+      staticDraws: staticDraws?.state(),
       triangles: renderer.info.render.triangles,
       presentation: presentation
         ? {
