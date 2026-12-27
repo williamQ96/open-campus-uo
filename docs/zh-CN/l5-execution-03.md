@@ -1,5 +1,7 @@
 # OpenCampus UO 第三批执行记录
 
+**发布追记。** 下方保留测试时的本地状态。第二、三批的查看器改动已于 2026-12-27 随 [7a12ebc 部署](https://github.com/williamQ96/open-campus-uo/actions/runs/52102753510)，详见[开发日志](../../DEVELOPMENT_LOG.zh-CN.md)。研究候选和原始图纸仍保留在本地。
+
 2026-12-27，太平洋时间。在 `codex/scooter` 工作树的 `b6aff7b` 上接续[第二批](l5-execution-02.md)未提交的本地诊断。本轮没有提交、推送或部署。移动端测试使用 Chrome 模拟。
 
 ## PERF-02 总览绘制回归

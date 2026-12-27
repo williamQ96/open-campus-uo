@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-27 - Verified the combined release on GitHub Pages
+
+Fast-forwarded main to [7a12ebc](https://github.com/williamQ96/open-campus-uo/commit/7a12ebcb88afc134e4491a0fa9138939528b2758). [Pages build and deployment](https://github.com/williamQ96/open-campus-uo/actions/runs/52102753510) succeeded. The [live site](https://williamq96.github.io/open-campus-uo/) returned matching SHA-256 hashes for the HTML, overview ground image, campus bundle and both interior scripts. A fresh Chrome session loaded 611 buildings without fallback, 110 scenery blocks and all 170 site tasks. With ordinary activity off, the settled overview took 149 draws. Hover kept the camera moving, and the tour resumed 15.002 seconds after releasing a right-button pan without moving the settled target.
+
+The live Psychology result opened Straub Hall. Verified the B1 cutaway and walked 1F → B1 → 1F to the exit. The study uses an illustrative layout pending field verification. No page errors or failed site responses were observed. Full downstream browser CI is separate from this deployment smoke test. This follow-up records publication only.
+
 ## 2026-12-27 - Combined campus viewer release candidate
 
 Combined the ground palette and overview map, static draw batching with optional local frame diagnostics, the 15-second idle tour and the illustrative Straub 1F/B1 study. Rechecked the scene inventory, ground audit, viewer hashes, formatting, 235 unit tests and production build against b6aff7b. The package excludes research floor plans, queue outputs and local-only viewers. Pages verification follows the push to main.

@@ -6,6 +6,12 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-27 - 合并版 GitHub Pages 线上验收
+
+远端 main 快进至 [7a12ebc](https://github.com/williamQ96/open-campus-uo/commit/7a12ebcb88afc134e4491a0fa9138939528b2758)，[Pages 构建与部署](https://github.com/williamQ96/open-campus-uo/actions/runs/52102753510)成功。[线上站点](https://williamq96.github.io/open-campus-uo/)返回的 HTML、首屏地面图、校园脚本和两个室内脚本的 SHA-256 均与发布包一致。全新 Chrome 会话加载 611 栋建筑，无建筑回退，110 个景观分块及 170 项场地任务全部完成。关闭普通活动后，总览稳定为 149 次绘制。悬停时继续旋转，右键平移松开 15.002 秒后恢复巡览，平移稳定后的目标点保持不变。
+
+线上搜索 Psychology 后进入 Straub Hall，核对 B1 分层查看，实走首层 → B1 → 首层出口。该样板为示意布局，尚未实测核准通行路线。未观察到页面异常或站内请求错误。全量下游浏览器 CI 独立于此次部署抽测。本次追记只更新发布记录。
+
 ## 2026-12-27 - 校园查看器合并发布候选
 
 合并地面配色及首屏底图、静态合批及可选的本地帧诊断、15 秒闲置巡览和 Straub 首层与 B1 示意样板。基于 b6aff7b 重新通过场景范围、地形审计、查看器摘要、格式、235 项单元测试及生产构建。发布包不含研究图纸、队列产物和本地研究查看器。推送到 main 后再核对 Pages。
