@@ -1,6 +1,10 @@
 # Open Campus: UO 资产精细化清单
 
-更新于 2026-11-27。清单记录本地模型与后续工作，发布状态另记。
+台账核对更新于 2026-12-26。清单记录本地模型与后续工作，发布状态另记。
+
+## 2026-12-26 运行范围核对
+
+本次按查看器 a0faeb5 的运行 ID 复核。原 CSV 有 1,344 条，原汇总漏计共用教室这一条现有资产。另为[Education Annex](education-annex-landscape-review-2026-11-27.md)补记未评级的室内计划。84 个追踪 ID 现在均有独立的外部和室内记录。历史条目继续保留，不代表当前派发范围。
 
 ## 等级和适用范围
 
@@ -19,10 +23,10 @@
 | 范围 | 明细行 | 当前状态 |
 | --- | ---: | --- |
 | 建筑外部及独立室外设施 | 665 | 611 项 L2、0 项独立 L1、54 项停用或并入模型的 L1 历史记录 |
-| 各建筑独立内部 | 663 | 均标为未创建，等级留空，当前进入时使用共用教室 |
+| 各建筑独立内部 | 664 | 均标为未创建，等级留空，当前进入时使用共用教室 |
 | 室外植被、景观、道具及角色动物 | 15 | 15 组 L2 |
 | 共用室内 | 1 | 现有 L1 共用教室 |
-| **合计** | **1,343** | **680 项现有，663 项独立室内待创建** |
+| **合计** | **1,345** | **681 项现有，664 项独立室内待创建** |
 
 源场景的 534 个建筑候选包括 64 个独立节点和 470 个批次成员。科学楼群配准增加了 Pacific 和 Columbia 两个场景 ID，社团建筑拆分增加了 Chi Omega 的独立 ID，Villard 与 Garden 住宅拆分增加了三个独立 ID，大学区南停车楼拆分增加一个独立 ID，973 Hilyard 新增一个此前缺失的建筑 ID，1515 Hilyard 合并候选拆分增加两个独立 ID，957/971 Hilyard 拆分增加一个独立 ID，E 15th 巷侧楼、950 Alder Suites 和 1125 Alder 校方设施维护楼各新增一个此前缺失的建筑 ID。区域字段沿用项目艺术优先区及背景制作分区。部分记录可能对应同一建筑、树冠或其他候选，需要逐项确认。
 
@@ -66,7 +70,7 @@ Field 1 重建约 5,515 平方米人工草坪、两座球门及北缘围栏，�
 
 East 15th 从 University Street 至 Agate 本地补建 Straub 侧人行道、Onyx 双线过街和 Hayward 北侧铺砖步行道。Powell Plaza 复原三根主旗杆、曲线低台、信息牌和深色门栏。标线、旗帜、树冠和座椅采用现场照片支持的代表性几何。[East 15th 和 Powell Plaza 复核](east-fifteenth-hayward-review-2026-11-27.md)。
 
-室外目标追踪 680 条记录，包括 665 条建筑外部及独立室外设施和 15 个植被、景观、天空、道具及户外活动资产组。共用教室和 663 条计划室内记录另列。当前有 611 项 L2 外观、15 组 L2 室外资产，独立在用 L1 为 0 项，另保留 54 条合并或停用后的历史映射。历史映射涉及 Garden、Franklin、Millrace、Villard、1261 Alder 旧住宅、旧 Sacred Heart 医院地块、EMU、Frohnmayer、Hendricks、Lawrence、Earl、Moss Street、Walton、Lillis、PLC、Lokey Education、东北科学楼群、Knight Campus、Hayward Field、Central Lutheran Church、The Studies at 19th、1544 Alder 的旧局部、Walnut Path 步桥旧网格、967 Patterson 旧建筑、Arena 前广场、Walnut 停车区、铁路跨线桥、储冷罐地块、Knight Library 西侧草坪、Grace Lutheran Church 旧分段、Hamilton Hall 五段已拆网格、Franklin 沿线两处停车区旧网格及 Patterson 原 YMCA 已拆网格，原 ID 和等级记录保存在 CSV。当前默认场景有 611 个可选建筑及独立设施。Education Annex 以校方 B0048 身份新增一项。[Education Annex 复核](education-annex-landscape-review-2026-11-27.md)。评级按项目样例逐项核对形体、主要可见细节、比例与材质、可编辑来源和验证结果。[上游等级说明](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/docs/zh-CN/asset-refinement-inventory.md#等级及适用范围)。
+室外目标追踪 680 条记录，包括 665 条建筑外部及独立室外设施和 15 个植被、景观、天空、道具及户外活动资产组。共用教室和 664 条计划室内记录另列。当前有 611 项 L2 外观、15 组 L2 室外资产，独立在用 L1 为 0 项，另保留 54 条合并或停用后的历史映射。历史映射涉及 Garden、Franklin、Millrace、Villard、1261 Alder 旧住宅、旧 Sacred Heart 医院地块、EMU、Frohnmayer、Hendricks、Lawrence、Earl、Moss Street、Walton、Lillis、PLC、Lokey Education、东北科学楼群、Knight Campus、Hayward Field、Central Lutheran Church、The Studies at 19th、1544 Alder 的旧局部、Walnut Path 步桥旧网格、967 Patterson 旧建筑、Arena 前广场、Walnut 停车区、铁路跨线桥、储冷罐地块、Knight Library 西侧草坪、Grace Lutheran Church 旧分段、Hamilton Hall 五段已拆网格、Franklin 沿线两处停车区旧网格及 Patterson 原 YMCA 已拆网格，原 ID 和等级记录保存在 CSV。当前默认场景保留 611 个建筑及独立设施模型，其中 84 个可选，527 个仅作背景。Education Annex 以校方 B0048 身份新增一项。[Education Annex 复核](education-annex-landscape-review-2026-11-27.md)。评级按项目样例逐项核对形体、主要可见细节、比例与材质、可编辑来源和验证结果。[上游等级说明](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/docs/zh-CN/asset-refinement-inventory.md#等级及适用范围)。
 
 Alpha Omega House、Fire Station 13、Birch 和 Fairmount 一带三栋住宅及 634–640 East 16th Alley 完成 L2。Patterson 旧 YMCA 归入历史映射，现状开敞地和铺装纳入 ENV-05。桌面和手机均已逐项核对 610 个默认可选建筑及独立设施的 ID。[最后一组外观复核](neighborhood-exterior-closeout-2026-11-26.md)。
 

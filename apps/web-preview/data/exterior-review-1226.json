@@ -1,0 +1,31 @@
+{
+  "previous": "48df35e",
+  "source_sha256": "7836724baeb1ee276edbd1ff666915d393b05d9925a5bc303096982d92c5bc03",
+  "payload_sha256": "2e21f31e74758f01d2119402c4f9c6376cae90286afe0e634307cb20a6b8bddc",
+  "previous_cards": 7023,
+  "reviewed": 3349,
+  "incorporated": {
+    "go-repair-1224": 1146,
+    "go-hard-1800-1224": 1800,
+    "openrouter-remaining-1224": 401
+  },
+  "active": 10370,
+  "superseded": [
+    {
+      "card": "relief35-2113",
+      "building": "roof-906c030e",
+      "panels": 2,
+      "sha256": "4c8d6c6422000caa80bbad1a6f7188dc0b687bf8d02b7198a94ba1a8d8919473",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    },
+    {
+      "card": "relief35-3013",
+      "building": "roof-906c030e",
+      "panels": 3,
+      "sha256": "c233ba6d58ed54aa985178de199803119b6149b533c0a4ffb3699a86ed5f932f",
+      "reason": "Fully replaced by Johnson Hall pilot hardscape"
+    }
+  ],
+  "held_outside_review": 97,
+  "scope": "Local exterior studies. No grade changes, private plans, routes, or background models. Prior Johnson stair cuts retained."
+}

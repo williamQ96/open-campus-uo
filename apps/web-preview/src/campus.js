@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { finishState } from "./finish-atlas.js";
+import { campusTime } from "./campus-time.js";
 import { decodeOverview } from "./fast-campus.js";
 import fastPins from "../data/fast-campus.json";
 import { readPinnedScene } from "./pinned-scene.js";
@@ -356,6 +357,7 @@ const labels = createBuildingLabels(
 const buildingSearch = createBuildingSearch($("#building-search"), {
   onSelect: focusBuilding,
   onClear: clearSelection,
+  onCancel: () => navigation?.cancelPicking(),
   onFocus: () => {
     keys.clear();
     drag = null;
@@ -5769,9 +5771,15 @@ try {
       },
       canPin: (p) => clearSegment(p, p),
       getBuildingApproach: ({ id }) => {
-        if (!siteApproachIds.has(id)) return null;
+        // Only the modeled west approach has been walked for Straub. Keep the
+        // generic outdoor fallback when that site package isn't available.
+        const west = id === "roof-5ded2bf0";
+        if (!west && !siteApproachIds.has(id)) return null;
         const entry = entrances?.entries.find(
-          (item) => item.id === id && item.walkable,
+          (item) =>
+            item.id === id &&
+            item.walkable &&
+            (!west || item.gate === "straub-west"),
         );
         return entry ? [entry.approach[0], -entry.approach[1]] : null;
       },
@@ -6277,6 +6285,7 @@ try {
   window.__campus = {
     getState: () => ({
       ready: true,
+      campusTime: campusTime(),
       facadeDetails: facadeDetails?.state(),
       detailQueue: { ...detailQueue },
       progressiveBuildings: progressiveBuildings?.state(),

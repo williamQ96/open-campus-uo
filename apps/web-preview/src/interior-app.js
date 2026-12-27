@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import * as THREE from "three";
 import { installWorldLifecycle } from "./world-lifecycle.js";
+import { campusTime } from "./campus-time.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createClassroom } from "./classroom.js";
 import { createCharacter } from "./character.js";
@@ -311,6 +312,7 @@ renderer.setAnimationLoop((now) => {
 window.__interior = {
   getState: () => ({
     ready: true,
+    campusTime: campusTime(),
     buildingId,
     template: "classroom-v1",
     view,

@@ -6,6 +6,33 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-27 - Prepare the first approved L5 changes for Pages
+
+The release includes the outdoor Straub west approach, cancellation of pending endpoint selection, Eugene time diagnostics, the corrected ledger and 3,347 additional exterior edits. It retains the 7,023 earlier edits. Private interior sources, 97 isolated candidates and two superseded cuts stay out. The room template and asset grades are unchanged.
+
+The scope and override audits, formatting, 226 unit tests and production build passed again. Both the earlier release and this candidate made 929 draws in the clean-map check. The existing budget failure remains open. Pages confirmation follows deployment.
+
+## 2026-12-26 - Start the approved L5 plan
+
+- [First execution record](docs/zh-CN/l5-execution-01.md) and [84-building scope](docs/zh-CN/l5-scope-01.csv). Checked 611 runtime IDs against 84 selectable buildings and 527 retained backgrounds. Corrected the shared classroom count and added an ungraded Education Annex interior plan. Kept all grades unchanged.
+- Reconciled five Straub floors locally. Public circulation, vertical connections and reuse rights still need evidence. The local viewer now routes to the estimated west approach and cancels a pending navigation selection on Escape. A continuous outdoor walking test covered the 17.95 m approach. Shared classrooms remain in place. Added an independent Eugene calendar and daylight-saving tests for the outdoor and indoor diagnostics.
+- The local [exterior review](apps/web-preview/data/exterior-review-1226.json) retains the 7,023 prior edits and adds 3,347 across 67 buildings. Two superseded Johnson cuts were excluded and 97 candidates without complete batch acceptance remain isolated. Started 96 anonymous junction studies and gated 144 boundary studies on the preceding Go review. Neither queue authorizes navigation changes.
+- The override check, formatting, 226 unit tests and build passed. Five cold runs of the local build loaded 611 buildings, 78 finish targets and 110 scenery blocks without fallback. The targeted browser suite passed 13 of 14 cases. The existing clean-map draw budget failed at 929 calls against a limit below 180, also reproduced on the previous release. Five final search, tour and route checks passed. Real-device measurements remain open. Local only, not committed, pushed or deployed.
+
+## 2026-12-26 - L5 master plan and task cards for review
+
+Opened a [planning brief in Chinese](docs/zh-CN/l5-master-plan.md) for building, interior, landscape, outdoor and NPC task cards. The chosen approach pairs a Straub Hall pilot with campus-wide refinement. The first milestone covers all verified public circulation on the ground floor and basement, including the walls, doors and room numbers facing those spaces. The plan separates the round trip from branch-by-branch coverage checks.
+
+The first version allows a short transition at the exterior door and continuous walking between floors. Later stages target seamless entry and exit. Checked tracked IDs, floor counts, modeled entrances, scene transitions and resource disposal. This local draft has no runtime, dispatch, grading or publication changes.
+
+The agreed long-term goal is a simulated campus day for fictional students. The [campus life cards](docs/zh-CN/l5-campus-life.md) cover persistent identities, schedules, travel, activities, social encounters and crowd tests. The clock follows Eugene local time by default and supports manual time selection and accelerated previews in the plan. Reviewed how current IDs, clocks, sky animation and density changes work. The brief also proposes separate reviews for evidence coverage, publication rights and access.
+
+The [asset cards](docs/zh-CN/l5-assets.md) document how to record plausible inferences, replace them with new evidence and retest affected areas. Checked the asset categories, photo sample coverage and outdoor arrival rule. The draft keeps navigation and asset grades separate.
+
+Room-level directions now target the public side of a verified door in the plan. Reviewed the building-only search callback, outdoor distance check and scene transition. The proposed tests distinguish correct arrival from a nearby wall, a different floor or a partial route. No navigation code or room data has been published.
+
+The [performance plan](docs/zh-CN/l5-performance.md) targets 60 FPS on desktop and 30 FPS on phones with automatic quality selection and manual overrides. The [CSV index](docs/zh-CN/l5-cards.csv) contains 80 reusable cards across the plan and three supporting documents. Checked that each card appears once, delivery and acceptance text matches, all 77 local links resolve, and the named card dependencies contain no cycles. These are document checks. Device measurements and implementation remain future work. The plan is local and uncommitted.
+
 ## 2026-12-26 - Pages verification of campus tours and academic search
 
 - [Pages deployed a0faeb5](https://github.com/williamQ96/open-campus-uo/actions/runs/51937081369) from main. The live HTML and campus JavaScript matched the local production build byte for byte. The separate downstream checks were still running at verification time.

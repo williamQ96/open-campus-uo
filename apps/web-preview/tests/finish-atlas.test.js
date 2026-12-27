@@ -60,8 +60,21 @@ test("exterior release keeps face edits in bounds and excludes background buildi
 });
 
 test("December exterior update retains prior finishes and excludes replaced stair faces", () => {
-  const receipt = json("data/exterior-release-1224.json");
+  const prior = json("data/exterior-release-1224.json");
+  const receipt = json("data/exterior-review-1226.json");
   const atlas = json("data/finish-atlas.json");
+  assert.equal(prior.payload_sha256, receipt.source_sha256);
+  assert.equal(prior.active, receipt.previous_cards);
+  assert.equal(
+    createHash("sha256")
+      .update(
+        file(
+          "public/scene/finish-" + prior.source_sha256.slice(0, 12) + ".bin",
+        ),
+      )
+      .digest("hex"),
+    prior.source_sha256,
+  );
   assert.equal(receipt.payload_sha256, atlas.sha);
   assert.equal(
     createHash("sha256")
@@ -91,7 +104,7 @@ test("December exterior update retains prior finishes and excludes replaced stai
   assert.equal(counts.size, Object.keys(atlas.buildings).length);
   for (const [id, entry] of Object.entries(atlas.buildings))
     assert.equal(counts.get(id), entry.cards);
-  for (const item of receipt.superseded) {
+  for (const item of [...prior.superseded, ...receipt.superseded]) {
     assert.equal(item.building, "roof-906c030e");
     assert.ok(!ids.has(item.card));
   }

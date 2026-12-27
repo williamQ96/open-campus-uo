@@ -9,7 +9,10 @@ const normalize = (text) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
-export function createBuildingSearch(root, { onSelect, onClear, onFocus }) {
+export function createBuildingSearch(
+  root,
+  { onSelect, onClear, onFocus, onCancel },
+) {
   const input = root.querySelector("input"),
     clear = root.querySelector(".search-clear"),
     dropdown = root.querySelector(".search-dropdown"),
@@ -140,6 +143,7 @@ export function createBuildingSearch(root, { onSelect, onClear, onFocus }) {
     event.stopPropagation();
     if (event.key === "Escape") {
       close();
+      onCancel?.();
       input.blur();
       return;
     }

@@ -131,15 +131,18 @@ export function createNavigation({
     status("Choose A and B in Overview, or a destination while walking.");
     render();
   });
+  function cancelPicking() {
+    if (!pending) return;
+    pending = null;
+    status("Point selection cancelled.");
+    render();
+  }
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && pending) {
-      pending = null;
-      status("Point selection cancelled.");
-      render();
-    }
+    if (e.key === "Escape") cancelPicking();
   });
   render();
   return {
+    cancelPicking,
     acceptBuilding(record) {
       if (!pending || pending.pin) return false;
       const ring = record.footprint_enu_m;
