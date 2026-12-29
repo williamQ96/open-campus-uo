@@ -1,5 +1,7 @@
 # OpenCampus UO 第六批执行记录
 
+**发布追记。** 时钟和 NPC 已随 [ef8abe0 部署并完成线上验证](https://github.com/williamQ96/open-campus-uo/actions/runs/52515852394)，下文保留当时的本地核验记录。
+
 2026-12-29，太平洋时间。在 `codex/scooter` 的 `1fa1265` 上接续[本地时钟工作](l5-execution-05.md)。本批不含发布操作。
 
 ## LIFE-01A 与 LIFE-02 室外部分

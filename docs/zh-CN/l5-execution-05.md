@@ -1,5 +1,7 @@
 # OpenCampus UO 第五批执行记录
 
+**发布追记。** 本文中的校园时钟已随 [ef8abe0 部署](https://github.com/williamQ96/open-campus-uo/actions/runs/52515852394)。下文保留当时的本地状态。
+
 2026-12-28，太平洋时间。自适应画质已随 [444a785 部署](https://github.com/williamQ96/open-campus-uo/actions/runs/52474783208)。远端 main 随后追加发布记录 1fa1265。本页的时钟改动和研究模型尚未发布。
 
 ## TIME-02 选时与恢复实时

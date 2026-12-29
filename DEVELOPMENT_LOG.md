@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-29 - Verified Eugene clock and NPC circulation on Pages
+
+Fast-forwarded remote main to [ef8abe0](https://github.com/williamQ96/open-campus-uo/commit/ef8abe0b719441e8c04aecf6c6bd050b575693ed). The [Pages build and deployment](https://github.com/williamQ96/open-campus-uo/actions/runs/52515852394) succeeded. An isolated Chrome session matched the HTML, campus script, map and two indoor scripts to the production build. All 611 buildings and 110 scenery blocks loaded without fallback. High density yielded 74 active objects and 36 generated routes. All ten riders used loops. Activity off cleared all ordinary bodies, and restoring high density restored the sampled trip. The clean overview used 148 draws at the sampled position.
+
+A 5× Eugene preview persisted into Straub. The tester walked 1F → B1 → 1F, returned to live time in the building and confirmed live mode back outside. The browser reported no page or site-response errors. This follow-up updates release records only.
+
 ## 2026-12-29 - Outdoor NPC circulation
 
 Generated additional footpath runs from installed site paving, spread seeded pedestrian and rider spawns across them and retained dormant trips when density is reduced. Added right-hand cycling loops, approach braking, bounded retries and walking turnbacks at blocked pinch points. Used lazy surface sampling to keep precise ground queries off the initial route scan. Fixed-seed two-minute Quad simulations reduced the longest high-density stop from 117.5 to 2.25 seconds. The full campus trial included 74 activity objects and no sampled overlaps. Verified 248 unit tests, viewer hashes, formatting, production build and targeted browser checks.
