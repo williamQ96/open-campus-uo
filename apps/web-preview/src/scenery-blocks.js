@@ -110,15 +110,27 @@ export function createSceneryStream({
   catalog,
   add,
   onComplete,
+  sculptures,
+  quality,
 }) {
-  const waiting = [...catalog.blocks];
-  const priority = createReviewPriority(camera, ...priorityInputs(waiting));
+  // Extra pieces use the same view ordering, three fetch slots, byte budget,
+  // pin verification and retry as the original 120 m cells.
+  const pieces = sculptures?.blocks || [];
+  const waiting = [
+    ...catalog.blocks,
+    ...pieces.filter((b) => b.tier === "base"),
+  ];
+  const priority = createReviewPriority(
+    camera,
+    ...priorityInputs([...catalog.blocks, ...pieces]),
+  );
   const loader = new GLTFLoader();
   const fades = [];
   const failed = [];
   const ready = [];
   const loading = new Set();
-  let shown = 0,
+  let installed = 0,
+    shown = 0,
     completed = false;
   let firstBlockMs = null;
   let lastBlockMs = null;
@@ -126,7 +138,7 @@ export function createSceneryStream({
   async function load(block) {
     try {
       const data = await readPinnedScene(base + block.url, block.sha256);
-      if (data.byteLength !== block.bytes)
+      if (data.byteLength > frameBytes || data.byteLength !== block.bytes)
         throw Error("Unexpected scenery block size.");
       const { scene } = await loader.parseAsync(data, base);
       const meshes = [];
@@ -137,7 +149,12 @@ export function createSceneryStream({
           !mesh.geometry.index ||
           !mesh.geometry.attributes.position ||
           mesh.material.map ||
-          !["vegetation", "landscape-detail"].includes(mesh.userData.asset_kind)
+          (block.sculpture
+            ? mesh.userData.asset_kind !== "sculpture" ||
+              mesh.userData.asset_id !== "UO-ART-" + block.sculpture
+            : !["vegetation", "landscape-detail"].includes(
+                mesh.userData.asset_kind,
+              ))
         )
           throw Error("Unexpected scenery block geometry.");
         faces += mesh.geometry.index.count / 3;
@@ -147,14 +164,15 @@ export function createSceneryStream({
         )
           meshes.push(mesh);
       });
-      if (faces !== block.faces)
+      if (faces !== block.faces || (block.sculpture && meshes.length !== 1))
         throw Error("Incomplete scenery block geometry.");
       ready.push({ block, meshes });
     } catch (error) {
       if (!block.retried) {
         waiting.push({ ...block, retried: true });
       } else {
-        failed.push(block.url);
+        if (block.sculpture) sculptures.fail(block);
+        else failed.push(block.url);
         console.warn("Could not load scenery block " + block.url, error);
       }
     } finally {
@@ -168,7 +186,7 @@ export function createSceneryStream({
     // latency within the same three-slot buffer and per-frame GPU budget.
     if (
       !waiting.length ||
-      loading.size + ready.length >= (shown ? maxReady : 1)
+      loading.size + ready.length >= (installed ? maxReady : 1)
     )
       return;
     let best = 0;
@@ -201,19 +219,30 @@ export function createSceneryStream({
       while (ready.length && ready[0].block.bytes <= remaining) {
         const { block, meshes } = ready.shift();
         const progress = { value: reducedMotion ? 1 : 0 };
-        add(meshes, progress, block.url);
-        if (!reducedMotion) fades.push({ start: now, progress });
-        shown++;
+        const reveal = block.tier !== "detail";
+        add(meshes, reveal ? progress : null, block.url);
+        installed++;
+        if (block.sculpture) sculptures.install(block, meshes[0]);
+        else shown++;
+        if (reveal && !reducedMotion) fades.push({ start: now, progress });
         firstBlockMs ??= now;
         lastBlockMs = now;
         remaining -= block.bytes;
       }
+      // Claim only the nearest upgrade when a slot is free. Camera motion
+      // never cancels a claimed request or a retry. Optional detail does not
+      // hold the progress indicator open or restart the completion callback.
+      const upgrade = sculptures?.update(
+        quality(),
+        loading.size + ready.length < (installed ? maxReady : 1),
+      );
+      if (upgrade) waiting.push(upgrade);
       startNext();
       if (
         !completed &&
-        !waiting.length &&
-        !loading.size &&
-        !ready.length &&
+        waiting.every((block) => block.tier === "detail") &&
+        [...loading].every((block) => block.tier === "detail") &&
+        ready.every(({ block }) => block.tier === "detail") &&
         !fades.length
       ) {
         completed = true;

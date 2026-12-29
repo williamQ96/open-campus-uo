@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-29 - Eight outdoor sculpture placements and adaptive detail
+
+Added [eight campus studies](docs/uo-art.md), their provenance, player and routing footprints and direct location links. Existing pads, the Knight Library garden, the PLC plinth and Kendall gravel determine contact elevations. Surveyed dimensions are not available for every axis. The location ledger records estimates and the distinction between an artwork and its mount.
+
+The 263,860 bytes of base geometry share the scenery queue and its bounded upload budget. Near models use the current quality level with hysteresis. Failure or camera motion leaves the base available. A local production test loaded 611 buildings and 110 scenery blocks in desktop and mobile Chrome. All eight sites passed individual inspection and collision checks. Switching quality reused the cached detail. All 251 unit tests, six targeted browser checks, formatting and build passed. Pending publication at the time of this entry. No upstream pin change.
+
 ## 2026-12-29 - Verified Eugene clock and NPC circulation on Pages
 
 Fast-forwarded remote main to [ef8abe0](https://github.com/williamQ96/open-campus-uo/commit/ef8abe0b719441e8c04aecf6c6bd050b575693ed). The [Pages build and deployment](https://github.com/williamQ96/open-campus-uo/actions/runs/52515852394) succeeded. An isolated Chrome session matched the HTML, campus script, map and two indoor scripts to the production build. All 611 buildings and 110 scenery blocks loaded without fallback. High density yielded 74 active objects and 36 generated routes. All ten riders used loops. Activity off cleared all ordinary bodies, and restoring high density restored the sampled trip. The clean overview used 148 draws at the sampled position.

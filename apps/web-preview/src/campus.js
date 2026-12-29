@@ -97,6 +97,7 @@ import { applyProfile } from "./profile.js";
 import { loadFordArenaReview } from "./ford-arena-review.js";
 import { revealLandscape } from "./progressive-landscape.js";
 import { createSceneryStream } from "./scenery-blocks.js";
+import { createSculptures, sculptureBoxes, focusSculpture } from "./uo-art.js";
 import { loadCascadeVolcanologyReview } from "./cascade-volcanology-review.js";
 import { loadBuildingSiteReview } from "./building-site-review.js";
 import "@fontsource-variable/dm-sans";
@@ -5521,6 +5522,7 @@ try {
   outdoorObstacleBoxes = buildingReviews
     .flatMap((review) => review.closedSiteBoxes)
     .concat(
+      presentation && !campusScene.reviewMode ? sculptureBoxes : [],
       presentation?.furnishingBoxes ?? [],
       presentation?.hardscape?.boxes ?? [],
       presentation?.hardscape?.flagpoleBoxes ?? [],
@@ -6108,11 +6110,26 @@ try {
       presentation.foundationGrade && progressiveTerrain,
       yieldFrame,
     );
-  if (presentation?.scenery) {
+  const sculptures =
+    presentation && !campusScene.reviewMode ? createSculptures(camera) : null;
+  if (
+    sculptures &&
+    view === "aerial" &&
+    !Number.isFinite(resumeAt) &&
+    focusSculpture(
+      new URL(location.href).searchParams.get("art"),
+      camera,
+      orbit,
+    )
+  )
+    resumeAt = performance.now() + idleMs;
+  if (presentation?.scenery || sculptures) {
     sceneryStream = createSceneryStream({
+      sculptures,
+      quality: () => quality.state().level,
       base,
       camera,
-      catalog: presentation.scenery,
+      catalog: presentation.scenery || { blocks: [] },
       add: (meshes, progress, url) => {
         const start = frameProfile && performance.now();
         presentation.addSceneryMeshes(
@@ -6121,7 +6138,8 @@ try {
           $("#wireframe-setting").checked,
           viewerSettings.cache_static_haze === true,
         );
-        canopy?.retire(url, progress);
+        if (meshes[0]?.userData.asset_kind !== "sculpture")
+          canopy?.retire(url, progress);
         frameProfile?.event("scenery", start, performance.now(), url);
       },
       onComplete: () => {
@@ -6171,7 +6189,7 @@ try {
       if (canopy) {
         scene.add(canopy.mesh);
         canopy.retire("static", { value: 1 });
-        if (!sceneryStream)
+        if (!presentation?.scenery)
           for (const key of canopy.keys) canopy.retire(key, { value: 1 });
       }
       previewScene = null;
@@ -6394,6 +6412,7 @@ try {
       progressiveScenery: sceneryReveal?.state(),
       loadingHaze: overviewFog?.revealState(),
       sceneryBlocks: sceneryStream?.state(),
+      sculptures: sculptures?.state(),
       entranceCount: entrances.catalog.length,
       nearbyEntrance: entrances.nearby,
       hoveredBuilding: buildingHighlight.hovered,
