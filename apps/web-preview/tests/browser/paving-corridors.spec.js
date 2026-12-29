@@ -45,10 +45,18 @@ test("the refined Quad and 139 corridor features load with active campus routing
   });
   expect(clearances.trees).toEqual(Array(8).fill(true));
   expect(clearances.sideWalk).toEqual(Array(4).fill(false));
-  for (const id of ["walk-0", "bicycle-0", "scooter-0"]) {
-    const actor = installed.life.entities.find((actor) => actor.id === id);
-    expect(actor.path.id).toBe("sidewalk-0-0");
-    expect(actor.position.east).toBeLessThan(-560);
+  const pedestrian = installed.life.entities.find(
+    (actor) => actor.id === "walk-0",
+  );
+  expect(pedestrian.path.id).toBe("sidewalk-0-0");
+  expect(pedestrian.position.east).toBeLessThan(-560);
+  const riders = installed.life.entities.filter((actor) =>
+    ["bicycle-0", "scooter-0"].includes(actor.id),
+  );
+  expect(riders).toHaveLength(2);
+  expect(new Set(riders.map((a) => a.path.id)).size).toBe(2);
+  for (const actor of riders) {
+    expect(actor.path).toMatchObject({ surface: "pedestrian", loop: true });
   }
   await page.locator("#directions-open").click();
   for (const [endpoint, name] of [

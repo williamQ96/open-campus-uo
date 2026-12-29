@@ -6,6 +6,18 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-29 - Outdoor NPC circulation
+
+Generated additional footpath runs from installed site paving, spread seeded pedestrian and rider spawns across them and retained dormant trips when density is reduced. Added right-hand cycling loops, approach braking, bounded retries and walking turnbacks at blocked pinch points. Used lazy surface sampling to keep precise ground queries off the initial route scan. Fixed-seed two-minute Quad simulations reduced the longest high-density stop from 117.5 to 2.25 seconds. The full campus trial included 74 activity objects and no sampled overlaps. Verified 248 unit tests, viewer hashes, formatting, production build and targeted browser checks.
+
+Combined the clock and outdoor activity for release. See the [sixth execution record](docs/zh-CN/l5-execution-06.md). Online verification follows deployment.
+
+## 2026-12-28 - Local Eugene calendar preview and fifth modeling batch
+
+Added a campus time dialog for local dates, preview speed and returning to the current Eugene time. Paused the preview while hidden and retained it across indoor visits when session storage is available. Walking, daylight and NPC schedules are unchanged. Verified 244 unit tests, formatting, viewer hashes, production build and Chrome checks for the Straub return, daylight saving transitions and a simulated narrow display.
+
+Rechecked 876 accepted studies and inspected 97 completed outputs in an open batch. Prepared 11,500 distinct modeling tasks with independent geometry checks. The two indoor queues started, and free path details are staged after the previous queue. See the [fifth execution record](docs/zh-CN/l5-execution-05.md). Local work on 1fa1265, uncommitted and unpublished.
+
 ## 2026-12-28 - Verified adaptive quality on Pages
 
 Fast-forwarded the remote main branch to [444a785](https://github.com/williamQ96/open-campus-uo/commit/444a785984f05d036573bdc68a812d285c57496e). The [Pages workflow](https://github.com/williamQ96/open-campus-uo/actions/runs/52474783208) succeeded. On the public site an isolated Chrome session matched five file hashes, loaded all 611 buildings and 110 scenery blocks, and measured 149 draws with activity off. The default was Auto. Manual Smooth persisted into Straub, and Balanced persisted back to campus after the 1F/B1 walk. No page errors or failed site responses were observed.

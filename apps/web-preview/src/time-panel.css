@@ -1,0 +1,256 @@
+.time-trigger {
+  width: 100%;
+  color: var(--green);
+  gap: 8px;
+  text-align: left;
+}
+.time-shortcut {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .time-shortcut {
+    display: block;
+    pointer-events: auto;
+    color: var(--green);
+    padding: 14px 16px;
+    font: 12px var(--mono);
+    background: #f5f5efd9;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+  .time-shortcut.is-preview {
+    background: #f8e7b9;
+  }
+  .time-shortcut:hover,
+  .time-shortcut:focus-visible {
+    background: var(--green);
+    color: white;
+  }
+}
+.time-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 12px var(--mono);
+}
+.time-current::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: #35785d;
+}
+.is-preview .time-current::before {
+  background: #af7415;
+}
+.time-current::after {
+  content: "›";
+  font: 17px/1 sans-serif;
+}
+.interior-header button.time-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 2px;
+  padding: 0;
+  font-size: 11px;
+  min-height: 22px;
+}
+.interior-header .time-trigger::before {
+  content: "";
+  position: absolute;
+  inset: -16px 0 -4px;
+}
+.compact .time-current {
+  font-size: 11px;
+  gap: 5px;
+}
+.time-trigger:hover .time-current {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.time-panel {
+  inset: 0;
+  margin: auto;
+  width: min(384px, calc(100vw - 24px));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  border: 1px solid white;
+  border-radius: 5px;
+  background: var(--paper);
+  color: #1e3c32;
+  padding: 0;
+}
+.time-panel form {
+  padding: 10px 21px 21px;
+}
+.time-panel header,
+.time-display div,
+.time-actions,
+.time-inputs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.time-panel h2 {
+  font-size: 17px;
+  margin: 0;
+}
+.time-panel .time-close {
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+}
+.time-display {
+  margin: 5px 0 18px;
+  background: #174737;
+  color: #fbfaf1;
+  padding: 16px 18px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+.time-display time {
+  display: block;
+  font: 500 clamp(33px, 9vw, 42px)/1.25 var(--mono);
+  margin-block: 8px;
+  letter-spacing: -1px;
+}
+.time-display small {
+  color: #d7e5d9;
+  font: 11px var(--mono);
+}
+.time-mode {
+  color: #b9e8cb;
+  font-weight: 600;
+}
+.time-panel.is-preview .time-mode {
+  color: #f8d786;
+}
+.time-panel label,
+.time-panel legend {
+  font-size: 12px;
+  font-weight: 600;
+}
+.time-inputs label {
+  flex: 1;
+  min-width: 0;
+}
+.time-inputs label:first-child {
+  flex: 1.2;
+}
+.time-inputs input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: 1px solid #bccbc2;
+  border-radius: 3px;
+  background: #fff;
+  color: #1f4637;
+  font-size: 13px;
+  font-family: inherit;
+  margin-top: 6px;
+  padding: 5px;
+}
+.time-panel fieldset {
+  display: flex;
+  gap: 4px;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.time-panel legend {
+  margin: 0 0 6px;
+  padding: 0;
+}
+.time-panel fieldset label {
+  flex: 1;
+  position: relative;
+}
+.time-panel fieldset input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.time-panel fieldset span {
+  display: grid;
+  place-items: center;
+  height: 42px;
+  border: 1px solid #bfcec5;
+  border-radius: 3px;
+}
+.time-panel input:checked + span {
+  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+}
+.time-panel input:focus-visible + span {
+  outline: 2px solid #ac7721;
+}
+.time-note,
+.time-panel [role="status"] {
+  font-size: 12px;
+  color: #58685e;
+  line-height: 1.5;
+  margin: 12px 0 16px;
+}
+.time-panel [role="status"] {
+  color: #87341d;
+}
+.time-panel [role="status"]:empty {
+  display: none;
+}
+.time-actions button {
+  flex: 1;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+  border: 1px solid #abc1b3;
+}
+.time-actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.time-actions [type="submit"] {
+  background: var(--green);
+  color: white;
+}
+@media (max-width: 640px) {
+  .compact .time-title {
+    display: none;
+  }
+  .time-panel form {
+    padding: 8px 14px 14px;
+  }
+  .time-panel .time-inputs input {
+    font-size: 13px;
+  }
+  .interior-header button.time-trigger {
+    min-height: 22px;
+  }
+}
+@media (max-width: 460px) {
+  .interior-header {
+    gap: 5px;
+    padding: 6px 8px;
+  }
+  .study-levels {
+    top: 102px;
+  }
+}
+@media (max-height: 500px) and (pointer: coarse) {
+  .study-levels {
+    top: 90px;
+  }
+}

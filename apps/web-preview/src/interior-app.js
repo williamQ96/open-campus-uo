@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { installWorldLifecycle } from "./world-lifecycle.js";
 import { campusTime } from "./campus-time.js";
+import { installTimePanel } from "./time-panel.js";
 import { installFrameProfile } from "./frame-profile.js";
 import { installRenderQuality } from "./render-quality.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -144,6 +145,13 @@ function pause() {
   drag = null;
   walk.reset();
 }
+const timePanel = installTimePanel(
+  document.querySelector(".interior-header div"),
+  { indoor: true, onOpen: pause },
+);
+timePanel.addEventListener("close", () =>
+  viewport.focus({ preventScroll: true }),
+);
 function setView(next) {
   if (
     !["first", "third", "aerial"].includes(next) ||
@@ -213,6 +221,7 @@ document.addEventListener("visibilitychange", () => {
 });
 resize();
 addEventListener("keydown", (e) => {
+  if (timePanel.open) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (
     ["INPUT", "TEXTAREA", "BUTTON", "SELECT"].includes(
@@ -441,7 +450,10 @@ renderer.setAnimationLoop((now) => {
       ? view !== "aerial" && room.nearExit(player)
       : Math.hypot(player.x, player.z - 8.8) < 3 && player.y < 1);
   document.querySelector("#room-exit").hidden = !nearExit;
-  quality.frame(now, qualityHost.contains(document.activeElement));
+  quality.frame(
+    now,
+    timePanel.open || qualityHost.contains(document.activeElement),
+  );
   renderer.render(scene, camera);
   if (!document.hidden)
     frameProfile?.frame(now, "interior", view, renderer.info, 0);

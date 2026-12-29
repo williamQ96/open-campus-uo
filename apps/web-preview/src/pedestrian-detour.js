@@ -72,6 +72,10 @@ export function planPedestrianDetour({
               y = a.y + (b.y - a.y) * t;
             if (
               !allowed(x, z) ||
+              !allowed(x + body.radius, z) ||
+              !allowed(x - body.radius, z) ||
+              !allowed(x, z + body.radius) ||
+              !allowed(x, z - body.radius) ||
               obstacles.some((o) =>
                 overlaps({ ...body, x, z, y }, o, o.clearance ?? 0.04),
               )

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import { finishState } from "./finish-atlas.js";
 import { campusTime } from "./campus-time.js";
+import { installTimePanel } from "./time-panel.js";
+import { addSiteWalks } from "./npc-routes.js";
 import { installFrameProfile } from "./frame-profile.js";
 import { installRenderQuality } from "./render-quality.js";
 import { createStaticDraws } from "./static-draws.js";
@@ -127,7 +129,11 @@ const death = createDeathFlow({
     walkMotion.reset();
   },
 });
-const modalOpen = () => dialog.open || $("#feedback-dialog").open || death.dead;
+const timePanel = installTimePanel($("#campus-time-row"), {
+  onOpen: pauseForSettings,
+});
+const modalOpen = () =>
+  dialog.open || timePanel.open || $("#feedback-dialog").open || death.dead;
 const developer = createDeveloperTools({
   getLife: () => ({
     inspect: (id) => life?.inspect(id) || zombies?.inspect(id),
@@ -580,13 +586,16 @@ function setSettingsTab(tab) {
     $("#" + name + "-tab").setAttribute("aria-selected", String(name === tab));
   }
 }
-$("#settings-open").addEventListener("click", () => {
-  analytics.event("settings-open");
+function pauseForSettings() {
   keys.clear();
   drag = null;
   touchControls.reset();
   walkMotion.reset();
   motion = { ...motion, bobX: 0, bobY: 0, roll: 0, walking: false };
+}
+$("#settings-open").addEventListener("click", () => {
+  analytics.event("settings-open");
+  pauseForSettings();
   dialog.showModal();
 });
 $("#settings-close").addEventListener("click", () => dialog.close());
@@ -5787,11 +5796,12 @@ try {
         ]),
       ),
     );
+    const mappedPaving = [
+      ...activeRouteSurfaces.flatMap(({ polygons_enu_m }) => polygons_enu_m),
+      ...(presentation?.refinedPavingCorridors?.quadRouteCoverage ?? []),
+    ];
     const pavedRouteAccess = createPavedRouteAccess(
-      [
-        ...activeRouteSurfaces.flatMap(({ polygons_enu_m }) => polygons_enu_m),
-        ...(presentation?.refinedPavingCorridors?.quadRouteCoverage ?? []),
-      ],
+      mappedPaving,
       activeRouteSurfaces.flatMap(
         ({ strict_attachment_polygons_enu_m = [] }) =>
           strict_attachment_polygons_enu_m,
@@ -5858,13 +5868,21 @@ try {
       );
       if (overviewRoot) await yieldFrame();
       const initialSpawns = [];
+      const habitat = updateQuadActivity(
+        activity,
+        presentation?.refinedPavingCorridors?.quadActivity,
+      );
       life = createCampusLife({
         initialSpawns,
         scene,
-        router,
-        activity: updateQuadActivity(
-          activity,
-          presentation?.refinedPavingCorridors?.quadActivity,
+        activity: await addSiteWalks(
+          habitat,
+          pathGraph,
+          mappedPaving,
+          clearSegment,
+          (x, z) => sampleGround(field, x, z) + drapedOffset,
+          yieldFrame,
+          ground,
         ),
         studentFactory: studentFactory || createCharacter,
         squirrelFactory,
@@ -6239,7 +6257,7 @@ try {
       $("#toon-setting").checked,
       $("#wireframe-setting").checked,
     );
-    quality.frame(now, !loading.hidden || dialog.open);
+    quality.frame(now, !loading.hidden || dialog.open || timePanel.open);
     renderer.render(scene, camera);
     if (!document.hidden)
       frameProfile?.frame(
