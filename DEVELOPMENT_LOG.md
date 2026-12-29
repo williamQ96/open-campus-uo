@@ -6,6 +6,10 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-28 - Verified adaptive quality on Pages
+
+Fast-forwarded the remote main branch to [444a785](https://github.com/williamQ96/open-campus-uo/commit/444a785984f05d036573bdc68a812d285c57496e). The [Pages workflow](https://github.com/williamQ96/open-campus-uo/actions/runs/52474783208) succeeded. On the public site an isolated Chrome session matched five file hashes, loaded all 611 buildings and 110 scenery blocks, and measured 149 draws with activity off. The default was Auto. Manual Smooth persisted into Straub, and Balanced persisted back to campus after the 1F/B1 walk. No page errors or failed site responses were observed.
+
 ## 2026-12-28 - Shared rendering quality for campus and interiors
 
 Added Auto, Smooth, Balanced and Fine to Display and indoor views. Auto changes the WebGL buffer scale after sustained pressure or recovery. A manual choice persists across room changes where storage is available. Activity, shadows, routes and movement remain independent. Rechecked 1,270 research candidates and started three bounded modeling queues with 1,196 new tasks and 140 continuations. Research data stays local.

@@ -1,5 +1,7 @@
 # OpenCampus UO 第四批执行记录
 
+**发布追记。** 画质改动已于 2026-12-28 随 [444a785 发布并验证](https://github.com/williamQ96/open-campus-uo/actions/runs/52474783208)。下文保留当时的本地执行状态，建模队列研究产物未发布。
+
 2026-12-28，太平洋时间。接续[第三批](l5-execution-03.md)，在 `codex/scooter` 工作树的 `76cc291` 上开发。当前公开查看器仍为 `7a12ebc`，本批机制和测试仅在本地。
 
 ## PERF-03 与 PERF-04
