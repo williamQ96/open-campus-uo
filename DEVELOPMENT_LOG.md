@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-28 - Shared rendering quality for campus and interiors
+
+Added Auto, Smooth, Balanced and Fine to Display and indoor views. Auto changes the WebGL buffer scale after sustained pressure or recovery. A manual choice persists across room changes where storage is available. Activity, shadows, routes and movement remain independent. Rechecked 1,270 research candidates and started three bounded modeling queues with 1,196 new tasks and 140 continuations. Research data stays local.
+
+Passed 240 unit tests, formatting, viewer hashes and production build. Chrome checks covered a plotted route, a Straub round trip, narrow layouts, blocked storage, timed render pressure and an isolated failed scenery tile while changing quality. The largest legal scenery tile also passed a queue test. Mobile coverage used emulation. See the [fourth execution record](docs/zh-CN/l5-execution-04.md). Local changes on 76cc291, uncommitted and unpublished.
+
 ## 2026-12-27 - Verified the combined release on GitHub Pages
 
 Fast-forwarded main to [7a12ebc](https://github.com/williamQ96/open-campus-uo/commit/7a12ebcb88afc134e4491a0fa9138939528b2758). [Pages build and deployment](https://github.com/williamQ96/open-campus-uo/actions/runs/52102753510) succeeded. The [live site](https://williamq96.github.io/open-campus-uo/) returned matching SHA-256 hashes for the HTML, overview ground image, campus bundle and both interior scripts. A fresh Chrome session loaded 611 buildings without fallback, 110 scenery blocks and all 170 site tasks. With ordinary activity off, the settled overview took 149 draws. Hover kept the camera moving, and the tour resumed 15.002 seconds after releasing a right-button pan without moving the settled target.

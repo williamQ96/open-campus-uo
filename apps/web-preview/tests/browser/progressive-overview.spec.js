@@ -305,7 +305,24 @@ test("scenery requests finish after a camera move and an isolated tile failure",
     await expect(page.locator("[data-view=first]")).toBeEnabled();
     expect(start.sceneryBlocks.shown).toBe(0);
     expect(start.sceneryBlocks.active).toBeTruthy();
-    await drag(page, 550, 450, -290, 85, "left");
+    await page.locator("#settings-open").click();
+    await page.locator("#render-quality").selectOption("smooth");
+    await page.locator("#settings-close").click();
+    expect((await state(page)).quality.level).toBe("smooth");
+    // Labels move as the scene settles. Start the rotation on bare canvas,
+    // not on a label button that would deliberately open the building card.
+    const point = await page
+      .locator("#viewport canvas")
+      .first()
+      .evaluate((canvas) => {
+        for (let y = 300; y < 520; y += 25) {
+          for (let x = 480; x < 860; x += 30) {
+            if (document.elementFromPoint(x, y) === canvas) return { x, y };
+          }
+        }
+      });
+    expect(point).toBeTruthy();
+    await drag(page, point.x, point.y, -290, 85, "left");
     await expect
       .poll(async () =>
         measure(start.cameraDirection, (await state(page)).cameraDirection),
@@ -320,6 +337,9 @@ test("scenery requests finish after a camera move and an isolated tile failure",
   }
   try {
     await expect.poll(() => requests.length, { timeout: 30_000 }).toBe(4);
+    await page.locator("#settings-open").click();
+    await page.locator("#render-quality").selectOption("balanced");
+    await page.locator("#settings-close").click();
     const blocks = (await state(page)).sceneryBlocks;
     expect(blocks.inFlight).toBe(3);
     expect(blocks.buffered).toBe(0);
@@ -344,6 +364,7 @@ test("scenery requests finish after a camera move and an isolated tile failure",
     new URL(bad).pathname.replace(/^.*?(?=scenery-blocks)/, ""),
   ]);
   expect(sceneryBlocks.shown).toBe(sceneryBlocks.total - 1);
+  expect((await state(page)).quality.mode).toBe("balanced");
   expect(new Set(requests).size).toBe(sceneryBlocks.total);
   expect(requests.filter((url) => url === bad)).toHaveLength(2);
 });

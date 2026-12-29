@@ -2,6 +2,7 @@
 import { finishState } from "./finish-atlas.js";
 import { campusTime } from "./campus-time.js";
 import { installFrameProfile } from "./frame-profile.js";
+import { installRenderQuality } from "./render-quality.js";
 import { createStaticDraws } from "./static-draws.js";
 import { decodeOverview } from "./fast-campus.js";
 import fastPins from "../data/fast-campus.json";
@@ -192,7 +193,11 @@ const renderer = new THREE.WebGLRenderer({
   antialias: true,
   powerPreference: "high-performance",
 });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const quality = installRenderQuality(
+  renderer,
+  $("#quality-setting"),
+  frameProfile,
+);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.shadowMap.autoUpdate = false;
@@ -439,6 +444,7 @@ function advanceTour(dt) {
 }
 function resize() {
   touchControls.reset();
+  quality.resize();
   const w = viewport.clientWidth,
     h = viewport.clientHeight;
   renderer.setSize(w, h);
@@ -1346,6 +1352,7 @@ async function showInitialOverview(base) {
       $("#loading-message").textContent = "Loading campus detail…";
       window.__campusPreview = {
         getState: () => ({
+          quality: quality.state(),
           player: player.toArray(),
           walkReady: previewWalk,
           overviewBuildings: overviewData.buildings.length,
@@ -6232,6 +6239,7 @@ try {
       $("#toon-setting").checked,
       $("#wireframe-setting").checked,
     );
+    quality.frame(now, !loading.hidden || dialog.open);
     renderer.render(scene, camera);
     if (!document.hidden)
       frameProfile?.frame(
@@ -6428,6 +6436,7 @@ try {
       blocked: isBlocked(player.x, player.z, buildings, half),
       ground: standingGround(player.x, player.z),
       drawCalls: renderer.info.render.calls,
+      quality: quality.state(),
       staticDraws: staticDraws?.state(),
       triangles: renderer.info.render.triangles,
       presentation: presentation

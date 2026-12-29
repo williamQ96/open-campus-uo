@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { installWorldLifecycle } from "./world-lifecycle.js";
 import { campusTime } from "./campus-time.js";
 import { installFrameProfile } from "./frame-profile.js";
+import { installRenderQuality } from "./render-quality.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createClassroom } from "./classroom.js";
 import { createCharacter } from "./character.js";
@@ -25,7 +26,7 @@ const name = study
     ? snapshot.buildingName
     : "Campus building";
 // Replace outdoor chrome before any renderer/resources are constructed.
-document.body.innerHTML = `<main id="app" data-view="first" data-space="interior"><div id="viewport" tabindex="0" aria-label="Classroom explorer"></div><header class="interior-header"><div><strong id="room-name"></strong><small>Shared classroom · Inferred interior</small></div><button id="sound-toggle" hidden class="icon-button" aria-label="Mute sound" aria-pressed="true">♪</button><button id="room-return">← Return to campus</button></header><nav class="view-switch" aria-label="Camera view"><button data-view="third">1 Follow</button><button data-view="first">2 First person</button><button data-view="aerial">3 Overview</button></nav><p class="interior-hint">WASD move · Shift run · Space jump · Drag to look</p><p class="touch-hint">Lower half: drag to walk / run · Upper half: look</p><button class="entrance-action" id="room-exit" hidden>Exit classroom · E</button><p id="room-loading" class="interior-loading" role="status">Preparing classroom…</p></main>`;
+document.body.innerHTML = `<main id="app" data-view="first" data-space="interior"><div id="viewport" tabindex="0" aria-label="Classroom explorer"></div><header class="interior-header"><div><strong id="room-name"></strong><small>Shared classroom · Inferred interior</small></div><button id="sound-toggle" hidden class="icon-button" aria-label="Mute sound" aria-pressed="true">♪</button><button id="room-return" aria-label="Return to campus" title="Return to campus">←<span> Return to campus</span></button></header><nav class="view-switch" aria-label="Camera view"><button data-view="third">1 Follow</button><button data-view="first">2 First person</button><button data-view="aerial">3 Overview</button></nav><p class="interior-hint">WASD move · Shift run · Space jump · Drag to look</p><p class="touch-hint">Lower half: drag to walk / run · Upper half: look</p><button class="entrance-action" id="room-exit" hidden>Exit classroom · E</button><p id="room-loading" class="interior-loading" role="status">Preparing classroom…</p></main>`;
 document.querySelector("#room-name").textContent = name;
 document.title = `${name} · Classroom`;
 const viewport = document.querySelector("#viewport"),
@@ -46,7 +47,15 @@ scene.add(room.root);
 frameProfile?.event("interior", roomStart, performance.now(), template);
 const camera = new THREE.PerspectiveCamera(55, 1, 0.08, study ? 240 : 120);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const qualityHost = document.createElement("label");
+qualityHost.className = "interior-quality";
+qualityHost.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 13v-2m5 2V9m5 4V7"/></svg>`;
+document.querySelector("#sound-toggle").before(qualityHost);
+const quality = installRenderQuality(renderer, qualityHost, frameProfile);
+qualityHost.addEventListener("focusin", pause);
+qualityHost.addEventListener("change", () =>
+  viewport.focus({ preventScroll: true }),
+);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 viewport.append(renderer.domElement);
 installWorldLifecycle(renderer, scene);
@@ -188,6 +197,7 @@ document
 document.querySelector("#room-exit").onclick = leaveInterior;
 function resize() {
   pause();
+  quality.resize();
   renderer.setSize(viewport.clientWidth, viewport.clientHeight);
   camera.aspect = viewport.clientWidth / viewport.clientHeight;
   camera.updateProjectionMatrix();
@@ -204,7 +214,11 @@ document.addEventListener("visibilitychange", () => {
 resize();
 addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (["INPUT", "TEXTAREA", "BUTTON"].includes(document.activeElement?.tagName))
+  if (
+    ["INPUT", "TEXTAREA", "BUTTON", "SELECT"].includes(
+      document.activeElement?.tagName,
+    )
+  )
     return;
   if (
     [
@@ -427,6 +441,7 @@ renderer.setAnimationLoop((now) => {
       ? view !== "aerial" && room.nearExit(player)
       : Math.hypot(player.x, player.z - 8.8) < 3 && player.y < 1);
   document.querySelector("#room-exit").hidden = !nearExit;
+  quality.frame(now, qualityHost.contains(document.activeElement));
   renderer.render(scene, camera);
   if (!document.hidden)
     frameProfile?.frame(now, "interior", view, renderer.info, 0);
@@ -451,6 +466,7 @@ window.__interior = {
     campusLoaded: false,
     roomMeshes: room.root.children.length,
     drawCalls: renderer.info.render.calls,
+    quality: quality.state(),
     triangles: renderer.info.render.triangles,
   }),
   setView,

@@ -138,6 +138,11 @@
 .interior-header small {
   display: block;
 }
+.interior-header strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .interior-header small {
   font-size: 11px;
   color: var(--muted);
@@ -145,6 +150,63 @@
 }
 .interior-header button {
   min-height: 44px;
+}
+#render-quality {
+  font: inherit;
+  font-size: 13px;
+  color: var(--green);
+  background: var(--paper);
+  border: 1px solid #204d3d42;
+  padding: 0 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+#quality-setting {
+  gap: 12px;
+}
+#quality-setting small {
+  line-height: 1.4;
+}
+.interior-quality {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+}
+.interior-quality svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 640px), (max-height: 500px) {
+  .interior-quality {
+    position: relative;
+    flex: 0 0 44px;
+    height: 44px;
+    justify-content: center;
+    border: 1px solid #204d3d42;
+    background: var(--paper);
+  }
+  .interior-quality #render-quality {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    font-size: 16px;
+  }
+  .interior-quality:focus-within {
+    outline: 2px solid #9c713b;
+  }
+}
+@media (max-width: 460px) {
+  #room-return {
+    flex: 0 0 44px;
+    border: 1px solid #bbc5bb;
+    font-size: 20px;
+    background: var(--paper);
+  }
+  #room-return span {
+    display: none;
+  }
 }
 .study-levels {
   position: absolute;
@@ -252,6 +314,7 @@ a {
 }
 button:focus-visible,
 a:focus-visible,
+select:focus-visible,
 input:focus-visible,
 #viewport:focus-visible {
   outline: 2px solid #9c713b;

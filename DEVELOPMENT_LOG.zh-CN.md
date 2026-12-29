@@ -6,6 +6,12 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-28 - 室内外共用画质选择
+
+校园显示设置和室内顶栏新增自动、流畅、均衡和精细四档。自动模式根据持续压力或恢复情况调整 WebGL 渲染分辨率。存储可用时，手动锁定在进出室内后保留。活动、阴影、路线和移动控制独立。复核 1,270 张研究候选，三条建模队列启动 1,196 张新卡及 140 张接续卡。研究资料保留在本地。
+
+通过 240 项单元测试、格式检查、查看器摘要和生产构建。Chrome 验证导航路线、Straub 往返、窄屏布局、存储受限、受控慢帧及切档时单块景观加载失败。最大合法景观块的队列测试通过。移动端使用模拟器。详见[第四批执行记录](docs/zh-CN/l5-execution-04.md)。基于 76cc291 的本地改动，未提交、未发布。
+
 ## 2026-12-27 - 合并版 GitHub Pages 线上验收
 
 远端 main 快进至 [7a12ebc](https://github.com/williamQ96/open-campus-uo/commit/7a12ebcb88afc134e4491a0fa9138939528b2758)，[Pages 构建与部署](https://github.com/williamQ96/open-campus-uo/actions/runs/52102753510)成功。[线上站点](https://williamq96.github.io/open-campus-uo/)返回的 HTML、首屏地面图、校园脚本和两个室内脚本的 SHA-256 均与发布包一致。全新 Chrome 会话加载 611 栋建筑，无建筑回退，110 个景观分块及 170 项场地任务全部完成。关闭普通活动后，总览稳定为 149 次绘制。悬停时继续旋转，右键平移松开 15.002 秒后恢复巡览，平移稳定后的目标点保持不变。

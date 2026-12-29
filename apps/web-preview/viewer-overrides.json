@@ -29,8 +29,8 @@
     },
     "src/campus.js": {
       "upstream_sha256": "4bf2ff010dda83db26ce0907c5b3281edc08ee8bbb68d6848341646304532242",
-      "local_sha256": "55e4ec6c4cafab3c1b902adfaa2724c4a7c7522f627969a9835cfe3d84a1d01d",
-      "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load. Retain provisional ground during the view-ordered final landscape reveal. Register Glenn Starlin courtyard paving and fixture collisions. Register the Hayward Field 3 apron and University Hall Walk. Report distinct named terrain and walkable meshes in the viewer diagnostic. Allow the cemetery package to register the ninth GAR paving bounds box. Apply the Student Recreation Center fountain source-pinned terrain grid cut while retaining the East 15th walkable paving. Allow the SRC north approaches to register up to 16 authored paths. Register the East 15th north sidewalk and source-pinned Unthank terrain cut. Register the Bean south stairs, East 15th sidewalk and Moss approach. Register the Moss Street corridor, its campus cross-path and both street junctions. Carry the opening context haze through the campus model and scenery reveal. Register the Memorial Square paving and support, Science Walk and Deschutes Bridge, and campus tree memorials. Pace UO loading, warm the real scene in frame slices and preserve the orbit during handoff. Connect riding to movement, touch, camera and progressive loading. Load locally verified exterior finishes by source hash. Start a cancellable UO campus orbit after loading and frame explicit building selections. Use the tested Straub west approach, cancel pending route search and expose Eugene time for diagnostics. Capture raw frame intervals and measured installation spans with opt-in diagnostics. Group compatible static geometry after loading and resume idle tours after 15 seconds."
+      "local_sha256": "9c46e405bbf716112b77c9496373747e5cc86a79497bc2bc436d446b1fb4ea78",
+      "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load. Retain provisional ground during the view-ordered final landscape reveal. Register Glenn Starlin courtyard paving and fixture collisions. Register the Hayward Field 3 apron and University Hall Walk. Report distinct named terrain and walkable meshes in the viewer diagnostic. Allow the cemetery package to register the ninth GAR paving bounds box. Apply the Student Recreation Center fountain source-pinned terrain grid cut while retaining the East 15th walkable paving. Allow the SRC north approaches to register up to 16 authored paths. Register the East 15th north sidewalk and source-pinned Unthank terrain cut. Register the Bean south stairs, East 15th sidewalk and Moss approach. Register the Moss Street corridor, its campus cross-path and both street junctions. Carry the opening context haze through the campus model and scenery reveal. Register the Memorial Square paving and support, Science Walk and Deschutes Bridge, and campus tree memorials. Pace UO loading, warm the real scene in frame slices and preserve the orbit during handoff. Connect riding to movement, touch, camera and progressive loading. Load locally verified exterior finishes by source hash. Start a cancellable UO campus orbit after loading and frame explicit building selections. Use the tested Straub west approach, cancel pending route search and expose Eugene time for diagnostics. Capture raw frame intervals and measured installation spans with opt-in diagnostics. Group compatible static geometry after loading and resume idle tours after 15 seconds. Apply the shared adaptive resolution policy after loading and retain manual settings."
     },
     "src/building-card.js": {
       "upstream_sha256": "d02bbfa215841405730fa2cc2dc35764b44840c03772e20e0395ebc9d4134104",
@@ -39,8 +39,8 @@
     },
     "src/style.css": {
       "upstream_sha256": "7ef8336da7df7d502eb32edc85fcb7f82f8ea4044c714f8f1770f2639834c709",
-      "local_sha256": "1e16575a57596f61c6849be9f23479fdbf735f0d4e2d97f46b0cd2a6e4671027",
-      "reason": "Optional sourced building cards, anchored fixed-person card and campus startup progress. Show nonblocking detail progress after the lightweight overview frame. Display the live camera pose in the campus HUD. Style the round scooter button and its mobile and mounted states. Style program links and dock framed building cards on narrow displays. Position the Straub floor controls for desktop and mobile."
+      "local_sha256": "039c489431fe74f39987f18bdfafe34dc2b22956db67430843b2e874589d4353",
+      "reason": "Optional sourced building cards, anchored fixed-person card and campus startup progress. Show nonblocking detail progress after the lightweight overview frame. Display the live camera pose in the campus HUD. Style the round scooter button and its mobile and mounted states. Style program links and dock framed building cards on narrow displays. Position the Straub floor controls for desktop and mobile. Fit the shared quality control beside indoor and campus controls on narrow screens."
     },
     "src/world.js": {
       "upstream_sha256": "ca35ab32d55da7f5a95b7004db80e743736e2ebeb05be943ed13eb6ee0dddc79",
@@ -59,8 +59,8 @@
     },
     "src/interior-app.js": {
       "upstream_sha256": "827c310db77b4c26f28a66940e103c66013ca996c2e63b93a8956c7e1632485a",
-      "local_sha256": "b1cc4697141f884e2a834fe2b875376be6dd55d901c50008377a535b3711dbc2",
-      "reason": "Updated default and run movement speeds and animation thresholds Expose the same Eugene calendar across indoor and outdoor diagnostics. Record separate interior timing samples when perf is enabled. Load the separate illustrative Straub two-floor walk and cutaway."
+      "local_sha256": "9ff48a742cbaefe8cc89e1d03e8a488897c68c8c40487ac7a52273c223cf5661",
+      "reason": "Updated default and run movement speeds and animation thresholds Expose the same Eugene calendar across indoor and outdoor diagnostics. Record separate interior timing samples when perf is enabled. Load the separate illustrative Straub two-floor walk and cutaway. Share render quality with the campus while preserving the current floor and view."
     },
     "src/touch.js": {
       "upstream_sha256": "d7fc38bc8c517eb4d092fb5ddeb4c7990aed18a4db1e5ee725f618acd8fe74be",
@@ -79,8 +79,8 @@
     },
     "index.html": {
       "upstream_sha256": "6b08b0e49ce2c3cbcc7a48cc5e50718b5265c1ae3cfd9bac334745103dfecf9c",
-      "local_sha256": "d4322a0ac4420073ad812725dbc40385da28367c447d3f244b8ea7ad8cd1048f",
-      "reason": "Campus startup progress with the profile loading label. Display the live camera pose in the campus HUD. Add the outdoor scooter control and G shortcut. Make academic program search discoverable."
+      "local_sha256": "e59d04a53d567643e690282f996d1a564888d81f11d69edd49d93eb6988ccc23",
+      "reason": "Campus startup progress with the profile loading label. Display the live camera pose in the campus HUD. Add the outdoor scooter control and G shortcut. Make academic program search discoverable. Expose the campus render quality preference in Display."
     },
     "src/life.js": {
       "upstream_sha256": "8806111f8d99de78e67fb3fafe001892c66c57766715626b820ad2f2ae20e5cf",
@@ -653,7 +653,7 @@
     "package.json": "0879ee0c699d5a7e475e0e7b5192406d0c2bc301f31da87907be172177fc6b0a",
     "src/fast-campus.js": "64b18ee0011f393d2370ac421130c931eb60ef2b086ae9fcd28be0862afb2c40",
     "tests/browser/loading-progress.spec.js": "595938c69cb416d0008561e82593dc4399a01d1c9d5788501cf709647e6c837f",
-    "tests/browser/progressive-overview.spec.js": "c20c7222726b93ba5462379eb224f4b42a89ec883d5eb1b9a55c33adac76dcc5",
+    "tests/browser/progressive-overview.spec.js": "2d228b0944aaf23ca14c4882402cb4830fa9b428b4866011839dcfe851184a90",
     "tests/startup-slices.test.js": "03d9058cebad6b1c2a973ad638c7ab9a3e01fbe417bfd62291017db8f8c51637",
     "tests/fast-campus.test.js": "2a7cdbec54aa1bf7f59d8956362284cf42f8f8adcbf008cf2fa378995a1fb04b",
     "tests/context-fog.test.js": "acd92ec3385ddbd9950dfc25df2e073c26ea667b8c5f2b18dbfb9e003cd30a96",
@@ -684,6 +684,10 @@
     "public/scene/finish-7836724baeb1.bin": "7836724baeb1ee276edbd1ff666915d393b05d9925a5bc303096982d92c5bc03",
     "data/exterior-review-1226.json": "dd070fdac387efa0a6fac09b991104b9d076554551d3f5a1d51fbf2b6f4e2b22",
     "public/scene/finish-2e21f31e7475.bin": "2e21f31e74758f01d2119402c4f9c6376cae90286afe0e634307cb20a6b8bddc",
-    "tests/foundation-palette.test.js": "a9acb3ac53c91575085e94675825958f32f45e69941357476acc21a0047b7fa2"
+    "tests/foundation-palette.test.js": "a9acb3ac53c91575085e94675825958f32f45e69941357476acc21a0047b7fa2",
+    "src/render-quality.js": "ece826c3565e8754852ce20b2043ce36fbd60f636663d218cfa81dafa872b768",
+    "tests/render-quality.test.js": "f7f725407f8ee324e16a436818d721ac1a959a1a84b05ef862379abab20f293c",
+    "tests/browser/render-quality.spec.js": "fb4a11d57e33978fc7bdb9765fb05e099a0ba27567fb92b56784d5cb35beba71",
+    "tests/scenery-budget.test.js": "93001e37d81a350024bee453e8b04211c64890e93ae098f101d83572b6379488"
   }
 }
