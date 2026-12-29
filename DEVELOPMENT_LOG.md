@@ -6,6 +6,10 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-29 - Verified the first sculpture release on Pages
+
+Remote main advanced to [a91c171](https://github.com/williamQ96/open-campus-uo/commit/a91c1718c71550a64fd050413169525a3fb3d9b2). [Deployment succeeded](https://github.com/williamQ96/open-campus-uo/actions/runs/52588002568). Desktop Chrome opened [Luna](https://williamq96.github.io/open-campus-uo/?art=038) at Auto/Fine. Touch emulation opened [Akbar’s Garden](https://williamq96.github.io/open-campus-uo/?art=005) at Auto/Balanced. Both loaded 611 buildings without fallback, 110 scenery blocks and all eight base pieces. The live page and script matched the production build. All 16 tile hashes matched in separate asset checks (1,279,092 bytes). No page or site response errors occurred. The desktop quality round trip reused the cached near mesh. The separate full browser CI job was still running at verification. This entry changes documentation only.
+
 ## 2026-12-29 - Eight outdoor sculpture placements and adaptive detail
 
 Added [eight campus studies](docs/uo-art.md), their provenance, player and routing footprints and direct location links. Existing pads, the Knight Library garden, the PLC plinth and Kendall gravel determine contact elevations. Surveyed dimensions are not available for every axis. The location ledger records estimates and the distinction between an artwork and its mount.
