@@ -6,6 +6,10 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-29 - 24 组雕塑线上验收
+
+[Pages 已部署](https://github.com/williamQ96/open-campus-uo/actions/runs/52656893133) main 上的 [9d607cc](https://github.com/williamQ96/open-campus-uo/commit/9d607cc8ece022b6f1c0d1b522edd4cd243037cd)。桌面 Chrome 自动精细档直达 [Thinker Duck](https://williamq96.github.io/open-campus-uo/?art=069)，模拟触屏自动均衡档直达 [Yell-O](https://williamq96.github.io/open-campus-uo/?art=066)。两次分别请求 24 个基础分块和目标精模，另加载 611 栋建筑及 110 个景观块。建筑无回退，桌面画质回切复用精模，无页面或站内响应异常。另行校验的 48 个雕塑分块共 4,524,144 字节，全部哈希、入口页和脚本均通过核对。参考媒体 CI 已通过，独立的全量浏览器测试在核验时仍在运行。本次追记未改资产。
+
 ## 2026-12-29 - 第三批六组雕塑与两件校鸭接入
 
 [新增八个室外条目](docs/uo-art.md#third-installation-and-duck-sculptures)，查看器共 24 组。音乐雕塑、猛犸和 LLC 圆盘按构件分别落地，碰撞范围分开，组内共用两个精度档。接近任一圆盘都可触发精模加载。McKenzie 原有立石仅在替换网格通过校验后退出，立石身份仍待核。Lillis 复用现有圆台和铭牌，Ford 保留一座低台并按校正地形补铺广场。校鸭以用户照片为参考，发布内容不含原图和工作工程。
