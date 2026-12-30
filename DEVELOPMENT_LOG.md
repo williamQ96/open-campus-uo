@@ -6,6 +6,10 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-29 - Verified the second sculpture rollout
+
+[Pages deployed](https://github.com/williamQ96/open-campus-uo/actions/runs/52647749912) [25312f3](https://github.com/williamQ96/open-campus-uo/commit/25312f371887ab0bfaca563cdde6ba477f22ead0) from main. Desktop Chrome opened [Pegasus](https://williamq96.github.io/open-campus-uo/?art=045), and the touch viewport opened [Life Dugout](https://williamq96.github.io/open-campus-uo/?art=037). Both fetched all 16 bases, the respective close-up, 611 buildings without fallback and 110 scenery blocks. Neither session reported page or site response errors. Switching quality reused the desktop detail. Separate verification matched all 32 deployed tile hashes (2,823,672 bytes) plus the entry page and campus script. Reference-media CI passed. The full browser suite was still running at this check. This entry changes only the release records.
+
 ## 2026-12-29 - Second outdoor sculpture set
 
 Placed [eight more art studies](docs/uo-art.md#second-installation) with stable location links and 16 pinned base and close-up tiles. The original eight pairs are byte-identical. The new base tier totals 260,344 bytes. The existing view-prioritized scenery queue and quality controller manage all 16 works. Pegasus uses its shaft as the mounting pivot on the library roof, with no new barrier at street level. Life Dugout shows one vessel and column. Deadfall shows the upright piece. The placement table identifies estimates.

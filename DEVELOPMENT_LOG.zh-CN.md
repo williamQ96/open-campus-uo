@@ -6,6 +6,10 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-29 - 第二批雕塑线上验收
+
+[Pages 已部署](https://github.com/williamQ96/open-campus-uo/actions/runs/52647749912) main 上的 [25312f3](https://github.com/williamQ96/open-campus-uo/commit/25312f371887ab0bfaca563cdde6ba477f22ead0)。桌面 Chrome 直达 [Pegasus](https://williamq96.github.io/open-campus-uo/?art=045)，模拟触屏直达 [Life Dugout](https://williamq96.github.io/open-campus-uo/?art=037)。两次均加载 16 个基础模型、目标近景、611 栋建筑和 110 个景观分块。建筑无回退，无页面或站内响应异常。桌面切换画质复用精模。单独核对的 32 个线上分块共 2,823,672 字节，哈希全部一致，入口页面和校园脚本也与本地生产构建一致。参考媒体 CI 已通过，浏览器全量套件在核验时仍在运行。本次只追记发布记录。
+
 ## 2026-12-29 - 第二批室外雕塑接入
 
 新增[八件校园雕塑研究模型](docs/uo-art.md#second-installation)、直达链接和 16 个带哈希的基础与近景分块。第一批八组文件逐字节保持不变。新增基础模型共 260,344 字节，16 件均使用现有视角优先队列和自适应画质。Pegasus 按转轴对齐图书馆屋顶，地面不新增障碍。Life Dugout 展示一舟一柱，Deadfall 展示直立件。估算范围见定位表。
