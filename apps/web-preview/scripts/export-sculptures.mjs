@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-// Run from apps/web-preview with the directories of the P1 and P2 exports.
+// Run from apps/web-preview with each sculpture directory followed by the duck display directory.
 import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 import * as T from "three";
+import { sampleGround } from "../src/world.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { MeshoptSimplifier as simplify } from "meshoptimizer";
@@ -20,6 +21,8 @@ for (const folder of inputs)
         ? "071"
         : name.match(/^([0-9]{3})-/)?.[1];
     if (!id || (id === "071" && name !== "HEDCO-ensemble-study.glb")) continue;
+    // Ford needs its low platform. Lillis already supplies the 0.91 m drum.
+    if ((id === "066") !== name.endsWith("-display.glb")) continue;
     assert.ok(!files.has(id), "Duplicate export for " + id);
     files.set(id, join(folder, name));
   }
@@ -34,6 +37,15 @@ globalThis.FileReader = class {
 // E, N, bearing from +X towards north, surface elevation, optional mounting
 // slab [width,depth,height]. World axes and support survey in docs/uo-art.md.
 const sites = {
+  "010": ["Bill Bowerman", 49.2, -285.6, -51, 2.6538],
+  "013": ["Cadenza, Calypso and Fandango", -587.1, -525.9, 6, 12.4219],
+  "032": ["Keeper", -577.62, 174.2, 12, -1.6904],
+  "055": ["Spring Run", 190.1, -268.9, -83, 3.515, [1.23, 0.94, 0.27]],
+  "066": ["Yell-O", 277.58, -21.18, 181, 1.2238],
+  "069": ["Thinker Duck", -537.22, 7.93, 4, 2.6134],
+  "074": ["Axes", -60.4, -171.62, 12, 1.8029],
+  "080": ["Columbian mammoths", 171.93, -265.9, 71, 3.3358],
+
   "021": ["Emergence", -635.2, -357.8, -152, 6.8811, [0.78, 0.69, 0.09]],
   "037": ["Life Dugout", -670.2, -453.6, 173, 7.2363],
   "042": ["New Horizons", -657.95, -347.1, 102, 7.0425, [1.28, 1.28, 0.33]],
@@ -72,6 +84,70 @@ const sites = {
   "070": ["Vigil", -578.21, -135.06, 90, 5.771],
   "071": ["Unity and Harmony", -624.2, -469.1, -29, 10.041],
 };
+// Coordinates are individual surveyed or inferred contacts, not the spacing
+// of the studio sheet. The last two dimensions describe the ground obstacle.
+const installations = {
+  "013": {
+    A: [-588.3, -519.2, 21, 12.4219, 2.86, 1.85],
+    B: [-589.2, -529.05, -18, 12.4626, 2.86, 1.85],
+    C: [-582.6, -528.7, -34, 12.5079, 2.86, 1.85],
+  },
+  "074": {
+    A: [-60.4, -171.62, 12, 1.8029, 2.44, 0.39],
+    B: [-93.72, -194.8, -17, 1.7705, 2.44, 0.39],
+  },
+  "080": {
+    A: [171.93, -265.9, -135, 3.3358, 4.2, 1.94],
+    B: [171.25, -269, -96, 3.367, 1.95, 1.04],
+  },
+};
+const cameras = {
+  "010": [0, 11.9, 3.2],
+  "013": [3, 21, 10],
+  "032": [76, 11.85, 3.2],
+  "055": [-60, 11.85, 3.7],
+  "066": [174, 11.8, 3.25],
+  "069": [9, 11.7, 4.1],
+  "074": [32, 11.8, 3.8],
+  "080": [70, 13.8, 5.2],
+};
+
+// The standing duck is in the paved court between Ford and the arena.
+// Follow the same grid diagonal as the ground. The plaza isn't a second pedestal.
+const terrain = JSON.parse(
+  await readFile("public/scene/heightfield.json", "utf8"),
+);
+const { grade } = JSON.parse(
+  await readFile("public/scene/ford-arena-review/site.json", "utf8"),
+);
+grade.deltas_m.forEach((row, j) =>
+  row.forEach((delta, i) => {
+    terrain.heights_m[(grade.row + j) * terrain.nx + grade.column + i] += delta;
+  }),
+);
+assert.ok(
+  Math.abs(sampleGround(terrain, 277.58, 21.18) + 0.065 - sites["066"][4]) <
+    0.002,
+);
+function fordApron() {
+  const g = new T.BufferGeometry(),
+    vertices = [],
+    triangles = [];
+  for (let j = 0; j <= 4; j++)
+    for (let i = 0; i <= 4; i++) {
+      const east = 265 + i * 5,
+        north = -30 + j * 5;
+      vertices.push(east, sampleGround(terrain, east, -north) + 0.065, -north);
+      if (!i || !j) continue;
+      const ne = j * 5 + i;
+      triangles.push(ne - 6, ne - 5, ne);
+      triangles.push(ne - 6, ne, ne - 1);
+    }
+  g.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
+  g.setIndex(triangles);
+  g.computeVertexNormals();
+  return g;
+}
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
 const result = [],
   outputs = [];
@@ -80,6 +156,7 @@ for (const [id, [title, e, n, yaw, ground, slab]] of Object.entries(
 ).sort()) {
   assert.ok(files.has(id), "Missing local source for " + id);
   const src = await readFile(files.get(id));
+  const installation = installations[id];
   const gltf = await new GLTFLoader().parseAsync(
     src.buffer.slice(src.byteOffset, src.byteOffset + src.length),
     "",
@@ -113,7 +190,41 @@ for (const [id, [title, e, n, yaw, ground, slab]] of Object.entries(
       boxes.push([x - 0.8, -z - 0.7, x + 0.8, -z + 0.7]);
     }
     if (id === "045") g.translate(-pivot.x, 0, -pivot.z);
-    g.rotateY(angle).translate(x, y, z);
+    let bearing = angle;
+    if (installation) {
+      const mount = installation[m.userData.assembly];
+      assert.ok(mount, "Missing assembly in " + id);
+      x = mount[0];
+      z = -mount[1];
+      y = mount[3];
+      bearing = T.MathUtils.degToRad(mount[2]);
+      // All members of an assembly have the same authored origin.
+      const center = new T.Vector3().setFromMatrixPosition(m.matrixWorld);
+      g.translate(-center.x, 0, -center.z);
+    }
+    g.rotateY(bearing).translate(x, y, z);
+    if (id === "080" || id === "013" || id === "066") {
+      // Conform the bottom few centimetres to the local surface tangent
+      // measured at each support. Keep heights of the artwork unchanged.
+      const [east, north] =
+        id === "080"
+          ? [0.014, -0.013]
+          : id === "066"
+            ? [-0.026, 0.01]
+            : { A: [-0.005, -0.016], B: [-0.003, -0.002], C: [0.023, -0.001] }[
+                m.userData.assembly
+              ];
+      const p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        const dy = p.getY(i) - y,
+          weight = T.MathUtils.clamp(1 - dy / 0.17, 0, 1);
+        p.setY(
+          i,
+          p.getY(i) +
+            weight * ((p.getX(i) - x) * east - (p.getZ(i) - z) * north - 0.006),
+        );
+      }
+    }
     parts.push({ g, tint: m.material.color });
   });
   // Keep the existing platform, plinth, garden and gravel. Only add missing mounts.
@@ -130,6 +241,9 @@ for (const [id, [title, e, n, yaw, ground, slab]] of Object.entries(
   }
   // Narrow segments follow the rotated footprint without blocking nearby paths.
   const footprints = {
+    "010": [0.74, 0.71],
+    "055": [1.23, 0.94],
+    "066": [1.63, 1.63],
     "021": [0.67, 0.6],
     "037": [1.85, 0.47],
     "042": [1.16, 1.16],
@@ -149,16 +263,37 @@ for (const [id, [title, e, n, yaw, ground, slab]] of Object.entries(
     "071": [2.48, 0.8],
   };
   // Pegasus is on the roof of the west pavilion. Do not block paths below.
-  const [w, d] = footprints[id] ?? [0, 1];
-  const count = Math.ceil(w / d);
-  for (let j = 0; j < count; j++) {
-    const dist = w * ((j + 0.5) / count - 0.5),
-      x = e + Math.cos(angle) * dist,
-      y = n + Math.sin(angle) * dist;
-    boxes.push(
-      [x - d / 2, y - d / 2, x + d / 2, y + d / 2].map((k) => +k.toFixed(3)),
-    );
+  // The McKenzie stone and Lillis plinth already have site collisions.
+  const anchors = installation
+    ? Object.entries(installation).map(([part, [e, n, yaw, ground, w, d]]) => ({
+        part,
+        e,
+        n,
+        yaw,
+        ground,
+        w,
+        d,
+      }))
+    : null;
+  for (const anchor of anchors || [
+    { e, n, yaw, w: footprints[id]?.[0] || 0, d: footprints[id]?.[1] || 1 },
+  ]) {
+    const { e, n, yaw, w, d } = anchor;
+    const angle = T.MathUtils.degToRad(yaw);
+    const count = Math.ceil(w / d);
+    for (let j = 0; j < count; j++) {
+      const dist =
+          w * ((j + 0.5) / count - 0.5) +
+          (id === "080" ? (anchor.part === "A" ? 0.55 : 0.18) : 0),
+        x = e + Math.cos(angle) * dist,
+        y = n + Math.sin(angle) * dist;
+      boxes.push(
+        [x - d / 2, y - d / 2, x + d / 2, y + d / 2].map((k) => +k.toFixed(3)),
+      );
+    }
   }
+  if (id === "066")
+    parts.push({ g: fordApron(), tint: new T.Color(0xbfbba8), preserve: true });
   const sourceFaces = parts.reduce((sum, { g }) => sum + g.index.count / 3, 0);
   const bounds = new T.Box3();
   for (const { g } of parts) {
@@ -167,6 +302,13 @@ for (const [id, [title, e, n, yaw, ground, slab]] of Object.entries(
   }
   const rec = {
     ...(id === "045" ? { mount: "roof" } : {}),
+    ...(id === "066" ? { apron: true } : {}),
+    ...(id === "032"
+      ? { mount: "replace", replaces: "mckenzie-courtyard-standing-stone" }
+      : {}),
+    ...(id === "069" ? { mount: "existing-plinth" } : {}),
+    ...(anchors ? { anchors } : {}),
+    ...(cameras[id] ? { camera: cameras[id] } : {}),
     id,
     title,
     e,
@@ -177,21 +319,24 @@ for (const [id, [title, e, n, yaw, ground, slab]] of Object.entries(
     boxes,
     source: sha(src),
   };
+  const duck = id === "066" || id === "069";
   for (const [tier, target] of [
-    ["base", 1450],
-    ["detail", 7850],
+    ["base", duck ? 1720 : 1450],
+    ["detail", duck ? 11200 : 7850],
   ]) {
     const positions = [],
       colors = [],
       normals = [],
       indices = [];
-    for (const { g, tint } of parts) {
+    for (const { g, tint, preserve } of parts) {
       const { position: p, normal: norm, color: c } = g.attributes;
       const faces = g.index.count / 3,
-        wanted = Math.min(
-          faces,
-          Math.max(18, Math.round((faces * target) / sourceFaces)),
-        );
+        wanted = preserve
+          ? faces
+          : Math.min(
+              faces,
+              Math.max(18, Math.round((faces * target) / sourceFaces)),
+            );
       const srcIndex = Uint32Array.from(g.index.array);
       if (wanted < faces && faces > 4500) {
         // Join coincident vertices at split normals before decimating the distant silhouette.
@@ -210,21 +355,59 @@ for (const [id, [title, e, n, yaw, ground, slab]] of Object.entries(
         const xyz = Float32Array.from(
           used.flatMap((v) => [p.getX(v), p.getY(v), p.getZ(v)]),
         );
-        idx = simplify
-          .simplify(
-            srcIndex.map((v) => compact.get(v)),
-            xyz,
-            3,
-            3 * wanted,
-            1,
-          )[0]
-          .map((i) => used[i]);
+        if (duck && c && faces > 4500) {
+          const colors = Float32Array.from(
+            used.flatMap((v) => [c.getX(v), c.getY(v), c.getZ(v)]),
+          );
+          idx = simplify
+            .simplifyWithAttributes(
+              srcIndex.map((v) => compact.get(v)),
+              xyz,
+              3,
+              colors,
+              3,
+              [0.14, 0.14, 0.14],
+              null,
+              3 * wanted,
+              1,
+            )[0]
+            .map((i) => used[i]);
+        } else
+          idx = simplify
+            .simplify(
+              srcIndex.map((v) => compact.get(v)),
+              xyz,
+              3,
+              3 * wanted,
+              1,
+            )[0]
+            .map((i) => used[i]);
+      }
+      // Preserve each LLC element's height and contact after decimation.
+      let axisMin = 0,
+        axisScale = 1;
+      if (id === "074") {
+        let lo = Infinity,
+          hi = -Infinity;
+        for (const i of idx) {
+          lo = Math.min(lo, p.getY(i));
+          hi = Math.max(hi, p.getY(i));
+        }
+        assert.ok(hi > lo);
+        axisMin = lo;
+        axisScale = (g.boundingBox.max.y - g.boundingBox.min.y) / (hi - lo);
       }
       const map = new Map();
       for (const i of idx) {
         if (!map.has(i)) {
           map.set(i, positions.length / 3);
-          positions.push(p.getX(i), p.getY(i), p.getZ(i));
+          positions.push(
+            p.getX(i),
+            id === "074"
+              ? g.boundingBox.min.y + (p.getY(i) - axisMin) * axisScale
+              : p.getY(i),
+            p.getZ(i),
+          );
           normals.push(norm.getX(i), norm.getY(i), norm.getZ(i));
           for (const v of [
             tint.r * (c ? c.getX(i) : 1),
@@ -268,7 +451,7 @@ for (const [id, [title, e, n, yaw, ground, slab]] of Object.entries(
       sha256: digest,
     };
     console.log(id, tier, block.faces, block.bytes);
-    assert.ok(bytes.length <= 265000);
+    assert.ok(bytes.length <= 265000, id + " exceeds scenery byte budget");
     outputs.push([fname, bytes]);
     rec[tier] = block;
   }

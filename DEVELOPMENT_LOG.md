@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-29 - Museum and courtyard sculpture groups and two Duck studies
+
+Added [eight outdoor records](docs/uo-art.md#third-installation-and-duck-sculptures), bringing the viewer to 24. Music, mammoth and LLC groups use individual contacts and obstacles with shared base/detail downloads. Either LLC disc can trigger the detail upgrade. A verified replacement retires the old McKenzie standing stone. Its identity as Keeper is inferred. Lillis retains one existing drum and its plaques. Ford uses a single low disk with pavement fitted to the corrected grade. The Duck meshes are derived from user-supplied photos, with no image files or working projects published.
+
+The earlier 16 pairs are unchanged. Eight new bases total 273,940 bytes, with 1,426,532 bytes of optional detail. Verified the eight site views plus the second LLC disc, existing collision behavior and a two-failure Keeper fallback. Desktop and touch-emulated production Chrome loaded 611 buildings, 110 scenery blocks, all 24 bases and one targeted detail each. The local suite passed 255 unit and six browser checks, formatting and build. Release pending at entry time. Updated the local viewer override hash only.
+
 ## 2026-12-29 - Verified the second sculpture rollout
 
 [Pages deployed](https://github.com/williamQ96/open-campus-uo/actions/runs/52647749912) [25312f3](https://github.com/williamQ96/open-campus-uo/commit/25312f371887ab0bfaca563cdde6ba477f22ead0) from main. Desktop Chrome opened [Pegasus](https://williamq96.github.io/open-campus-uo/?art=045), and the touch viewport opened [Life Dugout](https://williamq96.github.io/open-campus-uo/?art=037). Both fetched all 16 bases, the respective close-up, 611 buildings without fallback and 110 scenery blocks. Neither session reported page or site response errors. Switching quality reused the desktop detail. Separate verification matched all 32 deployed tile hashes (2,823,672 bytes) plus the entry page and campus script. Reference-media CI passed. The full browser suite was still running at this check. This entry changes only the release records.

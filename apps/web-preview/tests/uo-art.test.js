@@ -4,7 +4,7 @@ import test from "node:test";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { PerspectiveCamera, Vector3, Box3 } from "three";
+import { Group, PerspectiveCamera, Vector3, Box3 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import sites from "../src/uo-art.json" with { type: "json" };
 import {
@@ -19,12 +19,27 @@ const bytes = (url) =>
   readFile(new URL("../public/scene/" + url, import.meta.url));
 test("campus sculpture tiles match their pins, world anchors, support elevations and LOD budgets", async () => {
   const loader = new GLTFLoader();
-  assert.equal(new Set(sites.map((s) => s.id)).size, 16);
-  for (const { id, e, n, ground, top, base, detail, mount } of sites) {
-    assert.equal(
-      segmentHitsBoxes([e, n], [e, n], sculptureBoxes, 0.42),
-      mount !== "roof",
-    );
+  assert.equal(new Set(sites.map((s) => s.id)).size, 24);
+  for (const {
+    id,
+    e,
+    n,
+    ground,
+    top,
+    base,
+    detail,
+    mount,
+    anchors,
+    apron,
+  } of sites) {
+    for (const anchor of anchors || [{ e, n }]) {
+      const point = [anchor.e, anchor.n];
+      assert.equal(
+        segmentHitsBoxes(point, point, sculptureBoxes, 0.42),
+        !mount,
+        id,
+      );
+    }
     assert.ok(detail.faces > base.faces && base.faces <= 2200);
     for (const block of [base, detail]) {
       const data = await bytes(block.url);
@@ -48,7 +63,7 @@ test("campus sculpture tiles match their pins, world anchors, support elevations
       assert.ok(
         Math.abs(b.max.y - top) < 0.015 &&
           b.min.y <= ground + 0.01 &&
-          b.min.y > ground - 0.14,
+          b.min.y > ground - (apron ? 1.1 : 0.14),
       );
       assert.deepEqual(
         [block.x, block.z],
@@ -172,4 +187,75 @@ test("Pegasus bears on the library peak and adds no pedestrian barrier below", a
   assert.deepEqual([vane.e, vane.n], pavilion.center_enu_m);
   assert.equal(vane.ground, pavilion.peak_z_m);
   assert.deepEqual(vane.boxes, []);
+});
+
+test("the garden stone survives failure and is retired only after the replacement loads", () => {
+  const { camera } = cameraAtSite(),
+    root = new Group(),
+    stone = new Group();
+  stone.name = "mckenzie-courtyard-standing-stone";
+  root.add(stone);
+  const art = createSculptures(camera, root),
+    block = art.blocks.find((b) => b.sculpture === "032" && b.tier === "base");
+  art.fail(block);
+  assert.equal(stone.parent, root);
+  assert.deepEqual(sites.find((s) => s.id === "032").boxes, []);
+  createSculptures(camera, root).install(block, {});
+  assert.equal(stone.parent, null);
+});
+test("both LLC discs independently request near detail and their intervening path stays open", () => {
+  const { camera, orbit } = cameraAtSite();
+  const site = sites.find((s) => s.id === "074");
+  const [a, b] = site.anchors;
+  assert.ok(Math.hypot(a.e - b.e, a.n - b.n) > 39);
+  const middle = [(a.e + b.e) / 2, (a.n + b.n) / 2];
+  assert.equal(segmentHitsBoxes(middle, middle, sculptureBoxes, 0.42), false);
+  for (const member of [a, b]) {
+    const art = createSculptures(camera);
+    assert.ok(focusSculpture("074-" + member.part, camera, orbit));
+    assert.equal(orbit.target.x, member.e);
+    assert.equal(orbit.target.z, -member.n);
+    art.install(
+      art.blocks.find((b) => b.sculpture === "074" && b.tier === "base"),
+      {},
+    );
+    assert.equal(art.update("smooth", true).sculpture, "074");
+  }
+  assert.equal(focusSculpture("074-C", camera, orbit), false);
+});
+test("Lillis uses one existing drum and Ford retains its single low platform", async () => {
+  const { thinker_duck: pad } = JSON.parse(
+    await readFile(
+      new URL(
+        "../../../data/metadata/east-thirteenth-west-gateway.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  const { e, n, ground, top, boxes } = sites.find((s) => s.id === "069");
+  const [w, south, east, north] = pad.base_enu_m;
+  assert.deepEqual([e, n], [(w + east) / 2, (north + south) / 2]);
+  assert.deepEqual(boxes, []);
+  assert.ok(Math.abs(top - ground + pad.height_m - 9 * 0.3048) < 0.001);
+  const ford = sites.find((s) => s.id === "066");
+  assert.ok(Math.abs(ford.top - ford.ground - 0.132 - 8 * 0.3048) < 0.001);
+  for (const lod of [ford.base, ford.detail]) {
+    const data = await bytes(lod.url);
+    const { scene } = await new GLTFLoader().parseAsync(
+      data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength),
+      "",
+    );
+    const { position } = scene.children[0].geometry.attributes;
+    const heights = [];
+    for (let i = 0; i < position.count; i++) {
+      const d = Math.hypot(
+        position.getX(i) - ford.e,
+        position.getZ(i) + ford.n,
+      );
+      if (d > 0.72 && d < 0.83) heights.push(position.getY(i));
+    }
+    assert.ok(heights.length > 0);
+    assert.ok(Math.abs(Math.max(...heights) - ford.ground - 0.132) < 0.04);
+  }
 });

@@ -6111,7 +6111,9 @@ try {
       yieldFrame,
     );
   const sculptures =
-    presentation && !campusScene.reviewMode ? createSculptures(camera) : null;
+    presentation && !campusScene.reviewMode
+      ? createSculptures(camera, model)
+      : null;
   if (
     sculptures &&
     view === "aerial" &&

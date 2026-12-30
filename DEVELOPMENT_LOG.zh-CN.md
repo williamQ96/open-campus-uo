@@ -6,6 +6,12 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-29 - 第三批六组雕塑与两件校鸭接入
+
+[新增八个室外条目](docs/uo-art.md#third-installation-and-duck-sculptures)，查看器共 24 组。音乐雕塑、猛犸和 LLC 圆盘按构件分别落地，碰撞范围分开，组内共用两个精度档。接近任一圆盘都可触发精模加载。McKenzie 原有立石仅在替换网格通过校验后退出，立石身份仍待核。Lillis 复用现有圆台和铭牌，Ford 保留一座低台并按校正地形补铺广场。校鸭以用户照片为参考，发布内容不含原图和工作工程。
+
+原有 16 组文件不变。八组新基础文件共 273,940 字节，可选近景共 1,426,532 字节。核对八处视角、第二块圆盘、碰撞和 Keeper 连续两次加载失败时的回退。桌面与模拟触屏 Chrome 均载入 611 栋建筑、110 个景观块、24 组基础模型和目标近景。255 个单元测试、6 个浏览器测试、格式和构建通过。记录时待发布，查看器只更新本地覆盖哈希。
+
 ## 2026-12-29 - 第二批雕塑线上验收
 
 [Pages 已部署](https://github.com/williamQ96/open-campus-uo/actions/runs/52647749912) main 上的 [25312f3](https://github.com/williamQ96/open-campus-uo/commit/25312f371887ab0bfaca563cdde6ba477f22ead0)。桌面 Chrome 直达 [Pegasus](https://williamq96.github.io/open-campus-uo/?art=045)，模拟触屏直达 [Life Dugout](https://williamq96.github.io/open-campus-uo/?art=037)。两次均加载 16 个基础模型、目标近景、611 栋建筑和 110 个景观分块。建筑无回退，无页面或站内响应异常。桌面切换画质复用精模。单独核对的 32 个线上分块共 2,823,672 字节，哈希全部一致，入口页面和校园脚本也与本地生产构建一致。参考媒体 CI 已通过，浏览器全量套件在核验时仍在运行。本次只追记发布记录。
