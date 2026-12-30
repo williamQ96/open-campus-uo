@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-29 - Second outdoor sculpture set
+
+Placed [eight more art studies](docs/uo-art.md#second-installation) with stable location links and 16 pinned base and close-up tiles. The original eight pairs are byte-identical. The new base tier totals 260,344 bytes. The existing view-prioritized scenery queue and quality controller manage all 16 works. Pegasus uses its shaft as the mounting pivot on the library roof, with no new barrier at street level. Life Dugout shows one vessel and column. Deadfall shows the upright piece. The placement table identifies estimates.
+
+Local checks passed for all eight viewpoints, all 252 unit tests, three targeted browser cases, formatting and the production build. Desktop and touch-emulated Chrome loaded 611 buildings, 110 landscape blocks and 16 base studies. Changing quality reused the downloaded detail. Pending Pages rollout at entry time. No viewer or pipeline pin change.
+
 ## 2026-12-29 - Verified the first sculpture release on Pages
 
 Remote main advanced to [a91c171](https://github.com/williamQ96/open-campus-uo/commit/a91c1718c71550a64fd050413169525a3fb3d9b2). [Deployment succeeded](https://github.com/williamQ96/open-campus-uo/actions/runs/52588002568). Desktop Chrome opened [Luna](https://williamq96.github.io/open-campus-uo/?art=038) at Auto/Fine. Touch emulation opened [Akbar’s Garden](https://williamq96.github.io/open-campus-uo/?art=005) at Auto/Balanced. Both loaded 611 buildings without fallback, 110 scenery blocks and all eight base pieces. The live page and script matched the production build. All 16 tile hashes matched in separate asset checks (1,279,092 bytes). No page or site response errors occurred. The desktop quality round trip reused the cached near mesh. The separate full browser CI job was still running at verification. This entry changes documentation only.

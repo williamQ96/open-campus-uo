@@ -19,9 +19,12 @@ const bytes = (url) =>
   readFile(new URL("../public/scene/" + url, import.meta.url));
 test("campus sculpture tiles match their pins, world anchors, support elevations and LOD budgets", async () => {
   const loader = new GLTFLoader();
-  assert.equal(new Set(sites.map((s) => s.id)).size, 8);
-  for (const { id, e, n, ground, top, base, detail } of sites) {
-    assert.ok(segmentHitsBoxes([e, n], [e, n], sculptureBoxes, 0.42));
+  assert.equal(new Set(sites.map((s) => s.id)).size, 16);
+  for (const { id, e, n, ground, top, base, detail, mount } of sites) {
+    assert.equal(
+      segmentHitsBoxes([e, n], [e, n], sculptureBoxes, 0.42),
+      mount !== "roof",
+    );
     assert.ok(detail.faces > base.faces && base.faces <= 2200);
     for (const block of [base, detail]) {
       const data = await bytes(block.url);
@@ -143,7 +146,7 @@ test("blocked detail retries once, preserves the installed model and completes o
   }
   assert.equal(complete, 1);
   assert.equal(calls.filter((url) => url.includes("038-detail")).length, 2);
-  assert.equal(mounted.filter((u) => u.includes("-base")).length, 8);
+  assert.equal(mounted.filter((u) => u.includes("-base")).length, sites.length);
   assert.equal(sculptures.state().failed.length, 1);
   assert.ok(mounted.some((s) => s.includes("071-detail")));
   focusSculpture("038", camera, orbit);
@@ -152,4 +155,21 @@ test("blocked detail retries once, preserves the installed model and completes o
     sculptures.state().sites.find((s) => s.id === "038").visible,
     "base",
   );
+});
+
+test("Pegasus bears on the library peak and adds no pedestrian barrier below", async () => {
+  const { western_pavilion: pavilion } = JSON.parse(
+    await readFile(
+      new URL(
+        "../../../data/metadata/knight-library-exterior.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  const vane = sites.find((s) => s.id === "045");
+  assert.equal(vane.mount, "roof");
+  assert.deepEqual([vane.e, vane.n], pavilion.center_enu_m);
+  assert.equal(vane.ground, pavilion.peak_z_m);
+  assert.deepEqual(vane.boxes, []);
 });

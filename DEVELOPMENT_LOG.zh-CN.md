@@ -6,6 +6,12 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-29 - 第二批室外雕塑接入
+
+新增[八件校园雕塑研究模型](docs/uo-art.md#second-installation)、直达链接和 16 个带哈希的基础与近景分块。第一批八组文件逐字节保持不变。新增基础模型共 260,344 字节，16 件均使用现有视角优先队列和自适应画质。Pegasus 按转轴对齐图书馆屋顶，地面不新增障碍。Life Dugout 展示一舟一柱，Deadfall 展示直立件。估算范围见定位表。
+
+逐件检查八处视角，252 个单元测试、3 个浏览器专项测试、格式和生产构建均通过。桌面及模拟触屏 Chrome 均加载 611 栋建筑、110 个景观块及 16 个基础模型，画质回切复用精模。记录时待 Pages 部署，未改查看器或管线上游版本锁。
+
 ## 2026-12-29 - 首批雕塑线上验收
 
 远端 main 快进至 [a91c171](https://github.com/williamQ96/open-campus-uo/commit/a91c1718c71550a64fd050413169525a3fb3d9b2)，[Pages 部署成功](https://github.com/williamQ96/open-campus-uo/actions/runs/52588002568)。桌面 Chrome 直达 [Luna](https://williamq96.github.io/open-campus-uo/?art=038)，自动选择精细档。触屏模拟直达 [Akbar’s Garden](https://williamq96.github.io/open-campus-uo/?art=005)，自动选择均衡档。两个视口均加载 611 栋建筑、110 个景观分块和 8 件基础雕塑，建筑无回退。线上页面及脚本与生产构建一致，单独请求的 16 个雕塑资源全部通过哈希核对，共 1,279,092 字节。未见页面或站内响应异常。桌面画质回切复用已缓存的精模。独立的浏览器全量 CI 在验收时仍在运行。本次仅追记文档。

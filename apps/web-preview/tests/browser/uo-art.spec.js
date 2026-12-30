@@ -24,7 +24,7 @@ test("Luna deep link keeps its base through a failed near mesh without blocking 
   expect(failed).toBe(2);
   expect(sceneryBlocks.failed).toEqual([]);
   expect(sceneryBlocks.shown).toBe(sceneryBlocks.total);
-  expect(sculptures.sites.filter((site) => site.base)).toHaveLength(8);
+  expect(sculptures.sites.filter((site) => site.base)).toHaveLength(16);
   expect(sculptures.sites.find((site) => site.id === "038").visible).toBe(
     "base",
   );
