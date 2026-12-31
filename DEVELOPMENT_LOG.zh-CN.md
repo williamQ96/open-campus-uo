@@ -6,6 +6,12 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-31 - 步道、室内与公共艺术上线复验
+
+[Pages 部署](https://github.com/williamQ96/open-campus-uo/actions/runs/52988133381)已发布 [966fda7](https://github.com/williamQ96/open-campus-uo/commit/966fda773413220802fd57d034e0f6400155c79e)。桌面 Chrome 和手机模拟均加载 611 栋建筑、110 个环境分块和 836 条分缝数据，没有建筑降级或站点请求错误。两次单次实测的彩色总览分别在 1.12 秒和 0.75 秒出现。桌面端核对了 48 个雕塑分块和 8 份新增艺术模型的下载摘要，并在 [Straub](https://williamq96.github.io/open-campus-uo/?interior=roof-5ded2bf0&interior_mode=visit) 从首层走到地下室再返回。手机模拟也打开了两类室内模型。
+
+本地 SwiftShader 超时的四项中，三项在 120 秒内通过。剩下的普通教室往返使用原断言单独复跑，约 150 秒通过，其中进入前等待室外资源全部载入耗时 63 秒。未改仓库测试时限。参考媒体检查通过，独立的全量浏览器检查仍在运行。本次仅补记验证结果。
+
 ## 2026-12-31 - 步道分缝、室内收边和八件公共艺术模型
 
 复核 11,500 个通过验收的细部，本地整合为 196 个室内楼层模型和 95 个步道分块。公开版仅采用 51 栋在追踪建筑各自最常用的压顶和踢脚线样式。楼层几何和房间记录留在本地。Straub 示意模型增加了车木楼梯立柱、分格护墙板和避开门套的收边，不能用于实际导航。

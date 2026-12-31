@@ -6,6 +6,12 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-31 - Verified paving, interiors and public art on Pages
+
+[Pages deployment](https://github.com/williamQ96/open-campus-uo/actions/runs/52988133381) published [966fda7](https://github.com/williamQ96/open-campus-uo/commit/966fda773413220802fd57d034e0f6400155c79e). Desktop Chrome and mobile emulation each loaded 611 buildings without fallback, 110 scenery blocks and the 836-joint layer without site errors. Their first coloured overviews appeared at 1.12 s and 0.75 s in these single runs. Desktop checks verified all 48 sculpture tiles and eight new art downloads, and traversed [Straub](https://williamq96.github.io/open-campus-uo/?interior=roof-5ded2bf0&interior_mode=visit) from 1F to B1 and back. Mobile also opened both interior templates.
+
+Three of the four local SwiftShader timeouts passed at 120 s. The remaining classroom round trip took about 150 s in a separate run with the same assertions. The trace spent 63 s waiting for outdoor streaming to finish before entry. No repository timeout changed. Reference media passed. The separate full browser job was still running. This follow-up only records results.
+
 ## 2026-12-31 - Paving, interior finishes and eight public art models
 
 Rechecked 11,500 accepted details. The local assemblies contain 196 interior floor models and 95 walkway blocks. The public viewer uses only the most frequent cap and skirting profiles per building across 51 tracked buildings. Floor geometry and room records stay in the local study. The illustrative Straub model now has turned stair posts, panelled walls and profiles that stop at the door casings. This model is unsuitable for wayfinding.
