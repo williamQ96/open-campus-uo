@@ -171,7 +171,7 @@ let buildings = [],
   focusCameraTarget = null,
   cameraTransition = null,
   selectedMapTarget = null;
-let facadeDetails;
+let facadeDetails, walkJoints;
 let campusReady = false,
   previewWalk = false,
   previewScene,
@@ -6222,6 +6222,7 @@ try {
     sceneryReveal?.update(now);
     sceneryStream?.update(now, reducedMotion.matches);
     facadeDetails?.update(now);
+    walkJoints?.update(quality.state().level, !$("#wireframe-setting").checked);
     if (canopy?.update()) canopy = null;
     if (!loading.hidden && progressiveBuildings) {
       const reveal = sceneryReveal?.state();
@@ -6302,6 +6303,17 @@ try {
       if (!Number.isFinite(resumeAt) && !selectedId && canResume)
         startTour("campus");
       if (!campusScene.reviewMode) {
+        import("./walk-joints.js")
+          .then(({ installWalkJoints }) => {
+            walkJoints = installWalkJoints(
+              scene,
+              camera,
+              presentation?.contextFog,
+            );
+          })
+          .catch((error) =>
+            console.warn("Optional paving joints unavailable.", error),
+          );
         import("./facade-details.js")
           .then(({ installFacadeDetails }) => {
             facadeDetails = installFacadeDetails({
@@ -6408,6 +6420,7 @@ try {
       ready: true,
       campusTime: campusTime(),
       facadeDetails: facadeDetails?.state(),
+      walkJoints: walkJoints?.state(),
       detailQueue: { ...detailQueue },
       progressiveBuildings: progressiveBuildings?.state(),
       progressiveTerrain: progressiveTerrain?.state(),

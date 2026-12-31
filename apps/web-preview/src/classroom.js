@@ -2,7 +2,8 @@
 // Original stylized teaching-room kit. Geometry is intentionally generic/inferred.
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-export function createClassroom() {
+import { classroomTrim, finishKit } from "./finish-kit.js";
+export function createClassroom(buildingId) {
   const root = new THREE.Group();
   root.name = "Generic classroom v1";
   root.userData = {
@@ -93,6 +94,8 @@ export function createClassroom() {
   // Open ceiling keeps the room readable in Overview; no unseen exterior world.
   for (const z of [-5, 0, 5])
     box("Soft ceiling fixture", 0, 4, z, 5, 0.12, 0.55, "cream");
+  const kit = finishKit(buildingId);
+  if (kit) classroomTrim(root, kit);
   root.updateMatrixWorld(true);
   // Keep the interactive exit separate; batch the static kit by material.
   for (const [name, material] of Object.entries(materials)) {

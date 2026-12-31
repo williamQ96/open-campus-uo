@@ -6,6 +6,7 @@ import { installTimePanel } from "./time-panel.js";
 import { installFrameProfile } from "./frame-profile.js";
 import { installRenderQuality } from "./render-quality.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { finishKit } from "./finish-kit.js";
 import { createClassroom } from "./classroom.js";
 import { createCharacter } from "./character.js";
 import { loadStudentFactory } from "./student.js";
@@ -42,7 +43,7 @@ scene.add(sun);
 const frameProfile = installFrameProfile();
 const studyKit = study ? await import("./straub-study.js") : null;
 const roomStart = frameProfile && performance.now();
-const room = study ? studyKit.createStraubStudy() : createClassroom();
+const room = study ? studyKit.createStraubStudy() : createClassroom(buildingId);
 const template = room.template ?? "classroom-v1";
 scene.add(room.root);
 frameProfile?.event("interior", roomStart, performance.now(), template);
@@ -476,6 +477,7 @@ window.__interior = {
     outsidePlayer: inspection ? snapshot?.player || null : null,
     nearExit,
     campusLoaded: false,
+    finishKit: Boolean(finishKit(buildingId)),
     roomMeshes: room.root.children.length,
     drawCalls: renderer.info.render.calls,
     quality: quality.state(),

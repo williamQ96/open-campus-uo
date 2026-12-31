@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Original, illustrative circulation study. The modeled stair and room fronts
 // are not surveyed. No research floor plans or private room data are bundled.
+import { finishKit, molding } from "./finish-kit.js";
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
@@ -152,6 +153,11 @@ function level(root, ceiling, lower) {
     floor,
     lower ? "B1 gallery" : "1F atrium",
   );
+  const trim = molding(
+    finishKit("roof-5ded2bf0"),
+    (geo, color) => piece(geo, color, 0, 0, 0),
+    0.96,
+  );
   const archZ = lower ? -5.8 : 5.8;
   // Terrazzo with perimeter inlays, joints, and a clear opening over the stair.
   for (const [x, z, w, d] of [
@@ -228,10 +234,44 @@ function level(root, ceiling, lower) {
     ]) {
       box(7.8 * s, 1.8, z, 6.4, 3.6, d, plaster);
       box(4.55 * s, 0.48, z, 0.12, 0.96, d, wainscot);
-      box(4.48 * s, 0.98, z, 0.12, 0.082, d, oak);
-      box(4.46 * s, 0.075, z, 0.15, 0.15, d, coal);
       box(4.51 * s, 3.42, z, 0.2, 0.18, d, ivory);
-      for (const dz of d > 6 ? [-3.8, 0, 3.8] : [0]) {
+      const doors = d > 6 ? [-3.8, 0, 3.8] : [0];
+      // Divide the uninterrupted wall into framed panels. Each opening
+      // interrupts both mouldings. Rails stop at the outer door casing.
+      let start = z - d / 2;
+      for (const stop of [...doors.map((dz) => z + dz - 0.72), z + d / 2]) {
+        const length = stop - start,
+          count = Math.ceil(length / 1.28),
+          span = length / count;
+        trim(s * 4.49, (start + stop) / 2, s === 1 ? Math.PI : 0, length);
+        for (const y of [0.136, 0.887])
+          box(4.477 * s, y, (start + stop) / 2, 0.026, 0.075, length, wainscot);
+        for (let i = 0; i < count; i++) {
+          const mid = start + span * (i + 0.5);
+          for (const end of [-1, 1])
+            box(
+              4.478 * s,
+              0.511,
+              mid + end * (span / 2 - 0.026),
+              0.024,
+              0.675,
+              0.052,
+              wainscot,
+            );
+          box(
+            4.484 * s,
+            0.511,
+            mid,
+            0.012,
+            0.607,
+            span - 0.17,
+            lower ? 0x395866 : 0x204b40,
+          );
+          box(4.474 * s, 0.798, mid, 0.01, 0.013, span - 0.17, bronze);
+        }
+        start = stop + 1.44;
+      }
+      for (const dz of doors) {
         box(4.46 * s, 1.22, z + dz, 0.18, 2.44, 1.44, accent);
         box(4.345 * s, 1.17, z + dz, 0.07, 2.34, 1.2, wood);
         box(4.3 * s, 1.7, z + dz, 0.06, 0.8, 0.8, coal);
@@ -386,7 +426,7 @@ export function createStraubStudy() {
     lower = level(root, ceiling, true);
   const stairs = new T.Group();
   root.add(stairs);
-  const { box, rod, finish } = maker(stairs, "Illustrative stair");
+  const { box, rod, piece, finish } = maker(stairs, "Illustrative stair");
   const n = 24,
     depth = (run * 2) / n,
     rise = -basementY / n;
@@ -402,7 +442,48 @@ export function createStraubStudy() {
     for (let j = 0; j <= n; j += 2) {
       const z = run - j * depth,
         y = stairHeight(z);
-      rod(x, y - 0.18, z, x, y + 1.03, z, 0.042, dark);
+      if (j === 0 || j === n) {
+        // Turned landing posts follow the actual stair rise on both floors.
+        const profile = [
+          [0, -0.05],
+          [0.093, -0.05],
+          [0.093, 0.12],
+          [0.074, 0.15],
+          [0.065, 0.24],
+          [0.052, 0.72],
+          [0.073, 0.78],
+          [0.073, 0.85],
+          [0.055, 0.89],
+          [0.075, 1.02],
+          [0.093, 1.065],
+          [0.093, 1.09],
+          [0.055, 1.115],
+          [0, 1.115],
+        ];
+        piece(
+          new T.LatheGeometry(
+            profile.map(([r, h]) => new T.Vector2(r, h)),
+            16,
+          ),
+          oak,
+          x,
+          y,
+          z,
+        );
+        for (const h of [0.12, 0.805, 1.078])
+          piece(
+            new T.CylinderGeometry(
+              h === 0.805 ? 0.079 : 0.096,
+              h === 0.805 ? 0.079 : 0.096,
+              0.022,
+              16,
+            ),
+            bronze,
+            x,
+            y + h,
+            z,
+          );
+      } else rod(x, y - 0.18, z, x, y + 1.03, z, 0.042, dark);
     }
     for (const y of [0.18, 0.62, 1.03])
       rod(

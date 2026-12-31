@@ -6,6 +6,14 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-31 - Paving, interior finishes and eight public art models
+
+Rechecked 11,500 accepted details. The local assemblies contain 196 interior floor models and 95 walkway blocks. The public viewer uses only the most frequent cap and skirting profiles per building across 51 tracked buildings. Floor geometry and room records stay in the local study. The illustrative Straub model now has turned stair posts, panelled walls and profiles that stop at the door casings. This model is unsuitable for wayfinding.
+
+The optional close-range layer follows 836 scored joints across verified paving, including 37 moved along their original segments. We held 138 without full support, 16 over discontinuities and 10 on roads. One draw at most covers the 15 / 24 / 36 m quality ranges. The [model library](https://williamq96.github.io/open-campus-uo/studies/#art-007) adds public art studies 007, 008, 048, 050, 065, 073, 078 and 079. Their mounting positions still need field calibration. No new placements or source photographs are included.
+
+Before publication, formatting, 257 unit tests and the production build passed. Chrome loaded 611 buildings and 110 scenery blocks at desktop and mobile sizes, checked eight art file digests on desktop and completed the two-way stair walk. Hardware Chrome passed all eight interior cases. Four software-rendered entrance tests exceeded the initial local 60 s limit. Pages verification is pending.
+
 ## 2026-12-29 - Verified all 24 sculpture records on Pages
 
 [Pages deployed](https://github.com/williamQ96/open-campus-uo/actions/runs/52656893133) [9d607cc](https://github.com/williamQ96/open-campus-uo/commit/9d607cc8ece022b6f1c0d1b522edd4cd243037cd) from main. Desktop Chrome opened [Thinker Duck](https://williamq96.github.io/open-campus-uo/?art=069) on Auto/Fine. Mobile emulation opened [Yell-O](https://williamq96.github.io/open-campus-uo/?art=066) on Auto/Balanced. Each session fetched 24 base tiles plus the target's detail and loaded 611 buildings without fallback and 110 scenery blocks. The desktop quality round trip reused the cached mesh. Page and site response error counts were zero. Separate checks matched all 48 tile hashes (4,524,144 bytes), the entry page and the campus script. Reference-media CI passed. The separate full browser suite was still running at verification. No assets changed in this follow-up.

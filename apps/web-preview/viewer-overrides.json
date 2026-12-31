@@ -29,7 +29,7 @@
     },
     "src/campus.js": {
       "upstream_sha256": "4bf2ff010dda83db26ce0907c5b3281edc08ee8bbb68d6848341646304532242",
-      "local_sha256": "4101b3e83f2798ee06f0ccaec8abdde7e4d91da0b4deda1102944af099bf610c",
+      "local_sha256": "6d9d2095a65254f131257b43ba3f552fec85814e25b7177f5f1accc651c0290b",
       "reason": "Sourced building identities, independent UO site replacements, verified context geometry, campus startup progress, and the Eugene sky profile. Paving-aligned campus activity and pinned wildlife. Paved endpoint access at the cemetery and Southwest Campus Green. East 18th pedestrian links to the Frohnmayer east drive. Inventory-based planting and ground cover along the western cemetery verge. Registered furnishings and grounds for the HEDCO courtyard. Register the source-pinned Oregon Hall southeast grounds and fixtures. Register the Mays memorial and the Science Green east walking approach. Connect the Cascade courtyard stair to the Volcanology west walk. Register the Pacific Hall walk and Cascade arch approach. Register Onyx Green grade, paths and planting islands. Register the Price Science Commons courtyard and overlook. Connect Onyx Green through the Onyx Bridge ground-level passage. Register the Science Green west walk and south glass enclosure. Register the Old Campus Quad paths and Class of 1893 marker. First-frame overview with a view-prioritized draining refinement queue. Viewport input and background building scope. Display the live camera pose in the campus HUD. Keep Overview panning horizontal. Register the Knight terrace, curved garden stairs and Gerlinger south walk. Render ready exterior models independently while the remaining pinned review packages load. Retain provisional ground during the view-ordered final landscape reveal. Register Glenn Starlin courtyard paving and fixture collisions. Register the Hayward Field 3 apron and University Hall Walk. Report distinct named terrain and walkable meshes in the viewer diagnostic. Allow the cemetery package to register the ninth GAR paving bounds box. Apply the Student Recreation Center fountain source-pinned terrain grid cut while retaining the East 15th walkable paving. Allow the SRC north approaches to register up to 16 authored paths. Register the East 15th north sidewalk and source-pinned Unthank terrain cut. Register the Bean south stairs, East 15th sidewalk and Moss approach. Register the Moss Street corridor, its campus cross-path and both street junctions. Carry the opening context haze through the campus model and scenery reveal. Register the Memorial Square paving and support, Science Walk and Deschutes Bridge, and campus tree memorials. Pace UO loading, warm the real scene in frame slices and preserve the orbit during handoff. Connect riding to movement, touch, camera and progressive loading. Load locally verified exterior finishes by source hash. Start a cancellable UO campus orbit after loading and frame explicit building selections. Use the tested Straub west approach, cancel pending route search and expose Eugene time for diagnostics. Capture raw frame intervals and measured installation spans with opt-in diagnostics. Group compatible static geometry after loading and resume idle tours after 15 seconds. Apply the shared adaptive resolution policy after loading and retain manual settings. Show live Eugene time and pause player input in the time panel. Build pedestrian routes only on installed site paving and reuse scene ground samples."
     },
     "src/building-card.js": {
@@ -59,7 +59,7 @@
     },
     "src/interior-app.js": {
       "upstream_sha256": "827c310db77b4c26f28a66940e103c66013ca996c2e63b93a8956c7e1632485a",
-      "local_sha256": "7f122aaef982246c41d5ce5b200185f434b22d29cc99cab7341c211016358f98",
+      "local_sha256": "29d1322f1413adaecfd406a067e4578b5aec610d6a41198a7da09e839e015d6f",
       "reason": "Updated default and run movement speeds and animation thresholds Expose the same Eugene calendar across indoor and outdoor diagnostics. Record separate interior timing samples when perf is enabled. Load the separate illustrative Straub two-floor walk and cutaway. Share render quality with the campus while preserving the current floor and view. Allow time preview inside a building and preserve it across visits."
     },
     "src/touch.js": {
@@ -141,6 +141,11 @@
       "upstream_sha256": "00569933fd2aee1be41416183c6c4fd2e4116cb55a21e59e4ee2209d62497c64",
       "reason": "Require lateral room for detours on the active paving.",
       "local_sha256": "2fca385e5fe052c147b97a5fe6dfe06b7def9d7944ab6be8df9b1e691445dd48"
+    },
+    "src/classroom.js": {
+      "upstream_sha256": "41bab66f10c5bb5df5d424d4a1278e70cce9167641538426cb53acad077567d4",
+      "local_sha256": "0333f489998c8b3631e18432f4ca76823e7efc835b87869c057ec1d06b1f7c18",
+      "reason": "Apply inferred UO finish profiles without changing generic classroom navigation."
     }
   },
   "outputs": {
