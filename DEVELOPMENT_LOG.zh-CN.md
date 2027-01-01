@@ -6,6 +6,14 @@
 
 上游仅记录可复用的方法、算法、接口和验证实践，见[方法论日志](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.zh-CN.md)，本地文件位于相邻上游仓库。下游开发日志、校园专属更新记录不复制进上游。发布与部署状态见下方最新记录。
 
+## 2026-12-31 - 校园环境与停车场上线复验
+
+[Pages 部署 53073195796](https://github.com/williamQ96/open-campus-uo/actions/runs/53073195796) 已将 [b140f16](https://github.com/williamQ96/open-campus-uo/commit/b140f1654e2cd3f35730ac0d2c5c3562a6ffb33a) 发布到[线上校园](https://williamq96.github.io/open-campus-uo/)。本次包含下方记录的 8 栋建筑细化、Old Campus 和 Carson 景观、昼夜四季、分时人流及全图地表与停车场。
+
+桌面 Chrome 和手机模拟各自核对 611 个建筑 ID，其中 84 栋追踪、527 栋作为背景，均无回退。两端全部完成 170 项细节任务、110 个原环境分块、24 个绿化分块，保留 78 项原有立面处理并应用 8 栋新细化。两端各 39 个线上文件与本地生产包 SHA-256 一致。调试缓存淘汰较大的校园 GLB 后，另从线上读取文件核对哈希。未出现站点请求失败或页面异常。
+
+实测新增 2,691 个推算车位，复用 157 个已有划线位置。开启、关闭、恢复校园活动后，停放车辆碰撞数量依次为桌面 446 / 0 / 446、手机模拟 223 / 0 / 223。正午预览分别有 120 和 60 人。桌面另核验 HEDCO、夜间 445 处亮灯、四季与无季节切换。证据见本机 `opencampus-hourly/release-b140f16/live-verified.json` 和对应截图。上述为线上场景模拟值，未测实体手机或实际停车容量。
+
 ## 2026-12-31 - 全图地表、道路标线与停车场（本地）
 
 为 2 × 2 公里的 Eugene 场景及周边街区生成地表分区图，补齐原先大片单一绿色的空白。OpenStreetMap 数据中识别出 150 个地面停车区域、719 段道路和服务车道、1,032 个步行骑行要素、473 处绿地或活动场地。保留已有广场、庭院、花园、水域和局部精细铺装。界面标注 OpenStreetMap 贡献者，About 提供 ODbL 派生数据下载。详见[地表来源与重建说明](docs/ground-cover.md)。

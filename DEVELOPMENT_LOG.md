@@ -6,6 +6,14 @@ This log belongs only to **Open Campus: UO**. Update it alongside each project c
 
 Reusable methods, algorithms, contracts and validation practices belong in the upstream [methodology log](https://github.com/williamQ96/open-geospatial-to-3d-reconstruction-pipeline/blob/main/METHODOLOGY_LOG.md). Do not copy this campus development log or campus-specific release notes into upstream. The methodology log is maintained in the separate upstream repository.
 
+## 2026-12-31 - Published the campus environment and verified parking on Pages
+
+[Pages run 53073195796](https://github.com/williamQ96/open-campus-uo/actions/runs/53073195796) deployed [b140f16](https://github.com/williamQ96/open-campus-uo/commit/b140f1654e2cd3f35730ac0d2c5c3562a6ffb33a) to the [public map](https://williamq96.github.io/open-campus-uo/). This release includes the eight exterior refinements, Old Campus and Carson landscapes, daylight and seasons, time-based foot traffic and the campus ground and parking layers documented below.
+
+Fresh Chrome desktop and phone-emulated sessions each matched all 611 building IDs (84 tracked, 527 background), with no fallback. Both completed 170 detail tasks, 110 scenery blocks, 24 planting blocks, the 78 previous finishes and all eight new exteriors. Each verified 39 deployed files against local production SHA-256 digests. The larger campus GLB was fetched separately for hashing after DevTools evicted the response. Neither run reported a site request failure or page error.
+
+The map displayed 2,691 inferred bays and reused 157 marked positions. Parked vehicle collision counts followed activity on / off / restored at 446 / 0 / 446 on desktop and 223 / 0 / 223 in phone emulation. The noon preview reached 120 and 60 people respectively. Desktop also checked HEDCO, 445 active lights at night, all four seasons and the neutral setting. Evidence is stored locally in `opencampus-hourly/release-b140f16/live-verified.json` and matching screenshots. These observations cover the deployed viewer, not physical parking capacity or a physical phone test.
+
 ## 2026-12-31 - Ground cover, lane paint and parking across the complete scene (local)
 
 Replaced the uniform green fallback across the 2 × 2 km Eugene map, including surrounding streets, with locally generated terrain masks. The [ground sources and rebuild notes](docs/ground-cover.md) distinguish mapped features from estimates. The OpenStreetMap extract identifies 150 surface parking areas, 719 street and service ways, 1,032 walking and cycling features and 473 green or recreation parcels. The map credits OpenStreetMap contributors and offers the adapted ODbL data in About. Existing plaza, court, garden, water and site materials remain in place.
