@@ -1,0 +1,192 @@
+.environment {
+  position: absolute;
+  z-index: 6;
+  right: 30px;
+  top: 194px;
+  pointer-events: auto;
+  touch-action: manipulation;
+  user-select: none;
+  color: #204c40;
+}
+.environment [hidden] {
+  display: none !important;
+}
+.environment button {
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  border-radius: 3px;
+  min-width: 0;
+  font: inherit;
+}
+.environment svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.environment .env-open,
+#environment-options {
+  background: #f8f8f2fc;
+  border: 1px solid #fff;
+  box-shadow: 0 6px 22px #17382d19;
+  border-radius: 5px;
+}
+.environment .env-open {
+  height: 44px;
+  width: 44px;
+}
+.environment #environment-options {
+  padding: 6px 9px 9px;
+  width: 252px;
+  font-size: 13px;
+}
+.env-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 4px;
+  min-height: 28px;
+}
+.env-head strong {
+  font-weight: 600;
+  font-size: 13px;
+}
+.env-head button {
+  width: 32px;
+  height: 30px;
+}
+.env-light,
+.env-season {
+  display: grid;
+  gap: 3px;
+}
+.env-light {
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  background: #dce6de;
+  margin-block: 3px 7px;
+  border-radius: 4px;
+}
+.env-light button {
+  height: 35px;
+  font-weight: 600;
+}
+.env-season {
+  grid-template-columns: repeat(5, 1fr);
+}
+.env-season button {
+  flex-direction: column;
+  gap: 4px;
+  min-height: 48px;
+  font-size: 11px;
+}
+.env-season button:nth-child(2) svg {
+  color: #a24059;
+}
+.env-season button:nth-child(3) svg {
+  color: #ae6500;
+}
+.env-season button:nth-child(4) svg {
+  color: #b44928;
+}
+.env-season button:nth-child(5) svg {
+  color: #276895;
+}
+.environment button:hover {
+  background: #deebe2;
+}
+.environment button[aria-pressed="true"] {
+  color: #fff;
+  background: #204b3e;
+}
+.environment button[aria-pressed="true"] svg {
+  color: inherit;
+}
+.environment button:focus-visible {
+  outline: 2px solid #bb883d;
+  outline-offset: 1px;
+}
+#viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(0, 3, 12, var(--night-veil, 0));
+}
+@media (max-width: 1000px), (max-height: 665px), (pointer: coarse) {
+  .environment {
+    right: max(12px, env(safe-area-inset-right));
+    top: 177px;
+  }
+  .env-light button {
+    min-height: 42px;
+  }
+  .environment .env-head button {
+    height: 36px;
+    width: 40px;
+  }
+}
+@media (max-width: 640px) {
+  .environment {
+    top: calc(256px + env(safe-area-inset-top, 0px));
+  }
+}
+@media (max-height: 565px) {
+  .environment {
+    top: 95px;
+  }
+  .environment #environment-options {
+    max-height: calc(100dvh - 108px);
+    overflow-y: auto;
+  }
+}
+.directions-visible .environment,
+#app[data-dead="true"] .environment {
+  display: none;
+}
+#app.after-dark .brand-logo {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 3px #111c2b);
+}
+#app.after-dark
+  :is(
+    .settings-button,
+    .compass,
+    .position-readout,
+    .campus-wordmark,
+    .control-hint
+  ) {
+  color: #f8f8f0;
+  text-shadow:
+    0 1px 5px #070e20,
+    0 0 12px #000;
+}
+#app.after-dark .control-hint kbd {
+  border-color: #f1f4fd60;
+}
+#app.after-dark .status-dot {
+  background: #9ce5bc;
+}
+#app.after-dark :is(.masthead, .controls-bar) {
+  border-color: #edf6fb40;
+}
+#app.after-dark .building-label:not(:hover):not([aria-pressed="true"]) {
+  background: #122338db;
+  border-color: #ffffff6b;
+  color: #fdf6e7;
+  box-shadow: 0 1px 4px #0002;
+}
+@media (min-width: 641px) {
+  #app.after-dark .reset-button {
+    color: #fff;
+    text-shadow: 0 1px 5px #071121;
+  }
+}
+@media (max-height: 500px) and (pointer: coarse) {
+  .environment {
+    top: 94px;
+    right: 72px;
+  }
+}

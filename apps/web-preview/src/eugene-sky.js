@@ -144,9 +144,19 @@ export function createEugeneSky(scene) {
   root.add(dome, clouds);
   scene.add(root);
 
+  const night = new THREE.Color(0x233761),
+    dusk = new THREE.Color(0xffbf9d),
+    winter = new THREE.Color(0xcddbe7);
   let previousTime = 0;
   let previouslyReduced = false;
   return {
+    setLight(darkness, twilight, snow) {
+      material.color
+        .setHex(0xffffff)
+        .lerp(winter, snow)
+        .lerp(dusk, 0.79 * twilight)
+        .lerp(night, darkness);
+    },
     update(camera, time, reduced = false) {
       root.position.copy(camera.position);
       if (!reduced && !previouslyReduced) {

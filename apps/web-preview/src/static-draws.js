@@ -35,7 +35,13 @@ function bucket(mesh) {
     !g.index ||
     g.drawRange.start !== 0 ||
     g.drawRange.count < g.index.count ||
-    g.attributes.position.count > maxSourceVertices
+    // Keep formerly eligible site meshes in the same batching path when
+    // the verified finish layer appends panels. The upload cap still applies.
+    (g.attributes.position.count > maxSourceVertices &&
+      !(
+        g.userData.finishSourceVertices <= maxSourceVertices &&
+        g.attributes.position.count <= 96000
+      ))
   )
     return;
   const shader = m.customProgramCacheKey();

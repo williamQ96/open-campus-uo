@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
+import { addSeasonalMaterial } from "./scene-light.js";
+import { applyGroundCover, surfaceKind } from "./ground-cover.js";
+import { installGroves } from "./campus-groves.js";
 import { applyFinishes } from "./finish-atlas.js";
 // Optional authored art layer. It never rewrites the measured scene manifest.
 import * as THREE from "three";
@@ -755,6 +758,16 @@ export async function loadPresentation(
         );
     }
   }
+  const groves =
+    scenery && foundationGrade
+      ? await installGroves(
+          gltf.scene,
+          base,
+          installedReviews,
+          config.landcover_l2.sha256,
+        )
+      : [];
+  for (const area of groves) siteSurfaces.push(area.height);
   const pilotTreeClips = installedReviews
     .map(({ clipPilotTrees }) => clipPilotTrees)
     .filter(Boolean);
@@ -835,6 +848,7 @@ export async function loadPresentation(
     contextRoofHeights: contextRoofRefinements?.heights,
     contextBuildingRecords: contextRoofRefinements?.changedRecords,
     registeredPilotTrees,
+    groves,
     scenery,
     refinedPilotTrees: pilotTrees?.visible ?? 0,
     pilotTreeSha: pilotTrees?.sha256,
@@ -905,6 +919,16 @@ export function createPresentation(
       ? original.map(toToon)
       : toToon(original);
     for (const material of [original, toon].flat()) {
+      const seasonalKind =
+        object.name === "context-trees-rebuilt"
+          ? "vegetation"
+          : object.userData.asset_kind;
+      addSeasonalMaterial(
+        material,
+        seasonalKind,
+        Boolean(object.userData.lawn_tone) ||
+          object.userData.surface_layer === "foundation",
+      );
       contextFog?.apply(material, object.userData.context_haze_weight);
       if (object.userData.lawn_tone)
         applyLawnTone(material, object.userData.lawn_tone);
@@ -912,6 +936,7 @@ export function createPresentation(
         applyPavingJoints(material, object.userData.paving_joints);
       if (object.userData.surface_grain)
         applySurfaceGrain(material, object.userData.surface_grain);
+      applyGroundCover(material, surfaceKind(object));
     }
     materials.push({ object, original, toon });
     object.material = toonEnabled ? toon : original;

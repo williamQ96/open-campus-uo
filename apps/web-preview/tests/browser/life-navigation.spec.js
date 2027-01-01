@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { atNoon } from "./peak-activity.js";
 async function ready(page) {
   await page.goto("/");
   await page.waitForFunction(() => window.__campus?.getState().ready);
@@ -18,6 +19,7 @@ const state = (page) => page.evaluate(() => window.__campus.getState());
 test("rigged hero, four density levels, wildlife and clean-map collision removal", async ({
   page,
 }) => {
+  await atNoon(page);
   await ready(page);
   const before = await state(page);
   expect(before.riggedHero).toBe(true);

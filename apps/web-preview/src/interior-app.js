@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { installWorldLifecycle } from "./world-lifecycle.js";
 import { campusTime } from "./campus-time.js";
+import { createLighting } from "./scene-light.js";
 import { installTimePanel } from "./time-panel.js";
 import { installFrameProfile } from "./frame-profile.js";
 import { installRenderQuality } from "./render-quality.js";
@@ -331,7 +332,11 @@ if (character) character.root.rotation.y = yaw + Math.PI;
 document.querySelector("#room-loading").hidden = true;
 setView(inspection ? "aerial" : snapshot?.view === "third" ? "third" : "first");
 viewport.focus();
+const roomLight = createLighting(scene, document.getElementById("app"), {
+  indoor: true,
+});
 renderer.setAnimationLoop((now) => {
+  roomLight(now, campusTime(), "none", reduced.matches);
   const dt = Math.min((now - last) / 1000 || 0, 0.08);
   last = now;
   time += dt;

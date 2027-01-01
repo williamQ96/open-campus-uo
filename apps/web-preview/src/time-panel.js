@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 import { campusTime, campusTimeline, previewRates } from "./campus-time.js";
+import { daylight } from "./daylight.js";
 import "./time-panel.css";
 
 const key = "opencampus:timeline:v1";
 
-export function installTimePanel(host, { indoor = false, onOpen } = {}) {
+export function installTimePanel(
+  host,
+  { indoor = false, onOpen, getPeople } = {},
+) {
   const trigger = document.createElement("button");
   trigger.type = "button";
   trigger.className = indoor
@@ -38,7 +42,8 @@ export function installTimePanel(host, { indoor = false, onOpen } = {}) {
       <label>Local time<input type="time" required step="60" /></label>
     </div>
     <fieldset><legend>Preview speed</legend>${previewRates.map((rate) => `<label><input type="radio" name="rate" value="${rate}"/><span>${rate}×</span></label>`).join("")}</fieldset>
-    <p class="time-note">Preview the campus clock. Walking speed and daylight stay unchanged.</p>
+    ${indoor ? "" : '<p class="time-note" id="campus-population" hidden></p>'}
+    <p class="time-note">Lighting follows Eugene time. Preview speed changes the clock, not how fast you walk.</p>
     <p role="status"></p>
     <div class="time-actions"><button type="button" class="time-live">Back to live</button><button type="submit">Start preview</button></div>
   </form>`;
@@ -49,10 +54,21 @@ export function installTimePanel(host, { indoor = false, onOpen } = {}) {
     time = find('[type="time"]');
   const message = find('[role="status"]'),
     current = trigger.querySelector(".time-current");
-  try {
-    campusTimeline.restore(JSON.parse(sessionStorage.getItem(key)));
-  } catch {
+  const returning = new URLSearchParams(location.search).get("return") === "1";
+  // A fresh outdoor visit always opens in daylight. A trip through an
+  // interior preserves a deliberately selected preview or live clock.
+  if (indoor || returning) {
+    try {
+      campusTimeline.restore(JSON.parse(sessionStorage.getItem(key)));
+    } catch {
+      campusTimeline.live();
+    }
+  } else {
     campusTimeline.live();
+    const now = campusTime();
+    if (now.date && daylight(now).night > 0)
+      campusTimeline.select(now.date, "12:00", 1);
+    save();
   }
   function save() {
     const snapshot = campusTimeline.snapshot();
@@ -90,6 +106,15 @@ export function installTimePanel(host, { indoor = false, onOpen } = {}) {
     find("small").textContent = c.date
       ? c.weekday + " · " + c.date + " · Pacific time"
       : "Eugene time zone unavailable";
+    const people = getPeople?.();
+    if (Number.isInteger(people)) {
+      const row = find("#campus-population");
+      row.hidden = false;
+      row.textContent =
+        people +
+        (people === 1 ? " person" : " people") +
+        " on campus · Busier from 8 am, quieter after 6 pm.";
+    }
     find(".time-live").disabled = !preview;
     find('[type="submit"]').disabled = !c.date;
     find('[type="submit"]').textContent = preview
@@ -109,9 +134,21 @@ export function installTimePanel(host, { indoor = false, onOpen } = {}) {
     panel.showModal();
     sync();
   }
+  panel.addEventListener("campus-preset", ({ detail }) => {
+    if (!["12:00", "23:00"].includes(detail)) return;
+    campusTimeline.select(campusTime().date, detail, 1);
+    save();
+    sync();
+  });
   trigger.addEventListener("click", openClock);
   shortcut?.addEventListener("click", openClock);
-  find(".time-close").onclick = () => panel.close();
+  find(".time-close").onclick = () => {
+    panel.close();
+    // A native dialog returns focus to its button until the asynchronous
+    // close event. Route the very next movement key to the room instead.
+    if (indoor)
+      document.getElementById("viewport")?.focus({ preventScroll: true });
+  };
   form.onsubmit = (event) => {
     event.preventDefault();
     if (

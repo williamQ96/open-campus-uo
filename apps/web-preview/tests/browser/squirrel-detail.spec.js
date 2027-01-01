@@ -1,8 +1,10 @@
 import { test, expect } from "@playwright/test";
+import { atNoon } from "./peak-activity.js";
 
 test("campus squirrels use the articulated asset and recover from damaged bytes", async ({
   page,
 }) => {
+  await atNoon(page);
   const legacy = "/animals/campus-squirrel.glb";
   const replacement = "/animals/campus-squirrel-l2.glb";
   const requests = [];
@@ -31,6 +33,7 @@ test("campus squirrels use the articulated asset and recover from damaged bytes"
 test("squirrel accents preserve source body, shared material batching and campus budget", async ({
   page,
 }) => {
+  await atNoon(page);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");

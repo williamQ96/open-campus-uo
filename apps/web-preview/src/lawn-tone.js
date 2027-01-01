@@ -87,6 +87,11 @@ export function applyLawnTone(material, style) {
       float lawnB=cos(lawnWorld.z*.11+sin(lawnWorld.x*.041));
       float lawnTone=lawnA*lawnB;
       float lawnFade=1.0-smoothstep(1.0,8.0,max(fwidth(lawnWorld.x),fwidth(lawnWorld.z)));
+      // The extension ends at N 80 here. Fade it to the adjoining
+      // foundation lawn (#91b66f in linear RGB) before the mesh boundary.
+      vec2 seam = abs(lawnWorld.xz - vec2(-407.0,-80.0)) - vec2(38.0,2.0);
+      float blend = 1.0 - smoothstep(0.0,16.0,max(seam.x,seam.y));
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.28315,.46778,.15896), blend);
       diffuseColor.rgb*=1.0+${style.strength.toFixed(4)}*lawnTone*lawnFade;`,
     );
   };

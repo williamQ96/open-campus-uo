@@ -1,0 +1,77 @@
+{
+  "file": "uo-envelopes-b50315fce06a.bin",
+  "sha": "b50315fce06ae818f2f5bab7048b2b0bc7a0250b6036e73428899a66caece26b",
+  "bytes": 3801392,
+  "buildings": {
+    "roof-6684e091": {
+      "sha": "98b73be35332374cd1f46a9ed45e6e00290f0aa2dc98e11bc2d382b38a246cbd",
+      "offset": 0,
+      "quads": 11034,
+      "walls": 48,
+      "lights": 403,
+      "roof_fields": 18,
+      "roof_groups": 15
+    },
+    "roof-f0b575d6": {
+      "sha": "aa33d00d381f690c7bea3bcf8b740186d707950d0d9bc89cbd2cbb59cdb810c2",
+      "offset": 1235808,
+      "quads": 2313,
+      "walls": 14,
+      "lights": 44,
+      "roof_fields": 4,
+      "roof_groups": 4
+    },
+    "roof-16751515": {
+      "sha": "c22a94e235b12748e1dffc689f44b73118918c041d9b2cd4e91da5ce79ca9a63",
+      "offset": 1494864,
+      "quads": 2183,
+      "walls": 16,
+      "blind_bays": 46,
+      "roof_fields": 7,
+      "roof_groups": 2
+    },
+    "roof-e4a5429f": {
+      "sha": "977517831ca5bab81df733063037be32930467cedfc18059f1c0c00ce98bc3cb",
+      "offset": 1739360,
+      "quads": 6086,
+      "walls": 42,
+      "lights": 228,
+      "roof_fields": 18,
+      "roof_groups": 6
+    },
+    "roof-a5ff3d5a": {
+      "sha": "96d66bbde7a44bbcb2e0aa7551cb20ffee9ef8ef56612bc021acdf5d9356db2c",
+      "offset": 2420992,
+      "quads": 3433,
+      "walls": 24,
+      "lights": 72,
+      "roof_fields": 14,
+      "roof_groups": 11
+    },
+    "roof-af9a4442": {
+      "sha": "96d66bbde7a44bbcb2e0aa7551cb20ffee9ef8ef56612bc021acdf5d9356db2c",
+      "offset": 2805488,
+      "quads": 4380,
+      "walls": 32,
+      "lights": 111,
+      "roof_fields": 12,
+      "roof_groups": 10
+    },
+    "roof-a55aea46": {
+      "sha": "61b9a364b46f530c7b9c7f0892eff102f8ed535acbf799dcec4d30e96b95cd81",
+      "offset": 3296048,
+      "quads": 1352,
+      "walls": 9,
+      "roof_fields": 8
+    },
+    "roof-266f13fd": {
+      "sha": "327eedcee5ec9f06d46455b98b82017fb31f4dafdf06b40fc0e8bca6c2c7b684",
+      "offset": 3447472,
+      "quads": 3160,
+      "walls": 15,
+      "lights": 77,
+      "roof_fields": 12,
+      "roof_groups": 10
+    }
+  }
+}

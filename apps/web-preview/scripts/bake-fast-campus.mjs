@@ -22,6 +22,9 @@ let result;
 try {
   const page = await browser.newPage();
   page.on("pageerror", console.error);
+  await page.addInitScript(() => {
+    Date.now = () => Date.parse("2026-07-16T19:00:00Z");
+  });
   for (const [file, token, hook] of [
     [
       "campus",
@@ -51,6 +54,14 @@ try {
     null,
     { timeout: 120000 },
   );
+  // Let the full ground mask settle before rendering the flat overview.
+  // Keep dynamic parking and its collision bodies out of the baked scene.
+  await page.waitForFunction(
+    () => window.__campus.getState().groundCover?.painted > 0,
+    null,
+    { timeout: 30000 },
+  );
+  await page.waitForTimeout(500);
   result = await page.evaluate(
     (ids) => {
       const {

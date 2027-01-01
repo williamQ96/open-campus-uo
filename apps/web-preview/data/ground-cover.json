@@ -1,0 +1,40 @@
+{
+  "source": {
+    "url": "grounds/uo-surfaces.json",
+    "sha256": "ec0646d5a6afeb3b6fe865623f8e16f85085fcd66a8a2c62d3714c6c93aa0a5e",
+    "bytes": 512384
+  },
+  "features": 2586,
+  "parking": 150,
+  "parkingAreaM2": 147991,
+  "streets": 719,
+  "walks": 1032,
+  "pathsAreaM2": 164921,
+  "planting": 473,
+  "crossings": 123,
+  "desktop": {
+    "url": "grounds/surfaces.webp",
+    "sha256": "f8208ccfa9a3839f6ea6d6bd717ce37bc3c90d443dc0850c3d8770d987d99f78",
+    "bytes": 908208,
+    "size": 3072
+  },
+  "mobile": {
+    "url": "grounds/surfaces-mobile.webp",
+    "sha256": "9f043f820ea5edfa2a73fc8db31fe2ac2812e27e05be2a2b1375d68e3fbb267d",
+    "bytes": 526466,
+    "size": 2048
+  },
+  "layout": {
+    "url": "grounds/bays.json",
+    "sha256": "2b945b2219af34af4d26ecf9c3514667755f5ceaee33c13496a1b40722c3594b",
+    "bytes": 178532,
+    "paint": 2172,
+    "bays": 2691,
+    "lots": 97
+  },
+  "siteBays": {
+    "url": "grounds/site-bays.json",
+    "sha256": "b53da4ccb41eb46d466f439eafc8d55f636055fa86bb094a7d64948eae85e2d1",
+    "bytes": 4815
+  }
+}

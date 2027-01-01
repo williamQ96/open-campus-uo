@@ -83,3 +83,32 @@ test("glass, differing fog weights, custom shaders and nonidentity transforms st
   assert.equal(grouped.state().meshes, 0);
   assert.ok(root.children.every((x) => x.material.visible));
 });
+
+test("large site meshes stay independent unless verified detail grew a batchable source", () => {
+  const root = new T.Group();
+  function panel(source) {
+    const object = mesh();
+    const geo = object.geometry;
+    // Grow the buffers past the single-source threshold while keeping indices valid.
+    for (const [key, attr] of Object.entries(geo.attributes)) {
+      const a = new Float32Array(66000 * attr.itemSize);
+      a.set(attr.array);
+      geo.setAttribute(key, new T.BufferAttribute(a, attr.itemSize));
+    }
+    if (source) geo.userData.finishSourceVertices = source;
+    root.add(object);
+    return object;
+  }
+  const enhanced = panel(48000),
+    unmarked = panel(),
+    tooLarge = panel(60000);
+  root.add(mesh());
+  const group = createStaticDraws(root);
+  group.update(true, false);
+  assert.equal(group.state().meshes, 2);
+  assert.equal(enhanced.material.visible, false);
+  assert.equal(unmarked.material.visible, true);
+  assert.equal(tooLarge.material.visible, true);
+  group.update(false, false);
+  assert.equal(enhanced.material.visible, true);
+});

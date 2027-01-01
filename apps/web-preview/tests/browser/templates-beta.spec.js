@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
+import { atNoon } from "./peak-activity.js";
 const state = (page) => page.evaluate(() => __campus.getState());
 async function ready(page) {
+  await atNoon(page);
   await page.goto("/");
   await page.waitForFunction(() => window.__campus?.getState().ready);
 }

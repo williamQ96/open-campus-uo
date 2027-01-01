@@ -23,3 +23,10 @@ Music (2026-12-16): A Walk Down 13th, Open Campus contributors, CC BY 4.0.
 Previous track: Overworld (BGM), IntelligentGene / Another Page Studio, CC0-1.0.
 Original synthesized footstep WAV: Open Campus contributors, dedicated to CC0-1.0.
 Provenance: data/asset-sources/campus-life/sources.json and README.md.
+
+Campus surface map and derived parking layout (2026-12-31):
+© OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+Open Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+Adapted data and query: apps/web-preview/public/scene/grounds/uo-surfaces.json
+Derived layout: apps/web-preview/public/scene/grounds/bays.json
+Methods, original site data and limitations: docs/ground-cover.md

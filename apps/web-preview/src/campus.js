@@ -1,5 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
+import {
+  loadCover,
+  creditGround,
+  applyGroundCover,
+  surfaceKind,
+} from "./ground-cover.js";
+import { appendGroves } from "./campus-groves.js";
 import { finishState } from "./finish-atlas.js";
+import { createLighting } from "./scene-light.js";
+import { installEnvironmentControls } from "./environment-controls.js";
+import { installStreetLights, streetSites } from "./street-lighting.js";
+import { createSeasonalEffects } from "./seasonal-effects.js";
 import { campusTime } from "./campus-time.js";
 import { installTimePanel } from "./time-panel.js";
 import { addSiteWalks } from "./npc-routes.js";
@@ -104,9 +115,11 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./style.css";
+import "./ground-cover.css";
 
 let navigation,
   life,
+  parked,
   studentFactory,
   fixedNpc,
   squirrelFactory,
@@ -132,7 +145,9 @@ const death = createDeathFlow({
 });
 const timePanel = installTimePanel($("#campus-time-row"), {
   onOpen: pauseForSettings,
+  getPeople: () => life?.people,
 });
+const environmentControls = installEnvironmentControls($("#app"), timePanel);
 const modalOpen = () =>
   dialog.open || timePanel.open || $("#feedback-dialog").open || death.dead;
 const developer = createDeveloperTools({
@@ -525,7 +540,10 @@ document
   );
 function isOutdoorObstacle(x, z) {
   const point = [x, -z];
-  return segmentHitsBoxes(point, point, outdoorObstacleBoxes, 0.42);
+  return (
+    parked?.blocked(x, z) ||
+    segmentHitsBoxes(point, point, outdoorObstacleBoxes, 0.42)
+  );
 }
 function standingGround(x, z) {
   const ground = presentation?.terrainHeight(x, z) ?? sampleGround(field, x, z);
@@ -1317,6 +1335,7 @@ async function showInitialOverview(base) {
     sunlight,
   );
   setView("aerial");
+  const previewLight = createLighting(preview, $("#app"), { fog: overviewFog });
   overviewFog?.beginReveal(orbit.target.x, orbit.target.z);
   const depth = createOverviewDepth(camera, overviewRoot);
   let firstFrame = true,
@@ -1341,6 +1360,13 @@ async function showInitialOverview(base) {
       previousPreview = now;
       showProgress(available, now);
       preparePass?.();
+      const shade = previewLight(
+        now,
+        campusTime(),
+        environmentControls.season,
+        reducedMotion.matches,
+      );
+      environmentControls.update(shade >= 0.5);
       renderer.render(preview, camera);
       if (!document.hidden)
         frameProfile?.frame(now, "overview", view, renderer.info, 0);
@@ -5375,6 +5401,7 @@ async function loadCampusScene(base, manifest, settings) {
 try {
   const base = import.meta.env.BASE_URL + "scene/";
   loadingProgress.value = 6;
+  creditGround(base);
   const initial = showInitialOverview(base);
   const metadata = Promise.all([
     loadJson(import.meta.env.BASE_URL + "viewer-profile.json"),
@@ -5404,6 +5431,24 @@ try {
   available = 0.06;
   if (!overviewRoot) loadingProgress.value = 16;
   const campusScene = await loadCampusScene(base, manifest, viewerSettings);
+  // Initial map and walking resources take precedence over full-resolution ground.
+  const phone = quality.state().targetFps === 30;
+  let groundCover;
+  let coverReady;
+  if (
+    manifest.model.sha256 === fastPins.model &&
+    !(
+      import.meta.env.DEV &&
+      new URLSearchParams(location.search).has("exterior-review")
+    )
+  )
+    coverReady = loadCover(base, phone)
+      .then((plan) => {
+        groundCover = plan;
+      })
+      .catch((error) =>
+        console.warn("Retaining the previous campus surface.", error),
+      );
   available = 0.53;
   if (!overviewRoot) loadingProgress.value = 76;
   const { exteriorReview } = campusScene;
@@ -5524,10 +5569,21 @@ try {
     .concat(
       presentation && !campusScene.reviewMode ? sculptureBoxes : [],
       presentation?.furnishingBoxes ?? [],
+      presentation?.groves?.flatMap((area) => area.boxes) ?? [],
       presentation?.hardscape?.boxes ?? [],
       presentation?.hardscape?.flagpoleBoxes ?? [],
       presentation?.refinedPavingCorridors?.oakBoxes ?? [],
     );
+  const lightingSites =
+    presentation?.scenery && !campusScene.reviewMode
+      ? streetSites(
+          presentation.groves,
+          (e, n) =>
+            !isBlocked(e, -n, buildings, half, 0.9) &&
+            !isOutdoorObstacle(e, -n),
+        )
+      : null;
+  if (lightingSites) outdoorObstacleBoxes.push(...lightingSites.boxes);
   const extraCollisionBoxes = attachCollisionBoxes(
     buildings,
     presentation?.collisionSupplements || [],
@@ -5571,6 +5627,7 @@ try {
       if (object.material.vertexColors) object.material.metalness = 0;
       object.material.roughness = 0.98;
       applySurfaceGrain(object.material, 0.08);
+      applyGroundCover(object.material, surfaceKind(object));
       object.material.polygonOffset = true;
       object.material.polygonOffsetFactor = -1;
       object.material.polygonOffsetUnits = -1;
@@ -5755,6 +5812,7 @@ try {
       }
       return true;
     };
+    pathGraph = appendGroves(pathGraph, presentation?.groves, clearSegment);
     const surfaces = [];
     let drapedOffset = 0;
     model.traverse((o) => {
@@ -5876,6 +5934,10 @@ try {
       );
       life = createCampusLife({
         initialSpawns,
+        camera,
+        mobile: quality.state().targetFps === 30,
+        walkingView: () => view !== "aerial",
+        minuteOfDay: () => campusTime().minuteOfDay,
         scene,
         activity: await addSiteWalks(
           habitat,
@@ -6127,12 +6189,13 @@ try {
     resumeAt = performance.now() + idleMs;
   if (presentation?.scenery || sculptures) {
     sceneryStream = createSceneryStream({
+      groves: presentation.groves?.flatMap((area) => area.tiles),
       sculptures,
       quality: () => quality.state().level,
       base,
       camera,
       catalog: presentation.scenery || { blocks: [] },
-      add: (meshes, progress, url) => {
+      add: (meshes, progress, url, trunks) => {
         const start = frameProfile && performance.now();
         presentation.addSceneryMeshes(
           meshes,
@@ -6140,6 +6203,12 @@ try {
           $("#wireframe-setting").checked,
           viewerSettings.cache_static_haze === true,
         );
+        // Missing or retried cells must not leave invisible trunk collisions.
+        for (const [x, n, r] of trunks ?? []) {
+          const box = [x - r, n - r, x + r, n + r];
+          outdoorObstacleBoxes.push(box);
+          extraCollisionBoxes.push(box);
+        }
         if (meshes[0]?.userData.asset_kind !== "sculpture")
           canopy?.retire(url, progress);
         frameProfile?.event("scenery", start, performance.now(), url);
@@ -6149,6 +6218,16 @@ try {
       },
     });
   }
+  const naturalLight = createLighting(scene, $("#app"), {
+    fog: presentation?.contextFog,
+    sky,
+  });
+  const fieldHeight = (x, z) => sampleGround(field, x, z);
+  const streetLights = lightingSites
+    ? installStreetLights(scene, lightingSites, fieldHeight, standingGround)
+    : null;
+  const weather = createSeasonalEffects(scene, fieldHeight);
+  let nightAmount = 0;
   let betaLastUpdate = 0;
   let staticDraws;
   let initialShadow = !sceneryReveal?.shadowsPending && !sceneryStream;
@@ -6222,6 +6301,7 @@ try {
     sceneryReveal?.update(now);
     sceneryStream?.update(now, reducedMotion.matches);
     facadeDetails?.update(now);
+    parked?.update();
     walkJoints?.update(quality.state().level, !$("#wireframe-setting").checked);
     if (canopy?.update()) canopy = null;
     if (!loading.hidden && progressiveBuildings) {
@@ -6254,9 +6334,9 @@ try {
     navigation?.update(elapsed);
     fixedNpc?.update(modalOpen() ? 0 : dt, player);
     if (!modalOpen()) {
-      life?.update(dt);
+      life?.update(dt, loading.hidden ? frameSeconds : 0);
       zombies?.update(dt);
-    }
+    } else if (timePanel.open && !death.dead) life?.previewTime();
     if (zombies?.active && now - betaLastUpdate > 250) {
       betaLastUpdate = now;
       $("#beta-badge").textContent =
@@ -6279,6 +6359,25 @@ try {
       $("#wireframe-setting").checked,
     );
     quality.frame(now, !loading.hidden || dialog.open || timePanel.open);
+    nightAmount = naturalLight(
+      now,
+      campusTime(),
+      environmentControls.season,
+      reducedMotion.matches,
+    );
+    environmentControls.update(nightAmount >= 0.5);
+    const pixels =
+      (renderer.domElement.height * camera.projectionMatrix.elements[5]) / 2;
+    streetLights?.update(nightAmount, pixels);
+    weather.update(
+      environmentControls.season,
+      nightAmount,
+      camera,
+      pixels,
+      now,
+      reducedMotion.matches || death.dead,
+      quality.state().level,
+    );
     renderer.render(scene, camera);
     if (!document.hidden)
       frameProfile?.frame(
@@ -6303,6 +6402,41 @@ try {
       if (!Number.isFinite(resumeAt) && !selectedId && canResume)
         startTour("campus");
       if (!campusScene.reviewMode) {
+        if (coverReady && presentation?.foundationGrade) {
+          coverReady
+            .then(async () => {
+              if (!groundCover) return;
+              const { installParking } = await import("./campus-parking.js");
+              parked = await installParking({
+                base,
+                layout: groundCover.layout,
+                siteBays: groundCover.siteBays,
+                scene,
+                camera,
+                fog: presentation.contextFog,
+                field,
+                mobile: phone,
+                player,
+                standingGround,
+                boxes: outdoorObstacleBoxes,
+                buildings,
+                enabled: () => Boolean(life?.instanceCount) && !zombies?.active,
+              });
+            })
+            .catch((error) =>
+              console.warn("Keeping unoccupied campus surfaces.", error),
+            );
+        }
+        // Extra pedestrians are optional and must never hold up the first
+        // frame, the navigation handoff, or the building/scenery queues.
+        if (life)
+          import("./instanced-students.js")
+            .then(({ createCrowd }) =>
+              life.enableCrowd(createCrowd, presentation?.groves),
+            )
+            .catch((error) =>
+              console.warn("Using the original students.", error),
+            );
         import("./walk-joints.js")
           .then(({ installWalkJoints }) => {
             walkJoints = installWalkJoints(
@@ -6427,6 +6561,12 @@ try {
       progressiveScenery: sceneryReveal?.state(),
       loadingHaze: overviewFog?.revealState(),
       sceneryBlocks: sceneryStream?.state(),
+      groundCover: groundCover ? { ...groundCover, ...parked?.state() } : null,
+      courts: presentation?.groves?.map(({ id, treeCount, connections }) => ({
+        id,
+        treeCount,
+        connections,
+      })),
       sculptures: sculptures?.state(),
       entranceCount: entrances.catalog.length,
       nearbyEntrance: entrances.nearby,
@@ -6447,6 +6587,13 @@ try {
       developerMode: developer.enabled,
       dead: death.dead,
       sky: sky.state(),
+      environment: {
+        ...weather.state(),
+        night: nightAmount,
+        fixtures: streetLights?.count ?? 0,
+        posts: streetLights?.added ?? 0,
+        lit: nightAmount > 0.075 ? (streetLights?.count ?? 0) : 0,
+      },
       motionLevel: Number($("#motion-setting").value),
       inspectedNpc: developer.selected,
       life: life?.state() || null,

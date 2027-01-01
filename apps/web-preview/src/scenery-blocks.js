@@ -111,6 +111,7 @@ export function createSceneryStream({
   add,
   onComplete,
   sculptures,
+  groves = [],
   quality,
 }) {
   // Extra pieces use the same view ordering, three fetch slots, byte budget,
@@ -118,11 +119,12 @@ export function createSceneryStream({
   const pieces = sculptures?.blocks || [];
   const waiting = [
     ...catalog.blocks,
+    ...groves.map((block) => ({ ...block, grove: true })),
     ...pieces.filter((b) => b.tier === "base"),
   ];
   const priority = createReviewPriority(
     camera,
-    ...priorityInputs([...catalog.blocks, ...pieces]),
+    ...priorityInputs([...catalog.blocks, ...groves, ...pieces]),
   );
   const loader = new GLTFLoader();
   const fades = [];
@@ -131,6 +133,7 @@ export function createSceneryStream({
   const loading = new Set();
   let installed = 0,
     shown = 0,
+    groveShown = 0,
     completed = false;
   let firstBlockMs = null;
   let lastBlockMs = null;
@@ -220,9 +223,10 @@ export function createSceneryStream({
         const { block, meshes } = ready.shift();
         const progress = { value: reducedMotion ? 1 : 0 };
         const reveal = block.tier !== "detail";
-        add(meshes, reveal ? progress : null, block.url);
+        add(meshes, reveal ? progress : null, block.url, block.trunks);
         installed++;
         if (block.sculpture) sculptures.install(block, meshes[0]);
+        else if (block.grove) groveShown++;
         else shown++;
         if (reveal && !reducedMotion) fades.push({ start: now, progress });
         firstBlockMs ??= now;
@@ -251,6 +255,8 @@ export function createSceneryStream({
     },
     state: () => ({
       total: catalog.blocks.length,
+      groveTotal: groves.length,
+      groveShown,
       shown,
       pending: waiting.length,
       active: loading.values().next().value?.url ?? null,

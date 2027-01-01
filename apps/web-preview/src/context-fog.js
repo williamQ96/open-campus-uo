@@ -26,6 +26,8 @@ export function createContextFog(config) {
     config.desaturation > 1
   )
     throw Error("Invalid background haze configuration");
+  const daytimeTint = new THREE.Color(config.color),
+    nightTint = new THREE.Color(0x243958);
   const uniforms = {
     contextRing: { value: ring.map((p) => new THREE.Vector2(p[0], -p[1])) },
     contextTransition: { value: config.transition_m },
@@ -107,6 +109,9 @@ export function createContextFog(config) {
     config,
     get enabled() {
       return enabled;
+    },
+    setNight(fraction) {
+      uniforms.contextTint.value.copy(daytimeTint).lerp(nightTint, fraction);
     },
     setEnabled(on) {
       enabled = !!on;

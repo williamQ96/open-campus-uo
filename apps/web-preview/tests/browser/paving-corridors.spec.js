@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { atNoon } from "./peak-activity.js";
 import {
   BAILEY_PILOT_TREE_REMOVALS,
   DEFAULT_ENTRANCES,
@@ -10,6 +11,7 @@ const state = (page) => page.evaluate(() => window.__campus.getState());
 test("the refined Quad and 139 corridor features load with active campus routing", async ({
   page,
 }) => {
+  await atNoon(page);
   const asset = page.waitForResponse((response) =>
     response.url().endsWith("/scene/paving-corridors-l2/surfaces.glb"),
   );

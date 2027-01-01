@@ -5,6 +5,8 @@ import {
   cycleCollider,
   roadVehicleCollider,
 } from "./props.js";
+import { actorGrid } from "./actor-grid.js";
+import { population, trafficBudget, footTraffic } from "./foot-traffic.js";
 import { overlaps, playerBody } from "./collision.js";
 import {
   DENSITY_COUNTS,
@@ -13,7 +15,7 @@ import {
   createWalkMotion,
 } from "./ambience.js";
 import { npcProperties, seedNumber, randomSource } from "./npc-templates.js";
-import { sampleActivityPath } from "./activity-paths.js";
+import { compileActivityPath, sampleActivityPath } from "./activity-paths.js";
 import { walkPaths, ridingLoop } from "./npc-routes.js";
 import { pedestrianMask, planPedestrianDetour } from "./pedestrian-detour.js";
 const ALLOWED = {
@@ -28,6 +30,10 @@ export function createCampusLife({
   activity,
   studentFactory,
   initialSpawns,
+  minuteOfDay = () => undefined,
+  mobile = false,
+  camera,
+  walkingView = () => false,
   squirrelFactory,
   ground = null,
   clearSegment = () => true,
@@ -54,11 +60,27 @@ export function createCampusLife({
     parked = new Map(),
     pendingSpawns = new Map(),
     loops = new Map();
+  let humanCount = 0;
   let level = 2,
     clock = 0,
     totalCreated = 0,
     totalDisposed = 0,
     instances = 0;
+  const grid = actorGrid();
+  const budget = trafficBudget(mobile);
+  // IDs 0..19 remain reserved for the original full rigs at every density.
+  const firstExtra = DENSITY_COUNTS.at(-1).walk;
+  const kinds = ["prop", "walk", "bicycle", "scooter", "car", "squirrel"];
+  let makeCrowd,
+    preparation,
+    crowd,
+    schedule = [],
+    minute,
+    scale,
+    targets;
+  const extraPaths = paths.filter(
+    (p) => p.site && p.surface === "pedestrian" && p.length >= 20,
+  );
   const seed = activity.seed ?? 613;
   const people = new Set(["walk", "bicycle", "scooter"]);
   const regions = (p) =>
@@ -71,6 +93,14 @@ export function createCampusLife({
     }
     const score = (p) => {
       if (kind === "walk" && index === 0 && p === options[0]) return -100;
+      // Space additional walkers by usable metres instead of giving a
+      // short entrance approach as many students as a long promenade.
+      if (kind === "walk" && index >= firstExtra) {
+        const tie = seedNumber(seed + ":" + index + ":" + p.id) / 4294967296;
+        return (
+          ((load.get(p.id) || 0) + 0.6 + 0.32 * tie) / Math.min(155, p.length)
+        );
+      }
       const min = kind === "walk" ? 20 : 45;
       return (
         (load.get(p.id) || 0) * (3 + 100 / p.length) +
@@ -90,7 +120,11 @@ export function createCampusLife({
     detoursCompleted = 0,
     detourWorldChecks = 0,
     lastWorldChecks = 0;
-  function makeVisual(kind, p) {
+  function makeVisual(kind, p, id, extra) {
+    if (extra) {
+      crowd ??= makeCrowd(group, camera, mobile, studentFactory);
+      return crowd.create(id, p);
+    }
     if (kind === "walk") return studentFactory(p, { plantFeet: true });
     if (kind === "squirrel") return squirrelFactory(p);
     const root = createCampusProp(
@@ -129,14 +163,12 @@ export function createCampusLife({
     Object.assign(entity.body, body);
     entity.root.position.set(body.x, body.y, body.z);
     entity.root.rotation.y = body.yaw;
+    grid.place(entity);
   }
   function spawn(kind, index) {
     const id = kind + "-" + index;
-    if (
-      entities.has(id) ||
-      index >= DENSITY_COUNTS[level][kind === "prop" ? "props" : kind]
-    )
-      return;
+    if (entities.has(id) || !wanted(kind, index)) return;
+    const extra = kind === "walk" && index >= firstExtra;
     const previous = parked.get(id);
     const entropy = seedNumber(`${seed}:${id}`),
       p = npcProperties(kind, entropy),
@@ -146,9 +178,9 @@ export function createCampusLife({
       slot = activity.prop_slots[index];
       if (!slot) return;
     } else {
-      const options = paths.filter((path) =>
-        ALLOWED[kind].includes(path.surface),
-      );
+      const options = extra
+        ? extraPaths
+        : paths.filter((path) => ALLOWED[kind].includes(path.surface));
       if (!options.length || (kind === "squirrel" && !squirrelFactory)) return;
       const grass = options.filter((p) => p.surface === "vegetation"),
         trees = options.filter((p) => p.surface === "tree");
@@ -172,9 +204,9 @@ export function createCampusLife({
     const body = { ...shape(kind, p), id, kind, x: 0, y: 0, z: 0, yaw: 0 },
       player = playerBody(getPlayer());
     let progress = 0,
-      point;
-    const start = rng(),
-      actors = [...entities.values()];
+      point,
+      resume;
+    const start = rng();
     const riding = !previous && (kind === "scooter" || kind === "bicycle");
     // Prefer a two-way ride on wider paving. Fall back to the original
     // centerlines only when none of the validated loops have an open slot.
@@ -193,11 +225,19 @@ export function createCampusLife({
     for (const option of candidates()) {
       path = option;
       const period = (path?.length || 0) * (path?.loop ? 1 : 2);
-      for (let attempt = 0; attempt < (slot || previous ? 1 : 24); attempt++) {
-        progress =
-          previous?.progress ?? ((start + attempt * 0.381966) % 1) * period;
+      // A dormant traveller keeps its exact position unless another actor
+      // has since taken the spot. In that case look either side on the
+      // same validated path. Never sidestep a player standing on the slot.
+      const fixed = slot || (previous && overlaps(previous.body, player, 0.1));
+      for (let attempt = 0; attempt < (fixed ? 1 : 24); attempt++) {
+        resume = attempt === 0 ? previous : null;
+        progress = previous
+          ? previous.progress +
+            (attempt % 2 ? 1 : -1) * Math.ceil(attempt / 2) * 1.85
+          : ((start + attempt * 0.381966) % 1) * period;
+        if (progress < 0) progress += period * Math.ceil(-progress / period);
         point =
-          previous?.body ??
+          resume?.body ??
           (slot
             ? {
                 x: slot.east,
@@ -210,7 +250,7 @@ export function createCampusLife({
         const margin = people.has(kind) && !previous ? 1.5 : 0.1;
         if (
           !overlaps(body, player, margin) &&
-          !actors.some((e) => overlaps(body, e.body, margin)) &&
+          !grid.blocker(body, null, margin) &&
           (!people.has(kind) ||
             clearSegment([body.x, -body.z], [body.x, -body.z]))
         )
@@ -225,11 +265,14 @@ export function createCampusLife({
     }
     pendingSpawns.delete(id);
     parked.delete(id);
-    const visual = makeVisual(kind, p),
+    const visual = makeVisual(kind, p, id, extra),
       entity = {
         ...visual,
         id,
+        index,
         kind,
+        weight: 0,
+        phase: 0,
         properties: p,
         path,
         slot,
@@ -240,65 +283,184 @@ export function createCampusLife({
         speed: 0,
         blockedSeconds: 0,
         retryAt: 0,
-        detour: previous?.detour ?? null,
-        movementMode: previous?.movementMode ?? "follow",
+        detour: resume?.detour ?? null,
+        movementMode: resume?.movementMode ?? "follow",
         phaseOffset: rng() * 7,
       };
     entity.root.userData.npcId = id;
-    group.add(entity.root);
+    if (!extra) group.add(entity.root);
     entities.set(id, entity);
     place(entity, body);
+    if (people.has(kind)) humanCount++;
     totalCreated++;
     instances++;
   }
-  function setDensity(value, pending) {
-    level = densityIndex(value);
-    const counts = DENSITY_COUNTS[level];
-    for (const [id, { kind, index }] of pendingSpawns)
-      if (index >= (kind === "prop" ? counts.props : counts[kind]))
-        pendingSpawns.delete(id);
-    for (const [id, e] of entities)
-      if (
-        Number(id.split("-").at(-1)) >=
-        (e.kind === "prop" ? counts.props : counts[e.kind])
-      ) {
-        if (people.has(e.kind))
-          parked.set(id, {
-            path: e.path,
-            progress: e.progress,
-            body: { ...e.body },
-            detour: e.detour,
-            movementMode: e.movementMode,
-          });
-        e.dispose?.();
-        e.root.removeFromParent();
-        entities.delete(id);
-        totalDisposed++;
-        instances--;
-      }
-    for (const kind of [
-      "prop",
-      "walk",
-      "bicycle",
-      "scooter",
-      "car",
-      "squirrel",
-    ])
-      for (let i = 0; i < (kind === "prop" ? counts.props : counts[kind]); i++)
-        if (!entities.has(kind + "-" + i)) {
-          if (pending) pending.push(() => spawn(kind, i));
-          else spawn(kind, i);
-        }
+  function wanted(kind, index) {
+    if (kind === "walk" && index >= firstExtra)
+      return index - firstExtra < targets.extra;
+    return index < targets[kind === "prop" ? "props" : kind];
   }
-  function update(dt) {
-    if (!entities.size && !pendingSpawns.size) return;
+  function retire(e) {
+    if (people.has(e.kind))
+      parked.set(e.id, {
+        path: e.path,
+        progress: e.progress,
+        body: { ...e.body },
+        detour: e.detour,
+        movementMode: e.movementMode,
+      });
+    if (people.has(e.kind)) humanCount--;
+    grid.remove(e);
+    e.dispose?.();
+    e.root.removeFromParent();
+    entities.delete(e.id);
+    totalDisposed++;
+    instances--;
+  }
+  function refresh(immediate, initial) {
+    minute = minuteOfDay();
+    scale = makeCrowd && extraPaths.length ? budget.scale : 0;
+    const next = population(level, minute, mobile, scale);
+    if (
+      !immediate &&
+      targets &&
+      Object.keys(next).every((k) => next[k] === targets[k])
+    )
+      return;
+    targets = next;
+    // Replacing the queue cancels stale work when preview time jumps.
+    schedule = [];
+    for (const [id, { kind, index }] of pendingSpawns)
+      if (!wanted(kind, index)) pendingSpawns.delete(id);
+    for (const e of entities.values())
+      if (!wanted(e.kind, e.index)) {
+        if (immediate) retire(e);
+        else schedule.push({ remove: e });
+      }
+    function add(kind, index) {
+      const id = kind + "-" + index;
+      if (entities.has(id) || pendingSpawns.has(id)) return;
+      if (initial) initial.push(() => spawn(kind, index));
+      else if (immediate && !(kind === "walk" && index >= firstExtra))
+        spawn(kind, index);
+      else schedule.push({ kind, index });
+    }
+    for (const kind of kinds)
+      for (
+        let i = 0;
+        i < (kind === "prop" ? targets.props : targets[kind]);
+        i++
+      )
+        add(kind, i);
+    for (let i = 0; i < targets.extra; i++) add("walk", firstExtra + i);
+    if (!level) {
+      crowd?.dispose();
+      crowd = undefined;
+    }
+  }
+  function setDensity(value, initial) {
+    level = densityIndex(value);
+    refresh(true, initial);
+    if (crowd) crowd.render(entities, clock, walkingView());
+  }
+  function* prepareRoutes(factory, areas) {
+    // Retain classified, uninterrupted older walks only where the current
+    // scene still has clearance. Do not route a chord through a cut.
+    for (const route of paths) {
+      if (route.site || route.surface !== "pedestrian" || route.length < 20)
+        continue;
+      let clear = true;
+      for (let j = 1; j < route.points.length; j++) {
+        if (!clearSegment(route.points[j - 1], route.points[j])) {
+          clear = false;
+          break;
+        }
+        yield;
+      }
+      if (clear) extraPaths.push(route);
+    }
+    for (const area of areas) {
+      const heights = new Map();
+      for (const [i, line] of area.lines.entries()) {
+        const length = line
+          .slice(1)
+          .reduce(
+            (d, p, j) => d + Math.hypot(p[0] - line[j][0], p[1] - line[j][1]),
+            0,
+          );
+        if (length < 16) continue;
+        const points = [];
+        for (const [j, p] of line.entries()) {
+          if (j && !clearSegment(line[j - 1], p)) break;
+          const [x, n] = p;
+          const key = x + ":" + n;
+          if (!heights.has(key)) heights.set(key, area.height(x, -n));
+          const h = heights.get(key);
+          if (!Number.isFinite(h)) break;
+          points.push([x, n, h]);
+          // The detailed paving raycast is the expensive operation here.
+          yield;
+        }
+        if (points.length === line.length)
+          extraPaths.push(
+            compileActivityPath({
+              id: area.id + "-grove-" + i,
+              surface: "pedestrian",
+              site: true,
+              court: true,
+              points_enu_m: points,
+            }),
+          );
+      }
+    }
+    makeCrowd = factory;
+    refresh(false);
+  }
+  function enableCrowd(factory, areas = []) {
+    if (!makeCrowd && !preparation) preparation = prepareRoutes(factory, areas);
+  }
+  function updatePopulation(frameSeconds = 0) {
+    if (preparation && level && footTraffic(minuteOfDay()) > 0) {
+      const deadline = performance.now() + (mobile ? 0.72 : 1.25);
+      do {
+        if (preparation.next().done) {
+          preparation = null;
+          return;
+        }
+      } while (performance.now() < deadline);
+    }
+    if (makeCrowd && level && targets.extra) budget.sample(frameSeconds);
+    if (
+      minute !== minuteOfDay() ||
+      scale !== (makeCrowd && extraPaths.length ? budget.scale : 0)
+    )
+      refresh(false);
+    if (!schedule.length) return;
+    const deadline = performance.now() + (mobile ? 0.75 : 1.3);
+    for (let i = 0; i < (mobile ? 3 : 5) && schedule.length; i++) {
+      const { remove, kind, index } = schedule.shift();
+      if (remove) retire(remove);
+      else spawn(kind, index);
+      if (
+        (!remove && (kind !== "walk" || index < firstExtra)) ||
+        performance.now() >= deadline
+      )
+        break;
+    }
+  }
+  function update(dt, frameSeconds = dt) {
+    updatePopulation(frameSeconds);
+    if (!entities.size && !pendingSpawns.size) {
+      if (crowd) crowd.render(entities, clock, false);
+      return;
+    }
     for (const { kind, index, retry } of pendingSpawns.values()) {
       if (clock >= retry) {
         spawn(kind, index);
         break;
       }
     }
-    const list = [...entities.values()];
+
     let planningBudget = 1;
     lastWorldChecks = 0;
     const count = Math.max(1, Math.ceil(dt / 0.05)),
@@ -330,10 +492,7 @@ export function createCampusLife({
             const ahead = sampleActivityPath(e.path, e.progress + 1.6);
             if (Math.cos(ahead.yaw - e.body.yaw) < 0.8) targetSpeed = 1.25;
             const probe = { ...e.body, ...ahead };
-            if (
-              overlaps(probe, player, 0.15) ||
-              list.some((o) => o !== e && overlaps(probe, o.body, 0.15))
-            )
+            if (overlaps(probe, player, 0.15) || grid.blocker(probe, e, 0.15))
               targetSpeed = 0.75;
           }
           e.speed += Math.max(
@@ -358,11 +517,7 @@ export function createCampusLife({
           };
         } else candidate = { ...e.body, ...sampleActivityPath(e.path, next) };
         const playerBlocked = overlaps(candidate, player, 0.04);
-        const blocker = playerBlocked
-          ? null
-          : list.find(
-              (other) => other !== e && overlaps(candidate, other.body, 0.06),
-            );
+        const blocker = playerBlocked ? null : grid.blocker(candidate, e, 0.06);
         if (playerBlocked || blocker) {
           e.speed = 0;
           e.blockedSeconds += step;
@@ -391,6 +546,7 @@ export function createCampusLife({
           }
           if (
             people.has(e.kind) &&
+            !e.path.court &&
             (!blocker || !blocker.detour || e.detour) &&
             planningBudget &&
             e.blockedSeconds > 0.5 + (e.properties.seed % 5) * 0.06 &&
@@ -404,8 +560,13 @@ export function createCampusLife({
               progress: e.progress,
               obstacles: [
                 { ...player, clearance: 0.04 },
-                ...list
-                  .filter((o) => o !== e)
+                ...[...entities.values()]
+                  .filter(
+                    (o) =>
+                      o !== e &&
+                      Math.abs(o.body.x - e.body.x) < 16 &&
+                      Math.abs(o.body.z - e.body.z) < 16,
+                  )
                   .map((o) => ({ ...o.body, clearance: 0.06 })),
               ],
               allowed: regions(e.path) || allowed,
@@ -460,13 +621,18 @@ export function createCampusLife({
         enabled: e.moving,
         running: e.properties.gait === "run",
       });
-      e.animate?.(clock, e.moving, {
-        ...gait,
-        speed: e.properties.speedMps,
-        distanceM: e.distanceMoved,
-        climbRiseM: e.climbRise,
-      });
+      if (e.outfit) {
+        e.weight += (Number(e.moving) - e.weight) * (1 - Math.exp(-dt * 12));
+        crowd.animate(e, clock, gait);
+      } else
+        e.animate?.(clock, e.moving, {
+          ...gait,
+          speed: e.properties.speedMps,
+          distanceM: e.distanceMoved,
+          climbRiseM: e.climbRise,
+        });
     }
+    if (crowd) crowd.render(entities, clock, walkingView());
   }
   function inspect(id) {
     const e = entities.get(id);
@@ -495,20 +661,46 @@ export function createCampusLife({
   }
   setDensity(2, initialSpawns);
   return {
+    get people() {
+      return humanCount;
+    },
+    // Changing the clock may change the population while the dialog is
+    // open. Keep trips, animation and the player paused as before.
+    previewTime() {
+      updatePopulation();
+      if (crowd) crowd.render(entities, clock, walkingView());
+    },
     get instanceCount() {
       return instances;
     },
     update,
+    enableCrowd,
     setDensity,
-    pickables: () => [...entities.values()].map((e) => e.root),
+    pickables: () =>
+      [...entities.values()].map((e) => {
+        if (e.outfit) e.root.updateMatrixWorld(true);
+        return e.root;
+      }),
     inspect,
     colliders: () => [...entities.values()].map((e) => ({ ...e.body })),
-    blockedPlayer: (x, z, y) =>
-      [...entities.values()].some((e) =>
-        overlaps(playerBody({ x, z, y }), e.body),
-      ),
+    blockedPlayer: (x, z, y) => Boolean(grid.blocker(playerBody({ x, z, y }))),
     state: () => ({
       density: DENSITY_NAMES[level],
+      people: humanCount,
+      crowd: {
+        visible: 0,
+        nearby: 0,
+        draws: 0,
+        ...crowd?.state(),
+        enabled: !!makeCrowd,
+        preparing: !!preparation,
+        scale,
+        target:
+          targets.walk + targets.bicycle + targets.scooter + targets.extra,
+        extra: [...entities.values()].filter((e) => e.outfit).length,
+        queued: schedule.length,
+        routes: extraPaths.length,
+      },
       densityLevel: level,
       npcEnabled: level > 0,
       propsEnabled: level > 0,

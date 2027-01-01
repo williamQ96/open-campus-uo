@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { atNoon } from "./peak-activity.js";
 test("scooter export matches the runtime mesh and campus activity remains within budget", async ({
   page,
 }) => {
+  await atNoon(page);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
@@ -28,7 +30,7 @@ test("scooter export matches the runtime mesh and campus activity remains within
       state: window.__campus.getState(),
     };
   });
-  expect(result.vertices).toBe(3336);
+  expect(result.vertices).toBe(5244);
   expect(result.runtime).toBe(result.vertices);
   expect(result.positions).toBe(true);
   expect(result.state.life.scooters).toBe(2);
